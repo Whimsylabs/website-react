@@ -59,7 +59,7 @@ const BritishScienceWeekGrantPage = ({ language = "en" }) => {
           role: formData.role,
           eventType: formData.eventType,
           message: formData.message,
-          subject: "British Science Week 2026 - WhimsyLabs Demo Request",
+          subject: "British Science Week 2027 - WhimsyLabs Demo Request",
         }),
       });
 
@@ -88,7 +88,7 @@ const BritishScienceWeekGrantPage = ({ language = "en" }) => {
         <div className="container">
           <div className="rsg-hero-content">
             <AnimatedTitle
-              text="British Science Week 2026"
+              text="British Science Week 2027"
               className="rsg-hero-title"
               delay={0}
               darkMode={false}
@@ -266,9 +266,9 @@ const BritishScienceWeekGrantPage = ({ language = "en" }) => {
       {/* Key Dates Section */}
       <section className="rsg-dates-section">
         <div className="container">
-          <h2>Key Dates for 2026</h2>
+          <h2>Key Dates for 2027</h2>
           <p className="rsg-section-description">
-            Plan ahead for British Science Week 2026. <strong>Contact us in January</strong> to ensure 
+            Plan ahead for British Science Week 2027. <strong>Contact us in January</strong> to ensure
             your VR access is ready.
           </p>
           

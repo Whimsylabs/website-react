@@ -151,7 +151,7 @@ export const content = (
       Las palabras solo pueden describir hasta cierto punto. La física se entiende mejor a través de la experiencia.
     </p>
     <p>
-      Si enseñas física y quieres ver lo que puede hacer un motor de simulación de física genuino, <a href="/contact/">solicita una demostración</a>. Te mostraremos experimentos donde la física realmente funciona, donde los errores de los estudiantes producen consecuencias reales, y donde el análisis de datos revela relaciones físicas genuinas.
+      Si enseñas física y quieres ver lo que puede hacer un motor de simulación de física genuino, <a href="/es/contact/">solicita una demostración</a>. Te mostraremos experimentos donde la física realmente funciona, donde los errores de los estudiantes producen consecuencias reales, y donde el análisis de datos revela relaciones físicas genuinas.
     </p>
     <p>
       Tus estudiantes merecen simulaciones que enseñen intuiciones correctas. WhimsyLabs las proporciona.

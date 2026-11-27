@@ -90,7 +90,7 @@ export const content = (
 
     <h2>So unterstützt WhimsyLabs Ihre Bewerbung</h2>
     <p>
-      Wir haben eine dedizierte <a href="/grants/royal-society/">Unterstützungsseite für Royal Society Partnership Grants</a> eingerichtet, weil wir möchten, dass mehr Schulen mit diesen Bewerbungen erfolgreich sind. Hier ist, was wir anbieten:
+      Wir haben eine dedizierte <a href="/de/grants/royal-society/">Unterstützungsseite für Royal Society Partnership Grants</a> eingerichtet, weil wir möchten, dass mehr Schulen mit diesen Bewerbungen erfolgreich sind. Hier ist, was wir anbieten:
     </p>
 
     <h3>Kostenloser WhimsyLabs-Zugang</h3>
@@ -144,7 +144,7 @@ export const content = (
       <li>Sie haben in den letzten zwei Jahren keinen Partnership Grant erhalten</li>
     </ul>
     <p>
-      Privatschulen und internationale Schulen sind für dieses spezielle Programm leider nicht förderfähig. Wir recherchieren jedoch Fördermöglichkeiten in anderen Ländern, besuchen Sie unser <a href="/grants/">Förder-Infoportal</a> für Neuigkeiten.
+      Privatschulen und internationale Schulen sind für dieses spezielle Programm leider nicht förderfähig. Wir recherchieren jedoch Fördermöglichkeiten in anderen Ländern, besuchen Sie unser <a href="/de/grants/">Förder-Infoportal</a> für Neuigkeiten.
     </p>
 
     <h2>Projektideen für VR-Naturwissenschaften</h2>
@@ -178,7 +178,7 @@ export const content = (
       Das Bewerbungsfenster 2026 öffnet am 23. Februar. Wenn Sie daran interessiert sind, VR-Naturwissenschaften durch einen Royal Society Partnership Grant in Ihr Klassenzimmer zu bringen, ist jetzt der richtige Zeitpunkt, mit der Planung zu beginnen.
     </p>
     <p>
-      Besuchen Sie unsere <a href="/grants/royal-society/">Royal Society Partnership Grants-Seite</a>, um mehr zu erfahren und Kontakt aufzunehmen. Wir begleiten Sie bei jedem Schritt, von der Suche nach einem MINT-Partner bis zur Einreichung Ihrer Bewerbung.
+      Besuchen Sie unsere <a href="/de/grants/royal-society/">Royal Society Partnership Grants-Seite</a>, um mehr zu erfahren und Kontakt aufzunehmen. Wir begleiten Sie bei jedem Schritt, von der Suche nach einem MINT-Partner bis zur Einreichung Ihrer Bewerbung.
     </p>
     <p>
       Verpassen Sie nicht diese Gelegenheit, £3.000 für VR-Ausrüstung zu sichern und gleichzeitig kostenlosen Zugang zu WhimsyLabs zu erhalten. Gemeinsam können wir die Zukunft des naturwissenschaftlichen Unterrichts in Ihr Klassenzimmer bringen.

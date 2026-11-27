@@ -149,7 +149,7 @@ export const content = (
       Also haben wir WhimsyLabs auf einer anderen Prämisse aufgebaut: Lehrkräfte sind die Experten für das Unterrichten. Wir sind nur Experten für den Bau virtueller Labore. Wenn wir in unserem Bereich bleiben und Ihnen die Kontrolle geben, bekommen Schüler das Beste aus beiden Welten.
     </p>
     <p>
-      Wenn Sie eine Lehrkraft sind, die virtuelle Labore möchte, die so funktionieren wie Sie, würden wir Ihnen gerne zeigen, wie das aussieht. <a href="/contact/">Kontaktieren Sie uns</a> und wir vereinbaren eine Demo.
+      Wenn Sie eine Lehrkraft sind, die virtuelle Labore möchte, die so funktionieren wie Sie, würden wir Ihnen gerne zeigen, wie das aussieht. <a href="/de/contact/">Kontaktieren Sie uns</a> und wir vereinbaren eine Demo.
     </p>
 
     <div className="references-section">

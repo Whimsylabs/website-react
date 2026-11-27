@@ -216,7 +216,7 @@ export const content = (
       Virtuelle Chemielabore sind ein Werkzeug. Wie jedes Werkzeug sind sie nützlich, wenn sie angemessen angewendet werden, und wenig hilfreich, wenn sie missbraucht werden. Die Lehrer, die am meisten profitieren, sind diejenigen, die sorgfältig darüber nachdenken, wie diese Werkzeuge zu ihrem spezifischen Kontext, ihren Schülern und ihren Lehrplanzielen passen.
     </p>
     <p>
-      Wenn Sie sehen möchten, wie WhimsyLabs Chemiesimulationen in der Praxis funktionieren, <a href="/contact/">kontaktieren Sie uns</a> für eine Demo. Wir führen Sie durch die Plattform und besprechen, wie sie zu Ihrem Unterricht passen könnte.
+      Wenn Sie sehen möchten, wie WhimsyLabs Chemiesimulationen in der Praxis funktionieren, <a href="/de/contact/">kontaktieren Sie uns</a> für eine Demo. Wir führen Sie durch die Plattform und besprechen, wie sie zu Ihrem Unterricht passen könnte.
     </p>
 
     <div className="references-section">

@@ -176,7 +176,7 @@ export const content = (
       Documentez les réponses que vous recevez. Incluez les exigences de sécurité dans vos contrats. Et n'ayez pas peur de vous éloigner des fournisseurs qui ne peuvent pas fournir de réponses claires.
     </p>
     <p>
-      Chez WhimsyLabs, nous croyons que la transparence crée la confiance. Nous sommes heureux de répondre à ces dix questions pour toute école qui envisage nos laboratoires de sciences virtuels. <a href="/contact/">Contactez-nous</a> et nous vous enverrons notre documentation de sécurité complète.
+      Chez WhimsyLabs, nous croyons que la transparence crée la confiance. Nous sommes heureux de répondre à ces dix questions pour toute école qui envisage nos laboratoires de sciences virtuels. <a href="/fr/contact/">Contactez-nous</a> et nous vous enverrons notre documentation de sécurité complète.
     </p>
 
     <div className="references-section">

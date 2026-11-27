@@ -210,7 +210,7 @@ export const content = (
       Ese es el futuro que estamos construyendo con WhimsyCat. No una IA que reemplaza la experiencia docente, sino una IA que la extiende. Tecnología que hace las cosas que la IA hace bien, mientras se mantiene firmemente en su carril en las cosas que solo los humanos pueden hacer.
     </p>
     <p>
-      Si te gustaría ver cómo se ve eso en la práctica, <a href="/contact/">ponte en contacto</a>. Te mostraremos WhimsyCat en acción y te dejaremos juzgar por ti mismo lo que puede y no puede hacer.
+      Si te gustaría ver cómo se ve eso en la práctica, <a href="/es/contact/">ponte en contacto</a>. Te mostraremos WhimsyCat en acción y te dejaremos juzgar por ti mismo lo que puede y no puede hacer.
     </p>
 
     <div className="references-section">

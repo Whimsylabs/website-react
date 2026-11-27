@@ -74,9 +74,17 @@ class BuildValidator {
       // deliberately kept out of the sitemap, so they must not count as indexable pages.
       const pages = [];
       let stubCount = 0;
+      let noindexCount = 0;
       for (const { file, url } of entries) {
-        if (isRedirectStub(await fs.readFile(file, 'utf8'))) {
+        const html = await fs.readFile(file, 'utf8');
+        if (isRedirectStub(html)) {
           stubCount++;
+          continue;
+        }
+        // Deliberately noindexed pages (e.g. /industrial-v2/ preview) belong
+        // out of the sitemap too.
+        if (/<meta[^>]+name=["']robots["'][^>]+content=["'][^"']*noindex/i.test(html)) {
+          noindexCount++;
           continue;
         }
         pages.push(url);
@@ -84,7 +92,8 @@ class BuildValidator {
       const urls = pages.sort();
 
       console.log(`📁 Found ${urls.length} HTML pages in build directory` +
-        (stubCount > 0 ? ` (skipped ${stubCount} redirect stubs)` : ''));
+        (stubCount > 0 ? ` (skipped ${stubCount} redirect stubs)` : '') +
+        (noindexCount > 0 ? ` (skipped ${noindexCount} noindex pages)` : ''));
       return urls;
     } catch (error) {
       this.errors.push(`Failed to scan build directory: ${error.message}`);

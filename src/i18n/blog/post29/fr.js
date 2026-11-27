@@ -151,7 +151,7 @@ export const content = (
       Les mots ne peuvent décrire qu'une partie. La physique se comprend mieux par l'expérience.
     </p>
     <p>
-      Si vous enseignez la physique et voulez voir ce qu'un véritable moteur de simulation physique peut faire, <a href="/contact/">demandez une démo</a>. Nous vous montrerons des expériences où la physique fonctionne vraiment, où les erreurs des élèves produisent de vraies conséquences, et où l'analyse de données révèle de vraies relations physiques.
+      Si vous enseignez la physique et voulez voir ce qu'un véritable moteur de simulation physique peut faire, <a href="/fr/contact/">demandez une démo</a>. Nous vous montrerons des expériences où la physique fonctionne vraiment, où les erreurs des élèves produisent de vraies conséquences, et où l'analyse de données révèle de vraies relations physiques.
     </p>
     <p>
       Vos élèves méritent des simulations qui enseignent les bonnes intuitions. WhimsyLabs les fournit.

@@ -210,7 +210,7 @@ export const content = (
       Das ist die Zukunft, die wir mit WhimsyCat aufbauen. Keine KI, die Lehrerexpertise ersetzt, sondern eine KI, die sie erweitert. Technologie, die das tut, was KI gut kann, während sie sich fest an ihre Grenzen hält bei Dingen, die nur Menschen können.
     </p>
     <p>
-      Wenn Sie sehen möchten, wie das in der Praxis aussieht, <a href="/contact/">nehmen Sie Kontakt auf</a>. Wir zeigen Ihnen WhimsyCat in Aktion und lassen Sie selbst beurteilen, was er kann und was nicht.
+      Wenn Sie sehen möchten, wie das in der Praxis aussieht, <a href="/de/contact/">nehmen Sie Kontakt auf</a>. Wir zeigen Ihnen WhimsyCat in Aktion und lassen Sie selbst beurteilen, was er kann und was nicht.
     </p>
 
     <div className="references-section">

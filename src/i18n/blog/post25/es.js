@@ -216,7 +216,7 @@ export const content = (
       Los laboratorios virtuales de química son una herramienta. Como cualquier herramienta, son útiles cuando se aplican apropiadamente e inútiles cuando se mal utilizan. Los profesores que obtienen más valor son los que piensan cuidadosamente sobre cómo estas herramientas encajan en su contexto específico, estudiantes y objetivos curriculares.
     </p>
     <p>
-      Si te gustaría ver cómo funcionan las simulaciones de química de WhimsyLabs en la práctica, <a href="/contact/">contáctanos</a> para una demo. Te guiaremos a través de la plataforma y discutiremos cómo podría encajar en tu enseñanza.
+      Si te gustaría ver cómo funcionan las simulaciones de química de WhimsyLabs en la práctica, <a href="/es/contact/">contáctanos</a> para una demo. Te guiaremos a través de la plataforma y discutiremos cómo podría encajar en tu enseñanza.
     </p>
 
     <div className="references-section">

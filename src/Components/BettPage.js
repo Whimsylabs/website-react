@@ -60,7 +60,7 @@ const BettPage = ({ t, language }) => {
           email: formData.email,
           phone: formData.phone,
           message: formData.message,
-          subject: "Post-BETT 2026 Demo Request from WhimsyLabs Website",
+          subject: "Demo Request from WhimsyLabs Awards Page",
         }),
       });
 
@@ -102,8 +102,6 @@ const BettPage = ({ t, language }) => {
               <div className="bett-award-badge techlearning">
                 🥇 Tech&Learning Best of BETT 2026 Winner
               </div>
-              <div className="bett-date-badge">21-23 January 2026</div>
-              <div className="bett-date-badge">Stand FS10</div>
             </div>
           </div>
 

@@ -91,7 +91,7 @@ export const content = (
 
     <h2>Cómo te ayuda WhimsyLabs a solicitar</h2>
     <p>
-      Hemos creado una página dedicada de <a href="/grants/royal-society/">apoyo para Royal Society Partnership Grants</a> porque realmente queremos que más colegios tengan éxito con estas solicitudes. Esto es lo que ofrecemos:
+      Hemos creado una página dedicada de <a href="/es/grants/royal-society/">apoyo para Royal Society Partnership Grants</a> porque realmente queremos que más colegios tengan éxito con estas solicitudes. Esto es lo que ofrecemos:
     </p>
 
     <h3>Acceso gratuito a WhimsyLabs</h3>
@@ -145,7 +145,7 @@ export const content = (
       <li>No has tenido una Partnership Grant en los últimos dos años</li>
     </ul>
     <p>
-      Los colegios privados e internacionales no son elegibles para este programa en particular, lamentablemente. Sin embargo, estamos investigando oportunidades de subvenciones en otros países. Consulta nuestra <a href="/grants/">página de apoyo para financiación</a> para novedades.
+      Los colegios privados e internacionales no son elegibles para este programa en particular, lamentablemente. Sin embargo, estamos investigando oportunidades de subvenciones en otros países. Consulta nuestra <a href="/es/grants/">página de apoyo para financiación</a> para novedades.
     </p>
 
     <h2>Ideas de proyectos</h2>
@@ -179,7 +179,7 @@ export const content = (
       La convocatoria 2026 se abre el 23 de febrero. Si crees que esto podría funcionar para tu colegio, ahora es un buen momento para empezar a pensarlo.
     </p>
     <p>
-      Visita nuestra <a href="/grants/royal-society/">página de Royal Society Partnership Grants</a> para saber más y contactarnos. Te ayudaremos de principio a fin: encontrar un colaborador STEM, escribir la solicitud, llevar a cabo el proyecto e informar a la Royal Society.
+      Visita nuestra <a href="/es/grants/royal-society/">página de Royal Society Partnership Grants</a> para saber más y contactarnos. Te ayudaremos de principio a fin: encontrar un colaborador STEM, escribir la solicitud, llevar a cabo el proyecto e informar a la Royal Society.
     </p>
     <p>
       £3,000 para visores VR más software WhimsyLabs gratuito. Es una buena oportunidad, y nos encantaría ayudar a tu colegio a aprovecharla.

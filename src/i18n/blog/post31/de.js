@@ -265,7 +265,7 @@ export const content = (
       Wir werden den Gipfel aufmerksam verfolgen und unser Verständnis aktualisieren, wenn
       mehr Details bekannt werden. In der Zwischenzeit, wenn Sie neugierig sind, wie KI-Nachhilfe
       und -Bewertung in der Praxis tatsächlich funktionieren,{" "}
-      <a href="/contact/">nehmen Sie Kontakt auf</a>. Wir teilen gerne, was wir
+      <a href="/de/contact/">nehmen Sie Kontakt auf</a>. Wir teilen gerne, was wir
       gelernt haben.
     </p>
 

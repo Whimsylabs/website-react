@@ -169,7 +169,7 @@ export const content = (
       </a>
     </p>
     <p>
-      J'espère vous y voir. Et si vous ne pouvez pas y assister mais souhaitez en savoir plus sur l'évaluation axée sur le processus dans les laboratoires virtuels, n'hésitez pas à <a href="/contact/">nous contacter</a> directement. Nous sommes toujours heureux de discuter de la façon dont WhimsyLabs peut soutenir l'évaluation authentique dans votre école ou établissement.
+      J'espère vous y voir. Et si vous ne pouvez pas y assister mais souhaitez en savoir plus sur l'évaluation axée sur le processus dans les laboratoires virtuels, n'hésitez pas à <a href="/fr/contact/">nous contacter</a> directement. Nous sommes toujours heureux de discuter de la façon dont WhimsyLabs peut soutenir l'évaluation authentique dans votre école ou établissement.
     </p>
 
     <div className="references-section">

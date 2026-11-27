@@ -1,6 +1,12 @@
 /**
  * Validate Review Schema in Build Output
- * Ensures all homepage variants have Review schemas
+ *
+ * Guards against self-serving Review markup. Testimonials about WhimsyLabs
+ * published on whimsylabs.ai are "self-serving reviews" under Google's review
+ * snippet policy: they are not eligible for star ratings and can trigger a
+ * structured-data manual action. Awards live on the Organization and
+ * SoftwareApplication schemas instead. This check fails the build if any
+ * Review or AggregateRating about our own product reappears on a home page.
  */
 
 const fs = require('fs');
@@ -8,16 +14,13 @@ const path = require('path');
 
 const BUILD_DIR = path.join(__dirname, '../build');
 
-// Pages that SHOULD have Review schemas (all home pages)
 const HOME_PAGES = [
-  { path: '/index.html', lang: 'en' },
-  { path: '/es/index.html', lang: 'es' },
-  { path: '/fr/index.html', lang: 'fr' },
-  { path: '/de/index.html', lang: 'de' },
-  { path: '/jp/index.html', lang: 'ja' }
+  '/index.html',
+  '/es/index.html',
+  '/fr/index.html',
+  '/de/index.html',
+  '/jp/index.html'
 ];
-
-const EXPECTED_REVIEW_COUNT = 3;
 
 function extractSchemas(html) {
   const schemas = [];
@@ -27,109 +30,50 @@ function extractSchemas(html) {
     try {
       schemas.push(JSON.parse(match[1]));
     } catch (e) {
-      // Invalid JSON
+      // Invalid JSON is reported by validate-all-schemas
     }
   }
   return schemas;
 }
 
-function getReviewSchemas(schemas) {
-  return schemas.filter(s => s['@type'] === 'Review');
-}
-
-function validateReviewSchema(schema) {
-  const errors = [];
-  
-  if (!schema.itemReviewed) {
-    errors.push('Missing itemReviewed');
+function findSelfServing(node, found = []) {
+  if (!node || typeof node !== 'object') return found;
+  if (Array.isArray(node)) {
+    node.forEach(n => findSelfServing(n, found));
+    return found;
   }
-  if (!schema.reviewRating) {
-    errors.push('Missing reviewRating');
-  } else {
-    if (!schema.reviewRating.ratingValue) {
-      errors.push('Missing ratingValue');
-    }
+  if (node['@type'] === 'Review' || node['@type'] === 'AggregateRating' || node.aggregateRating || node.review) {
+    found.push(node['@type'] || 'nested review/aggregateRating');
   }
-  if (!schema.author) {
-    errors.push('Missing author');
-  }
-  if (!schema.reviewBody) {
-    errors.push('Missing reviewBody');
-  }
-  
-  return errors;
+  Object.values(node).forEach(v => findSelfServing(v, found));
+  return found;
 }
 
 function validateReviews() {
-  console.log('\n⭐ Validating Review Schema...\n');
+  console.log('\n⭐ Validating Review Schema (no self-serving reviews)...\n');
 
-  const results = [];
-  let allPassed = true;
+  let failed = 0;
+  let missing = 0;
 
   for (const page of HOME_PAGES) {
-    const filePath = path.join(BUILD_DIR, page.path);
-    
+    const filePath = path.join(BUILD_DIR, page);
     if (!fs.existsSync(filePath)) {
-      results.push({ page: page.path, status: 'missing', error: 'File not found' });
-      allPassed = false;
+      console.log(`❌ ${page}\n   File not found`);
+      missing++;
       continue;
     }
-
-    const html = fs.readFileSync(filePath, 'utf8');
-    const schemas = extractSchemas(html);
-    const reviews = getReviewSchemas(schemas);
-
-    if (reviews.length === 0) {
-      results.push({ page: page.path, status: 'fail', error: 'No Review schemas found' });
-      allPassed = false;
-      continue;
-    }
-
-    if (reviews.length !== EXPECTED_REVIEW_COUNT) {
-      results.push({ 
-        page: page.path, 
-        status: 'warn', 
-        error: `Expected ${EXPECTED_REVIEW_COUNT} reviews, found ${reviews.length}` 
-      });
-    }
-
-    // Validate each review
-    let reviewErrors = [];
-    reviews.forEach((review, i) => {
-      const errors = validateReviewSchema(review);
-      if (errors.length > 0) {
-        reviewErrors.push(`Review ${i + 1}: ${errors.join(', ')}`);
-      }
-    });
-
-    if (reviewErrors.length > 0) {
-      results.push({ page: page.path, status: 'fail', error: reviewErrors.join('; ') });
-      allPassed = false;
+    const hits = findSelfServing(extractSchemas(fs.readFileSync(filePath, 'utf8')));
+    if (hits.length > 0) {
+      console.log(`❌ ${page}\n   Found self-serving review markup: ${hits.join(', ')}`);
+      failed++;
     } else {
-      results.push({ page: page.path, status: 'pass', count: reviews.length });
+      console.log(`✅ ${page}`);
     }
   }
 
-  // Report results
-  console.log(`📊 Review Schema Validation Results:`);
-  console.log(`========================================\n`);
+  console.log(`\n📊 Summary: ${HOME_PAGES.length - failed - missing}/${HOME_PAGES.length} passed`);
 
-  for (const result of results) {
-    const emoji = result.status === 'pass' ? '✅' : result.status === 'warn' ? '⚠️' : '❌';
-    console.log(`${emoji} ${result.page}`);
-    if (result.error) {
-      console.log(`   ${result.error}`);
-    } else if (result.count) {
-      console.log(`   ${result.count} valid reviews`);
-    }
-  }
-
-  const passed = results.filter(r => r.status === 'pass').length;
-  const failed = results.filter(r => r.status === 'fail' || r.status === 'missing').length;
-
-  console.log(`\n📊 Summary: ${passed}/${HOME_PAGES.length} passed`);
-
-  if (failed > 0) {
+  if (failed > 0 || missing > 0) {
     console.log('\n❌ Review schema validation FAILED!\n');
     process.exit(1);
   }

@@ -131,7 +131,7 @@ export const content = (
       Wir bieten Demo-Zugang zu unseren Biologiesimulationen speziell an, damit Lehrkräfte sie richtig evaluieren können. Keine Verpflichtung, kein Verkaufsdruck. Nur Sie, eine virtuelle Niere und die Chance zu entscheiden, ob das für Ihre Schüler funktionieren könnte.
     </p>
     <p>
-      <a href="/contact/">Fordern Sie eine Demo an</a> und wir geben Ihnen Zugang zu unserer vollständigen Biologiesimulations-Bibliothek. Sehen Sie selbst, ob virtuelle Sektion einen Platz in Ihrem Lehrwerkzeugkasten verdient.
+      <a href="/de/contact/">Fordern Sie eine Demo an</a> und wir geben Ihnen Zugang zu unserer vollständigen Biologiesimulations-Bibliothek. Sehen Sie selbst, ob virtuelle Sektion einen Platz in Ihrem Lehrwerkzeugkasten verdient.
     </p>
 
     <div className="references-section">

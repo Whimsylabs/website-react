@@ -98,7 +98,7 @@ const Services = ({ language }) => {
                     <div style={{ textAlign: 'center', marginTop: '30px', marginBottom: '30px' }}>
                         <p>
                             Explore our <a href={getLocalizedPath("/features/", language)} style={{ color: '#6B4EAA', fontWeight: 'bold' }}>full feature set</a> or 
-                            <a href={getLocalizedPath("/bett/", language)} style={{ color: '#6B4EAA', fontWeight: 'bold', marginLeft: '5px' }}>meet us at BETT 2026</a> for a live demo!
+                            <a href={getLocalizedPath("/bett/", language)} style={{ color: '#6B4EAA', fontWeight: 'bold', marginLeft: '5px' }}>see why we won Best of BETT 2026</a>, then book a live demo!
                         </p>
                     </div>
 

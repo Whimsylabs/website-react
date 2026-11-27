@@ -234,7 +234,7 @@ export const content = (
       Demandez des essais à plusieurs fournisseurs. Exécutez les mêmes expériences sur différentes plateformes et comparez directement. Faites évaluer la convivialité par les enseignants. Faites tester l'engagement par les élèves. Regardez au-delà du discours commercial vers l'expérience réelle.
     </p>
     <p>
-      Et si vous voulez voir comment WhimsyLabs se compare à vos autres options, nous serions heureux d'organiser une démonstration. <a href="/contact/">Contactez-nous</a> et nous organiserons une session adaptée à votre programme et vos exigences.
+      Et si vous voulez voir comment WhimsyLabs se compare à vos autres options, nous serions heureux d'organiser une démonstration. <a href="/fr/contact/">Contactez-nous</a> et nous organiserons une session adaptée à votre programme et vos exigences.
     </p>
 
     <div className="references-section">

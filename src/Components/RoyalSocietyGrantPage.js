@@ -272,42 +272,29 @@ const RoyalSocietyGrantPage = ({ language = "en" }) => {
       {/* Key Dates Section */}
       <section className="rsg-dates-section">
         <div className="container">
-          <h2>2026 Application Deadlines</h2>
+          <h2>Application Deadlines</h2>
           <p className="rsg-section-description">
-            Three opportunities to apply. <strong>Contact us 4-6 weeks before</strong> your target deadline 
-            for the best support.
+            The scheme runs three rounds a year (spring, summer and autumn). <strong>Contact us 4-6 weeks before</strong> your
+            target deadline for the best support, and check the{" "}
+            <a href="https://royalsociety.org/grants/partnership-grants/" target="_blank" rel="noopener noreferrer">Royal Society website</a>{" "}
+            for confirmed dates.
           </p>
-          
+
           <div className="rsg-timeline">
+            <div className="rsg-timeline-item">
+              <div className="rsg-timeline-marker">📝</div>
+              <div className="rsg-timeline-content">
+                <h3>Autumn 2026 Deadline</h3>
+                <p className="rsg-date">30 November 2026</p>
+                <p className="rsg-deadline-note">Spring and summer 2026 rounds have closed</p>
+              </div>
+            </div>
             <div className="rsg-timeline-item rsg-timeline-open">
               <div className="rsg-timeline-marker">📅</div>
               <div className="rsg-timeline-content">
-                <h3>Applications Open</h3>
-                <p className="rsg-date">23 February 2026</p>
-              </div>
-            </div>
-            <div className="rsg-timeline-item">
-              <div className="rsg-timeline-marker">📝</div>
-              <div className="rsg-timeline-content">
-                <h3>Spring Deadline</h3>
-                <p className="rsg-date">30 April 2026</p>
-                <p className="rsg-deadline-note">→ Contact us by mid-March</p>
-              </div>
-            </div>
-            <div className="rsg-timeline-item">
-              <div className="rsg-timeline-marker">📝</div>
-              <div className="rsg-timeline-content">
-                <h3>Summer Deadline</h3>
-                <p className="rsg-date">10 July 2026</p>
-                <p className="rsg-deadline-note">→ Contact us by late May</p>
-              </div>
-            </div>
-            <div className="rsg-timeline-item">
-              <div className="rsg-timeline-marker">📝</div>
-              <div className="rsg-timeline-content">
-                <h3>Autumn Deadline</h3>
-                <p className="rsg-date">30 November 2026</p>
-                <p className="rsg-deadline-note">→ Contact us by mid-October</p>
+                <h3>2027 Rounds</h3>
+                <p className="rsg-date">Expected to open February 2027</p>
+                <p className="rsg-deadline-note">→ Contact us now to plan a spring 2027 application</p>
               </div>
             </div>
           </div>
@@ -419,9 +406,9 @@ const RoyalSocietyGrantPage = ({ language = "en" }) => {
                 onChange={handleInputChange}
               >
                 <option value="">Select a deadline...</option>
-                <option value="april-2026">30 April 2026 (Spring)</option>
-                <option value="july-2026">10 July 2026 (Summer)</option>
                 <option value="november-2026">30 November 2026 (Autumn)</option>
+                <option value="spring-2027">Spring 2027</option>
+                <option value="summer-2027">Summer 2027</option>
                 <option value="not-sure">Not sure yet</option>
               </select>
             </div>

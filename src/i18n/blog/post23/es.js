@@ -149,7 +149,7 @@ export const content = (
       Así que construimos WhimsyLabs sobre una premisa diferente: los profesores son los expertos en enseñar. Nosotros solo somos expertos en construir laboratorios virtuales. Cuando nos mantenemos en nuestro carril y te damos el control, los estudiantes obtienen lo mejor de ambos mundos.
     </p>
     <p>
-      Si eres un profesor que quiere laboratorios virtuales que funcionen como tú, nos encantaría mostrarte cómo se ve eso. <a href="/contact/">Ponte en contacto</a> y programaremos una demostración.
+      Si eres un profesor que quiere laboratorios virtuales que funcionen como tú, nos encantaría mostrarte cómo se ve eso. <a href="/es/contact/">Ponte en contacto</a> y programaremos una demostración.
     </p>
 
     <div className="references-section">

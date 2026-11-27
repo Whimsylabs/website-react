@@ -131,7 +131,7 @@ export const content = (
       Ofrecemos acceso de demostración a nuestras simulaciones de biología específicamente para que los profesores puedan evaluarlas adecuadamente. Sin compromiso, sin presión de ventas. Solo tú, un riñón virtual y la oportunidad de decidir si esto podría funcionar para tus estudiantes.
     </p>
     <p>
-      <a href="/contact/">Solicita una demostración</a> y te daremos acceso a nuestra biblioteca completa de simulaciones de biología. Comprueba por ti mismo si la disección virtual merece un lugar en tu caja de herramientas docente.
+      <a href="/es/contact/">Solicita una demostración</a> y te daremos acceso a nuestra biblioteca completa de simulaciones de biología. Comprueba por ti mismo si la disección virtual merece un lugar en tu caja de herramientas docente.
     </p>
 
     <div className="references-section">

@@ -263,7 +263,7 @@ export const content = (
       Estaremos siguiendo la cumbre de cerca y actualizando nuestra comprensión a medida que
       surjan más detalles. Mientras tanto, si tienes curiosidad sobre cómo funcionan en la práctica
       la tutoría y evaluación con IA,{" "}
-      <a href="/contact/">ponte en contacto</a>. Estaremos encantados de compartir lo que hemos aprendido.
+      <a href="/es/contact/">ponte en contacto</a>. Estaremos encantados de compartir lo que hemos aprendido.
     </p>
 
     <h2>Artículos relacionados</h2>

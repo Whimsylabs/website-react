@@ -131,7 +131,7 @@ export const content = (
       Nous offrons un accès démo à nos simulations de biologie spécifiquement pour que les enseignants puissent les évaluer correctement. Pas d'engagement, pas de pression commerciale. Juste vous, un rein virtuel, et la chance de décider si cela pourrait fonctionner pour vos élèves.
     </p>
     <p>
-      <a href="/contact/">Demandez une démo</a> et nous vous donnerons accès à notre bibliothèque complète de simulations de biologie. Voyez par vous-même si la dissection virtuelle mérite une place dans votre boîte à outils pédagogique.
+      <a href="/fr/contact/">Demandez une démo</a> et nous vous donnerons accès à notre bibliothèque complète de simulations de biologie. Voyez par vous-même si la dissection virtuelle mérite une place dans votre boîte à outils pédagogique.
     </p>
 
     <div className="references-section">

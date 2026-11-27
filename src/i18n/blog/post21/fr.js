@@ -89,7 +89,7 @@ export const content = (
 
     <h2>Comment WhimsyLabs vous aide à postuler</h2>
     <p>
-      Nous avons lancé une <a href="/grants/royal-society/">page dédiée aux bourses Royal Society Partnership</a> parce que nous voulons voir plus d'écoles réussir leurs candidatures. Voici ce que nous offrons :
+      Nous avons lancé une <a href="/fr/grants/royal-society/">page dédiée aux bourses Royal Society Partnership</a> parce que nous voulons voir plus d'écoles réussir leurs candidatures. Voici ce que nous offrons :
     </p>
 
     <h3>Accès gratuit à WhimsyLabs</h3>
@@ -143,7 +143,7 @@ export const content = (
       <li>Vous n'avez pas reçu de bourse Partnership au cours des deux dernières années</li>
     </ul>
     <p>
-      Les écoles privées et les écoles internationales ne sont malheureusement pas éligibles à ce programme particulier. Cependant, nous recherchons des opportunités de financement dans d'autres pays, consultez notre <a href="/grants/">centre de ressources financement</a> pour les mises à jour.
+      Les écoles privées et les écoles internationales ne sont malheureusement pas éligibles à ce programme particulier. Cependant, nous recherchons des opportunités de financement dans d'autres pays, consultez notre <a href="/fr/grants/">centre de ressources financement</a> pour les mises à jour.
     </p>
 
     <h2>Idées de projets pour les sciences en RV</h2>
@@ -177,7 +177,7 @@ export const content = (
       La fenêtre de candidature 2026 s'ouvre le 23 février. Si vous souhaitez apporter les sciences en RV dans votre classe grâce à une bourse Royal Society Partnership, c'est le moment de commencer à planifier.
     </p>
     <p>
-      Visitez notre <a href="/grants/royal-society/">page sur les bourses Royal Society Partnership</a> pour en savoir plus et nous contacter. Nous vous accompagnerons à chaque étape, de la recherche d'un partenaire STEM à la soumission de votre candidature.
+      Visitez notre <a href="/fr/grants/royal-society/">page sur les bourses Royal Society Partnership</a> pour en savoir plus et nous contacter. Nous vous accompagnerons à chaque étape, de la recherche d'un partenaire STEM à la soumission de votre candidature.
     </p>
     <p>
       Ne manquez pas cette opportunité d'obtenir 3 000 £ pour du matériel RV tout en bénéficiant d'un accès gratuit à WhimsyLabs. Ensemble, apportons l'avenir de l'enseignement des sciences dans votre classe.

@@ -151,7 +151,7 @@ export const content = (
       Worte können nur so viel beschreiben. Physik versteht man am besten durch Erfahrung.
     </p>
     <p>
-      Wenn Sie Physik unterrichten und sehen möchten, was eine echte Physiksimulations-Engine kann, <a href="/contact/">fordern Sie eine Demo an</a>. Wir zeigen Ihnen Experimente, bei denen die Physik tatsächlich funktioniert, bei denen Schülerfehler echte Konsequenzen haben und bei denen Datenanalyse echte physikalische Beziehungen aufdeckt.
+      Wenn Sie Physik unterrichten und sehen möchten, was eine echte Physiksimulations-Engine kann, <a href="/de/contact/">fordern Sie eine Demo an</a>. Wir zeigen Ihnen Experimente, bei denen die Physik tatsächlich funktioniert, bei denen Schülerfehler echte Konsequenzen haben und bei denen Datenanalyse echte physikalische Beziehungen aufdeckt.
     </p>
     <p>
       Ihre Schüler verdienen Simulationen, die korrekte Intuitionen lehren. WhimsyLabs bietet sie.

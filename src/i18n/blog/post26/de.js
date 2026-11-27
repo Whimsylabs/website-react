@@ -234,7 +234,7 @@ export const content = (
       Fordern Sie Testversionen von mehreren Anbietern an. Führen Sie dieselben Experimente auf verschiedenen Plattformen durch und vergleichen Sie direkt. Lassen Sie Lehrer die Benutzerfreundlichkeit bewerten. Lassen Sie Schüler das Engagement testen. Schauen Sie über den Verkaufspitch hinaus auf die tatsächliche Erfahrung.
     </p>
     <p>
-      Und wenn Sie sehen möchten, wie WhimsyLabs im Vergleich zu Ihren anderen Optionen abschneidet, arrangieren wir gerne eine Demonstration. <a href="/contact/">Kontaktieren Sie uns</a> und wir richten eine Sitzung ein, die auf Ihren Lehrplan und Ihre Anforderungen zugeschnitten ist.
+      Und wenn Sie sehen möchten, wie WhimsyLabs im Vergleich zu Ihren anderen Optionen abschneidet, arrangieren wir gerne eine Demonstration. <a href="/de/contact/">Kontaktieren Sie uns</a> und wir richten eine Sitzung ein, die auf Ihren Lehrplan und Ihre Anforderungen zugeschnitten ist.
     </p>
 
     <div className="references-section">

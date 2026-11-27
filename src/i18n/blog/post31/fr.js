@@ -263,7 +263,7 @@ export const content = (
       Nous suivrons le sommet de près et mettrons à jour notre compréhension au fur et à mesure que
       plus de détails émergeront. En attendant, si vous êtes curieux de savoir comment le tutorat
       et l'évaluation par IA fonctionnent réellement en pratique,{" "}
-      <a href="/contact/">contactez-nous</a>. Nous serons heureux de partager ce que nous avons appris.
+      <a href="/fr/contact/">contactez-nous</a>. Nous serons heureux de partager ce que nous avons appris.
     </p>
 
     <h2>Articles connexes</h2>

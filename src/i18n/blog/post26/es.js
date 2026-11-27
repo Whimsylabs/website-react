@@ -234,7 +234,7 @@ export const content = (
       Solicite pruebas de múltiples proveedores. Ejecute los mismos experimentos en diferentes plataformas y compare directamente. Haga que los profesores evalúen la usabilidad. Haga que los estudiantes prueben el engagement. Mire más allá del discurso de ventas hacia la experiencia real.
     </p>
     <p>
-      Y si quiere ver cómo se compara WhimsyLabs con sus otras opciones, estaremos encantados de organizar una demostración. <a href="/contact/">Póngase en contacto</a> y organizaremos una sesión adaptada a su currículo y requisitos.
+      Y si quiere ver cómo se compara WhimsyLabs con sus otras opciones, estaremos encantados de organizar una demostración. <a href="/es/contact/">Póngase en contacto</a> y organizaremos una sesión adaptada a su currículo y requisitos.
     </p>
 
     <div className="references-section">

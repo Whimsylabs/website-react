@@ -170,7 +170,7 @@ export const content = (
 
     <h2>Comienza</h2>
     <p>
-      Si estás interesado en llevar WhimsyLabs a tu escuela a través de financiación por subvención, estamos aquí para ayudar. Comienza visitando nuestra <a href="/grants/">página de subvenciones y financiación</a>. Encontrarás detalles sobre oportunidades de financiación específicas y cómo podemos apoyar tu solicitud.
+      Si estás interesado en llevar WhimsyLabs a tu escuela a través de financiación por subvención, estamos aquí para ayudar. Comienza visitando nuestra <a href="/es/grants/">página de subvenciones y financiación</a>. Encontrarás detalles sobre oportunidades de financiación específicas y cómo podemos apoyar tu solicitud.
     </p>
     <p>
       La educación científica premium no debería estar reservada para escuelas adineradas. Con la financiación adecuada y el apoyo correcto, es accesible para todos.

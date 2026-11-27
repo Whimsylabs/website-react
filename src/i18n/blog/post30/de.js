@@ -170,7 +170,7 @@ export const content = (
 
     <h2>Loslegen</h2>
     <p>
-      Wenn Sie daran interessiert sind, WhimsyLabs durch Förderfinanzierung an Ihre Schule zu bringen, helfen wir Ihnen gerne. Beginnen Sie mit dem Besuch unserer <a href="/grants/">Seite für Förderungen und Finanzierung</a>. Sie finden dort Details zu spezifischen Fördermöglichkeiten und wie wir Ihre Bewerbung unterstützen können.
+      Wenn Sie daran interessiert sind, WhimsyLabs durch Förderfinanzierung an Ihre Schule zu bringen, helfen wir Ihnen gerne. Beginnen Sie mit dem Besuch unserer <a href="/de/grants/">Seite für Förderungen und Finanzierung</a>. Sie finden dort Details zu spezifischen Fördermöglichkeiten und wie wir Ihre Bewerbung unterstützen können.
     </p>
     <p>
       Premium-Naturwissenschaftsunterricht sollte nicht wohlhabenden Schulen vorbehalten sein. Mit der richtigen Finanzierung und der richtigen Unterstützung ist er für alle zugänglich.

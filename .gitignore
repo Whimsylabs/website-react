@@ -97,6 +97,12 @@ secret/*
 # system is reusable; only client-identifying material is excluded.
 /docs/*-partnership-pack.html
 /docs/*-partnership-pack.pdf
+# Any client pack (welcome, onboarding, proposal...) names a client
+/docs/*-pack.html
+/docs/*-pack.pdf
+# Internal handbooks and redirect drafts are not public material
+/docs/*-handbook.md
+/docs/cloudflare-bulk-redirects.csv
 /packs/clients/*.json
 !/packs/clients/_example.json
 /packs/partials/roadmap-*.html

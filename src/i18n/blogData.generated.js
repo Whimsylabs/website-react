@@ -1,5 +1,5 @@
 // Auto-generated blog data for build script
-// Generated on 2026-08-24T21:41:58.056Z
+// Generated on 2026-11-27T01:08:11.244Z
 
 module.exports = {
   "en": [

@@ -58,9 +58,8 @@ const checks = {
     if (!fs.existsSync(home)) return { status: 'fail', msg: 'No homepage' };
     const html = fs.readFileSync(home, 'utf8');
     const reviewCount = (html.match(/"@type":"Review"/g) || []).length;
-    if (reviewCount === 0) return { status: 'fail', msg: 'No reviews' };
-    if (reviewCount < 3) return { status: 'warn', msg: `Only ${reviewCount} reviews` };
-    return { status: 'pass', msg: `${reviewCount} reviews` };
+    if (reviewCount > 0) return { status: 'fail', msg: `${reviewCount} self-serving reviews (remove)` };
+    return { status: 'pass', msg: 'None (correct: no self-serving reviews)' };
   },
 
   'FAQ Schema': () => {

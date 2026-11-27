@@ -89,9 +89,9 @@ class MetadataInjector {
         keywords: 'contact WhimsyLabs, virtual lab trial, virtual lab demo request, school science software inquiry',
       },
       '/bett': {
-        title: t.bett?.title || 'WhimsyLabs at BETT 2026 | Award-Winning Virtual Lab Software',
-        description: t.bett?.description || 'Visit WhimsyLabs at BETT 2026 to experience our award-winning virtual science lab. Book a demo of our AI-powered lab simulation software.',
-        keywords: 'BETT 2026, EdTech exhibition, virtual lab demo, science education technology, WhimsyLabs BETT, education technology show',
+        title: t.bett?.title || 'Award-Winning Virtual Lab: Best of BETT 2026 | WhimsyLabs',
+        description: t.bett?.description || 'WhimsyLabs won Tech&Learning Best of BETT 2026 and the BETT 2025 Kids Judge Award. Book a virtual demo of our award-winning virtual science lab.',
+        keywords: 'Best of BETT 2026, BETT award winner, award-winning virtual lab, virtual lab demo, science education technology, WhimsyLabs',
       },
       '/privacy': {
         title: t.privacy?.title || 'Privacy Policy | WhimsyLabs Virtual Lab Software',
@@ -106,8 +106,8 @@ class MetadataInjector {
       },
       '/industrial-v2': {
         // Internal design concept, English-only, noindex.
-        title: 'Industrial v2 concept | WhimsyLabs',
-        description: 'Internal design concept for the industrial page. Not for public indexing. Blah Blah Blah Blah Blah Blah Blah Blah Blah Blah .',
+        title: 'Industrial Safety Training Simulation (Preview) | WhimsyLabs',
+        description: 'Preview of the redesigned SafeLab page: simulation training for process and lab staff covering COSHH handling, spill response and quality procedures, on standard PCs or VR.',
         keywords: '',
       },
       '/data-security': {
@@ -495,8 +495,9 @@ class MetadataInjector {
     const organizationSchema = {
       "@context": "https://schema.org",
       "@type": "Organization",
+      "@id": `${this.baseUrl}/#organization`,
       "name": "WhimsyLabs",
-      "url": this.baseUrl,
+      "url": `${this.baseUrl}/`,
       "logo": `${this.baseUrl}/logo.png`,
       "description": "WhimsyLabs provides award-winning virtual laboratory software for science education, used in schools, colleges, and universities worldwide.",
       "founder": {
@@ -536,7 +537,7 @@ class MetadataInjector {
       "publisher": {
         "@type": "Organization",
         "name": "WhimsyLabs",
-        "url": this.baseUrl
+        "url": `${this.baseUrl}/`
       }
     };
 
@@ -551,7 +552,11 @@ class MetadataInjector {
         "applicationCategory": "EducationalApplication",
         "operatingSystem": "Web, Windows, MacOS, Android, VR",
         "description": "A sandbox virtual laboratory simulation that gives you the freedom to explore, play and learn scientific concepts firsthand.",
-        "award": "BETT 2025 Kids Judge Award Winner - Best Science Lab (Start Up)"
+        "award": [
+          "BETT 2025 Kids Judge Award Winner - Best Science Lab (Start Up)",
+          "TechLearning Best of BETT 2026"
+        ],
+        "publisher": { "@id": `${this.baseUrl}/#organization` }
       };
       schemas.push(productSchema);
 
@@ -564,7 +569,7 @@ class MetadataInjector {
         "provider": {
           "@type": "Organization",
           "name": "WhimsyLabs",
-          "url": this.baseUrl
+          "url": `${this.baseUrl}/`
         },
         "educationalLevel": "Secondary Education, Higher Education",
         "coursePrerequisites": "None - suitable for students ages 11+",
@@ -602,50 +607,8 @@ class MetadataInjector {
       schemas.push(courseSchema);
     }
 
-    // Generate Event schema for BETT 2026 page
-    if (route === '/bett' || route.endsWith('/bett')) {
-      const eventSchema = {
-        "@context": "https://schema.org",
-        "@type": "Event",
-        "name": "WhimsyLabs at BETT 2026",
-        "description": "Visit WhimsyLabs at BETT 2026 to experience our award-winning virtual laboratory software. Book a demo at our booth and discover how we're transforming STEM education.",
-        "startDate": "2026-01-21T09:00:00+00:00",
-        "endDate": "2026-01-23T17:00:00+00:00",
-        "eventStatus": "https://schema.org/EventEnded",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "ExCeL London",
-          "address": {
-            "@type": "PostalAddress",
-            "streetAddress": "One Western Gateway, Royal Victoria Dock",
-            "addressLocality": "London",
-            "postalCode": "E16 1XL",
-            "addressCountry": "GB"
-          }
-        },
-        "organizer": {
-          "@type": "Organization",
-          "name": "WhimsyLabs",
-          "url": this.baseUrl
-        },
-        "offers": {
-          "@type": "Offer",
-          "url": canonicalUrl,
-          "price": "0",
-          "priceCurrency": "GBP",
-          "availability": "https://schema.org/InStock",
-          "validFrom": "2025-01-01T00:00:00+00:00"
-        },
-        "performer": {
-          "@type": "Organization",
-          "name": "WhimsyLabs"
-        },
-        "image": `${this.baseUrl}/logo.png`,
-        "url": canonicalUrl
-      };
-      schemas.push(eventSchema);
-    }
+    // /bett/ is an evergreen awards page (we are not exhibiting at Bett 2027),
+    // so it carries no Event schema. Re-add one with real dates if that changes.
 
     // Generate Breadcrumb schema for non-home pages (except blog posts which have their own)
     const normalizedRoute = route.replace(/\/$/, ''); // Remove trailing slash
@@ -735,66 +698,9 @@ class MetadataInjector {
       schemas.push(videoSchema);
     }
 
-    // Generate Review snippets for homepage
-    if (isHomePage) {
-      const reviewSchemas = [
-        {
-          "@context": "https://schema.org",
-          "@type": "Review",
-          "itemReviewed": {
-            "@type": "SoftwareApplication",
-            "name": "WhimsyLabs Virtual Laboratory"
-          },
-          "reviewRating": {
-            "@type": "Rating",
-            "ratingValue": "5",
-            "bestRating": "5"
-          },
-          "author": {
-            "@type": "Person",
-            "name": "Kids Judge Bett"
-          },
-          "reviewBody": "Very fun and engaging, and will cater fun for all children!"
-        },
-        {
-          "@context": "https://schema.org",
-          "@type": "Review",
-          "itemReviewed": {
-            "@type": "SoftwareApplication",
-            "name": "WhimsyLabs Virtual Laboratory"
-          },
-          "reviewRating": {
-            "@type": "Rating",
-            "ratingValue": "5",
-            "bestRating": "5"
-          },
-          "author": {
-            "@type": "Person",
-            "name": "Bett2025 Lab Manager"
-          },
-          "reviewBody": "The feeling of the lab was amazing. Being able to train students in practicals remotely not only saves our glassware/equipment but gives students an extra space to learn lab skills effectively."
-        },
-        {
-          "@context": "https://schema.org",
-          "@type": "Review",
-          "itemReviewed": {
-            "@type": "SoftwareApplication",
-            "name": "WhimsyLabs Virtual Laboratory"
-          },
-          "reviewRating": {
-            "@type": "Rating",
-            "ratingValue": "5",
-            "bestRating": "5"
-          },
-          "author": {
-            "@type": "Person",
-            "name": "Bett2025 Teacher"
-          },
-          "reviewBody": "The automated grading on a curve with a wide range of student outcomes is incredible. It saves me so much time and targets our learning objectives perfectly."
-        }
-      ];
-      schemas.push(...reviewSchemas);
-    }
+    // No Review markup: testimonials about our own product published on our own
+    // site are "self-serving" under Google's review snippet policy. Awards are
+    // carried on the Organization and SoftwareApplication schemas instead.
 
     // Generate FAQ schema for all language versions of FAQ page
     if (route === '/faq' || route === '/faq/' || route.includes('/faq/') || route.endsWith('/faq')) {
@@ -883,7 +789,7 @@ class MetadataInjector {
         "publisher": {
           "@type": "Organization",
           "name": "WhimsyLabs",
-          "url": this.baseUrl,
+          "url": `${this.baseUrl}/`,
           "logo": {
             "@type": "ImageObject",
             "url": `${this.baseUrl}/logo.png`,
@@ -944,7 +850,7 @@ class MetadataInjector {
         "publisher": {
           "@type": "Organization",
           "name": "WhimsyLabs",
-          "url": this.baseUrl
+          "url": `${this.baseUrl}/`
         },
         "datePublished": data.date || data.datePublished || new Date().toISOString().split('T')[0],
         "educationalLevel": "Secondary Education, Higher Education",

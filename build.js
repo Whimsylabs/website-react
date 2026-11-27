@@ -116,8 +116,8 @@ const getPageMetadata = (lang = 'en') => ({
   "/industrial-v2": {
     // Internal design concept, English-only, noindex. Delete this block, the
     // routeComponentMap entry and the englishOnlyRoutes entry to remove v2.
-    title: "Industrial v2 concept | WhimsyLabs",
-    description: "Internal design concept for the industrial page. Not for public indexing. Blah Blah Blah Blah Blah Blah Blah Blah Blah Blah .",
+    title: "Industrial Safety Training Simulation (Preview) | WhimsyLabs",
+    description: "Preview of the redesigned SafeLab page: simulation training for process and lab staff covering COSHH handling, spill response and quality procedures, on standard PCs or VR.",
     keywords: "",
   },
   "/data-security": {
@@ -1293,6 +1293,12 @@ async function generatePageHTML(route, data = {}) {
       route
     );
 
+    // The renderer catches component errors and returns a "temporarily
+    // unavailable" placeholder. Never ship that: fail the build instead.
+    if (renderResult.error) {
+      throw new Error(`SSR failed for ${route}: ${renderResult.error}`);
+    }
+
     // Fold the component's <Helmet> declarations into the injector's head tags.
     // See mergeHelmetHead above for the precedence rule.
     const head = mergeHelmetHead(renderResult.helmet, completeMetadata.meta);
@@ -1491,7 +1497,7 @@ async function generateSitemap() {
       { path: '/blog/', priority: '0.9', changefreq: 'daily' },
       { path: '/services/', priority: '0.6', changefreq: 'weekly' },
       { path: '/features/', priority: '0.8', changefreq: 'weekly' },
-      { path: '/bett/', priority: '0.9', changefreq: 'weekly' }, // High priority for event page
+      { path: '/bett/', priority: '0.5', changefreq: 'monthly' }, // Evergreen awards page (no 2027 exhibition)
       { path: '/grants/', priority: '0.7', changefreq: 'weekly' }, // Grants index
       { path: '/grants/royal-society/', priority: '0.8', changefreq: 'weekly' }, // Royal Society Partnership Grants
       { path: '/grants/science-community/', priority: '0.7', changefreq: 'weekly' }, // Royal Society Science Community Grant
