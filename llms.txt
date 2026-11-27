@@ -4,6 +4,8 @@
 
 The site is available in English (default, no URL prefix), Spanish (/es/), French (/fr/), German (/de/), and Japanese (/jp/).
 
+Full text of every key page and blog post: https://whimsylabs.ai/llms-full.txt
+
 ## Key pages
 
 - [Home](https://whimsylabs.ai/): What WhimsyLabs is, how the physics-first simulation and AI assessment work
@@ -15,7 +17,7 @@ The site is available in English (default, no URL prefix), Spanish (/es/), Frenc
 - [Virtual Chemistry Lab](https://whimsylabs.ai/chemistry/): Titrations, reactions, electrolysis with simulated chemistry
 - [Virtual Biology Lab](https://whimsylabs.ai/biology/): Dissections, microscopy, and physiology
 - [Virtual Physics Lab](https://whimsylabs.ai/physics/): Mechanics, circuits, waves on a real-time physics engine
-- [FAQ](https://whimsylabs.ai/faq/): 40+ answered questions on pricing, setup, VR requirements, and curriculum fit
+- [FAQ](https://whimsylabs.ai/faq/): dozens of answered questions on pricing, setup, VR requirements, and curriculum fit
 - [Grants](https://whimsylabs.ai/grants/): Funding routes schools can use to pay for WhimsyLabs
 - [Data Security](https://whimsylabs.ai/data-security/): Student data protection, GDPR/FERPA/COPPA compliance
 - [Contact](https://whimsylabs.ai/contact/): Book a demo or request a school trial
