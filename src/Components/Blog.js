@@ -1,12 +1,13 @@
 import React, { useState, useEffect, useMemo } from 'react';
 // Removed React Router - using direct HTML links
-import { Helmet } from 'react-helmet-async';
+import StaticPageHead from './StaticPageHead';
 import './Blog.css';
 import BubbleContainer from './BubbleContainer';
 import Header from './Header';
 import Footer from './Footer';
 import BlogPreview from './BlogPreview';
 import { getAllBlogPosts } from '../i18n/blogDataGenerator';
+import { useTranslation } from '../i18n/translations';
 // Per-post language allowlist (keyed by slug). Region-specific posts are hidden from
 // the listing in languages they are not published in.
 import blogPostLanguageRestrictions from '../i18n/blogPostLanguageRestrictions.json';
@@ -371,6 +372,7 @@ const Blog = (props = {}) => {
   const [posts, setPosts] = useState(initialPosts);
   const [loading, setLoading] = useState(initialPosts.length === 0);
   const [currentLanguage, setCurrentLanguage] = useState(props.language || 'en');
+  const { t } = useTranslation(currentLanguage);
   const [languagePrefix, setLanguagePrefix] = useState(
     props.language && props.language !== 'en' ? `/${props.language}` : ''
   );
@@ -407,7 +409,9 @@ const Blog = (props = {}) => {
     setCurrentLanguage(language);
     setLanguagePrefix(langPrefix);
 
-    // Client-side loading - always load translated posts for non-English languages
+    // Enrich previews with article content while preserving the publication
+    // metadata already shipped in this language's static document.
+    const publishedPosts = new Map(initialPosts.map(post => [post.slug || postIdToSlug[post.id] || post.id, post]));
     const loadBlogPosts = async () => {
       console.log('Blog: Loading posts client-side for language:', language);
 
@@ -416,35 +420,38 @@ const Blog = (props = {}) => {
 
         if (blogPosts && blogPosts.length > 0) {
           const formattedPosts = blogPosts.map(post => {
-            const fallbackPost = fallbackPosts.find(p => p.id === (postIdToSlug[post.id] || post.id));
+            const slug = post.slug || postIdToSlug[post.id] || post.id;
+            const publishedPost = publishedPosts.get(slug);
             return {
-              id: postIdToSlug[post.id] || post.id,
-              postId: post.id,
-              title: post.title,
+              id: slug,
+              postId: post.postId || post.id,
+              title: publishedPost?.title || post.title,
               content: post.content,
-              date: fallbackPost?.date || post.date,
-              description: post.description
+              date: publishedPost?.date || post.date,
+              description: publishedPost?.description || post.description
             };
           }).sort((a, b) => new Date(b.date) - new Date(a.date));
 
           setPosts(formattedPosts);
         } else {
-          console.log('Blog: No translated posts found, using fallback');
-          setPosts(fallbackPosts);
+          console.log('Blog: No additional content found, keeping published posts');
+          setPosts(initialPosts);
         }
       } catch (error) {
         console.error('Blog: Error loading posts:', error);
-        setPosts(fallbackPosts);
+        setPosts(initialPosts);
       }
 
       setLoading(false);
     };
 
     loadBlogPosts();
-  }, [props.posts, props.language]);
+  }, [props.posts, props.language, initialPosts]);
 
-  // For SSR (bots), show all posts; for client-side, use pagination
-  const isSSR = typeof window === 'undefined';
+  // Keep the complete static list during the first client render. Pagination
+  // starts after hydration so React can retain the existing article elements.
+  const [hasHydrated, setHasHydrated] = useState(false);
+  useEffect(() => { setHasHydrated(true); }, []);
   
   // Merge translated metadata (title, description) with fallback content for preview cards
   // This ensures translated titles show while content extraction still works
@@ -489,8 +496,7 @@ const Blog = (props = {}) => {
   const totalPages = Math.ceil(filteredPosts.length / postsPerPage);
   const indexOfLastPost = currentPage * postsPerPage;
   const indexOfFirstPost = indexOfLastPost - postsPerPage;
-  // Show all posts for SSR/bots, paginated for client
-  const currentPosts = isSSR ? filteredPosts : filteredPosts.slice(indexOfFirstPost, indexOfLastPost);
+  const currentPosts = hasHydrated ? filteredPosts.slice(indexOfFirstPost, indexOfLastPost) : filteredPosts;
   
   // Reset to page 1 when category changes
   useEffect(() => {
@@ -502,7 +508,7 @@ const Blog = (props = {}) => {
     "@context": "https://schema.org",
     "@type": "Blog",
     "name": "WhimsyLabs Blog",
-    "description": "Virtual laboratory innovations, AI-powered STEM education resources, and teaching guides for science educators",
+    "description": t("blog.description"),
     "url": `https://whimsylabs.ai${languagePrefix}/blog/`,
     "inLanguage": currentLanguage === 'jp' ? 'ja' : currentLanguage,
     "publisher": {
@@ -557,7 +563,7 @@ const Blog = (props = {}) => {
             <div className="posts-section">
               <div className="post-box loading-box">
                 <div className="loading-spinner"></div>
-                <p className="loading-text" role="status">Loading...</p>
+                <p className="loading-text" role="status">{t("common.loading")}</p>
               </div>
             </div>
           </div>
@@ -569,31 +575,30 @@ const Blog = (props = {}) => {
 
   return (
     <main className="container-fluid text-center p-0">
-      <Helmet>
-        <title>WhimsyLabs Blog | Virtual Lab & AI-Powered STEM Education Resources</title>
-        <meta name="description" content="Explore expert insights on virtual science labs, AI tutoring, and STEM education innovation. Guides for teachers on virtual chemistry, physics, and biology labs. Award-winning EdTech resources." />
+      <StaticPageHead>
+        <title>{t("blog.title")}</title>
+        <meta name="description" content={t("blog.description")} />
         <meta name="keywords" content="virtual lab software, AI science tutor, STEM education blog, virtual chemistry lab, virtual physics lab, science education resources, EdTech blog" />
         <link rel="canonical" href={`https://whimsylabs.ai${languagePrefix}/blog/`} />
         <script type="application/ld+json">
           {JSON.stringify(blogSchema)}
         </script>
-      </Helmet>
+      </StaticPageHead>
       <Header currentLang={currentLanguage} />
       <BubbleContainer speed={50} restrictOverflow={true} bubbleCount={3}>
         <div className="blog-container">
           {/* Full-width header */}
           <header className="blog-header">
-            <h1 className="blog-page-title">Virtual Lab & STEM Education Blog | WhimsyLabs</h1>
+            <h1 className="blog-page-title">{t("blog.ui.heading")}</h1>
             <p className="blog-intro">
-              Expert insights on virtual laboratories, AI-powered learning, and innovative STEM education. 
-              Discover research-backed strategies and practical guides for science educators.
+              {t("blog.ui.intro")}
             </p>
           </header>
           
           {/* Full-width Featured Posts Section */}
           {featuredPosts.length > 0 && activeCategory === 'all' && (
-            <section className="featured-posts-section" aria-label="Featured articles">
-              <h2 className="featured-posts-heading">Featured Articles</h2>
+            <section className="featured-posts-section" aria-label={t("blog.ui.featured")}>
+              <h2 className="featured-posts-heading">{t("blog.ui.featured")}</h2>
               <div className="featured-posts-grid">
                 {featuredPosts.map((post) => (
                   <a 
@@ -613,30 +618,30 @@ const Blog = (props = {}) => {
           <div className="blog-main-content">
             <div className="blog-posts-wrapper">
               {/* Category Filters */}
-              <nav className="blog-categories" aria-label="Blog categories">
-                <h2 className="visually-hidden">Filter by Topic</h2>
+              <nav className="blog-categories" aria-label={t("blog.ui.categoriesLabel")}>
+                <h2 className="visually-hidden">{t("blog.ui.filterByTopic")}</h2>
                 <ul className="category-filter-list">
-                  {Object.entries(BLOG_CATEGORIES).map(([key, { label }]) => (
+                  {Object.keys(BLOG_CATEGORIES).map((key) => (
                     <li key={key}>
                       <button
                         className={`category-filter-btn ${activeCategory === key ? 'active' : ''}`}
                         onClick={() => setActiveCategory(key)}
                         aria-pressed={activeCategory === key}
                       >
-                        {label}
+                        {t(`blog.ui.categories.${key}`)}
                       </button>
                     </li>
                   ))}
                 </ul>
               </nav>
               
-              <section className="posts-section blog-index" aria-label="Blog posts">
+              <section className="posts-section blog-index" aria-label={t("blog.ui.posts")}>
             <h2 className="visually-hidden">
-              {activeCategory === 'all' ? 'All Blog Posts' : `${BLOG_CATEGORIES[activeCategory]?.label} Articles`}
+              {activeCategory === 'all' ? t('blog.ui.allPosts') : `${t('blog.ui.articles')}: ${t(`blog.ui.categories.${activeCategory}`)}`}
             </h2>
             {currentPosts.length === 0 ? (
               <div className="no-posts-message">
-                <p>No posts found in this category. <button onClick={() => setActiveCategory('all')} className="link-button">View all posts</button></p>
+                <p>{t("blog.ui.emptyCategory")} <button onClick={() => setActiveCategory('all')} className="link-button">{t("blog.ui.viewAllPosts")}</button></p>
               </div>
             ) : currentPosts.map((post, index) => (
               <BlogPreview key={post.id} post={post} languagePrefix={languagePrefix} index={index} />
@@ -650,7 +655,7 @@ const Blog = (props = {}) => {
                   onClick={handlePrevPage}
                   disabled={currentPage === 1}
                 >
-                  ← Previous
+                  {t("blog.ui.previousPage")}
                 </button>
 
                 <div className="pagination-numbers">
@@ -670,7 +675,7 @@ const Blog = (props = {}) => {
                   onClick={handleNextPage}
                   disabled={currentPage === totalPages}
                 >
-                  Next →
+                  {t("blog.ui.nextPage")}
                 </button>
               </div>
             )}
@@ -679,7 +684,7 @@ const Blog = (props = {}) => {
             {/* End blog-posts-wrapper */}
           
             <div className="sidebar">
-              <h2>Blog Posts</h2>
+              <h2>{t("blog.ui.posts")}</h2>
               <ul>
                 {postsWithCategories.map((post) => (
                   <li
@@ -695,7 +700,7 @@ const Blog = (props = {}) => {
           {/* End blog-main-content */}
         </div>
       </BubbleContainer>
-      <Footer />
+      <Footer language={currentLanguage} />
     </main>
   );
 };

@@ -7,6 +7,7 @@ import withTranslation from "./withTranslation";
 import { getLocalizedPath } from "../i18n";
 import Glassware from "./labGlassware";
 import Wave from "./labWave";
+import { LabDemoPreview, LabScreenshot, getSubjectMediaCopy } from "./SubjectMedia";
 import initSubjectLab, { PIPETTE } from "./subjectLab";
 
 // New-section copy lives here (all languages), following the BlogPost CTA
@@ -547,16 +548,7 @@ const ChemistryPage = ({ t, language }) => {
                   </div>
                 </div>
 
-                {/* Placeholder, a real embed drops straight in here. The
-                    blurred frame behind the play button is a product capture,
-                    so the box reads as a video and not a flat gradient. */}
-                <div
-                  className="lab-video lab-video--poster"
-                  style={{ marginTop: "18px", "--poster": "url(/images/finalLab.png)" }}
-                >
-                  <span className="lab-video-play" aria-hidden="true"></span>
-                  <span className="lab-video-label">VIDEO, LAB WALKTHROUGH</span>
-                </div>
+                <LabDemoPreview subject="chemistry" language={language} />
               </div>
             </div>
           </div>
@@ -605,7 +597,7 @@ const ChemistryPage = ({ t, language }) => {
                   <div className="mockup-container">
                     <div className="mockup-header">
                       <span className="mockup-title">{t(`chemistry.experiments.${f.key}.title`)}</span>
-                      <span className="mockup-badge">Live simulation</span>
+                      <span className="mockup-badge">{getSubjectMediaCopy(language).experiment}</span>
                     </div>
                     <div className="mockup-content">
                       <div className="lab-panel-grid">
@@ -627,10 +619,7 @@ const ChemistryPage = ({ t, language }) => {
                             ))}
                           </div>
                         </div>
-                        <figure className="lab-shot">
-                          <img src={f.shot} alt={`${t(`chemistry.experiments.${f.key}.title`)} in the WhimsyLabs virtual chemistry lab`} loading="lazy" />
-                          <figcaption>In-app capture</figcaption>
-                        </figure>
+                        <LabScreenshot src={f.shot} language={language} />
                       </div>
                     </div>
                   </div>

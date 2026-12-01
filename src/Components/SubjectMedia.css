@@ -1,0 +1,60 @@
+.lab-demo-preview {
+  margin-top: 18px;
+  overflow: hidden;
+  border: 1px solid var(--lab-border, #d4d0e9);
+  border-radius: 12px;
+  background: var(--lab-paper, #ffffff);
+}
+
+.lab-demo-preview .lab-shot {
+  border: 0;
+  border-radius: 0;
+  margin: 0;
+}
+
+.lab-shot.lab-shot--labelled {
+  aspect-ratio: auto;
+}
+
+.lab-shot.lab-shot--labelled img {
+  aspect-ratio: 16 / 10;
+  height: auto;
+}
+
+.lab-shot.lab-shot--labelled figcaption {
+  position: static;
+  padding: 10px 14px;
+  background: #1f1968;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 0.875rem;
+  letter-spacing: normal;
+  line-height: 1.5;
+}
+
+.lab-shot.lab-shot--illustration img {
+  object-fit: contain;
+  padding: 24px;
+  background: #f4f2fb;
+}
+
+.lab-demo-preview-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 18px;
+}
+
+.lab-demo-preview-cta h3 {
+  margin: 0;
+  color: var(--lab-ink, #1f1968);
+  font-size: 1.1rem;
+}
+
+.lab-demo-preview-cta .lab-btn {
+  max-width: 100%;
+  font-size: 1rem;
+  text-align: center;
+}

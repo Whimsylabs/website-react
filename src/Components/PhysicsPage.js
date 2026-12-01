@@ -6,6 +6,7 @@ import Footer from "./Footer";
 import withTranslation from "./withTranslation";
 import { getLocalizedPath } from "../i18n";
 import Wave from "./labWave";
+import { LabDemoPreview, LabScreenshot, getSubjectMediaCopy } from "./SubjectMedia";
 import initSubjectLab from "./subjectLab";
 
 // New-section copy lives here (all languages), following the BlogPost CTA
@@ -340,9 +341,7 @@ const PhysicsPage = ({ t, language }) => {
                 </div>
               </div>
               <div className="lab-hero-art" aria-hidden="true">
-                <figure className="lab-shot">
-                  <img src="/images/handGrabbingSmall.png" alt="" loading="eager" />
-                </figure>
+                <LabScreenshot src="/images/handGrabbingSmall.png" language={language} />
               </div>
             </div>
           </div>
@@ -382,15 +381,7 @@ const PhysicsPage = ({ t, language }) => {
                     </div>
                   </div>
                 </div>
-                {/* Blurred product frame behind the play button, so the box
-                    reads as a video and not a flat gradient */}
-                <div
-                  className="lab-video lab-video--poster"
-                  style={{ marginTop: "18px", "--poster": "url(/images/handGrabbingSmall.png)" }}
-                >
-                  <span className="lab-video-play" aria-hidden="true"></span>
-                  <span className="lab-video-label">VIDEO, LAB WALKTHROUGH</span>
-                </div>
+                <LabDemoPreview subject="physics" language={language} />
               </div>
             </div>
           </div>
@@ -450,7 +441,7 @@ const PhysicsPage = ({ t, language }) => {
                   <div className="mockup-container">
                     <div className="mockup-header">
                       <span className="mockup-title">{t(`physics.experiments.${f.key}.title`)}</span>
-                      <span className="mockup-badge">Live simulation</span>
+                      <span className="mockup-badge">{getSubjectMediaCopy(language).experiment}</span>
                     </div>
                     <div className="mockup-content">
                       <div className="lab-panel-grid">
@@ -472,14 +463,7 @@ const PhysicsPage = ({ t, language }) => {
                             ))}
                           </div>
                         </div>
-                        <figure className="lab-shot">
-                          <img
-                            src={f.shot}
-                            alt={`${t(`physics.experiments.${f.key}.title`)} in the WhimsyLabs virtual physics lab`}
-                            loading="lazy"
-                          />
-                          <figcaption>In-app capture</figcaption>
-                        </figure>
+                        <LabScreenshot src={f.shot} language={language} />
                       </div>
                     </div>
                   </div>

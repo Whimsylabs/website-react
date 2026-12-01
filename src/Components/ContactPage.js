@@ -1,9 +1,9 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import Header from './Header';
 import Footer from './Footer';
 import PageReader from './PageReader';
 import './ContactPage.css';
-import { Helmet } from 'react-helmet-async';
+import StaticPageHead from './StaticPageHead';
 import { sendToCRM, parseFullName } from '../utils/crmWebhook';
 import { getLocalizedPath } from '../i18n';
 
@@ -23,13 +23,14 @@ const ContactPage = ({ language }) => {
   const [formError, setFormError] = useState(false);
   const [errorMessage, setErrorMessage] = useState('Please fill out all required fields.');
   const [scriptURL, setScriptURL] = useState('');
+  const submissionInFlight = useRef(false);
   
   // Fetch the script URL from a secure source
   useEffect(() => {
     // Option 1: Load from config file that's in .gitignore
     import('../config.js')
       .then(config => {
-        setScriptURL(config.config.formScriptUrl);
+        setScriptURL(config.config?.formScriptUrl || process.env.REACT_APP_FORM_SCRIPT_URL || '');
       })
       .catch(error => {
         console.error('Error loading config:', error);
@@ -50,8 +51,11 @@ const ContactPage = ({ language }) => {
 
   const [isSubmitting, setIsSubmitting] = useState(false);
   
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
+
+    // State updates are asynchronous; guard repeated submit events immediately.
+    if (submissionInFlight.current) return;
     
     // Basic validation
     if (!formData.name || !formData.email || !formData.school || !formData.message) {
@@ -68,32 +72,16 @@ const ContactPage = ({ language }) => {
       return;
     }
     
-    setIsSubmitting(true);
-    
-    // Send to CRM (fire-and-forget - don't block form submission)
-    const { first_name, last_name } = parseFullName(formData.name);
-    sendToCRM({
-      form_type: activeForm === 'trial' ? 'trial_request' : 'contact',
-      email: formData.email,
-      first_name,
-      last_name,
-      company: formData.school,
-      job_title: formData.role,
-      phone: formData.phoneNumber,
-      message: formData.message,
-      metadata: {
-        student_count: formData.studentCount,
-        preferred_contact: formData.preferredContact
-      }
-    });
-    
-    // Check if we have a script URL
-    if (!scriptURL) {
+    // Check configuration before sending any personal information.
+    if (!scriptURL.trim()) {
       setFormError(true);
       setErrorMessage('Unable to submit form at this time. Please email us directly.');
-      setIsSubmitting(false);
       return;
     }
+
+    submissionInFlight.current = true;
+    setIsSubmitting(true);
+    setFormError(false);
     
     // Prepare form data for submission
     const formDataToSend = new FormData();
@@ -107,44 +95,85 @@ const ContactPage = ({ language }) => {
     // Add user agent for spam detection
     formDataToSend.append('userAgent', navigator.userAgent);
     
-    // Add honeypot field (should be empty, used for spam protection)
-    formDataToSend.append('website', '');
+    // Preserve the honeypot value so the receiving script can detect spam.
+    formDataToSend.append('website', e.currentTarget.elements.website.value);
     
     // Send data to Google Sheets
-    fetch(scriptURL, { method: 'POST', body: formDataToSend })
-      .then(response => {
-        console.log('Success!', response);
-        setFormSubmitted(true);
-        setFormError(false);
-        setIsSubmitting(false);
-        
-        // Reset form after submission
-        setFormData({
-          name: '',
-          email: '',
-          school: '',
-          role: '',
-          phoneNumber: '',
-          studentCount: '',
-          message: '',
-          preferredContact: 'email'
-        });
-      })
-      .catch(error => {
-        console.error('Error!', error.message);
-        setFormError(true);
-        setErrorMessage('There was a problem submitting your form. Please try again or email us directly.');
-        setIsSubmitting(false);
+    try {
+      const response = await fetch(scriptURL.trim(), { method: 'POST', body: formDataToSend });
+      if (!response.ok) {
+        throw new Error(`Form service returned HTTP ${response.status}`);
+      }
+
+      // Apps Script can return HTTP 200 even when it fails to store the row.
+      // Keep compatibility with older scripts that acknowledge in plain text,
+      // while rejecting explicit failures and HTML sign-in/error pages.
+      const acknowledgement = (await response.text()).trim();
+      if (response.headers.get('content-type')?.includes('text/html') ||
+          acknowledgement.startsWith('<') || /^(error|failed|failure)\b/i.test(acknowledgement)) {
+        throw new Error('Form service returned an error page');
+      }
+      let result;
+      try {
+        result = JSON.parse(acknowledgement);
+      } catch {
+        // The existing Google Sheets integration may use a text response.
+      }
+      if (result && (result.success === false || result.error ||
+          [result.result, result.status].some(value =>
+            typeof value === 'string' && /^(error|failed|failure)$/i.test(value)))) {
+        throw new Error('Form service rejected submission');
+      }
+
+      // Only mirror accepted submissions. Retrying a failed Sheets request
+      // must not create a second CRM lead for the same unsent message.
+      const { first_name, last_name } = parseFullName(formData.name);
+      sendToCRM({
+        form_type: activeForm === 'trial' ? 'trial_request' : 'contact',
+        email: formData.email,
+        first_name,
+        last_name,
+        company: formData.school,
+        job_title: formData.role,
+        phone: formData.phoneNumber,
+        message: formData.message,
+        metadata: {
+          student_count: formData.studentCount,
+          preferred_contact: formData.preferredContact
+        }
       });
+
+      setFormSubmitted(true);
+      setFormError(false);
+
+      // Reset form after submission
+      setFormData({
+        name: '',
+        email: '',
+        school: '',
+        role: '',
+        phoneNumber: '',
+        studentCount: '',
+        message: '',
+        preferredContact: 'email'
+      });
+    } catch (error) {
+      console.error('Error!', error.message);
+      setFormError(true);
+      setErrorMessage('There was a problem submitting your form. Please try again or email us directly.');
+    } finally {
+      submissionInFlight.current = false;
+      setIsSubmitting(false);
+    }
   };
 
   return (
     <main className="container-fluid text-center p-0">
-      <Helmet>
+      <StaticPageHead>
         <title>Contact Us | WhimsyLabs Virtual Lab Software</title>
         <meta name="description" content="Get in touch with WhimsyLabs to request a trial for your school or ask questions about our virtual lab software for STEM education." />
         <meta name="keywords" content="contact WhimsyLabs, virtual lab trial, STEM education software, school lab simulation" />
-      </Helmet>
+      </StaticPageHead>
       <Header currentLang={language} />
       <div id="contact-page-background" className="page-content">
         <div className="container py-5">
@@ -183,19 +212,21 @@ const ContactPage = ({ language }) => {
             <button 
               className={`form-selector-button ${activeForm === 'trial' ? 'active' : ''}`}
               onClick={() => setActiveForm('trial')}
+              disabled={isSubmitting}
             >
               Request a Trial for Your School
             </button>
             <button 
               className={`form-selector-button ${activeForm === 'general' ? 'active' : ''}`}
               onClick={() => setActiveForm('general')}
+              disabled={isSubmitting}
             >
               General Inquiries
             </button>
           </div>
           
           {formSubmitted ? (
-            <div className="form-success-message">
+            <div className="form-success-message" role="status">
               <h2>Thank You!</h2>
               <p>Your message has been sent successfully. We'll get back to you as soon as possible.</p>
               <button 
@@ -209,7 +240,7 @@ const ContactPage = ({ language }) => {
             <div className="contact-form-container">
               <form onSubmit={handleSubmit} className="contact-form">
                 {formError && (
-                  <div className="form-error-message">
+                  <div className="form-error-message" role="alert">
                     {errorMessage}
                   </div>
                 )}
@@ -222,6 +253,7 @@ const ContactPage = ({ language }) => {
                     name="name"
                     value={formData.name}
                     onChange={handleInputChange}
+                    disabled={isSubmitting}
                     required
                     className="form-control"
                   />
@@ -235,6 +267,7 @@ const ContactPage = ({ language }) => {
                     name="email"
                     value={formData.email}
                     onChange={handleInputChange}
+                    disabled={isSubmitting}
                     required
                     className="form-control"
                   />
@@ -248,6 +281,7 @@ const ContactPage = ({ language }) => {
                     name="school"
                     value={formData.school}
                     onChange={handleInputChange}
+                    disabled={isSubmitting}
                     required
                     className="form-control"
                   />
@@ -262,6 +296,7 @@ const ContactPage = ({ language }) => {
                         name="role"
                         value={formData.role}
                         onChange={handleInputChange}
+                        disabled={isSubmitting}
                         className="form-control"
                       >
                         <option value="">Select your role</option>
@@ -281,6 +316,7 @@ const ContactPage = ({ language }) => {
                         name="phoneNumber"
                         value={formData.phoneNumber}
                         onChange={handleInputChange}
+                        disabled={isSubmitting}
                         className="form-control"
                       />
                     </div>
@@ -293,6 +329,7 @@ const ContactPage = ({ language }) => {
                         name="studentCount"
                         value={formData.studentCount}
                         onChange={handleInputChange}
+                        disabled={isSubmitting}
                         className="form-control"
                         min="1"
                       />
@@ -308,6 +345,7 @@ const ContactPage = ({ language }) => {
                             value="email"
                             checked={formData.preferredContact === 'email'}
                             onChange={handleInputChange}
+                            disabled={isSubmitting}
                           />
                           Email
                         </label>
@@ -318,6 +356,7 @@ const ContactPage = ({ language }) => {
                             value="phone"
                             checked={formData.preferredContact === 'phone'}
                             onChange={handleInputChange}
+                            disabled={isSubmitting}
                           />
                           Phone
                         </label>
@@ -333,6 +372,7 @@ const ContactPage = ({ language }) => {
                     name="message"
                     value={formData.message}
                     onChange={handleInputChange}
+                    disabled={isSubmitting}
                     required
                     className="form-control"
                     rows="5"

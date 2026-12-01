@@ -2,17 +2,17 @@ import React from 'react';
 import Header from './Header';
 import Footer from './Footer';
 import './DataSecurityPage.css';
-import { Helmet } from 'react-helmet-async';
+import StaticPageHead from './StaticPageHead';
 import withTranslation from './withTranslation';
 
 const DataSecurityPage = ({ t, currentLang, language }) => {
   return (
     <main className="container-fluid text-center p-0">
-      <Helmet>
+      <StaticPageHead>
         <title>{t('dataSecurity.title')}</title>
         <meta name="description" content={t('dataSecurity.description')} />
         <meta name="keywords" content="student data privacy, EdTech security, FERPA compliance, GDPR education, virtual lab data protection, school data security" />
-      </Helmet>
+      </StaticPageHead>
       <Header currentLang={language} />
       
       <div id="security-tiled-background" className="page-content">

@@ -130,20 +130,27 @@ function App(props = {}) {
       if (slug.endsWith("/index.html")) {
         slug = slug.replace("/index.html", "");
       }
-      return <BlogPost slug={slug} language={language} />;
+      // Reuse the article that generated this document so hydration starts with
+      // the same content, instead of replacing it with a loading screen.
+      const initialPost = typeof window !== "undefined" ? window.__INITIAL_BLOG_POST__ : null;
+      const matchingPost = initialPost && initialPost.slug === slug && initialPost.language === language
+        ? initialPost
+        : {};
+      return <BlogPost {...matchingPost} slug={slug} language={language} />;
     }
 
     // Default to LandingDemo (homepage)
     return <LandingDemo language={language} />;
   };
 
-  // Get current language for context
-  const currentLanguage = getCurrentLanguage();
+  // The static MPA document already has route-specific metadata and schemas.
+  // The legacy client defaults must not replace that head with homepage data.
+  const hasStaticMetadata = typeof window !== "undefined" && typeof window.__INITIAL_ROUTE__ === "string";
 
   return (
     <HelmetProvider>
-      <MetaTags />
-      <SchemaMarkup />
+      {!hasStaticMetadata && <MetaTags />}
+      {!hasStaticMetadata && <SchemaMarkup />}
       {getComponentForPath(currentPath)}
     </HelmetProvider>
   );
