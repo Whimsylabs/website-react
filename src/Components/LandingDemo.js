@@ -277,7 +277,7 @@ const LandingDemo = ({ language = 'en' }) => {
             muted
             loop
             playsInline
-            poster="/images/hero-poster.jpg"
+            poster="/images/video/9D2e2e2gzvk.jpg"
           >
             <source
               src="https://res.cloudinary.com/dgrrhld5t/video/upload/q_auto/Whimsylabs_Short_1_ushm4f.webm"
@@ -892,12 +892,7 @@ const LandingDemo = ({ language = 'en' }) => {
           <div className="pioneer-content animate-on-scroll">
             <div className="section-header-row">
               <h2 className="section-title">{t('home.demo.pioneerTitle')}</h2>
-              <SpeakerButton
-                audioSrc={getLandingAudioPath('pioneer', language)}
-                label={t('common.listenToSection') || 'Listen'}
-                size="small"
-                className="whimsy-theme section-speaker"
-              />
+              {/* Restore narration after it has been recorded for the current Pioneer copy. */}
             </div>
             <p className="pioneer-intro">
               {t('home.demo.pioneerIntro')}

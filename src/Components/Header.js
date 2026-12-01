@@ -270,7 +270,7 @@ const Header = ({ t, currentLang }) => {
 
           <div className="site-header-tools">
             <div className="site-lang">
-              <LanguageSwitcher />
+              <LanguageSwitcher language={currentLang} />
             </div>
 
             <button

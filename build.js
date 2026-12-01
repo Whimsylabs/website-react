@@ -26,6 +26,7 @@ const blogPostLanguageRestrictions = require("./src/i18n/blogPostLanguageRestric
 const englishOnlyRoutes = require("./src/i18n/englishOnlyRoutes.json");
 // Post ID <-> slug mapping. Single source of truth: src/i18n/blogPostSlugs.json
 const blogPostSlugs = require("./src/i18n/blogPostSlugs.json");
+const blogAudioManifest = require("./public/audio/blog/manifest.json");
 const blogSlugToPostId = Object.fromEntries(
   Object.entries(blogPostSlugs).map(([id, slug]) => [slug, id])
 );
@@ -254,7 +255,7 @@ async function generateRouteConfigs() {
     // Add dynamic blog post routes for this language
     try {
       const posts = await getBlogPosts(lang);
-      posts.forEach((post) => {
+      posts.forEach((post, postIndex) => {
         const localizedPath = `${langPrefix}/blog/${post.id}`;
         
         routes.push({
@@ -269,6 +270,10 @@ async function generateRouteConfigs() {
           data: {
             ...post,
             slug: post.id, // Pass the slug for the BlogPost component
+            navigation: {
+              newer: postIndex > 0 ? { slug: posts[postIndex - 1].id } : null,
+              older: postIndex < posts.length - 1 ? { slug: posts[postIndex + 1].id } : null,
+            },
           },
           language: lang,
         });
@@ -1232,6 +1237,14 @@ async function generatePageHTML(route, data = {}) {
         let postModule = null;
         
         if (postId) {
+          // The manifest predates some recordings, so also check the established
+          // asset path. Never offer playback unless the local MP3 exists.
+          const audioPath = blogAudioManifest.posts[postId]?.audio?.[language]
+            || `/audio/blog/${language}/${postId}.mp3`;
+          props.audioSrc = await fs.pathExists(path.join(config.publicDir, audioPath.slice(1)))
+            ? audioPath
+            : null;
+
           // Map language codes: config uses 'jp', translation files use 'ja'
           const langCode = language === 'jp' ? 'ja' : language;
           
@@ -1298,6 +1311,23 @@ async function generatePageHTML(route, data = {}) {
     const head = mergeHelmetHead(renderResult.helmet, completeMetadata.meta);
 
     const currentLang = data.language || config.defaultLanguage;
+    const initialBlogPost = data.slug && typeof props.content === 'string' ? {
+      slug: props.slug,
+      title: props.title,
+      description: props.description,
+      keywords: props.keywords,
+      date: props.date,
+      content: props.content,
+      language: currentLang,
+      navigation: props.navigation,
+      audioSrc: props.audioSrc || null,
+    } : null;
+
+    // JSON is embedded in an inline script: article HTML must not close it.
+    const serializePageData = (value) => JSON.stringify(value)
+      .replace(/</g, '\\u003c')
+      .replace(/\u2028/g, '\\u2028')
+      .replace(/\u2029/g, '\\u2029');
 
     // Generate complete HTML document
     const html = `<!DOCTYPE html>
@@ -1341,7 +1371,8 @@ async function generatePageHTML(route, data = {}) {
         // Set initial route and language for React Router
         window.__INITIAL_ROUTE__ = "${route}";
         window.__INITIAL_LANGUAGE__ = "${currentLang}";
-        ${props.posts ? `window.__INITIAL_POSTS__ = ${JSON.stringify(props.posts)};` : ''}
+        ${props.posts ? `window.__INITIAL_POSTS__ = ${serializePageData(props.posts)};` : ''}
+        ${initialBlogPost ? `window.__INITIAL_BLOG_POST__ = ${serializePageData(initialBlogPost)};` : ''}
     </script>
 </head>
 <body>

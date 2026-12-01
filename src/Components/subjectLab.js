@@ -87,11 +87,25 @@ export default function initSubjectLab(root, opts) {
     (opts && opts.forceReduced) ||
     window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const loops = [];
-  const cleanups = [];
+  const cleanups = new Set();
+  let disposed = false;
 
   const on = (target, type, fn, opts) => {
     target.addEventListener(type, fn, opts);
-    cleanups.push(() => target.removeEventListener(type, fn, opts));
+    const off = () => {
+      target.removeEventListener(type, fn, opts);
+      cleanups.delete(off);
+    };
+    cleanups.add(off);
+    return off;
+  };
+
+  // These groups are rebuilt during layout/animation. Keep their original
+  // children so an effect cleanup removes only the generated presentation.
+  const restoreChildrenOnCleanup = (node) => {
+    if (!node) return;
+    const original = Array.from(node.childNodes);
+    cleanups.add(() => node.replaceChildren(...original));
   };
 
   /* ---------------------------------------------------------------------- */
@@ -113,7 +127,7 @@ export default function initSubjectLab(root, opts) {
         { threshold: 0.15 }
       );
       revealables.forEach((n) => io.observe(n));
-      cleanups.push(() => io.disconnect());
+      cleanups.add(() => io.disconnect());
     } else {
       revealables.forEach((n) => n.classList.add("in-view"));
     }
@@ -146,6 +160,7 @@ export default function initSubjectLab(root, opts) {
           bubbleG.appendChild(c);
           nodes.push(c);
         }
+        cleanups.add(() => nodes.forEach((node) => node.remove()));
       }
 
       return {
@@ -277,6 +292,7 @@ export default function initSubjectLab(root, opts) {
     const men = svg && svg.querySelector("[data-lab-meniscus]");
     const menLine = svg && svg.querySelector("[data-lab-meniscus-line]");
     const gradG = svg && svg.querySelector("[data-lab-grads]");
+    restoreChildrenOnCleanup(gradG);
     const readout = rail.querySelector("[data-lab-readout]");
     const { x, w, top, barrelEnd, inset } = PIPETTE;
     const bottom = barrelEnd;
@@ -289,7 +305,7 @@ export default function initSubjectLab(root, opts) {
     const layout = () => {
       if (!gradG) return;
       while (gradG.firstChild) gradG.removeChild(gradG.firstChild);
-      hits.forEach((h) => h.remove());
+      hits.forEach((remove) => remove());
       hits = [];
 
       for (let t = 0; t <= 40; t += 1) {
@@ -332,11 +348,11 @@ export default function initSubjectLab(root, opts) {
         btn.style.height = "24px";
         const heading = sec.querySelector(".section-title, .lab-h3");
         btn.setAttribute("aria-label", `Jump to ${heading ? heading.textContent : "section"}`);
-        btn.addEventListener("click", () => {
+        const off = on(btn, "click", () => {
           window.scrollTo({ top: offset - 24, behavior: reduced ? "auto" : "smooth" });
         });
         rail.appendChild(btn);
-        hits.push(btn);
+        hits.push(() => { off(); btn.remove(); });
       });
     };
 
@@ -395,7 +411,7 @@ export default function initSubjectLab(root, opts) {
       });
     }
 
-    cleanups.push(() => hits.forEach((h) => h.remove()));
+    cleanups.add(() => hits.forEach((remove) => remove()));
   }
 
   /* ---------------------------------------------------------------------- */
@@ -411,6 +427,8 @@ export default function initSubjectLab(root, opts) {
     const backB = svg && svg.querySelector("[data-strand-b]");
     const rungG = svg && svg.querySelector("[data-strand-rungs]");
     const markG = svg && svg.querySelector("[data-strand-marks]");
+    restoreChildrenOnCleanup(rungG);
+    restoreChildrenOnCleanup(markG);
     const readout = strandRail.querySelector("[data-lab-readout]");
 
     const CX = 60;
@@ -431,7 +449,7 @@ export default function initSubjectLab(root, opts) {
       if (svg) svg.setAttribute("viewBox", `0 0 120 ${H}`);
 
       while (markG && markG.firstChild) markG.removeChild(markG.firstChild);
-      hits.forEach((h) => h.remove());
+      hits.forEach((remove) => remove());
       hits = [];
       marks = [];
 
@@ -461,11 +479,11 @@ export default function initSubjectLab(root, opts) {
         btn.style.height = "30px";
         const heading = sec.querySelector(".section-title, .lab-faq-q");
         btn.setAttribute("aria-label", `Jump to ${heading ? heading.textContent : "section"}`);
-        btn.addEventListener("click", () => {
+        const off = on(btn, "click", () => {
           window.scrollTo({ top: offset - 24, behavior: reduced ? "auto" : "smooth" });
         });
         strandRail.appendChild(btn);
-        hits.push(btn);
+        hits.push(() => { off(); btn.remove(); });
       });
     };
 
@@ -565,7 +583,7 @@ export default function initSubjectLab(root, opts) {
       });
     }
 
-    cleanups.push(() => hits.forEach((h) => h.remove()));
+    cleanups.add(() => hits.forEach((remove) => remove()));
   }
 
   /* ---------------------------------------------------------------------- */
@@ -578,6 +596,7 @@ export default function initSubjectLab(root, opts) {
   if (hoistRail && hoistBody) {
     const gear = hoistRail.querySelector("[data-hoist-gear]");
     const chainG = hoistRail.querySelector("[data-hoist-chain]");
+    restoreChildrenOnCleanup(chainG);
     const loadG = hoistRail.querySelector("[data-hoist-load]");
     const readout = hoistRail.querySelector("[data-lab-readout]");
 
@@ -681,6 +700,9 @@ export default function initSubjectLab(root, opts) {
     const curve = svg.querySelector("[data-chain-curve]");
     const linkG = svg.querySelector("[data-chain-links]");
     const handleG = svg.querySelector("[data-chain-handles]");
+    restoreChildrenOnCleanup(linkG);
+    const handleNodes = [];
+    cleanups.add(() => handleNodes.forEach((node) => node.remove()));
 
     const VW = 620;
     const VH = 170;
@@ -711,7 +733,7 @@ export default function initSubjectLab(root, opts) {
 
     HANDLES.forEach((idx) => {
       const h = svgEl("circle", { r: 13, fill: "transparent", style: "pointer-events:all;cursor:grab" });
-      h.addEventListener("pointerdown", (e) => {
+      on(h, "pointerdown", (e) => {
         e.preventDefault();
         drag = idx;
         h.style.cursor = "grabbing";
@@ -719,15 +741,16 @@ export default function initSubjectLab(root, opts) {
         pts[idx].x = p.x; pts[idx].y = p.y;
         if (h.setPointerCapture) h.setPointerCapture(e.pointerId);
       });
-      h.addEventListener("pointermove", (e) => {
+      on(h, "pointermove", (e) => {
         if (drag !== idx) return;
         const p = toLocal(e);
         pts[idx].x = p.x; pts[idx].y = p.y;
         pts[idx].px = p.x; pts[idx].py = p.y;
       });
       const release = () => { if (drag === idx) drag = null; h.style.cursor = "grab"; };
-      h.addEventListener("pointerup", release);
-      h.addEventListener("pointercancel", release);
+      on(h, "pointerup", release);
+      on(h, "pointercancel", release);
+      handleNodes.push(h);
       if (handleG) handleG.appendChild(h);
     });
 
@@ -781,7 +804,7 @@ export default function initSubjectLab(root, opts) {
       }
       if (handleG) {
         HANDLES.forEach((idx, n) => {
-          const node = handleG.childNodes[n];
+          const node = handleNodes[n];
           if (!node) return;
           node.setAttribute("cx", pts[idx].x);
           node.setAttribute("cy", pts[idx].y);
@@ -959,7 +982,7 @@ export default function initSubjectLab(root, opts) {
         });
       }, { threshold: 0.6 });
       io.observe(host);
-      cleanups.push(() => io.disconnect());
+      cleanups.add(() => io.disconnect());
     }
 
     if (reduced) draw();
@@ -1203,8 +1226,8 @@ export default function initSubjectLab(root, opts) {
     };
 
     tabs.forEach((t, i) => {
-      t.addEventListener("click", () => select(i));
-      t.addEventListener("keydown", (e) => {
+      on(t, "click", () => select(i));
+      on(t, "keydown", (e) => {
         let next = null;
         if (e.key === "ArrowRight" || e.key === "ArrowDown") next = (i + 1) % tabs.length;
         else if (e.key === "ArrowLeft" || e.key === "ArrowUp") next = (i - 1 + tabs.length) % tabs.length;
@@ -1222,6 +1245,7 @@ export default function initSubjectLab(root, opts) {
   let raf = null;
   if (!reduced && loops.length) {
     const tick = () => {
+      if (disposed) return;
       for (let i = 0; i < loops.length; i += 1) loops[i]();
       raf = window.requestAnimationFrame(tick);
     };
@@ -1229,7 +1253,10 @@ export default function initSubjectLab(root, opts) {
   }
 
   return () => {
-    if (raf) window.cancelAnimationFrame(raf);
+    if (disposed) return;
+    disposed = true;
+    if (raf !== null) window.cancelAnimationFrame(raf);
     cleanups.forEach((fn) => fn());
+    cleanups.clear();
   };
 }

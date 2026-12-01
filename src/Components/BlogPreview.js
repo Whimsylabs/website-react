@@ -1,4 +1,6 @@
 import React from 'react';
+import { formatBlogDate } from '../utils/formatBlogDate';
+import { useTranslation } from '../i18n/translations';
 // Removed React Router - using direct HTML links
 import './Blog.css';
 import { withLazyImages } from '../utils/lazyImages';
@@ -7,7 +9,7 @@ import { withLazyImages } from '../utils/lazyImages';
 // `eager` is true for the first (above-the-fold) card only, every other
 // card's image is lazy-loaded so the static listing page, which renders all
 // posts for crawlers, doesn't fetch every header image on load.
-const extractFirstImage = (content, eager) => {
+const extractFirstImage = (content, eager, fallbackAlt) => {
   try {
     // Handle string content (from mock data)
     if (typeof content === 'string') {
@@ -55,7 +57,7 @@ const extractFirstImage = (content, eager) => {
         <div className="post-header-image">
           <img
             src={firstImage.props.src}
-            alt={firstImage.props.alt || "Blog post header"}
+            alt={firstImage.props.alt || fallbackAlt}
             loading={eager ? 'eager' : 'lazy'}
             decoding="async"
           />
@@ -70,8 +72,19 @@ const extractFirstImage = (content, eager) => {
   }
 };
 
+// A preview card is already a link to its article. Preserve inline text and
+// emphasis, but remove nested anchors: browsers otherwise repair the SSR DOM
+// into a different tree before React can hydrate it.
+const withoutPreviewLinks = (node) => {
+  if (!React.isValidElement(node)) return node;
+  const children = React.Children.map(node.props.children, withoutPreviewLinks);
+  return node.type === 'a'
+    ? React.createElement('span', { key: node.key }, children)
+    : React.cloneElement(node, undefined, children);
+};
+
 // Function to extract preview content from a blog post
-const extractPreview = (content) => {
+const extractPreview = (content, fallbackText) => {
   try {
     // Handle string content (from mock data)
     if (typeof content === 'string') {
@@ -87,7 +100,7 @@ const extractPreview = (content) => {
     if (!content || !React.isValidElement(content)) {
       return (
         <div className="post-preview-content">
-          <p className="post-description">Read the full article...</p>
+          <p className="post-description">{fallbackText}</p>
           <div className="preview-fade"></div>
         </div>
       );
@@ -97,7 +110,7 @@ const extractPreview = (content) => {
     if (!content.props || !content.props.children) {
       return (
         <div className="post-preview-content">
-          <p className="post-description">Read the full article...</p>
+          <p className="post-description">{fallbackText}</p>
           <div className="preview-fade"></div>
         </div>
       );
@@ -115,9 +128,9 @@ const extractPreview = (content) => {
     return (
       <div className="post-preview-content">
         {previewContent.length > 0 ? previewContent.map((child, index) =>
-          React.cloneElement(withLazyImages(child, { seen: 1 }), { key: `preview-${index}` })
+          React.cloneElement(withLazyImages(withoutPreviewLinks(child), { seen: 1 }), { key: `preview-${index}` })
         ) : (
-          <p className="post-description">Read the full article...</p>
+          <p className="post-description">{fallbackText}</p>
         )}
         <div className="preview-fade"></div>
       </div>
@@ -126,7 +139,7 @@ const extractPreview = (content) => {
     // Fallback if there's an error processing the content
     return (
       <div className="post-preview-content">
-        <p className="post-description">Read the full article...</p>
+        <p className="post-description">{fallbackText}</p>
         <div className="preview-fade"></div>
       </div>
     );
@@ -134,11 +147,9 @@ const extractPreview = (content) => {
 };
 
 const BlogPreview = ({ post, languagePrefix = '', index = 0 }) => {
+  const { t } = useTranslation(languagePrefix.replace('/', '') || 'en');
   // Format the date in a more readable format
-  const formatDate = (dateString) => {
-    const options = { year: 'numeric', month: 'long', day: 'numeric' };
-    return new Date(dateString).toLocaleDateString(undefined, options);
-  };
+  const formatDate = (dateString) => formatBlogDate(dateString, languagePrefix.replace('/', '') || 'en');
   
   // Create a short title for the read more link (first 50 chars)
   const shortTitle = post.title.length > 50 
@@ -150,7 +161,7 @@ const BlogPreview = ({ post, languagePrefix = '', index = 0 }) => {
       <a href={`${languagePrefix}/blog/${post.id}/`} className="blog-preview-link">
         <div className="post-box post-preview" id={`post-${post.id}`}>
           {/* Extract and display the first image as a header */}
-          {extractFirstImage(post.content, index === 0)}
+          {extractFirstImage(post.content, index === 0, t("blog.ui.headerImage"))}
           
           <h3 className="post-heading">
             <span className="post-title">{post.title}</span>
@@ -162,10 +173,10 @@ const BlogPreview = ({ post, languagePrefix = '', index = 0 }) => {
             <p className="post-description-text">{post.description}</p>
           )}
           
-          {extractPreview(post.content)}
+          {extractPreview(post.content, t("blog.ui.previewFallback"))}
           
-          <span className="read-more-link" aria-label={`Read full article: ${shortTitle}`}>
-            Continue reading "{shortTitle}" →
+          <span className="read-more-link" aria-label={`${t("blog.ui.readFullArticle")}: ${shortTitle}`}>
+            {t("blog.ui.continueReading")} "{shortTitle}"
           </span>
           
         </div>

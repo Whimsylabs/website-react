@@ -6,7 +6,7 @@
  * or cause errors if the CRM is unavailable.
  */
 
-const CRM_WEBHOOK_URL = process.env.REACT_APP_CRM_WEBHOOK_URL || 'http://localhost:8001/api/webhooks/form';
+const CRM_WEBHOOK_URL = (process.env.REACT_APP_CRM_WEBHOOK_URL || '').trim();
 
 // Timeout for CRM requests (don't block forms for too long)
 const CRM_TIMEOUT_MS = 5000;
@@ -37,6 +37,10 @@ export async function sendToCRM({
   message,
   metadata = {}
 }) {
+  // CRM forwarding is optional. Never send a visitor's data to their own
+  // localhost when no production endpoint was configured at build time.
+  if (!CRM_WEBHOOK_URL) return false;
+
   // Don't send if no email (invalid submission)
   if (!email) {
     console.warn('CRM webhook: No email provided, skipping');
@@ -65,9 +69,10 @@ export async function sendToCRM({
     }
   });
 
+  let timeoutId;
   try {
     const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), CRM_TIMEOUT_MS);
+    timeoutId = setTimeout(() => controller.abort(), CRM_TIMEOUT_MS);
 
     const response = await fetch(CRM_WEBHOOK_URL, {
       method: 'POST',
@@ -77,8 +82,6 @@ export async function sendToCRM({
       body: JSON.stringify(payload),
       signal: controller.signal
     });
-
-    clearTimeout(timeoutId);
 
     if (response.ok) {
       console.log('CRM webhook: Form data sent successfully');
@@ -95,6 +98,8 @@ export async function sendToCRM({
     }
     // Never throw - CRM errors should not affect the user experience
     return false;
+  } finally {
+    clearTimeout(timeoutId);
   }
 }
 

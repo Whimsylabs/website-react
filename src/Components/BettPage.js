@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useRef } from "react";
 import "./BettPage.css";
 import Header from "./Header";
 import Footer from "./Footer";
@@ -7,6 +7,7 @@ import AnimatedTitle from "./AnimatedTitle";
 import withTranslation from "./withTranslation";
 import SplashSection from "./SplashSection";
 import { sendToCRM, parseFullName } from "../utils/crmWebhook";
+import { getLocalizedPath } from "../i18n";
 
 const BettPage = ({ t, language }) => {
   const [formData, setFormData] = useState({
@@ -17,6 +18,7 @@ const BettPage = ({ t, language }) => {
     message: ""
   });
   const [formStatus, setFormStatus] = useState("");
+  const submissionInFlight = useRef(false);
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
@@ -28,22 +30,10 @@ const BettPage = ({ t, language }) => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (submissionInFlight.current) return;
+    submissionInFlight.current = true;
     setFormStatus("sending");
-
-    // Send to CRM (fire-and-forget - don't block form submission)
-    const { first_name, last_name } = parseFullName(formData.name);
-    sendToCRM({
-      form_type: 'demo_request',
-      email: formData.email,
-      first_name,
-      last_name,
-      company: formData.school,
-      phone: formData.phone,
-      message: formData.message,
-      metadata: {
-        source: 'bett_page'
-      }
-    });
+    const submittedFormData = { ...formData };
 
     try {
       // Using Web3Forms - you'll need to replace this with your actual access key
@@ -55,24 +45,40 @@ const BettPage = ({ t, language }) => {
         },
         body: JSON.stringify({
           access_key: "56f94211-0d3e-48a1-a2e0-2d174b945080", // Replace with actual key
-          name: formData.name,
-          school: formData.school,
-          email: formData.email,
-          phone: formData.phone,
-          message: formData.message,
+          name: submittedFormData.name,
+          school: submittedFormData.school,
+          email: submittedFormData.email,
+          phone: submittedFormData.phone,
+          message: submittedFormData.message,
           subject: "Post-BETT 2026 Demo Request from WhimsyLabs Website",
         }),
       });
 
       const result = await response.json();
-      if (result.success) {
+      if (response.ok && result.success) {
+        // Mirror only accepted requests, using the same submitted values.
+        const { first_name, last_name } = parseFullName(submittedFormData.name);
+        sendToCRM({
+          form_type: 'demo_request',
+          email: submittedFormData.email,
+          first_name,
+          last_name,
+          company: submittedFormData.school,
+          phone: submittedFormData.phone,
+          message: submittedFormData.message,
+          metadata: {
+            source: 'bett_page'
+          }
+        });
         setFormStatus("success");
-        setFormData({ name: "", school: "", email: "", message: "" });
+        setFormData({ name: "", school: "", email: "", phone: "", message: "" });
       } else {
         setFormStatus("error");
       }
     } catch (error) {
       setFormStatus("error");
+    } finally {
+      submissionInFlight.current = false;
     }
   };
 
@@ -194,7 +200,7 @@ const BettPage = ({ t, language }) => {
           
           <div className="bett-blog-link-section" style={{ display: "flex", justifyContent: "center", margin: "30px 0" }}>
             <a 
-              href="/blog/whimsylabs-bett-2026-exhibition-announcement/" 
+              href={getLocalizedPath("/blog/whimsylabs-bett-2026-exhibition-announcement/", language)}
               className="bett-cta-button bett-cta-primary"
 
             >
@@ -211,29 +217,9 @@ const BettPage = ({ t, language }) => {
             {t("bett.bookingDescription")}
           </p>
 
-          <div className="bett-calendly-container">
-            <p className="bett-calendly-fallback">
-              {t("bett.calendlyFallback")}{" "}
-              <a
-                href="https://calendly.com/whimsylaboratories/virtual-demo"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {t("bett.calendlyFallbackLink")}
-              </a>
-            </p>
-            {/* Calendly inline widget */}
-            <div
-              className="calendly-inline-widget"
-              data-url="https://calendly.com/whimsylaboratories/virtual-demo"
-              style={{ minWidth: "320px", height: "700px" }}
-            ></div>
-            <script
-              type="text/javascript"
-              src="https://assets.calendly.com/assets/external/widget.js"
-              async
-            ></script>
-          </div>
+          <a href="#contact" className="bett-cta-button bett-cta-primary">
+            {t("bett.requestDemoButton")}
+          </a>
         </section>
       </SplashSection>
 
@@ -254,6 +240,7 @@ const BettPage = ({ t, language }) => {
                   name="name"
                   value={formData.name}
                   onChange={handleInputChange}
+                  disabled={formStatus === "sending"}
                   required
                   placeholder={t("bett.formNamePlaceholder")}
                 />
@@ -267,6 +254,7 @@ const BettPage = ({ t, language }) => {
                   name="school"
                   value={formData.school}
                   onChange={handleInputChange}
+                  disabled={formStatus === "sending"}
                   required
                   placeholder={t("bett.formSchoolPlaceholder")}
                 />
@@ -281,6 +269,7 @@ const BettPage = ({ t, language }) => {
                 name="email"
                 value={formData.email}
                 onChange={handleInputChange}
+                disabled={formStatus === "sending"}
                 required
                 placeholder={t("bett.formEmailPlaceholder")}
               />
@@ -294,6 +283,7 @@ const BettPage = ({ t, language }) => {
                 name="phone"
                 value={formData.phone}
                 onChange={handleInputChange}
+                disabled={formStatus === "sending"}
                 placeholder={t("bett.formPhonePlaceholder")}
               />
             </div>
@@ -305,6 +295,7 @@ const BettPage = ({ t, language }) => {
                 name="message"
                 value={formData.message}
                 onChange={handleInputChange}
+                disabled={formStatus === "sending"}
                 rows="4"
                 placeholder={t("bett.formMessagePlaceholder")}
               ></textarea>

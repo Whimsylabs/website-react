@@ -2,9 +2,9 @@ import React, { useState } from 'react';
 import { SUPPORTED_LANGUAGES, getCurrentLanguage, getLocalizedPath } from '../i18n';
 import './LanguageSwitcher.css';
 
-const LanguageSwitcher = ({ currentPath }) => {
+const LanguageSwitcher = ({ currentPath, language }) => {
   const [isOpen, setIsOpen] = useState(false);
-  const currentLang = getCurrentLanguage();
+  const currentLang = language || getCurrentLanguage();
   const currentLanguage = SUPPORTED_LANGUAGES[currentLang];
 
   const handleLanguageChange = (langCode) => {

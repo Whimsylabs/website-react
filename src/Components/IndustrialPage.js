@@ -1,7 +1,7 @@
 import React from "react";
 import IndustrialHeader from "./IndustrialHeader";
 import Footer from "./Footer";
-import { Helmet } from "react-helmet-async";
+import StaticPageHead from './StaticPageHead';
 import "./IndustrialPage.css";
 
 // Industrial / vocational landing page.
@@ -27,7 +27,7 @@ const Module = ({ code, title, children }) => (
 const IndustrialPage = () => {
   return (
     <main className="container-fluid text-center p-0">
-      <Helmet>
+      <StaticPageHead>
         <title>Virtual Process &amp; Safety Training for Industry | WhimsyLabs</title>
         <meta
           name="description"
@@ -37,7 +37,7 @@ const IndustrialPage = () => {
           name="keywords"
           content="industrial safety training simulation, COSHH training, spill response training, VR safety training, process operator training, lab technician training, competency assessment, ISO 9001 training records"
         />
-      </Helmet>
+      </StaticPageHead>
 
       <IndustrialHeader />
 

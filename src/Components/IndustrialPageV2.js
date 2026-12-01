@@ -1,7 +1,7 @@
 import React from "react";
 import IndustrialHeader from "./IndustrialHeader";
 import Footer from "./Footer";
-import { Helmet } from "react-helmet-async";
+import StaticPageHead from './StaticPageHead';
 import "./IndustrialPageV2.css";
 
 /* IndustrialPageV2 - /industrial-v2
@@ -96,7 +96,7 @@ const Row = ({ state, name, status }) => {
 const IndustrialPageV2 = () => {
   return (
     <main className="container-fluid p-0 iv2">
-      <Helmet>
+      <StaticPageHead>
         <title>Virtual Process &amp; Safety Training for Industry | WhimsyLabs</title>
         <meta
           name="description"
@@ -115,7 +115,7 @@ const IndustrialPageV2 = () => {
             scripts/metadata-injector.js instead), so a stylesheet link in this
             block would load under `npm start` and silently vanish from the
             static build. That is the same failure v1 has with Poppins. */}
-      </Helmet>
+      </StaticPageHead>
 
       <IndustrialHeader />
 

@@ -170,9 +170,9 @@ const STATS = [
 ];
 
 const PIONEER = [
-  { name: "Summer Term beta", note: "Full access to Beta AI Grading and Early Modules", hz: "#7ee0ff", soft: "rgba(126, 224, 255, 0.12)" },
-  { name: "BETT-rate licence", note: "The 2026/27 Academic Year licence at our introductory rate", hz: "#ff8fd0", soft: "rgba(255, 143, 208, 0.12)" },
-  { name: "Direct dev access", note: "Request specific apparatus for the September launch", hz: "#ffd77a", soft: "rgba(255, 215, 122, 0.12)" },
+  { name: "Pilot access", note: "Ask about AI grading and available lab modules", hz: "#7ee0ff", soft: "rgba(126, 224, 255, 0.12)" },
+  { name: "School licensing", note: "Discuss options for your school or institution", hz: "#ff8fd0", soft: "rgba(255, 143, 208, 0.12)" },
+  { name: "Your teaching needs", note: "Share the experiments and apparatus you need", hz: "#ffd77a", soft: "rgba(255, 215, 122, 0.12)" },
 ];
 
 const AWARDS = [
@@ -266,8 +266,8 @@ const FeaturesPage = ({ language }) => {
                 <a href={getLocalizedPath("/contact/", language)} className="lab-btn">
                   Become a Pioneer School
                 </a>
-                <a href={getLocalizedPath("/bett/", language)} className="lab-btn-ghost">
-                  Book a demo at BETT 2026
+                <a href={getLocalizedPath("/contact/", language)} className="lab-btn-ghost">
+                  Request a virtual demo
                 </a>
               </div>
               <p className="feat-hero-hint" aria-hidden="true">
@@ -871,10 +871,9 @@ const FeaturesPage = ({ language }) => {
                     <h3 className="lab-faq-q">When can my school start?</h3>
                   </summary>
                   <p className="lab-faq-a">
-                    Now. Pioneer Schools get Summer Term access to the beta AI
-                    grading and early modules ahead of the global launch in
-                    September 2026, and lock in the introductory BETT rate for the
-                    2026/27 academic year.
+                    Contact our team to discuss pilot access, available modules
+                    and a rollout plan for your school. We can also help you
+                    explore licensing options and the equipment your lessons need.
                   </p>
                 </details>
               </div>
@@ -898,8 +897,8 @@ const FeaturesPage = ({ language }) => {
             <span className="lab-eyebrow">Get started</span>
             <h2 className="section-title">WhimsyLabs Pioneer Program</h2>
             <p className="section-text">
-              WhimsyLabs launches globally in September 2026, and Pioneer
-              Schools get early access now. Sign up to receive:
+              Interested in WhimsyLabs for your school? Talk to our team about
+              the Pioneer Program and your teaching needs:
             </p>
             <div className="lab-hazards">
               {PIONEER.map((p) => (
@@ -913,8 +912,8 @@ const FeaturesPage = ({ language }) => {
               <a href={getLocalizedPath("/contact/", language)} className="lab-btn">
                 Become a Pioneer School
               </a>
-              <a href={getLocalizedPath("/bett/", language)} className="lab-btn-ghost">
-                Book a demo at BETT 2026
+              <a href={getLocalizedPath("/contact/", language)} className="lab-btn-ghost">
+                Request a virtual demo
               </a>
             </div>
             <p className="section-text" style={{ marginTop: "26px" }}>

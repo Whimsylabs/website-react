@@ -146,6 +146,14 @@ The blog uses a translation-based system rather than markdown:
    - URL structure: `/{language}/blog/{slug}/`
    - Each post gets its own metadata and schema markup
 
+### Static Page Hydration and Audio
+
+- Use `StaticPageHead` for page metadata instead of importing `Helmet` directly. It collects metadata during the build and supports development, but preserves the generated head when `window.__INITIAL_ROUTE__` exists. Keep the legacy `MetaTags` and `SchemaMarkup` components disabled for static documents.
+- `build.js` serializes the rendered article, metadata, adjacent links and verified audio source in `window.__INITIAL_BLOG_POST__`. `App.js` reuses it only for the matching slug and language. Preserve script-safe JSON escaping and the initial article markup; replacing it with a loading screen breaks hydration.
+- Blog listings reuse `window.__INITIAL_POSTS__` and enable pagination after hydration. Pass the page language to the header/language switcher and use `formatBlogDate` so server and browser renders agree.
+- Keep one anchor per clickable preview card: flatten links copied from article introductions to spans, so browser HTML repair cannot change the hydration tree. When enriching previews, retain the published title, date and description from the static document.
+- Show article playback only when `audioSrc` is provided by the build. The build checks the audio manifest or established `/audio/blog/{language}/{postId}.mp3` path against an existing local file. Do not infer unverified audio URLs in browser components; articles without recordings should have no playback button.
+
 ### SEO & Metadata
 
 The site implements comprehensive SEO:

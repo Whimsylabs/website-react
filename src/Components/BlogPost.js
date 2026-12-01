@@ -1,15 +1,17 @@
 import React, { useEffect, useState } from 'react';
 // Removed React Router - using direct HTML links
-import { Helmet } from 'react-helmet-async';
+import StaticPageHead from './StaticPageHead';
 import './Blog.css';
 import BubbleContainer from './BubbleContainer';
 import Header from './Header';
 import Footer from './Footer';
 import { getBlogPostTranslation } from '../i18n/blogDataGenerator';
 import { getLocalizedPath } from '../i18n';
+import { useTranslation } from '../i18n/translations';
 import { withLazyImages, lazyImageHtml } from '../utils/lazyImages';
 import blogPostSlugs from '../i18n/blogPostSlugs.json';
 import SpeakerButton from './SpeakerButton';
+import { formatBlogDate } from '../utils/formatBlogDate';
 
 // Import posts directly for fallback (keep for build compatibility)
 import * as Post1 from './blog/Post1';
@@ -314,26 +316,24 @@ const slugToPostId = Object.fromEntries(
 
 const BlogPost = (props = {}) => {
   const { language } = props;
+  const { t } = useTranslation(language);
   // Get slug from props (passed by App component)
   const routeSlug = props.slug;
   
-  // Check if we're in SSR mode (props passed) or client-side mode (use hooks)
-  // During SSR, we'll have blog post data passed as props
-  const isSSR = props && (props.title || props.content || props.description);
+  // Build data is reused by the browser so the first render matches the HTML.
+  const hasInitialPost = Boolean(props.title && props.content);
   const [post, setPost] = useState(null);
-  const [loading, setLoading] = useState(!isSSR);
+  const [loading, setLoading] = useState(!hasInitialPost);
   const [nextPost, setNextPost] = useState(null);
   const [prevPost, setPrevPost] = useState(null);
   const [allPosts, setAllPosts] = useState([]);
 
   // Format the date in a more readable format
-  const formatDate = (dateString) => {
-    const options = { year: 'numeric', month: 'long', day: 'numeric' };
-    return new Date(dateString).toLocaleDateString(undefined, options);
-  };
+  const formatDate = (dateString) => formatBlogDate(dateString, language);
 
   // Always call useEffect (React rules)
   useEffect(() => {
+    if (hasInitialPost) return;
     const loadBlogPost = async () => {
       if (routeSlug) {
         console.log('Looking for post with slug:', routeSlug);
@@ -426,30 +426,35 @@ const BlogPost = (props = {}) => {
     };
 
     loadBlogPost();
-  }, [routeSlug]);
+  }, [routeSlug, language, hasInitialPost]);
 
-  // For SSR, use props directly
-  if (isSSR) {
+  // Use the same article and adjacent links in SSR and initial hydration.
+  if (hasInitialPost) {
     const currentPost = {
-      id: props.slug,
+      id: slugToPostId[props.slug] || props.slug,
       slug: props.slug,
       title: props.title,
       content: props.content,
       date: props.date,
-      description: props.description
+      description: props.description,
+      keywords: props.keywords,
+      audioSrc: props.audioSrc
     };
-    
-    // Find navigation posts
+
     const allPostsForSSR = props.posts || fallbackPosts;
-    const postIndex = allPostsForSSR.findIndex((p) => p.slug === props.slug);
-    const currentNextPost = postIndex > 0 ? allPostsForSSR[postIndex - 1] : null;
-    const currentPrevPost = postIndex < allPostsForSSR.length - 1 ? allPostsForSSR[postIndex + 1] : null;
+    const postIndex = allPostsForSSR.findIndex((p) => (p.slug || p.id) === props.slug);
+    const currentNextPost = props.navigation
+      ? props.navigation.newer
+      : (postIndex > 0 ? allPostsForSSR[postIndex - 1] : null);
+    const currentPrevPost = props.navigation
+      ? props.navigation.older
+      : (postIndex >= 0 && postIndex < allPostsForSSR.length - 1 ? allPostsForSSR[postIndex + 1] : null);
     
-    return renderBlogPost(currentPost, currentNextPost, currentPrevPost, formatDate, language);
+    return renderBlogPost(currentPost, currentNextPost, currentPrevPost, formatDate, language, t);
   }
 
   // Client-side loading and error states
-  if (!isSSR && loading) {
+  if (loading) {
     return (
       <main className="container-fluid text-center p-0">
         <Header currentLang={language} />
@@ -458,7 +463,7 @@ const BlogPost = (props = {}) => {
             <div className="posts-section">
               <div className="post-box loading-box">
                 <div className="loading-spinner"></div>
-                <p className="loading-text" role="status">Loading...</p>
+                <p className="loading-text" role="status">{t("common.loading")}</p>
               </div>
             </div>
           </div>
@@ -468,7 +473,7 @@ const BlogPost = (props = {}) => {
     );
   }
 
-  if (!isSSR && !post) {
+  if (!post) {
     return (
       <main className="container-fluid text-center p-0">
         <Header currentLang={language} />
@@ -476,9 +481,9 @@ const BlogPost = (props = {}) => {
           <div className="blog-container">
             <div className="posts-section">
               <div className="post-box not-found-box">
-                <h1>Post Not Found</h1>
-                <p>Sorry, the blog post you're looking for doesn't exist.</p>
-                <a href={getLocalizedPath("/blog/", language)} className="btn-primary post-nav-button">Back to Blog</a>
+                <h1>{t("blog.ui.notFound")}</h1>
+                <p>{t("blog.ui.notFoundDescription")}</p>
+                <a href={getLocalizedPath("/blog/", language)} className="btn-primary post-nav-button">{t("blog.ui.backToBlog")}</a>
               </div>
             </div>
           </div>
@@ -489,7 +494,7 @@ const BlogPost = (props = {}) => {
   }
 
   // Render the blog post (client-side)
-  return renderBlogPost(post, nextPost, prevPost, formatDate, language);
+  return renderBlogPost(post, nextPost, prevPost, formatDate, language, t);
 };
 
 // Separate render function for reusability
@@ -504,11 +509,11 @@ const POST_CTA_TEXT = {
 };
 POST_CTA_TEXT.jp = POST_CTA_TEXT.ja;
 
-function renderBlogPost(post, nextPost, prevPost, formatDate, language) {
+function renderBlogPost(post, nextPost, prevPost, formatDate, language, t) {
   const cta = POST_CTA_TEXT[language] || POST_CTA_TEXT.en;
   return (
     <main className="container-fluid text-center p-0">
-      <Helmet>
+      <StaticPageHead>
         <title>{post.title} | WhimsyLabs Blog</title>
         <meta name="description" content={post.description} />
         {post.keywords && (
@@ -519,7 +524,7 @@ function renderBlogPost(post, nextPost, prevPost, formatDate, language) {
         <meta property="og:url" content={`https://whimsylabs.ai${getLocalizedPath(`/blog/${post.slug || post.id}/`, language)}`} />
         <meta property="og:type" content="article" />
         <meta property="article:published_time" content={post.date} />
-      </Helmet>
+      </StaticPageHead>
       <Header currentLang={language} />
       <BubbleContainer speed={50} restrictOverflow={true} bubbleCount={3}>
         <div className="blog-container">
@@ -530,15 +535,17 @@ function renderBlogPost(post, nextPost, prevPost, formatDate, language) {
                 <div className="post-meta-left">
                   <span className="post-date">{formatDate(post.date)}</span>
                   <span className="post-author">
-                    By <a href="https://www.linkedin.com/in/drmarisafrench/" target="_blank" rel="noopener noreferrer">Dr Marisa French</a>
+                    {t("blog.ui.byAuthor")}{" "}<a href="https://www.linkedin.com/in/drmarisafrench/" target="_blank" rel="noopener noreferrer">Dr Marisa French</a>
                   </span>
                 </div>
-                <SpeakerButton 
-                  audioSrc={`/audio/blog/${language === 'ja' ? 'jp' : language}/post${post.id?.replace('post', '') || ''}.mp3`}
-                  label={language === 'ja' ? '記事を聴く' : language === 'de' ? 'Artikel anhören' : language === 'es' ? 'Escuchar artículo' : language === 'fr' ? 'Écouter l\'article' : 'Listen to article'}
-                  size="small"
-                  className="whimsy-theme blog-speaker"
-                />
+                {post.audioSrc && (
+                  <SpeakerButton
+                    audioSrc={post.audioSrc}
+                    label={t("blog.ui.listenToArticle")}
+                    size="small"
+                    className="whimsy-theme blog-speaker"
+                  />
+                )}
               </div>
               {/* Lazy-load post images below the first (the hero stays eager for LCP) */}
               {typeof post.content === 'string'
@@ -557,17 +564,17 @@ function renderBlogPost(post, nextPost, prevPost, formatDate, language) {
                 <div className="post-nav-links">
                   {prevPost && (
                     <a href={getLocalizedPath(`/blog/${prevPost.id || prevPost.slug}/`, language)} className="post-nav-button prev-post">
-                      &larr; Older Post
+                      {t("blog.ui.olderPost")}
                     </a>
                   )}
                   
                   <a href={getLocalizedPath("/blog/", language)} className="post-nav-button back-to-blog">
-                    All Posts
+                    {t("blog.ui.categories.all")}
                   </a>
                   
                   {nextPost && (
                     <a href={getLocalizedPath(`/blog/${nextPost.id || nextPost.slug}/`, language)} className="post-nav-button next-post">
-                      Newer Post &rarr;
+                      {t("blog.ui.newerPost")}
                     </a>
                   )}
                 </div>

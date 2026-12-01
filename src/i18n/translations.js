@@ -1,6 +1,8 @@
 // Import separate translation modules
 const { homeTranslations } = require('./homeDataGenerator');
 const { contactTranslations } = require('./contactDataGenerator');
+const { dataSecurityCollectionTranslations } = require('./dataSecurityCollectionTranslations');
+const { blogUiTranslations } = require('./blogUiTranslations');
 
 // Translation strings for all supported languages
 const translations = {
@@ -46,6 +48,7 @@ const translations = {
 
     // FAQ
     faq: {
+      listenToAnswer: "Listen to answer",
       title: "Virtual Lab FAQ: Pricing, Setup & Free Trials | WhimsyLabs",
       description: "How much does WhimsyLabs cost? Do you need VR headsets? How do free school trials work? Clear answers to dozens of questions about our virtual lab software.",
       subtitle:
@@ -55,6 +58,7 @@ const translations = {
 
     // Blog
     blog: {
+      ui: blogUiTranslations.en,
       title: "STEM Education & AI in Science Education Blog | WhimsyLabs",
       description: "Stay updated with the latest in virtual laboratory technology, STEM education trends, AI in science education, and WhimsyLabs platform developments.",
     },
@@ -99,7 +103,7 @@ const translations = {
         dpo: "Data Protection Officer",
         dpoDesc: "For privacy inquiries and data protection matters:",
         ico: "ICO Registration",
-        icoDesc: "Registration with the UK Information Commissioner's Office is pending. Reference number will be published here upon completion.",
+        icoDesc: "Whimsylabs Ltd is registered with the UK Information Commissioner's Office under registration number ZB548128.",
         dpa: "Data Processing Agreement",
         dpaDesc: "Schools and institutions can request our standard DPA for procurement and compliance purposes.",
         dpaDownload: "Download DPA (PDF)",
@@ -327,7 +331,7 @@ const translations = {
     },
 
     // Data Security
-    dataSecurity: {
+    dataSecurity: Object.assign({}, dataSecurityCollectionTranslations.en, {
       title: "Student Data Security | WhimsyLabs Virtual Lab Software",
       description: "How WhimsyLabs protects student data with encryption, MFA, GDPR/FERPA/COPPA compliance, and a commitment to never sell data.",
       badge: "Privacy-First Architecture",
@@ -406,7 +410,7 @@ const translations = {
       checkNosale: "Your data is never sold or shared with third parties",
       checkAudit: "Complete audit trail available on request",
       checkController: "You remain the data controller at all times",
-    },
+    }),
 
     // BETT Page
     bett: {
@@ -443,7 +447,8 @@ const translations = {
       feature9Title: "Global Reach & Flexibility",
       feature9Desc: "Supports curriculum standards worldwide, with seamless Web (Chromebooks) & VR integration.",
       bookingTitle: "Missed Us at BETT? Book a Virtual Demo",
-      bookingDescription: "Couldn't visit our booth at BETT 2026? No problem! Schedule a personalized virtual demo and we'll give you an exclusive walkthrough of our award-winning platform.",
+      bookingDescription: "Use the request form below to arrange a virtual demo with our team. Tell us what you would like to explore and we will get back to you.",
+      requestDemoButton: "Request a demo",
       calendlyFallback: "Calendar not loading?",
       calendlyFallbackLink: "Book directly on Calendly",
       contactTitle: "Request a Call or Meeting",
@@ -708,6 +713,7 @@ const translations = {
 
     // Common
     common: {
+      listenToSection: "Listen to section",
       readMore: "Read More",
       backToHome: "Back to Home",
       loading: "Loading...",
@@ -826,6 +832,7 @@ const translations = {
 
     // FAQ
     faq: {
+      listenToAnswer: "Escuchar la respuesta",
       title: "FAQ del Laboratorio Virtual de Ciencias | WhimsyLabs",
       description: "Obtén respuestas expertas a preguntas comunes sobre el software de laboratorio virtual WhimsyLabs, implementación, precios y cómo nuestras simulaciones STEM mejoran la educación.",
       subtitle:
@@ -835,6 +842,7 @@ const translations = {
 
     // Blog
     blog: {
+      ui: blogUiTranslations.es,
       title: "Blog de Laboratorio Virtual y Educación STEM | WhimsyLabs",
       description: "Mantente actualizado con lo último en tecnología de laboratorio virtual, tendencias de educación STEM, estrategias de enseñanza y desarrollos de la plataforma WhimsyLabs.",
       post10: {
@@ -878,7 +886,7 @@ const translations = {
         dpo: "Delegado de Protección de Datos",
         dpoDesc: "Para consultas de privacidad y protección de datos:",
         ico: "Registro ICO",
-        icoDesc: "El registro con la Oficina del Comisionado de Información del Reino Unido está pendiente. El número de referencia se publicará aquí una vez completado.",
+        icoDesc: "Whimsylabs Ltd está registrada en la Oficina del Comisionado de Información del Reino Unido (ICO) con el número ZB548128.",
         dpa: "Acuerdo de Procesamiento de Datos",
         dpaDesc: "Las escuelas e instituciones pueden solicitar nuestro DPA estándar para adquisiciones y cumplimiento.",
         dpaDownload: "Descargar DPA (PDF)",
@@ -1030,7 +1038,7 @@ const translations = {
     },
 
     // Data Security
-    dataSecurity: {
+    dataSecurity: Object.assign({}, dataSecurityCollectionTranslations.es, {
       title: "Seguridad de Datos Estudiantiles | WhimsyLabs Laboratorio Virtual",
       description: "Descubre cómo WhimsyLabs protege los datos estudiantiles con cifrado por escuela, autenticación multifactor, cumplimiento total de GDPR/FERPA/COPPA, y nuestro compromiso de nunca vender datos.",
       badge: "Arquitectura de Privacidad Primero",
@@ -1106,7 +1114,7 @@ const translations = {
       checkNosale: "Tus datos nunca se venden ni comparten con terceros",
       checkAudit: "Registro de auditoría completo disponible bajo solicitud",
       checkController: "Permaneces como controlador de datos en todo momento",
-    },
+    }),
 
     // BETT Page
     bett: {
@@ -1143,7 +1151,8 @@ const translations = {
       feature9Title: "Alcance Global y Flexibilidad",
       feature9Desc: "Compatible con estándares curriculares mundiales, con integración perfecta Web (Chromebooks) y VR.",
       bookingTitle: "¿Te Perdiste BETT? Reserva una Demo Virtual",
-      bookingDescription: "¿No pudiste visitar nuestro stand en BETT 2026? ¡No hay problema! Programa una demo virtual personalizada y te daremos un recorrido exclusivo de nuestra plataforma galardonada.",
+      bookingDescription: "Utiliza el formulario de solicitud de abajo para organizar una demostración virtual con nuestro equipo. Cuéntanos qué te gustaría explorar y nos pondremos en contacto contigo.",
+      requestDemoButton: "Solicitar una demostración",
       calendlyFallback: "¿El calendario no carga?",
       calendlyFallbackLink: "Reserva directamente en Calendly",
       contactTitle: "Solicita una Llamada o Reunión",
@@ -1334,6 +1343,7 @@ const translations = {
 
     // Common
     common: {
+      listenToSection: "Escuchar esta sección",
       readMore: "Leer Más",
       backToHome: "Volver al Inicio",
       loading: "Cargando...",
@@ -1451,6 +1461,7 @@ const translations = {
 
     // FAQ
     faq: {
+      listenToAnswer: "Écouter la réponse",
       title: "FAQ Laboratoire Virtuel & Simulation Physique | WhimsyLabs",
       description: "Obtenez des réponses d'experts aux questions courantes sur le logiciel de laboratoire virtuel WhimsyLabs, l'implémentation, les prix et comment nos simulations STEM améliorent l'éducation.",
       subtitle:
@@ -1460,6 +1471,7 @@ const translations = {
 
     // Blog
     blog: {
+      ui: blogUiTranslations.fr,
       title: "Blog Laboratoire Virtuel & Éducation STEM | WhimsyLabs",
       description: "Restez informé des dernières innovations en technologie de laboratoire virtuel, tendances de l'éducation STEM, stratégies pédagogiques et développements de la plateforme WhimsyLabs.",
       post10: {
@@ -1503,7 +1515,7 @@ const translations = {
         dpo: "Délégué à la Protection des Données",
         dpoDesc: "Pour les demandes de confidentialité et de protection des données:",
         ico: "Enregistrement ICO",
-        icoDesc: "L'enregistrement auprès du Bureau du Commissaire à l'Information du Royaume-Uni est en cours. Le numéro de référence sera publié ici une fois terminé.",
+        icoDesc: "Whimsylabs Ltd est inscrite auprès du bureau du commissaire à l'information du Royaume-Uni (ICO) sous le numéro ZB548128.",
         dpa: "Accord de Traitement des Données",
         dpaDesc: "Les écoles et institutions peuvent demander notre DPA standard pour l'approvisionnement et la conformité.",
         dpaDownload: "Télécharger le DPA (PDF)",
@@ -1655,7 +1667,7 @@ const translations = {
     },
 
     // Data Security
-    dataSecurity: {
+    dataSecurity: Object.assign({}, dataSecurityCollectionTranslations.fr, {
       title: "Sécurité des Données Étudiantes | WhimsyLabs Laboratoire Virtuel",
       description: "Découvrez comment WhimsyLabs protège les données étudiantes avec chiffrement par école, authentification multifacteur, conformité RGPD/FERPA/COPPA, et notre engagement à ne jamais vendre de données.",
       badge: "Architecture Confidentialité d'Abord",
@@ -1731,7 +1743,7 @@ const translations = {
       checkNosale: "Vos données ne sont jamais vendues ni partagées avec des tiers",
       checkAudit: "Piste d'audit complète disponible sur demande",
       checkController: "Vous restez le responsable du traitement des données en permanence",
-    },
+    }),
 
     // BETT Page
     bett: {
@@ -1768,7 +1780,8 @@ const translations = {
       feature9Title: "Portée Mondiale et Flexibilité",
       feature9Desc: "Prend en charge les normes curriculaires mondiales, avec une intégration transparente Web (Chromebooks) et VR.",
       bookingTitle: "Vous Nous Avez Manqués au BETT ? Réservez une Démo Virtuelle",
-      bookingDescription: "Vous n'avez pas pu visiter notre stand au BETT 2026 ? Pas de problème ! Planifiez une démo virtuelle personnalisée et nous vous offrirons une visite exclusive de notre plateforme primée.",
+      bookingDescription: "Utilisez le formulaire ci-dessous pour organiser une démonstration virtuelle avec notre équipe. Indiquez-nous ce que vous souhaitez découvrir et nous vous recontacterons.",
+      requestDemoButton: "Demander une démonstration",
       calendlyFallback: "Le calendrier ne se charge pas?",
       calendlyFallbackLink: "Réservez directement sur Calendly",
       contactTitle: "Demander un Appel ou une Réunion",
@@ -1959,6 +1972,7 @@ const translations = {
 
     // Common
     common: {
+      listenToSection: "Écouter cette section",
       readMore: "Lire Plus",
       backToHome: "Retour à l'Accueil",
       loading: "Chargement...",
@@ -2075,6 +2089,7 @@ const translations = {
 
     // FAQ
     faq: {
+      listenToAnswer: "Antwort anhören",
       title: "Virtuelles Labor FAQ | Fragen & Antworten | WhimsyLabs",
       description: "Erhalten Sie Expertenantworten auf häufige Fragen über WhimsyLabs virtuelle Labor-Software, Implementierung, Preise und wie unsere STEM-Simulationen die Bildung verbessern.",
       subtitle:
@@ -2084,6 +2099,7 @@ const translations = {
 
     // Blog
     blog: {
+      ui: blogUiTranslations.de,
       title: "Virtuelles Labor & MINT-Bildung Blog | WhimsyLabs",
       description: "Bleiben Sie auf dem Laufenden mit den neuesten Entwicklungen in der virtuellen Labor-Technologie, STEM-Bildungstrends, Unterrichtsstrategien und WhimsyLabs Plattform-Entwicklungen.",
       post10: {
@@ -2127,7 +2143,7 @@ const translations = {
         dpo: "Datenschutzbeauftragter",
         dpoDesc: "Für Datenschutzanfragen und Datenschutzangelegenheiten:",
         ico: "ICO-Registrierung",
-        icoDesc: "Die Registrierung beim UK Information Commissioner's Office ist ausstehend. Die Referenznummer wird hier nach Abschluss veröffentlicht.",
+        icoDesc: "Whimsylabs Ltd ist beim britischen Information Commissioner's Office (ICO) unter der Registrierungsnummer ZB548128 eingetragen.",
         dpa: "Datenverarbeitungsvertrag",
         dpaDesc: "Schulen und Institutionen können unseren Standard-DPA für Beschaffung und Compliance anfordern.",
         dpaDownload: "DPA Herunterladen (PDF)",
@@ -2279,7 +2295,7 @@ const translations = {
     },
 
     // Data Security
-    dataSecurity: {
+    dataSecurity: Object.assign({}, dataSecurityCollectionTranslations.de, {
       title: "Schülerdatensicherheit | WhimsyLabs Virtuelles Labor",
       description: "Erfahren Sie, wie WhimsyLabs Schülerdaten mit schulspezifischer Verschlüsselung, Multi-Faktor-Authentifizierung, DSGVO/FERPA/COPPA-Konformität schützt und niemals Daten verkauft.",
       badge: "Datenschutz-Erste Architektur",
@@ -2355,7 +2371,7 @@ const translations = {
       checkNosale: "Ihre Daten werden niemals verkauft oder mit Dritten geteilt",
       checkAudit: "Vollständiger Audit-Trail auf Anfrage verfügbar",
       checkController: "Sie bleiben jederzeit der Datenverantwortliche",
-    },
+    }),
 
     // BETT Page
     bett: {
@@ -2392,7 +2408,8 @@ const translations = {
       feature9Title: "Globale Reichweite & Flexibilität",
       feature9Desc: "Unterstützt weltweite Curriculum-Standards mit nahtloser Web (Chromebooks) & VR-Integration.",
       bookingTitle: "BETT Verpasst? Virtuelle Demo Buchen",
-      bookingDescription: "Sie konnten unseren Stand auf der BETT 2026 nicht besuchen? Kein Problem! Planen Sie eine personalisierte virtuelle Demo und wir geben Ihnen eine exklusive Führung durch unsere preisgekrönte Plattform.",
+      bookingDescription: "Nutzen Sie das Anfrageformular unten, um eine virtuelle Vorführung mit unserem Team zu vereinbaren. Teilen Sie uns Ihre Interessen mit, und wir melden uns bei Ihnen.",
+      requestDemoButton: "Vorführung anfragen",
       calendlyFallback: "Kalender lädt nicht?",
       calendlyFallbackLink: "Direkt auf Calendly buchen",
       contactTitle: "Anruf oder Meeting Anfordern",
@@ -2583,6 +2600,7 @@ const translations = {
 
     // Common
     common: {
+      listenToSection: "Abschnitt anhören",
       readMore: "Mehr Lesen",
       backToHome: "Zurück zur Startseite",
       loading: "Laden...",
@@ -2699,6 +2717,7 @@ const translations = {
 
     // FAQ
     faq: {
+      listenToAnswer: "回答を聞く",
       title: "仮想実験室のよくある質問｜オンライン実験シミュレーションFAQ | WhimsyLabs",
       description: "WhimsyLabsバーチャルラボソフトウェアに関するよくある質問への専門的な回答をご覧ください。導入方法、価格プラン、技術要件、カリキュラムへの統合方法、そしてSTEMシミュレーションが学校教育をどのように向上させるかについて詳しくご説明します。",
       subtitle:
@@ -2708,6 +2727,7 @@ const translations = {
 
     // Blog
     blog: {
+      ui: blogUiTranslations.jp,
       title: "仮想実験室＆STEM教育ブログ | WhimsyLabs",
       description: "WhimsyLabsの最新情報をご覧ください。バーチャルラボ技術の革新的な開発、STEM教育のトレンド、効果的な教授戦略、プラットフォームの開発状況など、教育者の皆様に役立つ情報を定期的にお届けします。科学教育の未来を一緒に探求しましょう。",
       post10: {
@@ -2735,6 +2755,17 @@ const translations = {
 
     // Privacy
     privacy: {
+      companyInfo: {
+        title: "データ管理者の情報",
+        companyName: "会社名",
+        dpo: "データ保護責任者",
+        dpoDesc: "プライバシーやデータ保護に関するお問い合わせ：",
+        ico: "ICO登録",
+        icoDesc: "Whimsylabs Ltdは、登録番号ZB548128で英国情報コミッショナー事務局（ICO）に登録されています。",
+        dpa: "データ処理契約",
+        dpaDesc: "学校や教育機関は、調達やコンプライアンスのために標準のデータ処理契約をご請求いただけます。",
+        dpaDownload: "データ処理契約をダウンロード（PDF）",
+      },
       title: "プライバシーポリシー | WhimsyLabs 個人情報保護",
       subtitle:
         "シミュレーション教材をご利用の際に、お客様の個人情報をどのように収集、使用、保護しているかをご確認ください",
@@ -2742,7 +2773,7 @@ const translations = {
     },
 
     // Data Security
-    dataSecurity: {
+    dataSecurity: Object.assign({}, dataSecurityCollectionTranslations.jp, {
       title: "生徒データセキュリティ | WhimsyLabs バーチャルラボ",
       description: "WhimsyLabsが学校ごとの暗号化、多要素認証、GDPR/FERPA/COPPA完全準拠で生徒データを保護する方法をご紹介。データ販売は一切行いません。",
       badge: "プライバシーファースト設計",
@@ -2818,7 +2849,7 @@ const translations = {
       checkNosale: "データは第三者に販売・共有されません",
       checkAudit: "リクエストに応じて完全な監査証跡を提供",
       checkController: "常にデータ管理者はお客様です",
-    },
+    }),
 
     // BETT Page
     bett: {
@@ -2855,7 +2886,8 @@ const translations = {
       feature9Title: "グローバルリーチと柔軟性",
       feature9Desc: "世界中のカリキュラム基準をサポートし、Web（Chromebook）とVRのシームレスな統合を実現します。",
       bookingTitle: "BETTにご来場いただけなかった方へ：バーチャルデモを予約",
-      bookingDescription: "BETT 2026の当社ブースにお越しいただけなかった方も、パーソナライズされたバーチャルデモをご予約いただければ、受賞プラットフォームの独占的なウォークスルーをご提供いたします。",
+      bookingDescription: "下の申込フォームから、チームによるオンラインデモをご相談ください。ご覧になりたい内容をお知らせいただければ、折り返しご連絡します。",
+      requestDemoButton: "デモを申し込む",
       calendlyFallback: "カレンダーが読み込まれませんか？",
       calendlyFallbackLink: "Calendlyで直接予約",
       contactTitle: "電話またはミーティングのリクエスト",
@@ -3046,6 +3078,7 @@ const translations = {
 
     // Common
     common: {
+      listenToSection: "このセクションを聞く",
       readMore: "続きを読む",
       backToHome: "ホームに戻る",
       loading: "読み込み中...",
@@ -3121,21 +3154,25 @@ const translations = {
   },
 };
 
-// Translation hook
+// Resolve each key independently so a missing translation does not expose
+// internal identifiers to visitors when an English translation is available.
+function getTranslation(dictionary, keys) {
+  let value = dictionary;
+  for (const key of keys) {
+    if (!value || typeof value !== "object" ||
+        !Object.prototype.hasOwnProperty.call(value, key)) {
+      return undefined;
+    }
+    value = value[key];
+  }
+  return value;
+}
+
 function useTranslation(lang = "en") {
   const t = (key) => {
     const keys = key.split(".");
-    let value = translations[lang];
-    
-    for (const k of keys) {
-      if (value && typeof value === "object") {
-        value = value[k];
-      } else {
-        return key; // Return key if translation not found
-      }
-    }
-    
-    return value || key;
+    return getTranslation(translations[lang], keys) ||
+      getTranslation(translations.en, keys) || key;
   };
 
   return { t };

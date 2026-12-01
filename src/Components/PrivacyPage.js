@@ -2,17 +2,17 @@ import React from 'react';
 import Header from './Header';
 import Footer from './Footer';
 import './PrivacyPage.css';
-import { Helmet } from 'react-helmet-async';
+import StaticPageHead from './StaticPageHead';
 import withTranslation from './withTranslation';
 
 const PrivacyPage = ({ t, currentLang, language }) => {
   return (
     <main className="container-fluid text-center p-0">
-      <Helmet>
+      <StaticPageHead>
         <title>{t('privacy.title')}</title>
         <meta name="description" content={t('privacy.description')} />
         <meta name="keywords" content="WhimsyLabs privacy policy, data protection, GDPR compliance, COPPA compliance, student data privacy, educational software privacy, DPA" />
-      </Helmet>
+      </StaticPageHead>
       <Header currentLang={language} />
       <div className="privacy-page">
         <div className="container py-5">

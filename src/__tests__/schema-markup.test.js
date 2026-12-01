@@ -264,6 +264,7 @@ describe('Schema Markup Generation', () => {
     test('should identify all FAQ categories', () => {
       const categories = Object.keys(faqCategories);
       const expectedCategories = [
+        'Getting Started',
         'About Whimsylabs',
         'Educational Benefits',
         'Technical Features',
