@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WhimsyLabs • Bett stand 02</title>
+<style>/*skin*/</style>
+</head>
+<body>
+<header>
+  <img id="logo" alt="WhimsyLabs">
+  <div><h1>Bett stand <span>02</span></h1><small>3.5 × 2 m &nbsp; / &nbsp; 7 m²</small></div>
+  <button id="save" aria-label="Save PNG" title="Save PNG"><svg viewBox="0 0 24 24"><path d="M3 7h5l2-3h4l2 3h5v13H3z"/><circle cx="12" cy="13" r="4"/></svg><span>Save PNG</span></button>
+  <button id="settings" aria-expanded="false" aria-controls="edit"><svg viewBox="0 0 24 24"><path d="M3 7h6m4 0h8M3 17h10m4 0h4"/><circle cx="11" cy="7" r="2"/><circle cx="15" cy="17" r="2"/></svg>Options</button>
+</header>
+<main>
+  <div id="stage" aria-label="Interactive model of the Bett stand"></div>
+  <div id="status" role="status">Setting up the lab…</div>
+  <section id="edit" hidden>
+    <button class="close" aria-label="Close options">×</button>
+    <h2>Stand options</h2>
+    <label for="angle">Front screen <output id="degrees"></output></label>
+    <input id="angle" type="range" min="-60" max="60">
+    <label>Fascia number <input id="number" type="text" maxlength="12" placeholder="TBC"></label>
+    <label>SafeLab credit
+      <select id="credit"><option value="funded">Funded by Ufi</option><option value="supported">Supported by Ufi</option></select>
+    </label>
+    <label><input type="checkbox" id="drawn" checked> Marker artwork</label>
+    <label><input type="checkbox" id="fascia" checked> Front fascia in aisle view</label>
+    <p>Two 1.27 × 0.46 m counters at 1.10 m. Front table 0.56 × 0.54 m at 0.79 m. Assumed shell height 2.50 m.</p>
+    <p>Check the headset clearance and get approval for removable wall coverings before setup.</p>
+  </section>
+</main>
+<footer>
+  <div id="walkway" hidden><label for="position">Left</label><input type="range" id="position" value="0" min="-350" max="350" step="5" aria-label="Position along aisle"><label for="position">Right</label></div>
+  <nav aria-label="Views">
+    <button id="aisle" aria-pressed="true">Aisle</button>
+    <button id="walk">Walk past</button>
+    <button id="open">Cutaway</button>
+    <button id="plan">Plan</button>
+    <button id="school">WhimsyLabs</button>
+    <button id="safe">SafeLab</button>
+    <button id="art">Artwork</button>
+  </nav>
+  <div id="hint" aria-live="polite">Drag to orbit &nbsp; · &nbsp; Scroll or pinch to zoom</div>
+</footer>
+<dialog>
+  <button class="close" aria-label="Close artwork">×</button><h2>Stand artwork</h2>
+  <select id="sheet" aria-label="Artwork">
+    <option value="back">Marker guide · rear wall</option>
+    <option value="centre">Centre poster</option>
+    <option value="school">WhimsyLabs · left wall</option>
+    <option value="safe">SafeLab · right wall</option>
+    <option value="left">Monitor counter</option>
+    <option value="right">Laptop counter</option>
+    <option value="front">VR table</option>
+  </select>
+  <div id="paper"></div>
+  <button id="download">Save artwork PNG</button>
+  <small>Concept only · Check sizes and seams before print.</small>
+</dialog>
+<!--license-->
+<script>/*viewer*/</script>
+</body></html>

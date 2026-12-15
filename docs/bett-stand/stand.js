@@ -1,0 +1,227 @@
+import * as T from 'three'
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js'
+import {shell,benches,cast,zone,poster,defaultAngle} from './layout.js'
+import * as art from './art.js'
+
+const rail=0xc2c7d1, white=0xfdfbff, black=0x191b2b
+const ink='#241c65'
+const {paint,type}=art
+function group(parent,x=0,y=0,z=0,angle=0) {
+  const g=new T.Group()
+  parent.add(g)
+  g.position.set(x,y,z)
+  g.rotation.y=angle
+  return g
+}
+function mesh(g,geo,material,x,y,z) {
+  const m=new T.Mesh(geo,material)
+  m.position.set(x,y,z)
+  g.add(m)
+  return m
+}
+function box(g,w,h,d,x,y,z,color,r=0) {
+  const geo=r?new RoundedBoxGeometry(w,h,d,2,r):new T.BoxGeometry(w,h,d)
+  const m=mesh(g,geo,new T.MeshStandardMaterial({color,roughness:.72}),x,y,z)
+  m.castShadow=m.receiveShadow=true
+  return m
+}
+function texture(img) {
+  const map=new T.CanvasTexture(img)
+  map.colorSpace=T.SRGBColorSpace
+  map.anisotropy=8
+  return map
+}
+function panel(g,img,w,h,x,y,z,unlit=false,alpha=false) {
+  const Material=unlit?T.MeshBasicMaterial:T.MeshLambertMaterial
+  const material=new Material({map:texture(img),transparent:alpha,depthWrite:!alpha})
+  const m=mesh(g,new T.PlaneGeometry(w,h),material,x,y,z)
+  m.receiveShadow=!unlit
+  return m
+}
+function mat(...args) {
+  const m=panel(...args)
+  m.rotation.x=-Math.PI/2
+  return m
+}
+function replace(m,img) {
+  m.material.map.dispose()
+  m.material.map=texture(img)
+}
+
+const shade=paint(256,256,null,c=>{
+  const gradient=c.createRadialGradient(128,128,0,128,128,128)
+  gradient.addColorStop(0,'rgba(22,15,43,.48)')
+  gradient.addColorStop(.65,'rgba(23,17,55,.22)')
+  gradient.addColorStop(1,'rgba(22,15,43,0)')
+  c.fillStyle=gradient
+  c.fillRect(0,0,256,256)
+})
+function shadow(g,w,d,x,y,z) {
+  return mat(g,shade,w,d,x,y,z,true,true)
+}
+
+function carpet() {
+  return paint(1750,1000,'#999aa4',(c,w,h)=>{
+    let seed=184
+    const rnd=()=>((seed=seed*16807%2147483647)/2147483647)
+    const data=c.getImageData(0,0,w,h)
+    for(let j=0;j<h;j++)for(let i=0;i<w;i++){
+      const tile=(Math.floor(i/250)+Math.floor(j/250))%2
+      const fibre=Math.sin((tile?i:j)*1.6)*3
+      const seam=i%250<2||j%250<2
+      const value=136+fibre+rnd()*36+(tile?6:0)-(seam?14:0)
+      const k=(j*w+i)*4
+      data.data.set([value,value+1,value+7,255],k)
+    }
+    c.putImageData(data,0,0)
+  })
+}
+function vrArea() {
+  return paint(1160,1060,null,c=>{
+    c.beginPath()
+    c.roundRect(17,17,1126,1026,170)
+    c.fillStyle='#36248abc'
+    c.fill()
+    c.strokeStyle='#dabeff'
+    c.lineWidth=17
+    c.setLineDash([64,32])
+    c.stroke()
+    for(const x of [-1,1]){
+      c.save()
+      c.translate(580+x*99,455)
+      c.rotate(.18*x)
+      c.fillStyle='white'
+      c.beginPath()
+      c.ellipse(0,-57,61,102,0,0,2*Math.PI)
+      c.ellipse(0,103,48,46,0,0,2*Math.PI)
+      c.fill()
+      c.restore()
+    }
+    type(c,'VR DEMO',580,829,102,'white',990,'center')
+  })
+}
+
+function makeCase(scene,skins,images) {
+  const {w,d,h,frame}=shell
+  const roof=group(scene)
+  const entries=[]
+  box(scene,w,.03,d,0,-.016,0,0x69697b)
+  mat(scene,carpet(),w,d,0,0,0)
+  mat(scene,vrArea(),zone.w,zone.d,zone.x,.002,zone.z,false,true)
+  shadow(scene,5.35,3.49,0,-.032,0)
+  shadow(scene,5,2.97,0,-.031,.02)
+  shadow(scene,4.1,.32,0,-.030,1)
+  box(scene,w,h,.027,0,h/2,-.985,white)
+  const back=panel(scene,images.back,w,h,0,h/2,-.97)
+  box(scene,w,.065,frame,0,.033,-.98,rail)
+  box(scene,w,.053,frame,0,h-.027,-.98,rail)
+  for(const x of [-.875,0,.875]) {
+    box(scene,.024,h,.019,x,h/2,-.96,rail)
+    box(scene,.004,h,.003,x-.007,h/2,-.949,white)
+  }
+  panel(scene,shade,1.37,1.51,0,poster.y-.037,-.948,true,true).material.opacity=.55
+  box(scene,poster.w+.021,poster.h+.022,.027,0,poster.y,-.926,rail,.009)
+  panel(scene,images.centre,poster.w,poster.h,0,poster.y,-.911)
+  for(const s of [-1,1]){
+    const wall=group(scene,s*1.73,0,0,-s*Math.PI/2)
+    entries.push({wall,s})
+    box(wall,d,h,.026,0,h/2,-.005,white)
+    for(const x of [-.98,0,.98]){
+      box(wall,frame,h,.049,x,h/2,0,rail)
+      box(wall,.008,h,.003,x-.011,h/2,.026,white)
+    }
+    for(const y of [.03,h-.03]) box(wall,d,.059,frame,0,y,0,rail)
+    panel(wall,shade,2.5,2.94,-s*.085,1.255,.029,true,true).material.opacity=.36
+    box(wall,1.45,1.84,.014,-s*.085,1.29,.033,white)
+    const banner=panel(wall,s===1?images.safe:images.school,1.44,1.83,-s*.085,1.29,.041)
+    if(s===1)skins.push([banner,'safe'])
+    shadow(wall,2.85,.33,0,.001,.027)
+  }
+  shadow(scene,4.9,.47,0,.001,-.935)
+  box(roof,w-.07,.323,.044,0,h-.172,.976,white)
+  for(const y of [h-.021,h-.334]) box(roof,w,.04,.057,0,y,.97,rail)
+  const sign=str=>paint(3500,268,'white',c=>{
+    type(c,(str?str+'    ':'')+'WhimsyLabs',132,176,110,'#171825',3100)
+  })
+  const name=panel(roof,sign(''),3.42,.268,0,h-.177,.999,true)
+  return {entries,roof,back,number:str=>replace(name,sign(str))}
+}
+
+function table(scene,{x,z,w,d,h},image) {
+  const g=group(scene,x,0,z)
+  shadow(g,w*1.56,d*2.25,0,.003,.015)
+  for(const sx of [-1,1])for(const sz of [-1,1]){
+    box(g,.046,h-.035,.046,sx*(w/2-.064),h/2-.0175,sz*(d/2-.057),rail,.006)
+    shadow(g,.24,.21,sx*(w/2-.064),.004,sz*(d/2-.057))
+  }
+  box(g,w-.028,h-.08,d-.028,0,h/2+.005,0,0x281e70,.008)
+  const wrap=panel(g,image,w-.033,h-.087,0,h/2+.005,d/2-.012)
+  box(g,w,.037,d,0,h-.0185,0,0xfafaff,.008)
+  box(g,w-.014,.009,d-.013,0,h-.04,0,0xba9eea,.003)
+  return {wrap,top:group(g,0,h)}
+}
+
+function monitor(g,w,img) {
+  const h=w*.565, base=w*.115
+  shadow(g,w*.64,w*.26,0,.002,0)
+  box(g,w*.37,.016,w*.20,0,.009,0,black,.007)
+  box(g,.046,base+h/2,.036,0,(base+h/2)/2,-.038,black)
+  box(g,w,h,.038,0,base+h/2,0,black,.012)
+  panel(g,img,w*.965,h*.926,0,base+h/2+.003,.020,true)
+  box(g,.009,.003,.002,w*.43,base+.006,.020,0x49e8eb)
+}
+function laptop(top,x,img) {
+  const g=group(top,x,0,.025)
+  shadow(g,.58,.364,0,.002,0)
+  box(g,.374,.016,.25,0,.012,0,rail,.006)
+  mat(g,paint(760,500,'#a8a8be',c=>{
+    c.fillStyle='#242336'
+    for(let y=0;y<6;y++)for(let i=0;i<15;i++){
+      c.fillRect(30+i*47,29+y*48,42,41)
+    }
+    c.fillStyle='#8f8fa6'
+    c.fillRect(260,336,240,146)
+  }),.368,.243,0,.021,0)
+  const lid=group(g,0,.02,-.117)
+  lid.rotation.x=-.216
+  box(lid,.374,.225,.012,0,.112,0,black,.005)
+  panel(lid,img,.356,.20,0,.115,.007,true)
+}
+
+// A small display headset resting on the rear worktop.
+function headset(top) {
+  const g=group(top,-.428,.003,.098,-.32)
+  shadow(g,.35,.224,0,.001,0)
+  box(g,.197,.101,.10,0,.054,0,white,.037)
+  box(g,.171,.082,.07,0,.054,-.038,black,.027)
+  for(const i of [-1,0,1])box(g,.018,.047,.007,i*.054,.055,.049,black,.007)
+}
+
+export function makeStand(scene,photos) {
+  const skins=[]
+  const images={
+    back:art.mural(),centre:art.centre(),school:art.side(false),
+    left:art.counter(false),front:art.front()
+  }
+  function useLogo(name) {
+    images.safe=art.side(true,name)
+    images.right=art.counter(true,name)
+    skins.forEach(([m,key])=>replace(m,images[key]))
+  }
+  useLogo('funded')
+  const shellParts=makeCase(scene,skins,images)
+  const left=table(scene,benches[0],images.left)
+  const right=table(scene,benches[1],images.right)
+  skins.push([right.wrap,'right'])
+  const small=table(scene,cast,images.front)
+  const pivot=group(small.top)
+  const turn=angle=>{pivot.rotation.y=-angle*Math.PI/180}
+  turn(defaultAngle)
+  const mirror=art.mirror(photos.lab)
+  monitor(group(left.top,0,0,-.061),1.105,mirror)
+  headset(left.top)
+  monitor(pivot,cast.screen,mirror)
+  laptop(right.top,-.31,photos.bench)
+  laptop(right.top,.31,photos.tasks)
+  return {...shellParts,images,turn,useLogo}
+}
