@@ -6,6 +6,12 @@ This is a separate Three.js study of the booked shell. The marketing site and th
 
 From this folder, run `npm ci`, `npm test` and `npm run build`. Open `preview/index.html` in a WebGL 2 browser. The generated file embeds the assets and can be shared offline. No server, deployment or live headset is needed. Rebuild after editing the source.
 
+## Compare the designs
+
+**Split zones** opens by default. A purple sign above the large monitor identifies secondary school science, the centre poster addresses secondary schools, and the side of the VR table faces visitors coming from the left. The yellow SafeLab poster behind the laptops meets the right wall at the same height. The counter identifies colleges and apprenticeships. The official funding mark stays in the vocational area.
+
+Choose **Original** to see the blue and purple scheme from the same camera position. **Artwork** and both PNG export buttons follow the selected design.
+
 ## Review the layout
 
 - **Walk past** keeps the side walls and fascia in place. Move the slider to compare approaches at a simulated eye height of 1.55 m, 2.20 m out from the stand. In **Options**, try the front monitor straight ahead and then turned 34° towards the left. The two monitors show the same WhimsyLabs still to suggest mirroring.
@@ -23,13 +29,17 @@ Only the 3.50 × 2.00 m footprint is confirmed. The model assumes a 2.50 m shell
 | VR mirror table | 0.56 wide × 0.54 deep × 0.79 high |
 | Monitor widths | 1.105 rear and 0.51 front |
 | Centre poster | 0.70 × 0.86 |
-| Side graphics, each | 1.44 × 1.83 |
+| Original side panels and split design left panel | 1.44 × 1.83 |
+| Split design right panel | 1.80 × 1.93 |
+| WhimsyLabs sign above main monitor | 1.30 × 0.41 |
+| SafeLab poster behind laptops | 1.30 × 1.19 |
+| VR table invitation on left side | 0.51 × 0.70 |
 | VR floor marking | 1.16 × 1.06 |
 
 The VR marking indicates a proposed stationary position only. Confirm actual headset requirements, reach, visitor circulation, accessibility and cable routing on site. The plan does not include people or claim a safe play boundary. Recheck table stability and equipment fit. Replace the centre artwork with the exact existing poster once measured. PNGs are visual references without bleed or print specifications.
 
 ## SafeLab credit
 
-SafeLab is the [vocational project described by Ufi](https://ufi.co.uk/voctech-directory/safelab-virtual-process-training-for-chemical-and-manufacturing-industries/). The credit appears at the top of the vocational poster and on the laptop counter. Use **Funded by** for this sole-funded project. The alternative **Supported by** is included only for comparison if the funding basis changes.
+SafeLab is the [vocational project described by Ufi](https://ufi.co.uk/voctech-directory/safelab-virtual-process-training-for-chemical-and-manufacturing-industries/). The credit appears on the vocational wall panel and the laptop counter. Use **Funded by** for this sole-funded project. The alternative **Supported by** is included only for comparison if the funding basis changes.
 
 `Funded.png` and `Supported.png` are the unmodified PNG marks from [Ufi VocTech Trust’s official pack](https://ufi.co.uk/brand/). Retain the marks’ proportions, white space and placement when preparing print files. Check final proofs against [Ufi’s guidelines](https://ufi.co.uk/assets/uploads/Ufi_Communications_and_Brand_Guidelines_for_external_use_2024_v2.1.pdf) and the grant agreement. This study has no funder or contractor sign-off.

@@ -160,10 +160,27 @@ async function init() {
   }
 
   for(const id in hints)$('#'+id).onclick=()=>view(id)
+  const sheet=$('#sheet')
+  let design='split'
+  for(const id of ['split','original']){
+    $('#'+id).onclick=()=>{
+      if(id===design)return
+      design=id
+      const split=id==='split'
+      $('#original').setAttribute('aria-pressed',String(!split))
+      $('#split').setAttribute('aria-pressed',String(split))
+      stand.useDesign(split)
+      for(const key of ['header','laptop','invitation']){
+        sheet.querySelector('[value="'+key+'"]').hidden=!split
+        if(!split && sheet.value===key)sheet.value='back'
+      }
+      draw(true)
+    }
+  }
   $('#position').oninput=()=>view('walk')
   $('#save').onclick=()=>{
     const canvas=renderer.domElement
-    save(paint(canvas.width,canvas.height,'#f3f1fc',c=>c.drawImage(canvas,0,0)),mode)
+    save(paint(canvas.width,canvas.height,'#f3f1fc',c=>c.drawImage(canvas,0,0)),design+'-'+mode)
   }
   const edit=$('#edit')
   function toggle(){
@@ -187,12 +204,12 @@ async function init() {
   $('#number').oninput=e=>{stand.number(e.target.value.trim());draw()}
   $('#drawn').onchange=e=>{stand.back.visible=e.target.checked;draw()}
   $('#fascia').onchange=()=>draw(true)
-  const dialog=$('dialog'),sheet=$('#sheet')
+  const dialog=$('dialog')
   function proof() {$('#paper').replaceChildren(stand.images[sheet.value])}
   $('#art').onclick=()=>{proof();dialog.showModal()}
   sheet.onchange=proof
   $('dialog .close').onclick=()=>dialog.close()
-  $('#download').onclick=()=>save(stand.images[sheet.value],sheet.value)
+  $('#download').onclick=()=>save(stand.images[sheet.value],design+'-'+sheet.value)
   window.addEventListener('resize',()=>view(mode))
   view('aisle')
   rotate()

@@ -10,6 +10,10 @@
 <header>
   <img id="logo" alt="WhimsyLabs">
   <div><h1>Bett stand <span>02</span></h1><small>3.5 × 2 m &nbsp; / &nbsp; 7 m²</small></div>
+  <div class="design" role="group" aria-label="Stand design">
+    <button id="split" aria-pressed="true">Split zones</button>
+    <button id="original" aria-pressed="false">Original</button>
+  </div>
   <button id="save" aria-label="Save PNG" title="Save PNG"><svg viewBox="0 0 24 24"><path d="M3 7h5l2-3h4l2 3h5v13H3z"/><circle cx="12" cy="13" r="4"/></svg><span>Save PNG</span></button>
   <button id="settings" aria-expanded="false" aria-controls="edit"><svg viewBox="0 0 24 24"><path d="M3 7h6m4 0h8M3 17h10m4 0h4"/><circle cx="11" cy="7" r="2"/><circle cx="15" cy="17" r="2"/></svg>Options</button>
 </header>
@@ -48,12 +52,15 @@
   <button class="close" aria-label="Close artwork">×</button><h2>Stand artwork</h2>
   <select id="sheet" aria-label="Artwork">
     <option value="back">Marker guide · rear wall</option>
+    <option value="header">WhimsyLabs · monitor sign</option>
+    <option value="laptop">SafeLab · laptop poster</option>
     <option value="centre">Centre poster</option>
     <option value="school">WhimsyLabs · left wall</option>
     <option value="safe">SafeLab · right wall</option>
     <option value="left">Monitor counter</option>
     <option value="right">Laptop counter</option>
-    <option value="front">VR table</option>
+    <option value="front">VR table · front</option>
+    <option value="invitation">VR table · school invitation</option>
   </select>
   <div id="paper"></div>
   <button id="download">Save artwork PNG</button>

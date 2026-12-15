@@ -171,10 +171,15 @@ export function mirror(photo) {
   })
 }
 
-export function centre() {
+export function centre(secondary=false) {
   return paint(700,860,'white',c=>{
-    picture(c,'logo',59,66,582)
-    type(c,'Virtual science labs',350,634,64,navy,635,'center')
+    picture(c,'logo',59,secondary?45:66,582)
+    if(secondary) {
+      type(c,'Virtual labs for',350,563,64,navy,640,'center')
+      type(c,'secondary schools',350,635,68,navy,643,'center')
+    } else {
+      type(c,'Virtual science labs',350,634,64,navy,635,'center')
+    }
     path(c,'M111 675 Q357 651 592 680',pink,10)
     type(c,'whimsylabs.ai',350,773,50,purple,600,'center')
   })
@@ -214,6 +219,17 @@ export function counter(work,credit) {
   })
 }
 
+export function invitation() {
+  return paint(510,700,navy,(c,w,h)=>{
+    waves(c,w,h,137)
+    type(c,'Teach',36,113,109,'white')
+    type(c,'secondary',38,209,94,'white',438)
+    type(c,'science?',36,318,102,'white',438)
+    path(c,'M44 356 Q240 339 441 352',pink,12)
+    type(c,'Try VR',39,467,103,aqua)
+  })
+}
+
 export function front() {
   return paint(560,720,null,(c,w,h)=>{
     field(c,w,h,false)
@@ -225,7 +241,7 @@ export function front() {
   })
 }
 
-export function side(work,credit) {
+export function side(work,credit,secondary=false) {
   return paint(1440,1830,null,(c,w,h)=>{
     field(c,w,h,work)
     waves(c,w,h,work?360:93)
@@ -238,7 +254,7 @@ export function side(work,credit) {
       c.scale(1,.845)
     }
     type(c,work?'SafeLab':'WhimsyLabs',90,194,125,'white')
-    type(c,work?'COLLEGES  /  APPRENTICESHIPS':'SCHOOL SCIENCE',97,292,50,aqua,1240)
+    type(c,work?'COLLEGES  /  APPRENTICESHIPS':secondary?'SECONDARY SCHOOL SCIENCE':'SCHOOL SCIENCE',97,292,secondary?78:50,aqua,1240)
     const lines=work?['Train tomorrow’s','lab technicians.']:['What if I add','one more drop?']
     lines.forEach((t,i)=>type(c,t,85,540+173*i,161,'white',1260))
     path(c,'M92 772 Q410 749 735 769',pink,19)

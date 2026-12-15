@@ -2,6 +2,7 @@ import * as T from 'three'
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js'
 import {shell,benches,cast,zone,poster,defaultAngle} from './layout.js'
 import * as art from './art.js'
+import * as zones from './zones.js'
 
 const rail=0xc2c7d1, white=0xfdfbff, black=0x191b2b
 const ink='#241c65'
@@ -105,6 +106,13 @@ function makeCase(scene,skins,images) {
   const {w,d,h,frame}=shell
   const roof=group(scene)
   const entries=[]
+  const signs=group(scene)
+  const rear=(img,x,y,w,h)=>{
+    box(signs,w,h,.008,x,y,-.943,white)
+    panel(signs,img,w,h,x,y,-.938)
+  }
+  rear(images.laptop,1.038,1.695,1.30,1.19)
+  rear(images.header,benches[0].x,2.085,1.30,.410)
   box(scene,w,.03,d,0,-.016,0,0x69697b)
   mat(scene,carpet(),w,d,0,0,0)
   mat(scene,vrArea(),zone.w,zone.d,zone.x,.002,zone.z,false,true)
@@ -121,20 +129,32 @@ function makeCase(scene,skins,images) {
   }
   panel(scene,shade,1.37,1.51,0,poster.y-.037,-.948,true,true).material.opacity=.55
   box(scene,poster.w+.021,poster.h+.022,.027,0,poster.y,-.926,rail,.009)
-  panel(scene,images.centre,poster.w,poster.h,0,poster.y,-.911)
+  const centre=panel(scene,images.centre,poster.w,poster.h,0,poster.y,-.911)
+  let school
   for(const s of [-1,1]){
     const wall=group(scene,s*1.73,0,0,-s*Math.PI/2)
-    entries.push({wall,s})
+    const display=group(wall)
+    const entry={wall,s,display}
+    entries.push(entry)
     box(wall,d,h,.026,0,h/2,-.005,white)
     for(const x of [-.98,0,.98]){
       box(wall,frame,h,.049,x,h/2,0,rail)
       box(wall,.008,h,.003,x-.011,h/2,.026,white)
     }
     for(const y of [.03,h-.03]) box(wall,d,.059,frame,0,y,0,rail)
-    panel(wall,shade,2.5,2.94,-s*.085,1.255,.029,true,true).material.opacity=.36
-    box(wall,1.45,1.84,.014,-s*.085,1.29,.033,white)
-    const banner=panel(wall,s===1?images.safe:images.school,1.44,1.83,-s*.085,1.29,.041)
-    if(s===1)skins.push([banner,'safe'])
+    panel(display,shade,2.5,2.94,-s*.085,1.255,.029,true,true).material.opacity=.36
+    box(display,1.45,1.84,.014,-s*.085,1.29,.033,white)
+    if(s===1) {
+      // Local X runs from the back panel towards the aisle on the right.
+      const corner=group(wall)
+      const original=panel(display,images.originalSide,1.44,1.83,-.085,1.29,.041)
+      box(corner,1.80,1.93,.009,-.038,1.325,.033,white)
+      const yellow=panel(corner,images.splitSide,1.80,1.93,-.038,1.325,.039)
+      skins.push([original,'originalSide'],[yellow,'splitSide'])
+      entry.corner=corner
+    } else {
+      school=panel(display,images.school,1.44,1.83,.085,1.29,.041)
+    }
     shadow(wall,2.85,.33,0,.001,.027)
   }
   shadow(scene,4.9,.47,0,.001,-.935)
@@ -144,7 +164,17 @@ function makeCase(scene,skins,images) {
     type(c,(str?str+'    ':'')+'WhimsyLabs',132,176,110,'#171825',3100)
   })
   const name=panel(roof,sign(''),3.42,.268,0,h-.177,.999,true)
-  return {entries,roof,back,number:str=>replace(name,sign(str))}
+  function selectPanels(split) {
+    signs.visible=split
+    replace(centre,images.centre)
+    replace(school,images.school)
+    for (const {display,corner} of entries) {
+      if(!corner)continue
+      display.visible=!split
+      corner.visible=split
+    }
+  }
+  return {entries,roof,back,selectPanels,number:str=>replace(name,sign(str))}
 }
 
 function table(scene,{x,z,w,d,h},image) {
@@ -154,11 +184,11 @@ function table(scene,{x,z,w,d,h},image) {
     box(g,.046,h-.035,.046,sx*(w/2-.064),h/2-.0175,sz*(d/2-.057),rail,.006)
     shadow(g,.24,.21,sx*(w/2-.064),.004,sz*(d/2-.057))
   }
-  box(g,w-.028,h-.08,d-.028,0,h/2+.005,0,0x281e70,.008)
+  const cloth=box(g,w-.028,h-.08,d-.028,0,h/2+.005,0,0x281e70,.008)
   const wrap=panel(g,image,w-.033,h-.087,0,h/2+.005,d/2-.012)
   box(g,w,.037,d,0,h-.0185,0,0xfafaff,.008)
   box(g,w-.014,.009,d-.013,0,h-.04,0,0xba9eea,.003)
-  return {wrap,top:group(g,0,h)}
+  return {wrap,cloth,top:group(g,0,h)}
 }
 
 function monitor(g,w,img) {
@@ -200,20 +230,47 @@ function headset(top) {
 export function makeStand(scene,photos) {
   const skins=[]
   const images={
-    back:art.mural(),centre:art.centre(),school:art.side(false),
-    left:art.counter(false),front:art.front()
+    back:art.mural(),centre:art.centre(true),school:art.side(false,null,true),
+    left:art.counter(false),front:art.front(),invitation:art.invitation()
   }
-  function useLogo(name) {
-    images.safe=art.side(true,name)
-    images.right=art.counter(true,name)
-    skins.forEach(([m,key])=>replace(m,images[key]))
+  images.laptop=zones.laptopPoster()
+  images.header=zones.labHeader()
+  let split=true
+  function selectArtwork() {
+    images.safe=split?images.splitSide:images.originalSide
+    images.right=split?images.splitCounter:images.originalCounter
   }
-  useLogo('funded')
+  function prepare(name) {
+    images.originalSide=art.side(true,name)
+    images.originalCounter=art.counter(true,name)
+    images.splitSide=zones.trainingWall(photos,name)
+    images.splitCounter=zones.trainingCounter(photos,name)
+    selectArtwork()
+  }
+  prepare('funded')
   const shellParts=makeCase(scene,skins,images)
   const left=table(scene,benches[0],images.left)
   const right=table(scene,benches[1],images.right)
-  skins.push([right.wrap,'right'])
   const small=table(scene,cast,images.front)
+  const invite=panel(small.top,images.invitation,cast.d-.033,cast.h-.087,
+    -cast.w/2+.012,-cast.h/2+.005,0)
+  invite.rotation.y=-Math.PI/2
+  function useDesign(isSplit) {
+    split=isSplit
+    invite.visible=split
+    images.centre=art.centre(split)
+    images.school=art.side(false,null,split)
+    shellParts.selectPanels(split)
+    selectArtwork()
+    replace(right.wrap,images.right)
+    right.cloth.material.color.setHex(split?0x1d2046:0x281e70)
+  }
+  function useLogo(name) {
+    prepare(name)
+    for(const [m,key] of skins)replace(m,images[key])
+    replace(right.wrap,images.right)
+  }
+  useDesign(true)
   const pivot=group(small.top)
   const turn=angle=>{pivot.rotation.y=-angle*Math.PI/180}
   turn(defaultAngle)
@@ -223,5 +280,5 @@ export function makeStand(scene,photos) {
   monitor(pivot,cast.screen,mirror)
   laptop(right.top,-.31,photos.bench)
   laptop(right.top,.31,photos.tasks)
-  return {...shellParts,images,turn,useLogo}
+  return {...shellParts,images,turn,useLogo,useDesign}
 }
