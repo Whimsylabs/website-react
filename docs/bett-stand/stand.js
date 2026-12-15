@@ -109,9 +109,9 @@ function makeCase(scene,skins,images) {
   const signs=group(scene)
   const rear=(img,x,y,w,h)=>{
     box(signs,w,h,.008,x,y,-.943,white)
-    panel(signs,img,w,h,x,y,-.938)
+    return panel(signs,img,w,h,x,y,-.938)
   }
-  rear(images.laptop,1.038,1.695,1.30,1.19)
+  skins.push([rear(images.laptop,benches[1].x,1.695,1.30,1.19),'laptop'])
   rear(images.header,benches[0].x,2.085,1.30,.410)
   box(scene,w,.03,d,0,-.016,0,0x69697b)
   mat(scene,carpet(),w,d,0,0,0)
@@ -233,7 +233,7 @@ export function makeStand(scene,photos) {
     back:art.mural(),centre:art.centre(true),school:art.side(false,null,true),
     left:art.counter(false),front:art.front(),invitation:art.invitation()
   }
-  images.laptop=zones.laptopPoster()
+  images.splitCounter=zones.laptopCounter()
   images.header=zones.labHeader()
   let split=true
   function selectArtwork() {
@@ -244,7 +244,7 @@ export function makeStand(scene,photos) {
     images.originalSide=art.side(true,name)
     images.originalCounter=art.counter(true,name)
     images.splitSide=zones.trainingWall(photos,name)
-    images.splitCounter=zones.trainingCounter(photos,name)
+    images.laptop=zones.laptopPoster(photos,name)
     selectArtwork()
   }
   prepare('funded')
@@ -263,7 +263,7 @@ export function makeStand(scene,photos) {
     shellParts.selectPanels(split)
     selectArtwork()
     replace(right.wrap,images.right)
-    right.cloth.material.color.setHex(split?0x1d2046:0x281e70)
+    right.cloth.material.color.setHex(split?0x4c2eb6:0x281e70)
   }
   function useLogo(name) {
     prepare(name)
@@ -278,7 +278,8 @@ export function makeStand(scene,photos) {
   monitor(group(left.top,0,0,-.061),1.105,mirror)
   headset(left.top)
   monitor(pivot,cast.screen,mirror)
-  laptop(right.top,-.31,photos.bench)
-  laptop(right.top,.31,photos.tasks)
+  const screens=zones.laptopScreens(photos)
+  laptop(right.top,-.31,screens.education)
+  laptop(right.top,.31,screens.safe)
   return {...shellParts,images,turn,useLogo,useDesign}
 }

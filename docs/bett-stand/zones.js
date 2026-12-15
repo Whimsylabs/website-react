@@ -91,16 +91,64 @@ export function labHeader() {
   })
 }
 
-export function laptopPoster() {
-  return paint(1300,1190,'#f8faff',(c,w,h)=>{
+export function laptopPoster(photos,credit) {
+  return paint(1300,1190,'white',(c,w,h)=>{
+    const mid=w/2
     header(c,w)
-    type(c,'SafeLab',123,288,229,ink,1090)
-    type(c,'Virtual process training',133,438,97,ink,1110)
-    pipe(c,'M35 945 H255 Q336 945 336 1024 V1180 M336 945 V842 M906 860 V1070 Q906 1120 972 1120 H1320')
-    pipe(c,'M338 987 H643 Q695 987 695 940 V905 Q695 854 745 854 H905')
-    gauge(c,336,804,168,-.58)
-    gauge(c,906,806,168,.81)
-    stripe(c,0,h)
+    bar(c,0,0,mid,h,violet)
+    bar(c,0,565,mid,28,'#74e8fb')
+    type(c,'Education',mid/2,230,137,'white',578,'center')
+    type(c,'Secondary',mid/2,374,91,'white',564,'center')
+    type(c,'school science',mid/2,477,91,'white',564,'center')
+    c.drawImage(photos.cat,134,578,382,382*photos.cat.height/photos.cat.width)
+    stripe(c,mid,h,38)
+    const x=mid*1.5+19
+    type(c,'SafeLab',x,230,141,ink,542,'center')
+    type(c,'Colleges &',x,374,91,ink,536,'center')
+    type(c,'apprenticeships',x,477,91,ink,536,'center')
+    // The aisle monitor hides the right half of the counter. Keep the
+    // funding mark above the SafeLab laptop, clear of its open display.
+    const ufi=photos[credit]
+    c.drawImage(ufi,x-230,648,460,460*ufi.height/ufi.width)
+  })
+}
+
+export function laptopScreens(photos) {
+  const education=paint(960,540,violet,(c,w,h)=>{
+    c.drawImage(photos.bench,0,132,w,h-132)
+    type(c,'Education',480,100,108,'white',840,'center')
+  })
+  const safe=paint(960,540,ink,(c,w)=>{
+    bar(c,0,0,w,24,gold)
+    type(c,'SafeLab',480,205,174,gold,850,'center')
+    type(c,'Virtual process training',480,311,69,'white',870,'center')
+    type(c,'Demo',480,460,76,gold,840,'center')
+  })
+  return {education,safe}
+}
+
+export function laptopCounter() {
+  return paint(1270,1020,gold,(c,w,h)=>{
+    const mid=w/2
+    bar(c,0,0,mid,h,violet)
+    type(c,'Try a',mid/2,178,124,'white',535,'center')
+    type(c,'practical',mid/2,316,126,'white',535,'center')
+    for (const [y,color] of [[609,'#ff78ba'],[684,'#75e4fa'],[759,'#8861ea'],[834,'#211865']]){
+      c.beginPath()
+      c.moveTo(0,y)
+      c.bezierCurveTo(210,y+95,465,y-220,mid,y-107)
+      c.lineTo(mid,h)
+      c.lineTo(0,h)
+      c.fillStyle=color
+      c.fill()
+    }
+    // The front mirror crosses this panel in the aisle view. Keep copy
+    // above the worktop and use the counter for the instrument artwork.
+    bar(c,mid,0,w-mid,40,ink)
+    bar(c,mid,840,w-mid,h-840,ink)
+    pipe(c,'M850 344 V614 Q850 675 909 675 H1290 M1040 675 V1040')
+    gauge(c,850,260,149,.65)
+    stripe(c,mid,h,38)
   })
 }
 
@@ -120,18 +168,5 @@ export function trainingWall(photos,credit) {
     pipe(c,'M-30 1720 H697 Q775 1720 775 1630 V1490 M775 1740 H1435 Q1490 1740 1490 1810 V1980')
     gauge(c,775,1613,207,.34)
     stripe(c,w-52,h)
-  })
-}
-
-export function trainingCounter(photos,credit) {
-  return paint(1270,1020,'white',(c,w,h)=>{
-    bar(c,0,0,w,310,gold)
-    type(c,'Colleges &',77,137,126,ink,963)
-    type(c,'apprenticeships',77,260,121,ink,837)
-    const ufi=photos[credit]
-    c.drawImage(ufi,82,392,636,636*ufi.height/ufi.width)
-    bar(c,0,822,w,h-822,ink)
-    type(c,'SafeLab by WhimsyLabs',76,946,62,'white',900)
-    stripe(c,w-72,h,72)
   })
 }

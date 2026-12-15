@@ -34,15 +34,16 @@ function dimensions(scene) {
     c.rotate(-Math.PI/2)
     measure(1000,'2 m')
     c.restore()
-    function tag(text,x,y,w){
-      c.fillStyle='#221865'
+    function tag(text,x,y,w,bg='#221865',fg='white'){
+      c.fillStyle=bg
       c.beginPath()
       c.roundRect(x-w/2,y-74,w,148,36)
       c.fill()
-      type(c,text,x,y+28,82,'white',w-86,'center')
+      type(c,text,x,y+28,82,fg,w-86,'center')
     }
     tag('Main screen',-1025,-685,667)
-    tag('2 laptops',1025,-685,557)
+    tag('Education',715,-685,510,'#4c2eb6')
+    tag('SafeLab',1335,-685,478,'#ffda36','#1d2046')
     tag('VR mirror',1380,1150,592)
     tag('1.16 × 1.06 m',-1000,1150,790)
     type(c,'↑  Entrance',153,1168,104,undefined,730,'center')

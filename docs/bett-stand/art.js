@@ -3,14 +3,13 @@ import cat from '../../public/images/cat_beaker.png'
 import vr from '../../public/images/cat_vr.png'
 import lab from '../../public/images/Sandbox.jpg'
 import bench from '../../public/images/testLab.png'
-import tasks from '../../public/images/Challenges.jpg'
 import funded from './Funded.png'
 import supported from './Supported.png'
 
 const navy = '#201865', purple = '#6143d8', pink = '#ff64b0', aqua = '#74e8fb'
 const photos = {}
 export async function loadArt() {
-  for (const [name,src] of Object.entries({logo,cat,vr,lab,bench,tasks,funded,supported})) {
+  for (const [name,src] of Object.entries({logo,cat,vr,lab,bench,funded,supported})) {
     const img = new Image()
     img.src = src
     await img.decode()

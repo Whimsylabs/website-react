@@ -8,7 +8,7 @@ From this folder, run `npm ci`, `npm test` and `npm run build`. Open `preview/in
 
 ## Compare the designs
 
-**Split zones** opens by default. A purple sign above the large monitor identifies secondary school science, the centre poster addresses secondary schools, and the side of the VR table faces visitors coming from the left. The yellow SafeLab poster behind the laptops meets the right wall at the same height. The counter identifies colleges and apprenticeships. The official funding mark stays in the vocational area.
+**Split zones** opens by default. A purple sign above the large monitor identifies secondary school science, the centre poster addresses secondary schools, and the side of the VR table faces visitors coming from the left. Facing the stand, the left laptop runs the education demo and the right laptop is for SafeLab. Their screen graphics are illustrative, using a lab still for education and a title card for SafeLab. Centre the poster and counter wrap on the gap between them. Only the SafeLab half is yellow, continuing onto the right wall.
 
 Choose **Original** to see the blue and purple scheme from the same camera position. **Artwork** and both PNG export buttons follow the selected design.
 
@@ -32,7 +32,7 @@ Only the 3.50 × 2.00 m footprint is confirmed. The model assumes a 2.50 m shell
 | Original side panels and split design left panel | 1.44 × 1.83 |
 | Split design right panel | 1.80 × 1.93 |
 | WhimsyLabs sign above main monitor | 1.30 × 0.41 |
-| SafeLab poster behind laptops | 1.30 × 1.19 |
+| Shared Education and SafeLab poster | 1.30 × 1.19, divided into two 0.65 m sections |
 | VR table invitation on left side | 0.51 × 0.70 |
 | VR floor marking | 1.16 × 1.06 |
 
@@ -40,6 +40,6 @@ The VR marking indicates a proposed stationary position only. Confirm actual hea
 
 ## SafeLab credit
 
-SafeLab is the [vocational project described by Ufi](https://ufi.co.uk/voctech-directory/safelab-virtual-process-training-for-chemical-and-manufacturing-industries/). The credit appears on the vocational wall panel and the laptop counter. Use **Funded by** for this sole-funded project. The alternative **Supported by** is included only for comparison if the funding basis changes.
+SafeLab is the [vocational project described by Ufi](https://ufi.co.uk/voctech-directory/safelab-virtual-process-training-for-chemical-and-manufacturing-industries/). In Split zones the credit appears above the SafeLab laptop and on the vocational wall panel. Original keeps the wall and counter credits. Use **Funded by** for this sole-funded project. The alternative **Supported by** is included only for comparison if the funding basis changes.
 
 `Funded.png` and `Supported.png` are the unmodified PNG marks from [Ufi VocTech Trust’s official pack](https://ufi.co.uk/brand/). Retain the marks’ proportions, white space and placement when preparing print files. Check final proofs against [Ufi’s guidelines](https://ufi.co.uk/assets/uploads/Ufi_Communications_and_Brand_Guidelines_for_external_use_2024_v2.1.pdf) and the grant agreement. This study has no funder or contractor sign-off.
