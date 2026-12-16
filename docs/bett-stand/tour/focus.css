@@ -1,0 +1,16 @@
+#scene{--halo:#35eaff}
+#scene[data-over=safe]{--halo:#ffbf00}
+#scene[data-over=schools],#scene[data-over=cat]{--halo:#ff63cb}
+#scene svg,.peek{position:absolute;z-index:2;pointer-events:none}
+#scene svg{inset:0;width:100%;height:100%}
+#scene polygon{stroke:white;stroke-width:3px;stroke-linejoin:round;fill:color-mix(in srgb,var(--halo) 13%,transparent);filter:drop-shadow(0 0 3px var(--halo)) drop-shadow(0 0 9px var(--halo))}
+.desk-card:hover{box-shadow:0 0 0 2px white,0 0 16px 7px #ff67ba}
+nav a.lit{background:#94efff;color:#211858}
+nav a.lit[href="#safe"]{background:var(--yellow)}
+.peek{top:50%;right:3vw;transform:translateY(-50%);width:min(290px,27vw);background:#211858f7;color:white;box-shadow:0 12px 40px #14084f55;padding:22px;border-radius:18px;border-top:5px solid var(--halo)}
+#scene[data-over=safe] .peek{left:3vw;right:auto}
+.peek small{color:var(--halo);font-size:12px;letter-spacing:1.3px;font-weight:bold;text-transform:uppercase}
+.peek strong{display:block;font-size:25px;letter-spacing:-.03em;margin:8px 0}
+.peek p{line-height:1.4}
+.peek span{display:block;margin-top:16px;font-size:14px;font-weight:bold;color:var(--halo)}
+@media(max-width:850px),(max-height:550px){.peek{display:none}}

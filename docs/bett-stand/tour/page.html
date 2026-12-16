@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Explore WhimsyLabs at Bett 2027. See a virtual science practical, follow a pupil’s method and ask about school early access or the free SafeLab pilot.">
+<title>WhimsyLabs at Bett 2027 | Virtual lab tour</title>
+<style>/*css*/</style>
+</head>
+<body>
+<div id="scene" aria-hidden="true"><img id="poster" alt="" src="{{fallback}}">
+ <svg><polygon/></svg>
+ <div class="peek" hidden><small></small><strong></strong><p></p><span>Select the highlighted area to explore</span></div>
+</div>
+<header>
+ <a class="word" href="https://whimsylabs.ai/"><img src="{{logo}}" alt="">WhimsyLabs</a>
+ <h1>Bett 2027</h1>
+ <button id="find" aria-label="Find stand SM72 on the Bett floorplan">⌖ &nbsp;SM72 <span> · Find us</span></button>
+ <a class="join" href="#schools">School early access</a>
+ <a class="join yellow" href="#safe">Free SafeLab pilot</a>
+</header>
+<dialog id="map" aria-labelledby="mapTitle">
+ <button class="close" aria-label="Close">×</button>
+ <small>20–22 January 2027 &nbsp; / &nbsp; Bett UK</small>
+ <h2 id="mapTitle">Find WhimsyLabs at SM72</h2>
+ <p>In Teaching &amp; Learning, look between Madlen.io (SM70) and Pass (SN73), across the aisle from Grupo Etapa Educacional.</p>
+ <figure><img alt="Local floorplan. Stand SM72 faces the aisle below SM62."><b></b></figure>
+ <button id="zoom">Show whole venue</button>
+ <p class="note">Bett UK floorplan dated 14 December 2026. Stand highlight added by WhimsyLabs.</p>
+</dialog>
+<main>
+<section id="start" aria-label="Welcome to the WhimsyLabs stand">
+ <div class="welcome">WhimsyLabs at Bett <span>20–22 January 2027 · Stand SM72</span></div>
+ <a class="start" href="#vr"><span aria-hidden="true">↓</span> Scroll to explore</a>
+</section>
+<section id="vr">
+ <article>
+  <small>01 &nbsp; / &nbsp; Virtual reality</small>
+  <h2>One drop too many?</h2>
+  <p>Put on the headset and try a titration. Turn the tap a little too far and watch the colour change. Can you get closer to the endpoint on your next run?</p>
+  <p>The whole class can watch the headset view on a second screen.</p>
+  <button data-film="titration">▶ &nbsp; Watch a titration</button>
+  <a href="https://whimsylabs.ai/chemistry/">Explore chemistry practicals ↗</a>
+ </article>
+</section>
+<section id="cat">
+ <article>
+  <small>02 &nbsp; / &nbsp; Whimsycat</small>
+  <h2>A nudge at the bench</h2>
+  <p>Whimsycat responds to what a pupil actually does. The pupil can act on the hint, change their method and see what happens.</p>
+  <p>There’s no open chat box. You choose when pupils get guidance and when they work independently.</p>
+  <a href="https://whimsylabs.ai/features/">See how the lab works ↗</a>
+ </article>
+</section>
+<section id="desktop">
+ <article>
+  <small>03 &nbsp; / &nbsp; Secondary science</small>
+  <h2>Your practical, their method</h2>
+  <p>Start with a curriculum practical on desktop. Give each pupil a different unknown concentration and ask them to compare results. They choose the equipment and the steps.</p>
+  <details><summary>How do I change a practical?</summary><p>Open a lab in the beta editor, adjust the sample or the question, then review it before assigning. Optional drafting help is available if you want it.</p></details>
+  <a class="button" href="#schools">Ask about early access</a>
+  <a href="https://whimsylabs.ai/biology/">Explore biology practicals ↗</a>
+ </article>
+</section>
+<section id="replay">
+ <article>
+  <small>04 &nbsp; / &nbsp; Teacher replay</small>
+  <h2>How did they get that result?</h2>
+  <p>Replay the steps a pupil took. Equipment choices and technique count towards the mark, alongside the final answer.</p>
+  <details open><summary>Example reflection question</summary><p>You took a pH reading straight after moving the probe. How would you check that it had settled before recording the result?</p></details>
+  <a href="https://whimsylabs.ai/ai-assessment/">Explore practical assessment ↗</a>
+ </article>
+</section>
+<section id="safe">
+ <article>
+  <small>05 &nbsp; / &nbsp; Colleges &amp; apprenticeships</small>
+  <h2>Try SafeLab for free</h2>
+  <p>Help shape virtual process training for adult learners. Which lab procedure would your apprentices benefit from rehearsing before they try it at work?</p>
+  <img class="ufi" src="{{ufi}}" alt="Funded by Ufi VocTech Trust">
+  <button data-apply="safe">Apply for the free pilot</button>
+  <a href="https://ufi.co.uk/voctech-directory/safelab-virtual-process-training-for-chemical-and-manufacturing-industries/">Read about the project at Ufi ↗</a>
+ </article>
+</section>
+<section id="schools">
+ <article>
+  <small>06 &nbsp; / &nbsp; February 2027</small>
+  <h2>Become a founding school</h2>
+  <p>Interested in paid early access for your science department? Tell us how many pupils you’d like to start with. We’ll follow up with the practicals available, what’s coming next and a quote for your school.</p>
+  <button data-apply="schools">Register school interest</button>
+  <p class="note">No payment or commitment on this form.</p>
+  <a href="#safe">Looking for the free SafeLab pilot?</a>
+ </article>
+</section>
+</main>
+<footer>
+ <nav aria-label="Stand tour">
+  <a href="#start" aria-label="Whole stand">⌂</a>
+  <a href="#vr">VR</a><a href="#cat">Whimsycat</a><a href="#desktop">Desktop</a><a href="#replay">Replay</a><a href="#safe">SafeLab</a><a href="#schools">Schools</a>
+ </nav>
+ <button id="motion" aria-label="Pause animations" title="Pause animations">Ⅱ</button>
+ <div id="meter"></div>
+</footer>
+<dialog id="apply" aria-labelledby="title">
+ <button class="close" aria-label="Close">×</button>
+ <small>WhimsyLabs at Bett</small><h2 id="title"></h2>
+ <p id="intro"></p>
+ <form method="dialog">
+  <label>Your name<input name="name" autocomplete="name" required maxlength="110"></label>
+  <label>Work email<input type="email" name="email" autocomplete="email" required maxlength="254"></label>
+  <label>School or organisation<input name="school" autocomplete="organization" maxlength="160" required></label>
+  <label id="numbers">Approximate pupil count (optional)<input name="pupils" type="number" min="1" max="1000000" step="1"></label>
+  <label id="course">Training area (optional)<input name="training" maxlength="240"></label>
+  <input type="checkbox" name="botcheck" hidden tabindex="-1">
+  <p class="note">For staff enquiries only. Please leave out pupil details. We’ll use these details to reply about this programme. <a href="https://whimsylabs.ai/privacy/">Privacy policy</a></p>
+  <button type="submit"></button>
+ </form>
+ <p id="receipt" role="status"></p>
+ <a id="retry" href="mailto:inquiries@whimsylabs.ai" hidden>Email the team instead</a>
+</dialog>
+<dialog id="cinema" aria-label="Practical video"><button class="close" aria-label="Close">×</button>
+ <h2>Titration</h2><video controls muted playsinline></video>
+ <p>Watch the flask as the last drops go in. When would you stop?</p>
+</dialog>
+<noscript><p>For early access or the free SafeLab pilot, email <a href="mailto:inquiries@whimsylabs.ai">inquiries@whimsylabs.ai</a>.</p></noscript>
+<!--licence-->
+<script>/*script*/</script>
+</body></html>

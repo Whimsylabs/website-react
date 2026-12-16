@@ -61,7 +61,7 @@ function shadow(g,w,d,x,y,z) {
   return mat(g,shade,w,d,x,y,z,true,true)
 }
 
-function carpet() {
+function carpet(tour) {
   return paint(1750,1000,'#999aa4',(c,w,h)=>{
     let seed=184
     const rnd=()=>((seed=seed*16807%2147483647)/2147483647)
@@ -75,6 +75,7 @@ function carpet() {
       data.data.set([value,value+1,value+7,255],k)
     }
     c.putImageData(data,0,0)
+    if(tour){ c.fillStyle="#ffcf4a"; c.fillRect(1378,277,22,467) }
   })
 }
 function vrArea() {
@@ -111,11 +112,12 @@ function makeCase(scene,skins,images) {
     box(signs,w,h,.008,x,y,-.943,white)
     return panel(signs,img,w,h,x,y,-.938)
   }
-  skins.push([rear(images.laptop,benches[1].x,1.695,1.30,1.19),'laptop'])
-  rear(images.header,benches[0].x,2.085,1.30,.410)
+  const laptopSign=rear(images.laptop,benches[1].x,1.695,1.30,1.19)
+  skins.push([laptopSign,'laptop'])
+  const labSign=rear(images.header,benches[0].x,2.085,1.30,.410)
   box(scene,w,.03,d,0,-.016,0,0x69697b)
-  mat(scene,carpet(),w,d,0,0,0)
-  mat(scene,vrArea(),zone.w,zone.d,zone.x,.002,zone.z,false,true)
+  mat(scene,carpet(images.tour),w,d,0,0,0)
+  const vrMat=mat(scene,vrArea(),zone.w,zone.d,zone.x,.002,zone.z,false,true)
   shadow(scene,5.35,3.49,0,-.032,0)
   shadow(scene,5,2.97,0,-.031,.02)
   shadow(scene,4.1,.32,0,-.030,1)
@@ -130,13 +132,22 @@ function makeCase(scene,skins,images) {
   panel(scene,shade,1.37,1.51,0,poster.y-.037,-.948,true,true).material.opacity=.55
   box(scene,poster.w+.021,poster.h+.022,.027,0,poster.y,-.926,rail,.009)
   const centre=panel(scene,images.centre,poster.w,poster.h,0,poster.y,-.911)
+  if(images.tour){
+    centre.scale.y=1.70/poster.h
+    centre.position.y=poster.y+poster.h/2-.85
+    centre.material.alphaTest=.5
+  }
   let school
   for(const s of [-1,1]){
     const wall=group(scene,s*1.73,0,0,-s*Math.PI/2)
     const display=group(wall)
     const entry={wall,s,display}
     entries.push(entry)
-    box(wall,d,h,.026,0,h/2,-.005,white)
+    const shellSide=box(wall,d,h,.026,0,h/2,-.005,white)
+    if(images.tour) {
+      shellSide.material.map=texture(images.tour.sides[s===1?1:0])
+      shellSide.material.color.setHex(0xffffff)
+    }
     for(const x of [-.98,0,.98]){
       box(wall,frame,h,.049,x,h/2,0,rail)
       box(wall,.008,h,.003,x-.011,h/2,.026,white)
@@ -152,8 +163,10 @@ function makeCase(scene,skins,images) {
       const yellow=panel(corner,images.splitSide,1.80,1.93,-.038,1.325,.039)
       skins.push([original,'originalSide'],[yellow,'splitSide'])
       entry.corner=corner
+      entry.poster=yellow
     } else {
       school=panel(display,images.school,1.44,1.83,.085,1.29,.041)
+      entry.poster=school
     }
     shadow(wall,2.85,.33,0,.001,.027)
   }
@@ -174,7 +187,7 @@ function makeCase(scene,skins,images) {
       corner.visible=split
     }
   }
-  return {entries,roof,back,selectPanels,number:str=>replace(name,sign(str))}
+  return {entries,roof,back,centre,labSign,laptopSign,vrMat,selectPanels,number:str=>replace(name,sign(str))}
 }
 
 function table(scene,{x,z,w,d,h},image) {
@@ -197,8 +210,9 @@ function monitor(g,w,img) {
   box(g,w*.37,.016,w*.20,0,.009,0,black,.007)
   box(g,.046,base+h/2,.036,0,(base+h/2)/2,-.038,black)
   box(g,w,h,.038,0,base+h/2,0,black,.012)
-  panel(g,img,w*.965,h*.926,0,base+h/2+.003,.020,true)
+  const display=panel(g,img,w*.965,h*.926,0,base+h/2+.003,.020,true)
   box(g,.009,.003,.002,w*.43,base+.006,.020,0x49e8eb)
+  return display
 }
 function laptop(top,x,img) {
   const g=group(top,x,0,.025)
@@ -215,7 +229,7 @@ function laptop(top,x,img) {
   const lid=group(g,0,.02,-.117)
   lid.rotation.x=-.216
   box(lid,.374,.225,.012,0,.112,0,black,.005)
-  panel(lid,img,.356,.20,0,.115,.007,true)
+  return panel(lid,img,.356,.20,0,.115,.007,true)
 }
 
 // A small display headset resting on the rear worktop.
@@ -225,15 +239,16 @@ function headset(top) {
   box(g,.197,.101,.10,0,.054,0,white,.037)
   box(g,.171,.082,.07,0,.054,-.038,black,.027)
   for(const i of [-1,0,1])box(g,.018,.047,.007,i*.054,.055,.049,black,.007)
+  return g
 }
 
-export function makeStand(scene,photos) {
+export function makeStand(scene,photos,tour=null) {
   const skins=[]
   const images={
-    back:art.mural(),centre:art.centre(true),school:art.side(false,null,true),
+    tour,back:tour?.back || art.mural(),centre:tour?.centre || art.centre(true),school:art.side(false,null,true),
     left:art.counter(false),front:art.front(),invitation:art.invitation()
   }
-  images.splitCounter=zones.laptopCounter()
+  images.splitCounter=tour?.wrap || zones.laptopCounter()
   images.header=zones.labHeader()
   let split=true
   function selectArtwork() {
@@ -258,7 +273,7 @@ export function makeStand(scene,photos) {
   function useDesign(isSplit) {
     split=isSplit
     invite.visible=split
-    images.centre=art.centre(split)
+    images.centre=tour?.centre || art.centre(split)
     images.school=art.side(false,null,split)
     shellParts.selectPanels(split)
     selectArtwork()
@@ -275,11 +290,12 @@ export function makeStand(scene,photos) {
   const turn=angle=>{pivot.rotation.y=-angle*Math.PI/180}
   turn(defaultAngle)
   const mirror=art.mirror(photos.lab)
-  monitor(group(left.top,0,0,-.061),1.105,mirror)
-  headset(left.top)
-  monitor(pivot,cast.screen,mirror)
+  const vr=monitor(group(left.top,0,0,-.061),1.105,mirror)
+  const goggles=headset(left.top)
+  const replay=monitor(pivot,cast.screen,mirror)
   const screens=zones.laptopScreens(photos)
-  laptop(right.top,-.31,screens.education)
-  laptop(right.top,.31,screens.safe)
-  return {...shellParts,images,turn,useLogo,useDesign}
+  const desktop=laptop(right.top,-.31,screens.education)
+  const safe=laptop(right.top,.31,tour?.dashboard || screens.safe)
+  return {...shellParts,images,turn,useLogo,useDesign,displays:{vr,replay,desktop,safe},
+    counters:{left,right,small},invite,goggles}
 }
