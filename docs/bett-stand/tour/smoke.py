@@ -18,7 +18,23 @@ with sync_playwright() as w:
         p.locator('nav [href="#'+id+'"]').click()
         p.wait_for_function("id=>document.querySelector('nav [aria-current]').hash==='#'+id",arg=id,timeout=8000)
         p.wait_for_timeout(450)
+    # With motion enabled, click across the stand and return via the menu.
+    # Neither journey should activate any chapter in between.
+    p.evaluate("""() => {
+        window.stops = []
+        new MutationObserver(() => stops.push(document.querySelector('nav [aria-current]').hash))
+            .observe(document.querySelector('nav'), {subtree:true, attributeFilter:['aria-current']})
+    }""")
+    p.mouse.click(843,265)
+    p.wait_for_selector('nav [href="#safe"][aria-current]',timeout=5000)
+    p.wait_for_timeout(800)
+    jump('start')
+    p.wait_for_timeout(400)
+    assert p.evaluate('window.stops')==['#safe','#start']
+    p.mouse.wheel(0,990)
+    p.wait_for_selector('nav [href="#vr"][aria-current]',timeout=5000)
     p.click('#motion')
+    jump('start')
     p.wait_for_timeout(400)
     for name,x,y in [('safe',843,265),('vr',410,355)]:
         p.mouse.move(x,y)

@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "build": "node build.mjs",
-    "test": "node --test layout.test.js",
+    "test": "node --test layout.test.js tour/camera.test.js",
     "build:tour": "node tour/build.mjs",
     "preview:tour": "node tour/serve.mjs"
   },

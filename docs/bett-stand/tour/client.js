@@ -17,11 +17,15 @@ motion()
 $('#motion').onclick=()=>{paused=!paused;motion()}
 reduced.onchange=()=>{paused=reduced.matches;motion()}
 
+let direct=false
 function move(id){
   const section=document.getElementById(id)
   if(!sections.includes(section))return
   if(location.hash!=='#'+id)history.pushState(null,'','#'+id)
-  window.scrollTo({top:section.offsetTop,behavior:paused?'instant':'smooth'})
+  // Set the chapter immediately. Only the 3D camera should travel.
+  direct=Boolean(render)&&!paused
+  window.scrollTo({top:section.offsetTop,behavior:'instant'})
+  dirty=true
 }
 for(const link of document.querySelectorAll('a[href^="#"]')){
   link.addEventListener('click',e=>{
@@ -81,6 +85,11 @@ function update(){
   const next=Math.min(last,Math.round(value))
   if(active!==next){
     active=next
+    if(direct){
+      sections[next].querySelector('article,.start').animate(
+        [{opacity:0},{opacity:1}],{duration:260,delay:100,fill:'backwards'}
+      )
+    }
     items.forEach((a,j)=>{
       if(j===next)a.setAttribute('aria-current','step')
       else a.removeAttribute('aria-current')
@@ -107,7 +116,8 @@ function update(){
 }
 function loop(now){
   if(dirty){update();dirty=false}
-  render?.(value,paused||Boolean($('dialog[open]')),now)
+  render?.(value,paused||Boolean($('dialog[open]')),now,direct)
+  direct=false
   requestAnimationFrame(loop)
 }
 document.body.classList.add('live')

@@ -6,35 +6,7 @@ import {modelKit} from './models.js'
 import {tourArt,load} from './graphics.js'
 import drawing from '../../../public/images/Transbackground.png'
 
-// A continuous path in metres. Each chapter has a moving approach and time
-// to inspect the screens. The focus shifts away from the live copy panel.
-const tour=[
-  [0,1.41,3.28, 0,1.00,-.72, 52,0],
-  [.04,1.42,1.87, -1.39,1.40,-.41, 52,-1],
-  [-.15,1.27,.37, -.59,1.22,-.57, 32,-1],
-  [.37,1.42,.44, .71,1.27,-.66, 40,1],
-  [.32,1.27,1.99, 1.36,.99,.65, 36,1],
-  [.1,1.51,1.72, 1.65,1.47,-.13, 55,1],
-  [-.18,1.16,1.22, 0,1.17,-.95, 53,-1]
-]
-const smooth=t=>t*t*(3-2*t)
-const clamp=n=>Math.min(1,Math.max(0,n))
-const blends=(a,b,t)=>a.map((n,i)=>n+(b[i]-n)*t)
-
-function frame(value,small,paused) {
-  const index=Math.min(5,Math.floor(value))
-  const a=tour[index], b=tour[index+1]
-  const local=value-index
-  if(paused)return local<.5?a:b
-  const t=smooth(clamp((local-.12)/.77))
-  const result=blends(a,b,t)
-  // Pull back when crossing the aisle between the front and rear monitors.
-  const arc=4*t*(1-t)
-  result[2]+=arc*[.14,.035,.55,.28,.66,.48][index]
-  result[1]+=arc*[.12,.04,.16,.17,.22,.06][index]
-  result[6]+=arc*(small?6:4)
-  return result
-}
+import {cameraPath} from './camera.js'
 
 export async function setup(host,assets,media,move) {
   const scene=new T.Scene()
@@ -106,26 +78,27 @@ export async function setup(host,assets,media,move) {
   }
   window.addEventListener('resize',()=>{redraw=true})
   const base=new T.Vector3(),top=new T.Vector3()
-  function render(progress,paused,now) {
+  const path=cameraPath()
+  function render(progress,paused,now,direct=false) {
     const run=!paused&&!document.hidden
     const film=progress>2.4&&progress<3.65?'titration':progress>.45&&progress<4.6?'lab':''
     if((run?film:'')!==playing)play(run?film:'')
-    if(!redraw&&progress===previous&&(!run||now-last<50))return
+    const moving=direct||path.moving
+    if(!moving&&!redraw&&progress===previous&&(!run||now-last<50))return
     last=now
     const changed=progress!==previous
     previous=progress
     redraw=false
     const small=mobile.matches
     const w=host.clientWidth,h=host.clientHeight
-    if(changed||w!==width||height!==h)updateFocus(progress)
+    if(moving||changed||w!==width||height!==h)updateFocus(progress)
     if(w!==width||height!==h){
       width=w;height=h
       renderer.setSize(w,h,false)
     }
     const aspect=w/h
-    const [x,y,z,tx,ty,tz,fov,side]=frame(progress,small,paused)
+    const [x,y,z,tx,ty,tz,fov,side,overview]=path.sample(progress,small,paused,now,direct)
     camera.aspect=aspect
-    const overview=1-smooth(clamp((progress-.08)/.68))
     const vertical=2*Math.atan(Math.tan(fov*Math.PI/360)*Math.max(1,(small?1.45:1.37)/aspect))*180/Math.PI
     camera.fov=Math.min(116,vertical)
     camera.position.set(x,y,z)
