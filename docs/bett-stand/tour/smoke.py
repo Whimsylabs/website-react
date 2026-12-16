@@ -13,6 +13,8 @@ with sync_playwright() as w:
     p.route('https://**/*',lambda route: respond(route)
             if route.request.url=='https://api.web3forms.com/submit' else route.abort())
     p.goto(Path('preview/bett/tour/index.html').absolute().as_uri())
+    assert not p.locator('#scene canvas').count()
+    p.click('#load')
     p.wait_for_selector('body.ready',state='attached')
     def jump(id):
         p.locator('nav [href="#'+id+'"]').click()

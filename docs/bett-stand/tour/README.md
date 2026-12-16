@@ -1,6 +1,6 @@
 # Bett UK 2027 · SM72 visitor tour
 
-This English preview is separate from the stand layout editor and the public site build. It has its own HTML document and requests no indexing. The page has no public navigation entry.
+This English preview is separate from the stand layout editor and the public site build. The web export serves one HTML guide to readers and crawlers. The local server and single-file copy request no indexing. The web export itself allows indexing when published. The page has no public navigation entry yet.
 
 ## Preview
 
@@ -15,9 +15,11 @@ npm run preview:tour
 
 Open [the local preview](http://127.0.0.1:4178/bett/tour/). The generated web files are under `preview/site/bett/tour/`. For a self-contained copy open `preview/bett/tour/index.html`. Links and form delivery need a connection.
 
-Scroll, choose a stop in the bottom bar or use the arrow keys. Hover over a display, poster, counter, cat or VR mat to see the corresponding stop light up. On the opening view the main screen and SafeLab show short previews. Selecting either takes you to the full panel. The pause control switches to still views, also used by default for reduced motion. If WebGL is unavailable, the tour keeps the opening image, text, floorplan and forms.
+The stand details, six stops and programme links are in the initial HTML. Maps and videos load on demand. The web version requests `tour.js` with Three.js, Whimsycat and the stand textures only when someone selects **Load 3D booth**. This saves routine transfers. A client can still request public files directly.
 
-For an optional offline browser test install Python Playwright and its Chromium browser. Run `python tour/smoke.py` after building. It checks picking, focus, navigation, playback, form validation and recovery, and mobile layout. It intercepts form submissions.
+In 3D, scroll through the whole tour or select a stop to fly straight there. Hover over the stand or focus the navigation for highlights. The pause control switches to still views, also used by default for reduced motion. **Read guide** stops the render loop and returns to the current chapter. Without WebGL the guide remains available.
+
+For optional browser tests install Python Playwright and its Chromium browser. Run `python tour/smoke.py` after building to check the offline copy, picking, focus, navigation, playback and intercepted form submissions. With the preview server running, use `python tour/guide_test.py` to check requests, mobile layout, switching views and the guide without JavaScript or WebGL.
 
 ## Media and launch checks
 

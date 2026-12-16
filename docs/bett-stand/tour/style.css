@@ -13,16 +13,15 @@ header{height:var(--bar);padding:0 3vw;gap:14px;background:#211858;color:white;b
 header a{text-decoration:none}
 .word{display:flex;align-items:center;font-size:23px;letter-spacing:-1px;gap:10px;color:white}
 .word img{width:44px;height:44px}
-h1{font-size:16px;border-left:1px solid #918abf;padding-left:18px;margin-left:6px}
+.event{font-size:16px;border-left:1px solid #918abf;padding-left:18px;margin-left:6px}
 #find{background:#ffffff19;color:#b3edff;font-size:14px}
 .join{background:#ece3ff;color:#28175b;font-size:14px;margin-left:auto}
 .yellow{background:var(--yellow);margin-left:0;color:#201750}
 #scene{position:fixed;inset:var(--bar) 0 0;overflow:hidden;background:linear-gradient(160deg,#c9c5da,#f3f2fb 40%,#c8c7d6 75%,#88889c)}
-#scene canvas,#poster{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+#scene canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 #scene canvas{touch-action:pan-y pinch-zoom}
 .desk-card{position:absolute;z-index:1;top:0;left:0;aspect-ratio:.78;object-fit:contain;background:#5939aa;padding:1px;cursor:pointer}
 .welcome{display:none}
-.still #poster{object-position:center center}
 #scene.pointer{cursor:pointer}
 main{position:relative;pointer-events:none}
 section{min-height:100svh;display:flex;align-items:center;justify-content:flex-end;padding:calc(var(--bar) + 20px) 4vw 92px;position:relative}
@@ -82,7 +81,7 @@ figure.whole b{left:58.59%;top:81.17%;width:2.2%;height:1.8%}
  header{padding:0 12px;gap:8px}
  .word{font-size:0;gap:0}
  .word img{width:38px;height:38px}
- h1{font-size:14px;margin-left:0;padding-left:0;border:0}
+ .event{font-size:14px;margin-left:0;padding-left:0;border:0}
  #find,.join{font-size:12px;padding:10px}
  #find span{display:none}
  nav a{padding:9px 11px;font-size:13px}
@@ -98,7 +97,7 @@ figure.whole b{left:58.59%;top:81.17%;width:2.2%;height:1.8%}
 @media(max-width:540px){
  .welcome{display:block;position:absolute;top:15svh;text-align:center;font-size:26px;width:100%;left:0;font-weight:bold}
  .welcome span{display:block;font-size:15px;margin-top:6px}
- h1{display:none}
+ .event{display:none}
  .join{font-size:11.5px;padding:10px 8px}
  nav{padding:4px;gap:0}
  nav a{padding:9px 8px;font-size:12px}

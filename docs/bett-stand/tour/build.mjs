@@ -11,16 +11,17 @@ const site='preview/site/bett/tour'
 await Promise.all([file,site].map(dir=>mkdir(dir,{recursive:true})))
 const key=(await read('../../src/Components/BettPage.js')).match(/access_key:\s*["']([^"']+)["']/)?.[1]
 if(!key)throw new Error('Configure the Bett form before building the tour')
-const encode=async(src,quality)=>{
+const encode=async(src,quality,width)=>{
   const img=await loadImage(src)
-  const c=createCanvas(img.width,img.height)
-  c.getContext('2d').drawImage(img,0,0)
+  const w=width||img.width
+  const c=createCanvas(w,Math.round(img.height*w/img.width))
+  c.getContext('2d').drawImage(img,0,0,c.width,c.height)
   return c.toBuffer('image/webp',quality)
 }
 const uri=(type,body)=>'data:'+type+';base64,'+body.toString('base64')
 const src='../../public'
 const resources={
-  fallback:['stand.webp','image/webp',await encode('tour/stand.png',86)],
+  fallback:['stand.webp','image/webp',await encode('tour/stand.png',78,760)],
   logo:['cat.png','image/png',await readFile(src+'/images/cat_beaker.png')],
   ufi:['funded.png','image/png',await readFile('Funded.png')],
   detail:['detail.png','image/png',await readFile('tour/detail.png')],
@@ -29,21 +30,21 @@ const resources={
   titration:['titration.mp4','video/mp4',await readFile(src+'/labs/titration/tour.mp4')]
 }
 const assets={
-  key,kit:await collect(),
+  kit:await collect(),
   pilotQR:await qr.toDataURL('mailto:inquiries@whimsylabs.ai?subject=Bett%20SM72%20SafeLab%20pilot',{margin:4,width:350}),
   qr:await qr.toDataURL('mailto:inquiries@whimsylabs.ai?subject=Bett%20SM72%20Founding%20Schools',{margin:4,width:560,color:{dark:'#231858'}})
 }
-const js=await build({entryPoints:['tour/client.js'],bundle:true,minify:true,write:false,target:'es2022',
+const options={bundle:true,minify:true,write:false,target:'es2022',
+  define:{STAND_ASSETS:JSON.stringify(assets)},
   loader:{'.png':'dataurl','.jpg':'dataurl'},legalComments:'inline',
   plugins:[{name:'web-screen-textures',setup(builder){
     builder.onLoad({filter:/(testLab\.png|Sandbox\.jpg)$/},async({path})=>({
       contents:'export default '+JSON.stringify(uri('image/webp',await encode(path,82))),loader:'js'
     }))
-  }}]})
-const css=await read('tour/style.css')+await read('tour/focus.css')
+  }}]}
+const css=await read('tour/style.css')+await read('tour/focus.css')+await read('tour/guide.css')
 const template=(await read('tour/page.html')).replace('/*css*/',()=>css)
-const license='<!-- Three.js\n'+await read('node_modules/three/LICENSE')+'-->'
-const code=js.outputFiles[0].text.replace(/<\/script/gi,'<\\/script')
+const license='/*! Three.js\n'+await read('node_modules/three/LICENSE')+'*/\n'
 for(const [name,type,bytes] of Object.values(resources)){
   if(!type.startsWith('video/'))await writeFile(site+'/'+name,bytes)
 }
@@ -56,18 +57,29 @@ const hosted={
   labFallback:cloud+'q_auto,f_auto/'+clip,
   titration:'/labs/titration/tour.mp4'
 }
-await writeFile(site+'/tour.js',code)
+const scene=await build({...options,entryPoints:['tour/client.js'],format:'esm'})
+const chunk=license+scene.outputFiles[0].text
+await writeFile(site+'/tour.js',chunk)
 for(const offline of [true,false]){
+  // The online guide must not pull in any of the 3D code, textures or model data.
+  // The single-file copy keeps the same click gate but needs no module server.
+  const web={format:'esm',plugins:[{name:'lazy-tour',setup(builder){
+    builder.onResolve({filter:/^\.\/client\.js$/},()=>({path:'./tour.js',external:true}))
+  }}]}
+  const {outputFiles:[entry]}=await build({...options,entryPoints:['tour/guide.js'],...(offline?{}:web)})
+  const code=((offline?license:'')+entry.text).replace(/<\/script/gi,'<\\/script')
   const vars=Object.fromEntries(Object.entries(resources).map(([id,[name,type,bytes]])=>[id,offline?uri(type,bytes):name]))
   const {hall,lab,titration,detail}=vars
-  const payload=JSON.stringify({...assets,hall,detail,...(offline?{lab,titration}:hosted)}).replaceAll('<','\\u003c')
+  const payload=JSON.stringify({key,hall,detail,...(offline?{lab,titration}:hosted)}).replaceAll('<','\\u003c')
   const html=template.replace(/{{(\w+)}}/g,(_,key)=>vars[key])
-    .replace('<!--licence-->',()=>license+'<script type="application/json" id="data">'+payload+'</script>')
-    .replace('<script>/*script*/</script>',()=>offline?'<script>'+code+'</script>':'<script src="tour.js"></script>')
+    .replace('<!--robots-->',offline?'<meta name="robots" content="noindex">':'')
+    .replace('<!--scripts-->',()=>'<script type="application/json" id="data">'+payload+'</script>'+
+      '<script'+(offline?'':' type="module"')+'>'+code+'</script>')
   await writeFile((offline?file:site)+'/index.html',html)
   if(offline)console.log('Single file',Buffer.byteLength(html),'bytes')
   else {
-    const initial=resources.fallback[2].length+resources.ufi[2].length+resources.logo[2].length
-    console.log('Initial transfer with gzip',initial+gzipSync(html).length+gzipSync(code).length,'bytes')
+    const images=resources.fallback[2].length+resources.ufi[2].length+resources.logo[2].length
+    console.log('Guide with images (gzip)',images+gzipSync(html).length,'bytes')
+    console.log('3D on demand (gzip)',gzipSync(chunk).length,'bytes')
   }
 }
