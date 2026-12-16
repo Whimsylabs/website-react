@@ -108,6 +108,9 @@
 
 .lab-hero-cta { display: flex; flex-wrap: wrap; gap: 12px; }
 
+/* Keep a wide comparison table inside its own scrolling wrapper. */
+.lab-page .section-grid > * { min-width: 0; }
+
 /* The rack is interactive, so it must accept pointer events */
 .lab-rack { cursor: crosshair; touch-action: none; }
 .lab-rack svg { display: block; width: 100%; height: auto; overflow: visible; }
@@ -123,7 +126,13 @@
 
 .lab-btn,
 .lab-btn-ghost {
-  display: inline-block;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  box-sizing: border-box;
+  max-width: 100%;
+  overflow-wrap: anywhere;
   padding: 14px 30px;
   border-radius: 8px;
   font-size: 1rem;
@@ -133,14 +142,14 @@
 }
 
 .lab-btn {
-  background: var(--lab-accent);
+  background: var(--lab-accent-text);
   color: #ffffff;
   box-shadow: 0 4px 16px rgba(31, 25, 104, 0.25);
 }
 
 .lab-btn:hover {
   transform: translateY(-2px);
-  background: var(--lab-accent-text);
+  background: var(--lab-ink);
   color: #ffffff;
   box-shadow: 0 8px 24px rgba(31, 25, 104, 0.32);
 }

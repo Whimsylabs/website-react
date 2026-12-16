@@ -1,0 +1,203 @@
+{
+  "back": "For educators",
+  "trial": "Plan a free class trial",
+  "request": "Request a free school trial",
+  "quote": "Request a school quote",
+  "mediaLabel": "Video coming soon",
+  "related": "Explore further",
+  "resources": "Free challenges with printable teacher notes",
+  "circuit": "Keep the second lamp lit",
+  "titration": "Stop at the endpoint",
+  "displacement": "Measure a mystery stone",
+  "number": "How many pupils need access?",
+  "sizeHint": "An estimate is fine. You can leave this blank and confirm it later.",
+  "experiment-builder": {
+    "intro": "Start with a curriculum practical. Teach it as supplied, make a change or write your own. In the beta builder you decide what goes on the bench and what pupils see.",
+    "optional": "The experiment builder is in beta. Optional AI assistance can draft a practical in seconds to minutes. You choose the apparatus, instructions and marking criteria, and decide what to assign.",
+    "imageAlt": "The experiment builder lists a burette, a pipette, three flasks and the reagents for a titration.",
+    "caption": "A teacher edits a titration and checks the pupil’s view. The image shows the equipment list in the builder.",
+    "title": "“Miss, there’s still water in my flask.”",
+    "lead": "A pupil has rinsed the conical flask with distilled water. Do they need to start again? Turn the question into a short investigation for the whole class.",
+    "sections": [
+      [
+        "Start with your usual titration",
+        "Keep the same acid sample volume, alkali concentration and indicator. Ask pupils to record the volume of alkali needed to reach the colour change."
+      ],
+      [
+        "Change one instruction",
+        "“Repeat with a little distilled water in the flask before adding the same measured sample of acid. Predict the effect on your reading, then test it.” Let pupils decide how to check their prediction."
+      ],
+      [
+        "Decide what earns credit",
+        "Look for a fair comparison and a reasoned explanation. The extra water dilutes the acid in the flask, but the amount of acid is the same. Expect a similar titre within experimental uncertainty. Use the replay to see what each pupil actually changed."
+      ]
+    ],
+    "links": [
+      [
+        "Try the titration challenge",
+        "/students/titration/"
+      ],
+      [
+        "See how teachers review a practical",
+        "/practical-skills-assessment/"
+      ],
+      [
+        "Explore the chemistry lab",
+        "/chemistry/"
+      ]
+    ]
+  },
+  "practical-skills-assessment": {
+    "session": {
+      "heading": "The spindle changed. Did the setting change too?",
+      "context": "WhimsyCat picked up on a pupil’s corrections during a viscosity measurement. It used the pupil’s own pH readings to ask a follow-up question.",
+      "feedback": "Feedback from the session",
+      "body": "Your viscometer technique is strong. Fitting RV2 and then changing the selected setting from RV1 to RV2 kept the conversion matched to the spindle actually fitted, and the readings settled to 302.32 cP with torque near 15%. When RV1 was fitted but the setting still read RV2, you switched the setting to RV1 and the readings returned to about 300.6 cP — a precise correction. Next, weigh the beaker after taring: the recorded tare was 0 g, so 340 g includes the vessel. And run the pH 7 then pH 4 calibration, letting the probe equilibrate before reading.",
+      "question": "A question for the pupil",
+      "reflection": "Considering the pH readings you took, how would you plan the order of steps — calibration, equilibration, then measurement — so that the value you record reflects the sample rather than the probe's earlier state?"
+    },
+    "intro": "WhimsyLabs records what pupils do during a virtual practical. Replay a decision, compare it with the assessment criteria and review the mark suggested by WhimsyCat. You make the final judgement.",
+    "imageAlt": "A WhimsyLabs titration replay showing the pupil mounting the burette at 00:42 in a log of 41 actions.",
+    "caption": "A teacher checks the suggested mark against the replay. In this action log, the pupil mounts the burette at 00:42.",
+    "title": "Two pupils hand in the same titre",
+    "lead": "How confidently would you sign off their technique? Try this sample classroom rubric when reviewing the final few drops of a titration.",
+    "sections": [
+      [
+        "2 marks · Controlled",
+        "The pupil slows down near the endpoint, adds the alkali drop by drop and swirls the flask to check the colour before deciding to stop."
+      ],
+      [
+        "1 mark · Inconsistent",
+        "They slow down, but add several drops before mixing. Ask what they could have missed between those drops."
+      ],
+      [
+        "0 marks · Revisit the endpoint",
+        "They keep the tap open through the colour change. Replay that moment together and ask where they would slow down on a second run."
+      ]
+    ],
+    "note": "This example covers one skill. WhimsyCat’s proposed grades include a confidence level. Review the evidence against your own criteria before recording a mark.",
+    "links": [
+      [
+        "How WhimsyCat suggests marks",
+        "/ai-assessment/#how-it-works"
+      ],
+      [
+        "Set your own criteria",
+        "/experiment-builder/"
+      ],
+      [
+        "Try the endpoint challenge",
+        "/students/titration/"
+      ]
+    ]
+  },
+  "gcse-required-practicals": {
+    "intro": "Use WhimsyLabs to practise a difficult step before the class handles real equipment. These three examples follow AQA’s separate GCSE science specifications.",
+    "imageAlt": "A beaker on a tripod in the WhimsyLabs virtual science laboratory.",
+    "title": "Which skills can pupils practise in advance?",
+    "lead": "Choose the skill you want to see at the bench. Give pupils one question to answer during rehearsal, then check it again in the school lab.",
+    "sections": [
+      [
+        "Chemistry 8462 · Practical 2",
+        "Titration, separate chemistry only. Ask pupils to judge the endpoint of a strong acid–strong alkali titration and explain why they would repeat a run. At the bench, compare the measured volumes.",
+        "Try the endpoint challenge",
+        "/students/titration/"
+      ],
+      [
+        "Biology 8461 · Practical 1",
+        "Microscopy. Rehearse positioning a slide, adjusting the light and bringing cells into focus. Then have pupils observe, draw and label plant and animal cells with a light microscope.",
+        "Explore virtual microscopy",
+        "/biology/"
+      ],
+      [
+        "Physics 8463 · Practical 5",
+        "Density. Rehearse the displacement part of the practical with an irregular stone. Ask which two readings give the volume and which further measurement they need for density.",
+        "Try water displacement",
+        "/students/water-displacement/"
+      ]
+    ],
+    "note": "AQA requires schools to confirm the steps they have taken to ensure pupils complete and record the required work. Use these examples for rehearsal and revision. Check the full requirements for the course you teach.",
+    "links": [
+      [
+        "AQA GCSE Chemistry 8462",
+        "chemistry"
+      ],
+      [
+        "AQA GCSE Biology 8461",
+        "biology"
+      ],
+      [
+        "AQA GCSE Physics 8463",
+        "physics"
+      ]
+    ]
+  },
+  "school-pricing": {
+    "included": "Desktop and VR access are included in every package.",
+    "intro": "We quote for your school based on how many pupils need access and what you want to teach. A rough headcount is enough to start.",
+    "title": "What should go in a department quote?",
+    "lead": "Already have a quote for a 3D virtual lab? Tell us how many pupils need access, for how long and which features matter to your department. We’ll prepare a counterproposal for the same requirements. You can keep the other supplier’s quote private.",
+    "sections": [
+      [
+        "Who will use it?",
+        "Tell us which year groups and subjects need access. Count a pupil taking three sciences once when estimating the size of your cohort."
+      ],
+      [
+        "Which features matter?",
+        "If teachers plan to edit practicals, review replays or use suggested marks, ask us to confirm what the quoted licence includes."
+      ],
+      [
+        "What will you need to get started?",
+        "Tell us about classroom devices, staff training and any learning platform you use. Ask for any setup or support costs to be shown separately."
+      ]
+    ],
+    "links": [
+      [
+        "Plan a free trial",
+        "/school-trial/"
+      ],
+      [
+        "Explore school funding",
+        "/grants/"
+      ],
+      [
+        "Check data security",
+        "/data-security/"
+      ]
+    ]
+  },
+  "school-trial": {
+    "intro": "Teachers can request a free WhimsyLabs trial for their school. Pick a practical your class will be doing soon and tell us which skill you want to see in the replay.",
+    "imageAlt": "A titration setup in WhimsyLabs",
+    "title": "A trial you can use in a lesson",
+    "lead": "Did a pupil bring you here? The three short challenges below are ready for your class now. Each comes with printable teaching notes.",
+    "sections": [
+      [
+        "Before the lesson",
+        "Use the trial form to tell us your subject, year group, class size and devices. We’ll discuss the practical, confirm access and agree the trial dates with you."
+      ],
+      [
+        "Give the class a problem",
+        "Try a circuits lesson. Ask pupils to wire two lamps so one stays lit when the other is disconnected. Give them time to test a second idea."
+      ],
+      [
+        "Bring a replay to the department",
+        "Choose an attempt where a pupil changed their mind. Ask a colleague what they would teach next after watching the replay. Could you use that feedback in your next lesson?"
+      ]
+    ],
+    "links": [
+      [
+        "Get a school quote",
+        "/school-pricing/"
+      ],
+      [
+        "Design your own practical",
+        "/experiment-builder/"
+      ],
+      [
+        "Review a sample rubric",
+        "/practical-skills-assessment/"
+      ]
+    ]
+  }
+}

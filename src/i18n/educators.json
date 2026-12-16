@@ -1,0 +1,62 @@
+{
+  "en": {
+    "heading": "Virtual science labs for schools and colleges",
+    "intro": "Bring a practical into your next science lesson. Choose a biology, chemistry or physics lab, give your class time to experiment, and review the techniques each learner used.",
+    "subjects": "Choose a subject",
+    "planning": "Plan a practical for your class",
+    "planText": "Choose a ready-to-teach practical in biology, chemistry or physics. Use it as supplied, or change one detail for your class.",
+    "feedback": "Review how students worked",
+    "feedbackText": "Follow the steps students took at the bench, from setting up apparatus to recording a measurement. Use their work to decide what to revisit before the next practical.",
+    "setup": "Bring the lab to your department",
+    "setupText": "Discuss class sizes, existing devices, staff training and integration with your learning management system. For specialist courses, the team can model equipment and build a bespoke simulation around your protocol.",
+    "assessment": "Practical skills assessment"
+  },
+  "es": {
+    "heading": "Laboratorios virtuales de ciencias para centros educativos",
+    "intro": "Lleva una práctica a tu próxima clase de ciencias. Elige un laboratorio de biología, química o física y revisa las técnicas que ha utilizado cada estudiante.",
+    "subjects": "Elige una asignatura",
+    "planning": "Prepara una práctica para tu clase",
+    "planText": "Elige una práctica de biología, química o física. Úsala tal cual o cambia un detalle para tu clase.",
+    "feedback": "Revisa el trabajo de tus estudiantes",
+    "feedbackText": "Sigue los pasos de cada estudiante, desde el montaje hasta el registro de una medida. Utiliza sus resultados para preparar la próxima sesión.",
+    "setup": "Incorpora el laboratorio a tu departamento",
+    "setupText": "Consulta las opciones según el tamaño de los grupos, los dispositivos, la formación docente y tu plataforma educativa. Podemos recrear equipos y diseñar simulaciones para cursos especializados.",
+    "assessment": "Evaluación de técnicas de laboratorio"
+  },
+  "fr": {
+    "heading": "Laboratoires virtuels de sciences pour l’enseignement",
+    "intro": "Préparez vos prochains travaux pratiques. Choisissez une activité de biologie, de chimie ou de physique, laissez la classe expérimenter et examinez les gestes de chaque élève.",
+    "subjects": "Choisir une discipline",
+    "planning": "Préparer les travaux pratiques",
+    "planText": "Choisissez un TP de biologie, chimie ou physique. Utilisez-le tel quel ou changez un détail pour votre classe.",
+    "feedback": "Suivre les gestes des élèves",
+    "feedbackText": "Retrouvez les étapes suivies à la paillasse, du montage à la prise de mesures. Appuyez-vous sur ces observations pour préparer la prochaine séance.",
+    "setup": "Équiper votre département",
+    "setupText": "Échangez avec nous sur les effectifs, le matériel disponible, la formation et l’intégration à votre plateforme pédagogique. Pour un cours spécialisé, nous pouvons modéliser vos instruments et votre protocole.",
+    "assessment": "Évaluation des gestes techniques"
+  },
+  "de": {
+    "heading": "Virtuelle Labore für den naturwissenschaftlichen Unterricht",
+    "intro": "Bereiten Sie das nächste Praktikum vor. Wählen Sie einen Versuch in Biologie, Chemie oder Physik und sehen Sie sich an, wie die Lernenden im Labor gearbeitet haben.",
+    "subjects": "Fach auswählen",
+    "planning": "Einen Versuch für den Unterricht planen",
+    "planText": "Wählen Sie einen fertigen Versuch für Biologie, Chemie oder Physik. Nutzen Sie ihn direkt oder ändern Sie ein Detail für Ihre Klasse.",
+    "feedback": "Arbeitsschritte nachvollziehen",
+    "feedbackText": "Verfolgen Sie einzelne Schritte vom Aufbau bis zur Messung. So können Sie gezielt Techniken wieder aufgreifen, bevor der nächste Versuch beginnt.",
+    "setup": "Das Labor im Fachbereich einsetzen",
+    "setupText": "Besprechen Sie mit uns Gruppengrößen, vorhandene Geräte, Schulungen und die Einbindung in Ihre Lernplattform. Für Fachkurse können wir Geräte modellieren und Versuche nach Ihrem Protokoll gestalten.",
+    "assessment": "Bewertung praktischer Fertigkeiten"
+  },
+  "jp": {
+    "heading": "学校の理科授業に使えるバーチャル実験室",
+    "intro": "生物・化学・物理の実験を授業に取り入れましょう。生徒が自分の手で試し、どのように器具を扱い測定したのかを教員が振り返れます。",
+    "subjects": "教科から実験を選ぶ",
+    "planning": "クラスに合った実験を準備",
+    "planText": "生物・化学・物理の実験を選び、そのまま授業で使うことも、一つだけ条件を変えることもできます。",
+    "feedback": "生徒の作業過程を確認",
+    "feedbackText": "装置の組み立てから測定値の記録まで、生徒の操作をたどれます。次の実習で取り上げる操作や考え方を選ぶ手がかりになります。",
+    "setup": "学科・学校での導入",
+    "setupText": "クラスの人数、利用端末、教員研修、学習管理システムとの連携についてご相談ください。専門科目に合わせて器具や実験の手順を再現することもできます。",
+    "assessment": "実験操作の評価"
+  }
+}

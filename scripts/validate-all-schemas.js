@@ -12,7 +12,7 @@ const BUILD_DIR = path.join(__dirname, '../build');
 
 // Expected schemas by page type
 const SCHEMA_REQUIREMENTS = {
-  home: ['Organization', 'SoftwareApplication', 'Course'],
+  home: ['Organization', 'SoftwareApplication'],
   faq: ['Organization', 'FAQPage', 'BreadcrumbList'],
   features: ['Organization', 'BreadcrumbList'],
   services: ['Organization', 'BreadcrumbList'],

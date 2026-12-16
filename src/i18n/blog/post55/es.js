@@ -1,7 +1,7 @@
 import React from "react";
 export const title = "Gafas de VR del alumnado: prácticas de ciencias en casa";
 export const description =
-  "Muchos estudiantes ya tienen unas gafas de VR. Si la licencia del centro llega hasta ese equipo, un dispositivo parado se convierte en capacidad real para prácticas de ciencias, sin coste alguno.";
+  "WhimsyLabs ya permite hacer prácticas en casa en ordenador. ¿Qué conviene revisar antes de que el alumnado pueda usar sus propios visores de realidad virtual?";
 export const keywords = [
   "gafas VR alumnos",
   "BYOD VR centros educativos",
@@ -30,11 +30,11 @@ export const content = (
     <h2>¿Qué significa que una licencia se extienda al dispositivo del propio estudiante?</h2>
 
     <p>
-      En WhimsyLabs significa esto: la licencia se asigna a un estudiante, no a una máquina. Si ese estudiante tiene unas gafas de VR en casa, puede iniciar sesión en ellas y hacer allí su trabajo práctico. La misma cuenta, los mismos laboratorios, la misma evaluación, el mismo panel del docente. El centro compra acceso para un alumno; dónde decida usarlo ese alumno es cosa suya.
+      Todos los planes incluyen ordenador y realidad virtual. Ya se pueden hacer los deberes en el ordenador. La compatibilidad con tabletas está prevista para 2027. Los deberes con visores personales y teléfonos aún no están disponibles.
     </p>
 
     <p>
-      Esto solo funciona porque la plataforma es realmente independiente del dispositivo. Los mismos laboratorios se ejecutan en un navegador sobre un Chromebook y en VR sobre un visor, con la misma física, los mismos reactivos y la misma evaluación de la técnica. Si la versión de VR fuese un producto aparte con contenidos aparte, extender la licencia crearía dos categorías de estudiantes cursando dos asignaturas distintas, lo que sería peor que no ofrecerlo. Como se trata de una sola simulación con dos vías de acceso, un estudiante con visor y otro con portátil están haciendo la misma práctica y pueden evaluarse entre sí de forma justa.
+      El centro podría permitir que el alumnado use su propio visor con la licencia escolar. Antes de asignar una práctica, conviene comprobar qué visores serán compatibles y qué cubrirá la licencia.
     </p>
 
     <h2>¿No es injusto para los estudiantes que no tienen visor?</h2>
@@ -73,7 +73,7 @@ export const content = (
     </p>
 
     <p>
-      Hay también una razón más simple. A los estudiantes que tienen visor suele gustarles usarlo. Los deberes que se pueden hacer con un visor se hacen más a menudo que los que no, y para un centro que plantea las prácticas como trabajo autónomo esa no es una consideración menor.
+      Para quienes disfrutan de la realidad virtual, poder elegir cómo practicar puede ser un aliciente. Pregunta a la clase qué tareas le gustaría probar con un visor.
     </p>
 
     <h2>¿Qué supone esto para los centros online y a distancia?</h2>
@@ -85,7 +85,7 @@ export const content = (
     </p>
 
     <p>
-      Pero sus estudiantes están en casa, con su propio equipo, por definición. Un centro online que extiende su licencia a los dispositivos del alumnado obtiene una opción de prácticas inmersivas para una parte de su alumnado sin poseer ni un solo aparato. Para un centro distribuido esta es la única vía realista de llegar a hacer prácticas en VR, y no le cuesta nada más allá de la licencia que ya estaba comprando.
+      Un centro en línea podría ofrecer esta opción al alumnado que ya tenga un visor compatible. El resto de la clase podría completar la misma práctica en ordenador.
     </p>
 
     <h2>¿Qué deberían comprobar los centros antes de activarlo?</h2>

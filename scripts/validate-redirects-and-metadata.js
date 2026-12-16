@@ -5,12 +5,14 @@
 
 const fs = require('fs');
 const path = require('path');
+const { extractValidPathsFrom404 } = require('./validate-404-redirects');
 
 function validateRedirectsAndMetadata() {
   console.log('🔍 Validating redirects and metadata configuration...');
   
   const buildDir = path.join(__dirname, '..', 'build');
   const redirectsFile = path.join(__dirname, '..', 'public', '_redirects');
+  const pagesRoutes = new Set(extractValidPathsFrom404(path.join(__dirname, '..', 'public', '404.html')));
   const metadataInjectorFile = path.join(__dirname, 'metadata-injector.js');
   
   let errors = [];
@@ -25,7 +27,10 @@ function validateRedirectsAndMetadata() {
   console.log(`🔄 Found ${redirectRules.length} redirect rules`);
   
   // 3. Load metadata routes from metadata-injector.js
-  const metadataRoutes = loadMetadataRoutes(metadataInjectorFile);
+  const metadataRoutes = [
+    ...loadMetadataRoutes(metadataInjectorFile),
+    ...Object.keys(require('../src/i18n/learningPageMetadata')('en'))
+  ];
   console.log(`📋 Found ${metadataRoutes.length} metadata routes`);
   
   // 4. Validate each HTML page
@@ -38,9 +43,7 @@ function validateRedirectsAndMetadata() {
     }
     
     // Check for missing redirect rule
-    const hasRedirectRule = redirectRules.some(rule => 
-      rule.from === route || rule.from === route.replace(/\/$/, '')
-    );
+    const hasRedirectRule = pagesRoutes.has(route.replace(/\/$/, ''));
     
     if (!hasRedirectRule) {
       errors.push(`❌ Missing redirect rule for page: ${route}`);
@@ -88,7 +91,7 @@ function validateRedirectsAndMetadata() {
   
   if (errors.length > 0) {
     console.log('\n💡 To fix these issues:');
-    console.log('1. Add missing redirect rules to public/_redirects');
+    console.log('1. Add missing GitHub Pages routes to public/404.html');
     console.log('2. Add missing metadata to scripts/metadata-injector.js getDefaultMetadata()');
     console.log('3. Run npm run build-static and redeploy');
     

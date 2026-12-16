@@ -172,12 +172,12 @@ export const content = (
       <ul>
         <li>
           <a href="/blog/uk-government-ai-education-funding-2026/">
-            英国がAI教育に4,900万ポンドを投資：学校にとっての意味
+            英国の学校向けAI支援と4,900万ポンドの内訳
           </a>
         </li>
         <li>
           <a href="/jp/blog/whimsylabs-wins-techlearning-best-of-bett-2026/">
-            WhimsyLabsがTech&amp;Learning Best of BETT 2026賞を受賞
+            Tech &amp; Learningの「Best of BETT 2026」にWhimsyLabsが登場
           </a>
         </li>
         <li>

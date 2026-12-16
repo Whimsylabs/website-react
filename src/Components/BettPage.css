@@ -1,7 +1,7 @@
 /* BETT Page Styles */
 
-html {
-  scroll-behavior: smooth;
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.bett-hero-section) { scroll-behavior: smooth; }
 }
 
 .bett-hero-section {
@@ -838,4 +838,16 @@ html {
   50% {
     transform: translateY(-20px);
   }
+}
+
+.bett-hero-ctas .bett-cta-button,
+.bett-cta-buttons .btn, .bett-award-badge {
+  box-sizing: border-box;
+  max-width: 100%;
+  white-space: normal;
+}
+.bett-hero-badges .bett-award-badge,
+.bett-hero-badges .bett-award-badge.techlearning {
+  color: #1f1968;
+  font-weight: 700;
 }

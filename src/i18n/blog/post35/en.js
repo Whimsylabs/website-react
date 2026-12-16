@@ -145,7 +145,7 @@ export const content = (
       </li>
       <li>
         <a href={getLocalizedPath("/blog/oecd-ai-learning-paradox-virtual-labs", language)}>
-          The OECD AI Learning Paradox: What Virtual Labs Solve
+          What Can Pupils Do After the AI Hints Stop?
         </a>
       </li>
       <li>

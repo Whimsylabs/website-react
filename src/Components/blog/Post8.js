@@ -3,12 +3,10 @@ import { getLocalizedPath, getCurrentLanguage } from '../../i18n';
 
 const language = getCurrentLanguage();
 
-export const title =
-  "Virtual Labs Solve the STEM Teacher Shortage";
+export const title = "How virtual labs can support short-staffed science teams";
 export const date = "2025-07-02";
 export const slug = "virtual-labs-solve-stem-teacher-shortage-crisis";
-export const description =
-  "WhimsyLabs' AI virtual labs address the STEM teacher shortage with 24/7 tutoring and automated assessment for UK and global schools.";
+export const description = "Science teachers need time to watch pupils work. Explore where practice and replay in a virtual lab can help a stretched department.";
 export const keywords = [
   "STEM teacher shortage",
   "virtual labs for schools",
@@ -62,24 +60,7 @@ export const content = (
       ).
     </p>
     <p>
-      The shortage stems from multiple interconnected factors. Approximately 50%
-      of teachers planning to leave the profession in 2024/25 cited high levels
-      of stress and exhaustion as their primary reason. Laboratory-based
-      subjects face additional burdens: managing dangerous chemicals,
-      maintaining expensive equipment, supervising complex practical work, and
-      providing individualized feedback on technique all while managing
-      classroom ratios that often exceed 30:1. Research indicates that STEM
-      teachers report significantly higher workload stress compared to other
-      subjects, with laboratory preparation and grading consuming an average of
-      3.5 additional hours per week (
-      <a
-        href="https://www.employment-studies.co.uk/news/why-recruitment-and-retainment-teachers-so-challenging"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        Institute for Employment Studies, 2024
-      </a>
-      ).
+      Science teachers need time to watch pupils work. Explore where practice and replay in a virtual lab can help a stretched department.
     </p>
     <p>
       Globally, the situation is similarly dire. The United States faces 411,500
@@ -127,20 +108,7 @@ export const content = (
       personalized feedback that would typically require one-on-one observation.
     </p>
     <p>
-      Our system reduces grading time by an estimated 3.5 hours per week per
-      teacher while simultaneously providing more comprehensive feedback than
-      humanly possible to deliver at scale. Research on AI-enabled assessment
-      demonstrates that intelligent tutoring systems can match or exceed human
-      grading accuracy while providing immediate feedback that enhances learning
-      outcomes (
-      <a
-        href="https://slejournal.springeropen.com/articles/10.1186/s40561-025-00389-y"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        Zhang et al., 2025
-      </a>
-      ).
+      A replay gives a teacher a place to start. Compare how two pupils approached the end point of a titration, check their readings against the steps they took and decide which technique to practise next.
     </p>
     <p>
       Teachers retain full control through our comprehensive dashboard, which

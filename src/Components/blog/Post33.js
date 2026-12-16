@@ -184,7 +184,7 @@ export const content = (
     <h2>But Does It Actually Work?</h2>
 
     <p>
-      We're not asking you to take our word for it. At BETT 2025, students themselves voted for us in the <strong>Kids' Choice Awards</strong>. At BETT 2026, <strong>Tech & Learning named us Best of BETT</strong>. These aren't marketing awards. They're recognition from educators and students who actually used the product.
+      Pupils chose WhimsyLabs for a Kids Judge Bett award in 2025. In 2026, Tech &amp; Learning featured our virtual science lab in its coverage of the show.
     </p>
 
     <p>
@@ -218,7 +218,7 @@ export const content = (
       <ul>
         <li>
           <a href="/blog/oecd-ai-learning-paradox-virtual-labs/">
-            The OECD AI Learning Paradox: Why GenAI Fails Students (And How Virtual Labs Succeed)
+            What Can Pupils Do After the AI Hints Stop?
           </a>
         </li>
         <li>

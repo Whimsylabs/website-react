@@ -102,8 +102,8 @@ export const content = (
       Da KI-gestützte EdTech immer häufiger wird, ist es entscheidend zu verstehen, wie Anbieter mit KI und Schülerdaten umgehen. Die Forschung des Future of Privacy Forum zur KI-Governance bietet nützliche Rahmenwerke zur Bewertung dieser Richtlinien (<a href="https://fpf.org/issue/ai-ml/" target="_blank" rel="noopener noreferrer">FPF, 2024</a>). Fragen Sie nach:
     </p>
     <ul>
-      <li><strong>Verwenden Sie Schülerdaten zum Training von KI-Modellen?</strong> Wenn ja, ist dies Opt-in oder Opt-out?</li>
-      <li><strong>Können Schulen wählen, ob sie teilnehmen?</strong></li>
+      <li><strong>Welche Schülerdaten verarbeitet jede KI-Funktion und zu welchem Zweck?</strong></li>
+      <li><strong>Fragen Sie, was Lehrkräfte für ihre Klasse ein- oder ausschalten können.</strong></li>
       <li><strong>Erfolgt die KI-Verarbeitung auf Ihrer Infrastruktur oder wird sie an Dritte gesendet?</strong></li>
       <li><strong>Was passiert mit Schülerarbeiten, nachdem sie verarbeitet wurden?</strong></li>
     </ul>
@@ -113,7 +113,7 @@ export const content = (
 
     <h2>7. Was ist Ihre Datenaufbewahrungsrichtlinie?</h2>
     <p>
-      Daten, die nicht existieren, können nicht gestohlen werden. Das Datenminimierungsprinzip der DSGVO verlangt, dass Organisationen personenbezogene Daten nur so lange aufbewahren, wie es notwendig ist (<a href="https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/" target="_blank" rel="noopener noreferrer">ICO, 2024</a>). Fragen Sie:
+      Erfragen Sie die Aufbewahrungsfristen und vergleichen Sie sie mit den Hinweisen von <a href="https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/" target="_blank" rel="noopener noreferrer">ICO, 2024</a>.
     </p>
     <ul>
       <li>Wie lange werden Schülerdaten aufbewahrt, nachdem sie die Plattform verlassen haben?</li>
@@ -127,7 +127,7 @@ export const content = (
 
     <h2>8. Was passiert bei einem Datenleck?</h2>
     <p>
-      Jeder Anbieter sollte einen Notfallplan haben. Die DSGVO verlangt eine Benachrichtigung innerhalb von 72 Stunden (<a href="https://ico.org.uk/for-organisations/report-a-breach/personal-data-breach/" target="_blank" rel="noopener noreferrer">ICO, 2024</a>). Fragen Sie:
+      Wer informiert Ihre Schule nach einem Vorfall und wann? Besprechen Sie <a href="https://ico.org.uk/for-organisations/report-a-breach/personal-data-breach/" target="_blank" rel="noopener noreferrer">ICO, 2024</a> mit der für Datenschutz zuständigen Person.
     </p>
     <ul>
       <li>Wie schnell werden Sie uns über einen Vorfall informieren?</li>
@@ -170,13 +170,13 @@ export const content = (
 
     <h2>Die neue Realität für Schulen</h2>
     <p>
-      Der PowerSchool-Vorfall hat die regulatorische Landschaft verändert. Datenschutzbeauftragte haben klargestellt, dass Schulen Anbietern nicht einfach vertrauen können; sie müssen überprüfen. Das bedeutet, dass diese zehn Fragen nicht nur gute Praxis sind. Sie werden zu einer rechtlichen Anforderung.
+      Nutzen Sie die Fragen zur Vorbereitung. Klären Sie mit der Datenschutzstelle, welche Pflichten für die Schule und den geplanten Dienst gelten.
     </p>
     <p>
       Dokumentieren Sie die Antworten, die Sie erhalten. Nehmen Sie Sicherheitsanforderungen in Ihre Verträge auf. Und scheuen Sie sich nicht, von Anbietern abzusehen, die keine klaren Antworten geben können.
     </p>
     <p>
-      Bei WhimsyLabs glauben wir, dass Transparenz Vertrauen schafft. Wir beantworten gerne alle zehn dieser Fragen für jede Schule, die unsere virtuellen Naturwissenschaftslabore in Betracht zieht. <a href="/de/contact/">Kontaktieren Sie uns</a> und wir senden Ihnen unsere vollständige Sicherheitsdokumentation.
+      Sie planen einen Test von WhimsyLabs? <a href="/de/contact/">Kontaktieren Sie uns</a> und schicken Sie den Sicherheitsfragebogen der Schule sowie die gewünschten Funktionen.
     </p>
 
     <div className="references-section">
@@ -257,7 +257,7 @@ export const content = (
 
     <h2>Weiterführende Lektüre</h2>
     <ul>
-      <li><a href="/blog/royal-society-partnership-grants-vr-science-labs/">UK-Schulen: 3.000 £ für VR-Naturwissenschaftslabore erhalten</a></li>
+      <li><a href="/blog/royal-society-partnership-grants-vr-science-labs/">Royal Society Projektförderung für Schulen 2027</a></li>
       <li><a href="/de/blog/teachers-are-experts-custom-experiment-designer/">Lehrkräfte sind die Experten. Wir bauen nur die Werkzeuge.</a></li>
       <li><a href="/de/blog/ai-assessment-crisis-solution/">KI-Erkennung funktioniert nicht. Prozessbasierte Bewertung schon.</a></li>
     </ul>

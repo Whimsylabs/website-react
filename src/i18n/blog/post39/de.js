@@ -177,7 +177,7 @@ export const content = (
         </li>
         <li>
           <a href="/de/blog/oecd-ai-learning-paradox-virtual-labs/">
-            Das OECD KI-Lernparadoxon und was es für virtuelle Labore bedeutet
+            Was gelingt der Klasse ohne Hinweise der KI?
           </a>
         </li>
       </ul>

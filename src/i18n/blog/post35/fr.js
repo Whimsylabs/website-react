@@ -145,7 +145,7 @@ export const content = (
       </li>
       <li>
         <a href={getLocalizedPath("/blog/oecd-ai-learning-paradox-virtual-labs", language)}>
-          Le paradoxe de l'apprentissage par IA de l'OCDE : Ce que les laboratoires virtuels résolvent
+          Que font les élèves sans les indices de l’IA ?
         </a>
       </li>
       <li>

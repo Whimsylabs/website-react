@@ -1,0 +1,137 @@
+{
+  "experiment-builder": {
+    "en": {
+      "title": "Virtual Experiment Builder for Science Teachers | WhimsyLabs",
+      "description": "Build a virtual practical from your own method. See how a teacher can edit the equipment, challenge pupils with a new question and review their choices in replay.",
+      "heading": "Build a virtual lab from your own practical"
+    },
+    "es": {
+      "title": "Crea tus propias prácticas de ciencias | WhimsyLabs",
+      "description": "Convierte tu guion en una práctica virtual. Elige el material, plantea una nueva pregunta a tu clase y revisa las decisiones de cada estudiante en la grabación.",
+      "heading": "Crea una práctica virtual a partir de tu propio guion"
+    },
+    "fr": {
+      "title": "Créer ses propres TP virtuels de sciences | WhimsyLabs",
+      "description": "Préparez un TP virtuel à partir de votre protocole. Choisissez le matériel, modifiez la consigne et revoyez les choix de vos élèves dans leur enregistrement.",
+      "heading": "Créez un TP virtuel à partir de votre protocole"
+    },
+    "de": {
+      "title": "Eigene virtuelle Schulversuche erstellen | WhimsyLabs",
+      "description": "Erstellen Sie aus Ihrer Versuchsanleitung ein virtuelles Experiment. Wählen Sie Geräte, ändern Sie den Auftrag und schauen Sie sich den Lösungsweg Ihrer Klasse an.",
+      "heading": "Vom eigenen Arbeitsblatt zum virtuellen Versuch"
+    },
+    "jp": {
+      "title": "理科の実験教材を自分で作る | WhimsyLabs",
+      "description": "普段の実験手順から、授業に合ったバーチャル実験を作成できます。器具や試薬を選び、課題を変え、生徒がどのように考えて操作したかをリプレイで振り返る方法を紹介します。",
+      "heading": "いつもの実験手順をバーチャル教材に"
+    }
+  },
+  "practical-skills-assessment": {
+    "en": {
+      "title": "Science Practical Skills Assessment and Replay | WhimsyLabs",
+      "description": "Assess how pupils handle equipment and collect data in a virtual science lab. See a titration replay log and a sample marking rubric for teacher review.",
+      "heading": "How did they get that result?"
+    },
+    "es": {
+      "title": "Evaluación de destrezas de laboratorio | WhimsyLabs",
+      "description": "Evalúa cómo utiliza el material y recoge datos tu alumnado en el laboratorio virtual. Consulta un registro de valoración ácido-base y un ejemplo de rúbrica.",
+      "heading": "¿Cómo han llegado a ese resultado?"
+    },
+    "fr": {
+      "title": "Évaluer les gestes en TP de sciences | WhimsyLabs",
+      "description": "Observez le maniement du matériel et la collecte des données dans un laboratoire virtuel. Consultez le journal d’un titrage et un exemple de grille d’évaluation.",
+      "heading": "Comment ont-ils obtenu ce résultat ?"
+    },
+    "de": {
+      "title": "Praktische Fähigkeiten im Schullabor bewerten | WhimsyLabs",
+      "description": "Beurteilen Sie den Umgang mit Geräten und Messdaten im virtuellen Labor. Sehen Sie sich ein Titrationsprotokoll mit einem Beispiel für ein Bewertungsraster an.",
+      "heading": "Wie kam dieses Ergebnis zustande?"
+    },
+    "jp": {
+      "title": "理科の実験技能をリプレイで評価 | WhimsyLabs",
+      "description": "生徒が器具を扱い、測定値を記録する様子をバーチャル実験室で確認できます。滴定の操作履歴と評価基準の例を使って、教員が実験技能を評価する方法を紹介します。",
+      "heading": "その結果にどうやってたどり着いた？"
+    }
+  },
+  "gcse-required-practicals": {
+    "en": {
+      "title": "GCSE Required Practicals in a Virtual Lab | WhimsyLabs",
+      "description": "Prepare for AQA GCSE required practicals with virtual rehearsal. Explore titration, microscopy and density examples with links to the separate science specifications.",
+      "heading": "Rehearse GCSE required practicals"
+    },
+    "es": {
+      "title": "Prácticas obligatorias de ciencias del GCSE | WhimsyLabs",
+      "description": "Prepara las prácticas obligatorias del GCSE de AQA con ejemplos de valoración, microscopía y densidad en un laboratorio virtual. Consulta cada programa oficial.",
+      "heading": "Prepara las prácticas obligatorias del GCSE"
+    },
+    "fr": {
+      "title": "Préparer les TP obligatoires du GCSE | WhimsyLabs",
+      "description": "Préparez les TP de sciences du GCSE avec des exercices virtuels de titrage, de microscopie et de masse volumique. Accédez aux programmes officiels de l’AQA.",
+      "heading": "Préparez les TP obligatoires du GCSE"
+    },
+    "de": {
+      "title": "GCSE-Pflichtversuche im virtuellen Labor | WhimsyLabs",
+      "description": "Bereiten Sie Ihre Klasse auf die Pflichtversuche des AQA GCSE vor. Mit Übungen zur Titration, Mikroskopie und Dichte sowie Links zu den offiziellen Vorgaben.",
+      "heading": "Für die Pflichtversuche des GCSE üben"
+    },
+    "jp": {
+      "title": "GCSE理科の必修実験を事前練習 | WhimsyLabs",
+      "description": "英国の試験機関AQAが定めるGCSE理科の必修実験を、授業の前にバーチャル実験室で練習できます。滴定、顕微鏡観察、密度測定の学習例と科目別の公式要項を紹介します。",
+      "heading": "GCSEの必修実験を予習しよう"
+    }
+  },
+  "school-pricing": {
+    "en": {
+      "title": "Virtual Lab Pricing for Schools | WhimsyLabs",
+      "description": "Request a WhimsyLabs school quote for your pupil numbers, subjects and support needs. Every package includes desktop and VR access for virtual science labs.",
+      "heading": "How much will a virtual lab cost our school?"
+    },
+    "es": {
+      "title": "Precios del laboratorio virtual para centros | WhimsyLabs",
+      "description": "Pide un presupuesto de WhimsyLabs para tu centro según el alumnado, las asignaturas y el apoyo que necesitáis. Todos los planes incluyen ordenador y RV.",
+      "heading": "¿Cuánto costará el laboratorio virtual a mi centro?"
+    },
+    "fr": {
+      "title": "Tarifs du laboratoire virtuel pour les écoles | WhimsyLabs",
+      "description": "Demandez un devis WhimsyLabs adapté aux effectifs et aux matières de votre établissement. Toutes les formules incluent l’accès sur ordinateur et en RV.",
+      "heading": "Quel budget prévoir pour votre établissement ?"
+    },
+    "de": {
+      "title": "Preise für virtuelle Schullabore | WhimsyLabs",
+      "description": "Fordern Sie ein Angebot für Ihre Schule an. Wir berücksichtigen Schülerzahl, Fächer und Supportbedarf. Jedes Paket enthält Desktop- und VR-Zugang.",
+      "heading": "Was kostet ein virtuelles Labor für unsere Schule?"
+    },
+    "jp": {
+      "title": "学校向けバーチャル実験室の料金と見積もり | WhimsyLabs",
+      "description": "WhimsyLabsの学校向け料金は利用人数、教科、サポートのご希望に応じてお見積もりします。全プランでパソコンとVRの両方をご利用いただけます。",
+      "heading": "学校での導入費用はいくらですか？"
+    }
+  },
+  "school-trial": {
+    "en": {
+      "title": "Free Virtual Science Lab Trial for Schools | WhimsyLabs",
+      "description": "Request a free WhimsyLabs trial for your science class. Pick a practical, try a free classroom challenge and plan what to look for in a pupil’s replay.",
+      "heading": "Try WhimsyLabs with one science class"
+    },
+    "es": {
+      "title": "Prueba gratuita del laboratorio virtual escolar | WhimsyLabs",
+      "description": "Solicita una prueba gratuita de WhimsyLabs para tu clase de ciencias. Elige una práctica, prueba un reto gratuito y decide qué observar al revisar la sesión.",
+      "heading": "Prueba WhimsyLabs con tu clase de ciencias"
+    },
+    "fr": {
+      "title": "Essai gratuit du laboratoire virtuel en classe | WhimsyLabs",
+      "description": "Demandez un essai gratuit de WhimsyLabs pour votre classe de sciences. Choisissez un TP, testez un défi gratuit et décidez quoi observer en revoyant la séance.",
+      "heading": "Essayez WhimsyLabs avec une classe de sciences"
+    },
+    "de": {
+      "title": "Virtuelles Labor kostenlos mit der Klasse testen | WhimsyLabs",
+      "description": "Fordern Sie einen kostenlosen Schultest an. Wählen Sie einen Versuch, probieren Sie eine freie Aufgabe aus und planen Sie, was Sie in der Aufzeichnung prüfen wollen.",
+      "heading": "Testen Sie WhimsyLabs mit einer Klasse"
+    },
+    "jp": {
+      "title": "学校向けバーチャル理科実験室の無料体験 | WhimsyLabs",
+      "description": "学校でWhimsyLabsの無料体験を申し込み、ひとクラスで試せます。授業に使う実験の選び方、今すぐ使える無料課題、生徒のリプレイで確認するポイントを紹介します。",
+      "heading": "まずはひとクラスで無料体験"
+    }
+  }
+}

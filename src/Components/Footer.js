@@ -1,12 +1,15 @@
 import React from 'react';
 import './Footer.css';
+import journeys from '../i18n/journeys.json';
+import audienceCopy from '../i18n/students.json';
+import practicalEmails from '../i18n/practicalEmails.json';
 import withTranslation from './withTranslation';
 import { getLocalizedPath } from '../i18n';
 // Icons now served from public directory
 
 const Footer = ({ t, currentLang }) => {
     return (
-        <footer className="footer-container" aria-labelledby="footer-heading">
+        <footer className="footer-container">
             <p>{t('footer.copyright')}</p>
             <ul className="footer-links" aria-label={t('footer.navigation')}>
                 <li><a href={getLocalizedPath("/", currentLang)} className="nav-link" aria-label={t('footer.homeLabel')}>{t('footer.home')}</a></li>
@@ -16,10 +19,15 @@ const Footer = ({ t, currentLang }) => {
                 <li><a href={getLocalizedPath("/physics", currentLang)} className="nav-link" aria-label={t('footer.physicsLabel')}>{t('footer.physics')}</a></li>
                 <li><a href={getLocalizedPath("/choose-virtual-lab", currentLang)} className="nav-link" aria-label={t('footer.chooseVirtualLabLabel')}>{t('footer.chooseVirtualLab')}</a></li>
                 <li><a href={getLocalizedPath("/send", currentLang)} className="nav-link" aria-label={t('footer.sendLabel')}>{t('footer.send')}</a></li>
-                <li><a href={getLocalizedPath("/services", currentLang)} className="nav-link" aria-label={t('footer.servicesLabel')}>{t('footer.services')}</a></li>
+                <li><a href={getLocalizedPath("/services", currentLang)} className="nav-link" aria-label={audienceCopy[currentLang].educators}>{audienceCopy[currentLang].educators}</a></li>
+                <li><a href={getLocalizedPath("/school-pricing/", currentLang)} className="nav-link">{journeys[currentLang].pricing}</a></li>
+                <li><a href={getLocalizedPath("/school-trial/", currentLang)} className="nav-link">{journeys[currentLang].trial}</a></li>
+                <li><a href={getLocalizedPath("/students", currentLang)} className="nav-link">{audienceCopy[currentLang].students}</a></li>
+                <li><a href="/industrial/" className="nav-link">{audienceCopy[currentLang].industry} · SafeLab</a></li>
                 <li><a href={getLocalizedPath("/bett", currentLang)} className="nav-link" aria-label={t('footer.bettLabel')}>{t('footer.bett')}</a></li>
                 <li><a href={getLocalizedPath("/contact", currentLang)} className="nav-link" aria-label={t('footer.contactLabel')}>{t('footer.contact')}</a></li>
                 <li><a href={getLocalizedPath("/blog", currentLang)} className="nav-link" aria-label={t('footer.blogLabel')}>{t('footer.blog')}</a></li>
+                <li><a href={getLocalizedPath("/", currentLang) + '#practical-emails'} className="nav-link">{practicalEmails[currentLang]?.footer || practicalEmails.en.footer}</a></li>
                 <li><a href={getLocalizedPath("/faq", currentLang)} className="nav-link" aria-label={t('footer.faqLabel')}>{t('footer.faq')}</a></li>
                 <li><a href={getLocalizedPath("/privacy", currentLang)} className="nav-link" aria-label={t('footer.privacyLabel')}>{t('footer.privacy')}</a></li>
                 <li><a href={getLocalizedPath("/data-security", currentLang)} className="nav-link" aria-label="Data Security">Data Security</a></li>

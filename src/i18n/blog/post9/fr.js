@@ -266,7 +266,7 @@ export const content = (
       </li>
       <li>
         <a href="/fr/blog/virtual-labs-solve-stem-teacher-shortage-crisis/">
-          Faire face à la crise de la pénurie d'enseignants STEM avec des laboratoires virtuels
+          Laboratoires virtuels et pénurie de professeurs
         </a>
       </li>
       <li>

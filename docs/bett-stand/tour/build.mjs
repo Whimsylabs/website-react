@@ -1,0 +1,85 @@
+import {readFile,writeFile,mkdir} from 'node:fs/promises'
+import {gzipSync} from 'node:zlib'
+import {createCanvas,loadImage} from '@napi-rs/canvas'
+import {build} from 'esbuild'
+import qr from 'qrcode'
+import {collect} from './unity.mjs'
+
+const read=file=>readFile(file,'utf8')
+const file='preview/bett/tour'
+const site='preview/site/bett/tour'
+await Promise.all([file,site].map(dir=>mkdir(dir,{recursive:true})))
+const key=(await read('../../src/Components/BettPage.js')).match(/access_key:\s*["']([^"']+)["']/)?.[1]
+if(!key)throw new Error('Configure the Bett form before building the tour')
+const encode=async(src,quality,width)=>{
+  const img=await loadImage(src)
+  const w=width||img.width
+  const c=createCanvas(w,Math.round(img.height*w/img.width))
+  c.getContext('2d').drawImage(img,0,0,c.width,c.height)
+  return c.toBuffer('image/webp',quality)
+}
+const uri=(type,body)=>'data:'+type+';base64,'+body.toString('base64')
+const src='../../public'
+const resources={
+  fallback:['stand.webp','image/webp',await encode('tour/stand.png',78,760)],
+  logo:['cat.png','image/png',await readFile(src+'/images/cat_beaker.png')],
+  ufi:['funded.png','image/png',await readFile('Funded.png')],
+  detail:['detail.png','image/png',await readFile('tour/detail.png')],
+  hall:['hall.png','image/png',await readFile('tour/hall.png')],
+  lab:['lab.webm','video/webm',await readFile(src+'/videos/placeholder.webm')],
+  titration:['titration.mp4','video/mp4',await readFile(src+'/labs/titration/tour.mp4')]
+}
+const assets={
+  kit:await collect(),
+  pilotQR:await qr.toDataURL('mailto:inquiries@whimsylabs.ai?subject=Bett%20SM72%20SafeLab%20pilot',{margin:4,width:350}),
+  qr:await qr.toDataURL('mailto:inquiries@whimsylabs.ai?subject=Bett%20SM72%20Founding%20Schools',{margin:4,width:560,color:{dark:'#231858'}})
+}
+const options={bundle:true,minify:true,write:false,target:'es2022',
+  define:{STAND_ASSETS:JSON.stringify(assets)},
+  loader:{'.png':'dataurl','.jpg':'dataurl'},legalComments:'inline',
+  plugins:[{name:'web-screen-textures',setup(builder){
+    builder.onLoad({filter:/(testLab\.png|Sandbox\.jpg)$/},async({path})=>({
+      contents:'export default '+JSON.stringify(uri('image/webp',await encode(path,82))),loader:'js'
+    }))
+  }}]}
+const css=await read('tour/style.css')+await read('tour/focus.css')+await read('tour/guide.css')
+const template=(await read('tour/page.html')).replace('/*css*/',()=>css)
+const license='/*! Three.js\n'+await read('node_modules/three/LICENSE')+'*/\n'
+for(const [name,type,bytes] of Object.values(resources)){
+  if(!type.startsWith('video/'))await writeFile(site+'/'+name,bytes)
+}
+// Same Cloudinary account and clip as LandingDemo. Replace the public ID
+// when the Bett recording is available. Both VR screens share one decoder.
+const cloud='https://res.cloudinary.com/dgrrhld5t/video/upload/'
+const clip='Whimsylabs_Short_1_ushm4f'
+const hosted={
+  lab:cloud+'q_auto/'+clip+'.webm',
+  labFallback:cloud+'q_auto,f_auto/'+clip,
+  titration:'/labs/titration/tour.mp4'
+}
+const scene=await build({...options,entryPoints:['tour/client.js'],format:'esm'})
+const chunk=license+scene.outputFiles[0].text
+await writeFile(site+'/tour.js',chunk)
+for(const offline of [true,false]){
+  // The online guide must not pull in any of the 3D code, textures or model data.
+  // The single-file copy keeps the same click gate but needs no module server.
+  const web={format:'esm',plugins:[{name:'lazy-tour',setup(builder){
+    builder.onResolve({filter:/^\.\/client\.js$/},()=>({path:'./tour.js',external:true}))
+  }}]}
+  const {outputFiles:[entry]}=await build({...options,entryPoints:['tour/guide.js'],...(offline?{}:web)})
+  const code=((offline?license:'')+entry.text).replace(/<\/script/gi,'<\\/script')
+  const vars=Object.fromEntries(Object.entries(resources).map(([id,[name,type,bytes]])=>[id,offline?uri(type,bytes):name]))
+  const {hall,lab,titration,detail}=vars
+  const payload=JSON.stringify({key,hall,detail,...(offline?{lab,titration}:hosted)}).replaceAll('<','\\u003c')
+  const html=template.replace(/{{(\w+)}}/g,(_,key)=>vars[key])
+    .replace('<!--robots-->',offline?'<meta name="robots" content="noindex">':'')
+    .replace('<!--scripts-->',()=>'<script type="application/json" id="data">'+payload+'</script>'+
+      '<script'+(offline?'':' type="module"')+'>'+code+'</script>')
+  await writeFile((offline?file:site)+'/index.html',html)
+  if(offline)console.log('Single file',Buffer.byteLength(html),'bytes')
+  else {
+    const images=resources.fallback[2].length+resources.ufi[2].length+resources.logo[2].length
+    console.log('Guide with images (gzip)',images+gzipSync(html).length,'bytes')
+    console.log('3D on demand (gzip)',gzipSync(chunk).length,'bytes')
+  }
+}

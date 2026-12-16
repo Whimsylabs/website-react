@@ -1,33 +1,25 @@
 import React from "react";
-export const title = "94% des étudiants utilisent l'IA, et ce n'est pas le problème";
-export const description = "L'enquête HEPI 2026 montre une utilisation quasi universelle de l'IA parmi les étudiants britanniques. La véritable crise n'est pas l'utilisation de l'IA elle-même, mais le fait que nous continuons à évaluer des résultats que l'IA peut facilement produire. L'évaluation basée sur les processus offre une solution.";
+export const title = "Évaluer les TP quand les étudiants utilisent l’IA";
+export const description = "L’enquête HEPI 2026 porte sur l’IA à l’université au Royaume-Uni. Une relecture des gestes et une question ciblée aident à évaluer le travail pratique.";
 export const keywords = [
   "IA dans l'éducation",
   "utilisation IA étudiants",
   "crise de l'évaluation",
   "évaluation basée sur les processus",
-  "évaluation résistante à l'IA",
+  "évaluation des gestes en TP",
   "évaluation laboratoire virtuel",
   "enquête HEPI IA 2026",
   "échecs détection IA"
 ];
 export const content = (
   <>
-    <p>
-      L'enquête 2026 du Higher Education Policy Institute sur l'IA générative des étudiants est arrivée la semaine dernière avec une statistique qui a fait les gros titres : 94% des étudiants britanniques de premier cycle utilisent maintenant l'IA générative pour les aider dans leurs travaux évalués (
-      <a
+    <p>Dans l’enquête HEPI 2026, 94 % des étudiants britanniques de premier cycle interrogés disent utiliser l’IA générative pour leurs travaux évalués (<a
         href="https://www.hepi.ac.uk/reports/student-generative-ai-survey-2026/"
         target="_blank"
         rel="noopener noreferrer"
       >
         HEPI, 2026
-      </a>
-      ). La réaction était prévisible. Certains commentateurs se sont lamentés sur l'intégrité académique. D'autres ont réclamé des outils de détection plus stricts. Quelques-uns ont suggéré d'accepter simplement la défaite et de laisser l'IA tout écrire.
-    </p>
-
-    <p>
-      Toutes ces réponses passent à côté de l'essentiel. Le chiffre de 94% n'est pas la preuve que les étudiants trichent en masse. C'est la preuve que l'évaluation traditionnelle est brisée, et ce depuis un certain temps. Nous avons noté des résultats que l'IA peut maintenant produire sans effort, puis nous avons fait mine d'être surpris quand les étudiants utilisent l'IA pour les produire. Le problème n'est pas les étudiants. Le problème est que nous avons évalué les mauvaises choses.
-    </p>
+      </a>). Les usages sont variés.</p>
 
     <h2>Que montre réellement l'enquête HEPI ?</h2>
 
@@ -83,46 +75,22 @@ export const content = (
       Ce n'est pas un nouveau problème. Les étudiants ont toujours trouvé des moyens de raccourcir les évaluations : copier des années précédentes, diviser le travail entre groupes d'étude, acheter des dissertations en ligne. L'IA a simplement démocratisé le raccourci, le rendant accessible à tous plutôt qu'à ceux qui ont des ressources ou des connexions. L'échelle a changé, mais le problème sous-jacent, que nous évaluons des résultats détachés du processus, existe depuis des décennies.
     </p>
 
-    <h2>À quoi ressemble une évaluation résistante à l'IA ?</h2>
+    <h2>Comment observer le geste technique ?</h2>
 
-    <p>
-      Les Perspectives de l'éducation numérique de l'OCDE 2026 ont répondu à cette question explicitement : "Au lieu de noter le travail final, les enseignants devraient évaluer comment un étudiant a interagi avec l'IA, comment il a critiqué ses résultats et comment il a affiné ses idées au fil du temps" (
-      <a
+    <p>Un rapport peut décrire un titrage parfait. Pour comprendre comment l’étudiant a repéré le virage, revoyez les dernières gouttes. Discutez de la manière d’évaluer la démarche (<a
         href="https://www.oecd.org/en/publications/oecd-digital-education-outlook-2026_062a7394-en.html"
         target="_blank"
         rel="noopener noreferrer"
       >
         OCDE, 2026
-      </a>
-      ). C'est l'évaluation orientée processus : évaluer non pas ce que les étudiants produisent, mais comment ils s'engagent dans l'apprentissage pour le produire.
-    </p>
-
-    <p>
-      En pratique, cela signifie capturer le processus lui-même. Quand un étudiant travaille sur un problème, quelles décisions prend-il ? Quand il rencontre une difficulté, comment réagit-il ? Quand sa première approche échoue, s'adapte-t-il ou abandonne-t-il ? Ces questions touchent à ce que l'éducation vise réellement à développer : les compétences de réflexion, la capacité de résolution de problèmes et la capacité d'apprendre de ses erreurs.
-    </p>
-
-    <p>
-      La science de laboratoire offre un exemple particulièrement clair. Vous ne pouvez pas utiliser l'IA pour maîtriser la technique de pipetage. Vous ne pouvez pas demander à ChatGPT de développer votre motricité fine, votre capacité à observer des changements subtils de couleur, ou votre instinct pour quand une expérience semble mal tourner. Ces compétences existent dans le corps et se développent par la pratique. Un étudiant qui regarde l'IA générer un rapport de laboratoire parfait n'a rien appris sur le travail en laboratoire.
-    </p>
-
+      </a>).</p>
     <h2>Comment les laboratoires virtuels rendent possible l'évaluation des processus</h2>
 
-    <p>
-      Chez WhimsyLabs, l'évaluation orientée processus n'est pas une adaptation en réponse à l'IA. C'est ainsi que nous avons conçu notre plateforme dès le début. Nos laboratoires virtuels capturent chaque action qu'un étudiant effectue : quel équipement il sélectionne, dans quel ordre il effectue les étapes, comment il répond à des résultats inattendus et comment sa technique s'améliore au fil du temps. Cette journalisation des interactions crée un enregistrement détaillé de la pensée scientifique en action.
-    </p>
+    <p>Dans WhimsyLabs, l’enseignant peut revoir le TP, vérifier le choix du matériel et comparer les étapes à son barème.</p>
 
-    <p>
-      <strong>La journalisation des actions</strong> est le fondement. Quand un étudiant pipette une solution, nous suivons sa technique : l'angle auquel il tient la pipette, la vitesse à laquelle il distribue, s'il préhumidifie l'embout. Quand il mesure la température, nous enregistrons non seulement la lecture finale mais quand il l'a prise, combien de lectures il a faites et s'il a attendu l'équilibre. Ces détails granulaires révèlent si un étudiant développe des habitudes de laboratoire appropriées ou passe simplement par les mouvements.
-    </p>
+    <p>Deux étudiants relèvent le même volume. L’un a agité après chaque goutte. L’autre a fermé le robinet avant de mélanger. Demandez-leur ce qu’ils ont observé et ce qu’ils referaient.</p>
 
-    <p>
-      <strong>La notation de la technique</strong> s'appuie sur la journalisation des actions pour évaluer la compétence procédurale. Un étudiant qui atteint le bon point final dans un titrage par une technique bâclée reçoit un retour différent de celui dont la technique était précise mais qui a mal calculé la molarité. Les deux doivent s'améliorer, mais de différentes manières. L'évaluation traditionnelle, concentrée uniquement sur la réponse finale, ne peut pas les distinguer.
-    </p>
-
-    <p>
-      <strong>La comparaison des parcours experts</strong> place le comportement de l'étudiant en contexte. Nous avons cartographié comment les scientifiques experts abordent les expériences courantes, identifiant les arbres de décision et les modèles de résolution de problèmes qui caractérisent la pensée scientifique compétente. Quand l'approche d'un étudiant diverge significativement des parcours experts, cela signale une opportunité de guidage ciblé. Quand son approche s'aligne avec le raisonnement expert même s'il arrive à une conclusion incorrecte, cela suggère que sa pensée scientifique se développe de manière appropriée.
-    </p>
-
+    <p>Une question porte sur les gestes de chaque étudiant. Comparez la note proposée à son explication. La décision finale revient à l’enseignant.</p>
     <h2>La crise de l'évaluation est aussi une opportunité</h2>
 
     <p>
@@ -139,20 +107,14 @@ export const content = (
 
     <h2>Ce que cela signifie pour l'enseignement des sciences</h2>
 
-    <p>
-      L'enseignement des sciences fait face à un défi particulier parce que les compétences de laboratoire sont centrales à la discipline. Un étudiant qui n'a jamais tenu une pipette, ajusté un microscope ou observé une réaction chimique ne peut pas prétendre comprendre la science dans un sens significatif. Pourtant, l'évaluation traditionnelle de laboratoire, concentrée sur les rapports écrits, a toujours été vulnérable aux raccourcis. L'IA a simplement rendu la vulnérabilité impossible à ignorer.
-    </p>
-
-    <p>
-      La solution n'est pas d'interdire l'IA de l'enseignement des sciences. C'est d'évaluer ce que l'IA ne peut pas faire : les compétences physiques, la compétence procédurale, la capacité de répondre aux défis expérimentaux en temps réel. Les laboratoires virtuels qui capturent les données de processus rendent cela possible à grande échelle. Le journal d'interactions d'un étudiant fournit des preuves plus riches de son développement scientifique que n'importe quel rapport écrit pourrait le faire, et il ne peut être falsifié par aucune IA.
-    </p>
+    <p>Le replay montre les gestes dans la simulation. Il ne prouve ni l’identité de l’auteur ni l’absence d’aide. Pour évaluer le geste physique, observez aussi l’étudiant à la paillasse.</p>
 
     <p>
       Les auteurs de HEPI concluent que "les institutions ont un rôle crucial à jouer pour s'assurer que l'IA améliore l'apprentissage plutôt que de le diminuer." Ils recommandent une initiation structurée à l'IA, des changements de programmes pour enseigner explicitement les compétences en IA et des orientations claires spécifiques à l'évaluation. Tout cela est important. Mais le changement le plus fondamental requis est de repenser ce que nous évaluons en premier lieu.
     </p>
 
     <p>
-      Quatre-vingt-quatorze pour cent des étudiants utilisant l'IA n'est pas une crise. C'est un signal que l'évaluation doit évoluer. Les outils existent. La recherche le soutient. La seule question est de savoir si l'éducation s'adaptera, ou continuera à mener une guerre de détection qu'elle a déjà perdue.
+      Après le cours, comparez quelques rapports aux journaux de manipulation. Quelles décisions auraient échappé à la seule lecture des rapports ?
     </p>
 
     <>

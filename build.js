@@ -53,10 +53,14 @@ const config = {
 const toHreflangCode = (lang) => (lang === 'jp' ? 'ja' : lang);
 
 // Import translations for metadata
+const studentCopy = require("./src/i18n/students.json");
+const cookieCopy = require("./src/i18n/cookieBanner.json");
+const learningPageMetadata = require("./src/i18n/learningPageMetadata");
 const { translations } = require('./src/i18n/translations.js');
 
 // Page metadata for SEO (multilingual)
 const getPageMetadata = (lang = 'en') => ({
+  ...learningPageMetadata(lang),
   "/": {
     title: translations[lang]?.landingDemo?.title || "WhimsyLabs: The Practical Solution for Science | Virtual Lab Software",
     description: translations[lang]?.landingDemo?.description || "Experience WhimsyLabs' physics-first virtual lab engine with AI-driven assessment. Build true muscle memory while saving teachers hours of grading time.",
@@ -67,6 +71,7 @@ const getPageMetadata = (lang = 'en') => ({
     description: translations[lang]?.blog?.description || "Stay updated with WhimsyLabs' latest developments in virtual laboratory technology, teaching strategies, and STEM education resources for educators.",
     keywords: "virtual laboratory technology, STEM education resources, science teaching tools, online lab teaching",
   },
+  "/students": { title: studentCopy[lang].title, description: studentCopy[lang].description },
   "/services": {
     title: translations[lang]?.services?.title || "WhimsyLabs Services - Custom Virtual Lab Solutions for Education",
     description: translations[lang]?.services?.description || "Discover WhimsyLabs' customizable virtual lab solutions for enhancing science education through AI-driven simulations, remote learning, and interactive experiments.",
@@ -83,9 +88,9 @@ const getPageMetadata = (lang = 'en') => ({
     keywords: "virtual lab FAQ, lab software questions, STEM education help",
   },
   "/bett": {
-    title: translations[lang]?.bett?.title || "Meet Us at BETT 2026 | WhimsyLabs Virtual Lab Software",
-    description: translations[lang]?.bett?.description || "Visit WhimsyLabs at BETT 2026 (ExCeL London, Jan 21-23). Book a demo at Booth FS10 and discover our award-winning virtual laboratory software.",
-    keywords: "BETT 2026, WhimsyLabs exhibition, virtual lab demo, education technology show, ExCeL London",
+    title: translations[lang]?.bett?.title || "WhimsyLabs at BETT | Virtual Science Labs",
+    description: translations[lang]?.bett?.description || "WhimsyLabs was featured in Tech & Learning’s Best of BETT 2026 and won the 2025 Kids Judge Bett award for Best Science Lab (Start Up).",
+    keywords: "Tech & Learning Best of BETT 2026, Kids Judge Bett, virtual science lab, science education technology",
   },
   "/grants": getGrantMetadata("/grants", lang),
   "/grants/royal-society": getGrantMetadata("/grants/royal-society", lang),
@@ -105,12 +110,12 @@ const getPageMetadata = (lang = 'en') => ({
   "/privacy": {
     title: translations[lang]?.privacy?.title || "Privacy Policy | WhimsyLabs Virtual Lab Software",
     description: translations[lang]?.privacy?.description || "Read WhimsyLabs privacy policy to understand how we collect, use, and protect your data when using our virtual laboratory software for STEM education.",
-    keywords: "WhimsyLabs privacy policy, data protection, GDPR compliance, virtual lab privacy, educational software privacy",
+    keywords: "WhimsyLabs privacy policy, data protection, virtual lab privacy, educational software privacy",
   },
   "/industrial": {
     // English-only route (see src/i18n/englishOnlyRoutes.json): no translation lookup.
-    title: "Virtual Process & Safety Training for Industry | WhimsyLabs",
-    description: "SafeLab by WhimsyLabs: simulation training where process and lab staff practise COSHH handling, spill response and quality procedures repeatedly, on standard PCs or VR. Ufi VocTech funded. Free pilot places open.",
+    title: "SafeLab by WhimsyLabs | Industrial Safety Training",
+    description: "SafeLab is a UK pilot for process operators and lab technicians. Rehearse safety and quality procedures on desktop or in VR, then review the session with a supervisor.",
     keywords: "industrial safety training simulation, COSHH training, spill response training, VR safety training, process operator training, lab technician training, competency assessment",
   },
   "/industrial-v2": {
@@ -122,8 +127,8 @@ const getPageMetadata = (lang = 'en') => ({
   },
   "/data-security": {
     title: translations[lang]?.dataSecurity?.title || "Student Data Security | WhimsyLabs Virtual Lab Software",
-    description: translations[lang]?.dataSecurity?.description || "How WhimsyLabs protects student data with per-school encryption keys, no AI training on student data, full GDPR/FERPA/COPPA compliance.",
-    keywords: "student data privacy, EdTech security, FERPA compliance, GDPR education, virtual lab data protection, school data security",
+    description: translations[lang]?.dataSecurity?.description || "Find out how WhimsyLabs handles student data, what schools can review and who to contact with security questions.",
+    keywords: "student data privacy, EdTech security, virtual lab data protection, school data security",
   },
   "/chemistry": {
     title: translations[lang]?.chemistry?.title || "Virtual Chemistry Lab | Interactive Chemistry Simulations | WhimsyLabs",
@@ -141,13 +146,13 @@ const getPageMetadata = (lang = 'en') => ({
     keywords: "virtual physics lab, physics simulations, online physics experiments, circuit simulation, mechanics simulation, GCSE physics, A-level physics",
   },
   "/ai-assessment": {
-    title: translations[lang]?.aiAssessment?.title || "AI-Proof Assessment for Science Labs | WhimsyLabs",
-    description: translations[lang]?.aiAssessment?.description || "AI can write a lab report but can't do a titration. WhimsyLabs grades technique, decisions and safety in the lab, nothing to fake.",
-    keywords: "AI-proof assessment, process-based assessment, AI detection alternative, practical skills assessment, science lab grading, AI assessment schools",
+    title: translations[lang]?.aiAssessment?.title || "AI Assessment of Practical Science Skills | WhimsyLabs",
+    description: translations[lang]?.aiAssessment?.description || "Review how WhimsyLabs assesses pupils’ technique and equipment choices. Replay a practical and see how a question can follow from the pupil’s own actions.",
+    keywords: "Practical assessment, process-based assessment, teacher review, practical skills assessment, science lab grading, AI assessment schools",
   },
   "/choose-virtual-lab": {
     title: translations[lang]?.chooseVirtualLab?.title || "How to Choose Virtual Lab Software: A Buyer's Guide",
-    description: translations[lang]?.chooseVirtualLab?.description || "A 12-point checklist for choosing virtual lab software: physics vs animation, AI assessment, accessibility, data protection and cost.",
+    description: translations[lang]?.chooseVirtualLab?.description || "Try a titration in your browser, then see how to check for pupil freedom, teacher replays and practical marking in a school trial.",
     keywords: "choose virtual lab software, virtual lab comparison, best virtual lab software, virtual lab buyer's guide, Labster alternatives, virtual lab checklist",
   },
   "/send": {
@@ -162,6 +167,16 @@ const getPageMetadata = (lang = 'en') => ({
 const routeComponentMap = {
   "/": "LandingDemo",
   "/blog": "Blog",
+  "/students": "StudentsPage",
+  "/experiment-builder": "ExperimentBuilderPage",
+  "/practical-skills-assessment": "PracticalSkillsAssessmentPage",
+  "/gcse-required-practicals": "GCSERequiredPracticalsPage",
+  "/school-pricing": "SchoolPricingPage",
+  "/school-trial": "SchoolTrialPage",
+  "/students/water-displacement": "WaterDisplacementPage",
+  "/students/circuits": "CircuitsChallengePage",
+  "/students/titration": "TitrationChallengePage",
+  "/students/microscopy": "MicroscopyChallengePage",
   "/services": "Services",
   "/features": "Features",
   "/faq": "FAQPage",
@@ -296,6 +311,13 @@ async function loadReactComponents() {
     ReactComponents.Blog = require("./src/Components/Blog.js").default;
     console.log("✅ Loaded Blog");
 
+    const studentPages = require("./src/Components/StudentsPage.js");
+    const schoolPages = require("./src/Components/SchoolGuidePage.js");
+    ReactComponents.StudentsPage = studentPages.default;
+    for (const path of Object.keys(learningPageMetadata("en"))) {
+      const name = routeComponentMap[path];
+      ReactComponents[name] = path.startsWith("/students/") ? studentPages[name] : schoolPages[name];
+    }
     ReactComponents.Services = require("./src/Components/Services.js").default;
     console.log("✅ Loaded Services");
 
@@ -541,8 +563,11 @@ async function getBlogPosts(language = 'en') {
     const Post33 = require("./src/Components/blog/Post33.js");
     const Post34 = require("./src/Components/blog/Post34.js");
     const Post38 = require("./src/Components/blog/Post38.js");
+    const Post56 = require("./src/Components/blog/Post56.js");
+    const Post57 = require("./src/Components/blog/Post57.js");
+    const Post58 = require("./src/Components/blog/Post58.js");
 
-    const fallbackPosts = [Post1, Post2, Post3, Post4, Post5, Post6, Post7, Post8, Post9, Post10, Post11, Post12, Post13, Post14, Post15, Post16, Post17, Post18, Post19, Post20, Post21, Post22, Post23, Post24, Post25, Post26, Post27, Post28, Post29, Post30, Post31, Post32, Post33, Post34, Post38];
+    const fallbackPosts = [Post1, Post2, Post3, Post4, Post5, Post6, Post7, Post8, Post9, Post10, Post11, Post12, Post13, Post14, Post15, Post16, Post17, Post18, Post19, Post20, Post21, Post22, Post23, Post24, Post25, Post26, Post27, Post28, Post29, Post30, Post31, Post32, Post33, Post34, Post38, Post56, Post57, Post58];
     
     // Build the blog posts array with translated content
     for (const translatedPost of translatedPosts) {
@@ -600,6 +625,9 @@ async function getBlogPosts(language = 'en') {
       const Post33 = require("./src/Components/blog/Post33.js");
       const Post34 = require("./src/Components/blog/Post34.js");
       const Post38 = require("./src/Components/blog/Post38.js");
+      const Post56 = require("./src/Components/blog/Post56.js");
+      const Post57 = require("./src/Components/blog/Post57.js");
+      const Post58 = require("./src/Components/blog/Post58.js");
 
       const fallbackPosts = [
         {
@@ -951,7 +979,14 @@ async function getBlogPosts(language = 'en') {
           path: `/blog/${Post38.slug}`,
           language: 'en',
           hasFullTranslation: true
-        }
+        },
+        ...[Post56, Post57, Post58].map(post => ({
+          ...post,
+          id: post.slug,
+          path: `/blog/${post.slug}`,
+          language: 'en',
+          hasFullTranslation: true
+        }))
       ];
 
       return fallbackPosts.sort((a, b) => new Date(b.date) - new Date(a.date));
@@ -1259,8 +1294,9 @@ async function generatePageHTML(route, data = {}) {
           }
           
           if (postModule && postModule.content) {
-            // Render JSX content to HTML string
-            const contentHtml = ReactDOMServer.renderToStaticMarkup(postModule.content);
+            // Keep React's text boundaries, including explicit spaces around links.
+            // These article bodies are hydrated when the page loads.
+            const contentHtml = ReactDOMServer.renderToString(postModule.content);
             props.content = contentHtml;
             // Expose the rendered article to the metadata injector so the
             // BlogPosting schema can report a real wordCount/reading time
@@ -1304,6 +1340,7 @@ async function generatePageHTML(route, data = {}) {
     const head = mergeHelmetHead(renderResult.helmet, completeMetadata.meta);
 
     const currentLang = data.language || config.defaultLanguage;
+    const cookie = cookieCopy[currentLang];
 
     // Generate complete HTML document
     const html = `<!DOCTYPE html>
@@ -1357,10 +1394,9 @@ async function generatePageHTML(route, data = {}) {
             <p style="font-size: 1.5rem; font-weight: bold;">WhimsyLabs - Virtual Laboratory Software</p>
             <p>Please enable JavaScript to use this website.</p>
             <nav style="margin-top: 20px;">
-                <a href="/" style="margin: 0 10px;">Home</a>
-                <a href="/blog/" style="margin: 0 10px;">Blog</a>
-                <a href="/contact/" style="margin: 0 10px;">Contact</a>
-                <a href="/faq/" style="margin: 0 10px;">FAQ</a>
+                <a href="${currentLang === 'en' ? '' : '/' + currentLang}/services/" style="margin: 0 10px;">${studentCopy[currentLang].educators}</a>
+                <a href="${currentLang === 'en' ? '' : '/' + currentLang}/students/" style="margin: 0 10px;">${studentCopy[currentLang].students}</a>
+                <a href="/industrial/" style="margin: 0 10px;">${studentCopy[currentLang].industry}</a>
             </nav>
         </div>
     </noscript>
@@ -1370,12 +1406,12 @@ async function generatePageHTML(route, data = {}) {
     <div id="cookie-banner" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#1f1968;color:#fff;padding:16px 20px;z-index:9999;box-shadow:0 -2px 10px rgba(0,0,0,0.2);">
       <div style="max-width:1200px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
         <p style="margin:0;flex:1;min-width:200px;font-size:14px;line-height:1.5;">
-          We use cookies to analyse site traffic and improve your experience.
-          <a href="/privacy/" style="color:#dabeff;text-decoration:underline;">Learn more</a>
+          ${cookie.message}
+          <a href="${currentLang === 'en' ? '' : '/' + currentLang}/privacy/" style="color:#dabeff;text-decoration:underline;">${cookie.learnMore}</a>
         </p>
         <div style="display:flex;gap:10px;flex-shrink:0;">
-          <button onclick="acceptCookies()" style="background:#dabeff;color:#1f1968;border:none;padding:10px 20px;border-radius:6px;cursor:pointer;font-weight:600;font-size:14px;">Accept</button>
-          <button onclick="rejectCookies()" style="background:transparent;color:#dabeff;border:2px solid #dabeff;padding:10px 20px;border-radius:6px;cursor:pointer;font-weight:600;font-size:14px;">Reject</button>
+          <button onclick="acceptCookies()" style="background:#dabeff;color:#1f1968;border:none;padding:10px 20px;border-radius:6px;cursor:pointer;font-weight:600;font-size:14px;">${cookie.accept}</button>
+          <button onclick="rejectCookies()" style="background:transparent;color:#dabeff;border:2px solid #dabeff;padding:10px 20px;border-radius:6px;cursor:pointer;font-weight:600;font-size:14px;">${cookie.reject}</button>
         </div>
       </div>
     </div>
@@ -1468,31 +1504,20 @@ async function generatePages() {
 async function generateSitemap() {
   try {
     const posts = await getBlogPosts('en'); // Use English posts for sitemap structure
-    const currentDate = new Date().toISOString().split("T")[0];
-
-    // Stable lastmod per static page from the component's last git commit.
-    // Using the build date here made every deploy look like a site-wide update,
-    // burning the Google Indexing API quota on unchanged pages.
-    const { execSync } = require('child_process');
-    const getStaticLastmod = (routePath) => {
-      const key = routePath === '/' ? '/' : routePath.replace(/\/$/, '');
-      const componentName = routeComponentMap[key];
-      if (!componentName) return currentDate;
-      try {
-        const out = execSync(`git log -1 --format=%cs -- "src/Components/${componentName}.js"`, {
-          encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore']
-        }).trim();
-        return /^\d{4}-\d{2}-\d{2}$/.test(out) ? out : currentDate;
-      } catch (e) {
-        return currentDate;
-      }
-    };
+    const { readSourceDates, lastmodTag, pageFiles } = require('./scripts/seo-static-content');
+    const sourceDates = readSourceDates();
+    const schoolRoutes = learningPageMetadata('en');
+    const postKeys = new Map(Object.entries(blogPostSlugs).map(([id, slug]) => [slug, id]));
 
     let sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">`;
 
     // Generate URLs for each language with intelligent priority and changefreq
     const staticPages = [
+      ...Object.keys(learningPageMetadata('en')).map(path => ({
+        path: path + '/', priority: '0.8', changefreq: 'monthly'
+      })),
+      { path: '/students/', priority: '0.8', changefreq: 'monthly' },
       { path: '/', priority: '1.0', changefreq: 'daily' },
       { path: '/blog/', priority: '0.9', changefreq: 'daily' },
       { path: '/services/', priority: '0.6', changefreq: 'weekly' },
@@ -1501,7 +1526,7 @@ async function generateSitemap() {
       { path: '/grants/', priority: '0.7', changefreq: 'weekly' }, // Grants index
       { path: '/grants/royal-society/', priority: '0.8', changefreq: 'weekly' }, // Royal Society Partnership Grants
       { path: '/grants/science-community/', priority: '0.7', changefreq: 'weekly' }, // Royal Society Science Community Grant
-      { path: '/grants/british-science-week/', priority: '0.8', changefreq: 'weekly' }, // British Science Week Kick Start
+      { path: '/grants/british-science-week/', priority: '0.8', changefreq: 'weekly' },
       { path: '/grants/japan-education/', priority: '0.8', changefreq: 'weekly' }, // Japan MEXT/GIGA + foundation grants
       { path: '/grants/erasmus-plus/', priority: '0.9', changefreq: 'weekly' }, // Erasmus+ KA220 EU grants
       { path: '/grants/armourers/', priority: '0.7', changefreq: 'weekly' }, // Armourers & Brasiers science grants
@@ -1528,15 +1553,14 @@ async function generateSitemap() {
       const isEnglishOnly = englishOnlyRoutes.includes(page.path.replace(/\/$/, ''));
       const pageLangs = isEnglishOnly ? [config.defaultLanguage] : config.supportedLanguages;
 
-      const pageLastmod = getStaticLastmod(page.path);
+      const route = page.path.replace(/\/$/, '') || '/';
       for (const lang of pageLangs) {
         const langPrefix = lang === config.defaultLanguage ? '' : `/${lang}`;
         const url = `${config.siteUrl}${langPrefix}${page.path}`;
 
         sitemap += `
     <url>
-        <loc>${url}</loc>
-        <lastmod>${pageLastmod}</lastmod>
+        <loc>${url}</loc>${lastmodTag(sourceDates, pageFiles(route, lang, routeComponentMap[route], schoolRoutes))}
         <changefreq>${page.changefreq}</changefreq>
         <priority>${page.priority}</priority>`;
 
@@ -1562,7 +1586,7 @@ async function generateSitemap() {
     <!-- Blog posts (${sortedPosts.length} total, ${config.supportedLanguages.length} languages each) -->`;
     
     for (const post of sortedPosts) {
-      const lastmod = new Date(post.date).toISOString().split("T")[0];
+      const key = postKeys.get(post.id);
       const allowedLangs = blogPostLanguageRestrictions[post.id]; // post.id is the slug
 
       for (const lang of config.supportedLanguages) {
@@ -1572,8 +1596,9 @@ async function generateSitemap() {
 
         sitemap += `
     <url>
-        <loc>${url}</loc>
-        <lastmod>${lastmod}</lastmod>
+        <loc>${url}</loc>${lastmodTag(sourceDates, key ? [lang === 'en'
+          ? 'src/Components/blog/Post' + key.slice(4) + '.js'
+          : 'src/i18n/blog/' + key + '/' + toHreflangCode(lang) + '.js'] : [])}
         <changefreq>monthly</changefreq>
         <priority>0.7</priority>`;
 
@@ -1630,26 +1655,35 @@ async function generateLlmsTxt() {
 
     let llmsTxt = `# WhimsyLabs
 
-> WhimsyLabs is award-winning virtual laboratory software for science education. Students conduct realistic Biology, Chemistry, and Physics experiments in a fully simulated sandbox lab, on desktop, mobile, or VR, while WhimsyCat, the built-in AI tutor, assesses their practical skills. WhimsyCat has no student chat window: it infers everything from students' actions in the lab, so pupils never type prompts or receive generated text. Winner of the BETT 2025 Kids Judge Award (Best Science Lab, Start Up).
+> WhimsyLabs simulates what happens when you do science your own way. Teachers can assign a practical from the curriculum library, adapt it or build their own. The beta builder offers optional AI drafting. Teachers control sample variation, review marked work and can replay each attempt. Technique and equipment choice contribute to the grade. Exam mode is assessment only. WhimsyCat guides pupils only from their actions in the lab. There is no open chat box. One assessment question asks pupils to reflect on what they did. All packages include desktop and VR access. Homework is currently available on desktop. Tablet support is planned for 2027. Homework on personal headsets and phones is not yet available. SafeLab is the UK industrial training pilot. Winner of the BETT 2025 Kids Judge Award (Best Science Lab, Start Up). WhimsyLabs was featured in Tech & Learning’s Best of BETT 2026.
 
 The site is available in English (default, no URL prefix), Spanish (/es/), French (/fr/), German (/de/), and Japanese (/jp/).
 
 Full text of every key page and blog post: ${config.siteUrl}/llms-full.txt
 
-## Key pages
+## Industry
+
+- [SafeLab by WhimsyLabs](${config.siteUrl}/industrial/): UK pilot for process operators and laboratory staff practising safety and quality procedures. Employers can enquire about the pilot on this page.
+
+## Education
+
+- [Free science challenges for students](${config.siteUrl}/students/) offers four browser activities with printable classroom extensions.
+${Object.entries(learningPageMetadata('en')).map(([route, meta]) =>
+  `- [${meta.heading || meta.title}](${config.siteUrl}${route}/): ${meta.description}`
+).join('\n')}
 
 - [Home](${config.siteUrl}/): What WhimsyLabs is, how the physics-first simulation and AI assessment work
 - [Features](${config.siteUrl}/features/): Full feature set, realistic simulations, AI assessment, cross-platform access
 - [Services](${config.siteUrl}/services/): Solutions for schools and K-12 classrooms, trials, and onboarding
-- [AI-Proof Assessment](${config.siteUrl}/ai-assessment/): Why process-based assessment beats AI detection, and how WhimsyLabs grades technique
-- [How to Choose Virtual Lab Software](${config.siteUrl}/choose-virtual-lab/): A 12-point buyer's checklist for schools comparing virtual lab platforms
+- [How WhimsyLabs assesses practical skills](${config.siteUrl}/ai-assessment/): How teachers review technique, equipment choices and reflection questions
+- [How to Choose Virtual Lab Software](${config.siteUrl}/choose-virtual-lab/): Try a titration challenge and see what to ask about replays, marking and custom labs
 - [SEND Science Practicals](${config.siteUrl}/send/): Accessible practicals, control remapping, text-to-speech, self-paced modes
 - [Virtual Chemistry Lab](${config.siteUrl}/chemistry/): Titrations, reactions, electrolysis with simulated chemistry
 - [Virtual Biology Lab](${config.siteUrl}/biology/): Dissections, microscopy, and physiology
 - [Virtual Physics Lab](${config.siteUrl}/physics/): Mechanics, circuits, waves on a real-time physics engine
 - [FAQ](${config.siteUrl}/faq/): dozens of answered questions on pricing, setup, VR requirements, and curriculum fit
-- [Grants](${config.siteUrl}/grants/): Funding routes schools can use to pay for WhimsyLabs
-- [Data Security](${config.siteUrl}/data-security/): Student data protection, GDPR/FERPA/COPPA compliance
+- [Grants](${config.siteUrl}/grants/): Funding options, eligibility and exclusions for school science projects
+- [Data Security](${config.siteUrl}/data-security/): How student data is handled and what schools can review
 - [Contact](${config.siteUrl}/contact/): Book a demo or request a school trial
 
 ## Blog
@@ -1667,42 +1701,29 @@ Full text of every key page and blog post: ${config.siteUrl}/llms-full.txt
     await generateLlmsFullTxt(sortedPosts);
   } catch (error) {
     console.error("❌ Error generating llms.txt:", error);
+    throw error;
   }
 }
 
 // llms-full.txt: the full-text companion to llms.txt, so AI assistants can
 // ingest the whole English site's content in one fetch (https://llmstxt.org/)
 async function generateLlmsFullTxt(sortedPosts) {
-  const decodeEntities = (s) => s
-    .replace(/&nbsp;/g, ' ')
-    .replace(/&quot;/g, '"')
-    .replace(/&#x27;|&#39;/g, "'")
-    .replace(/&lt;/g, '<')
-    .replace(/&gt;/g, '>')
-    .replace(/&amp;/g, '&');
-
-  const extractPageText = async (routePath) => {
-    const dir = routePath === '/' ? '' : routePath.replace(/\/$/, '');
-    const filePath = `${config.distDir}${dir}/index.html`;
-    if (!await fs.pathExists(filePath)) return null;
-    let html = await fs.readFile(filePath, 'utf8');
-    // Prefer the article body; fall back to the whole page
-    const articleMatch = html.match(/<article[\s\S]*?<\/article>/);
-    const mainMatch = html.match(/<main[\s\S]*?<\/main>/);
-    let content = articleMatch ? articleMatch[0] : (mainMatch ? mainMatch[0] : html);
-    content = content
-      .replace(/<script[\s\S]*?<\/script>/g, ' ')
-      .replace(/<style[\s\S]*?<\/style>/g, ' ')
-      .replace(/<noscript[\s\S]*?<\/noscript>/g, ' ')
-      .replace(/<[^>]+>/g, ' ');
-    return decodeEntities(content).replace(/\s+/g, ' ').trim();
+  const { extractPageText } = require('./scripts/seo-static-content');
+  const readPage = async (routePath) => {
+    const filePath = path.join(config.distDir, routePath, 'index.html');
+    return extractPageText(await fs.readFile(filePath, 'utf8'), routePath);
   };
 
   const keyPages = [
+    ...Object.entries(learningPageMetadata('en')).map(([route, meta]) => ({
+      path: route + '/', title: meta.heading || meta.title
+    })),
+    { path: '/industrial/', title: 'SafeLab for industry' },
+    { path: '/students/', title: 'Virtual labs for students' },
     { path: '/', title: 'Home' },
     { path: '/features/', title: 'Features' },
     { path: '/services/', title: 'Services' },
-    { path: '/ai-assessment/', title: 'AI-Proof Assessment' },
+    { path: '/ai-assessment/', title: 'Assessing technique and practical skills' },
     { path: '/choose-virtual-lab/', title: 'How to Choose Virtual Lab Software' },
     { path: '/send/', title: 'SEND Science Practicals' },
     { path: '/chemistry/', title: 'Virtual Chemistry Lab' },
@@ -1721,7 +1742,7 @@ async function generateLlmsFullTxt(sortedPosts) {
 
   let included = 0;
   for (const page of keyPages) {
-    const text = await extractPageText(page.path);
+    const text = await readPage(page.path);
     if (!text) continue;
     fullTxt += `## ${page.title}\nURL: ${config.siteUrl}${page.path}\n\n${text}\n\n`;
     included++;
@@ -1729,7 +1750,7 @@ async function generateLlmsFullTxt(sortedPosts) {
 
   fullTxt += `# Blog posts\n\n`;
   for (const post of sortedPosts) {
-    const text = await extractPageText(`/blog/${post.id}/`);
+    const text = await readPage(`/blog/${post.id}/`);
     if (!text) continue;
     fullTxt += `## ${post.title}\nURL: ${config.siteUrl}/blog/${post.id}/\nDate: ${post.date}\n\n${text}\n\n`;
     included++;
@@ -1866,12 +1887,13 @@ async function build() {
     await loadReactComponents();
     await setupDist();
     await copyAssets();
+    require('./scripts/exclude-tts').excludeNarration();
     await convertBlogPosts();
     await generatePages();
     await generateRestrictedRedirects();
     await generateSitemap();
     await generateRobotsTxt();
-    await generateLlmsTxt();
+    if (config.supportedLanguages.includes('en')) await generateLlmsTxt();
     await generateLanguageDetection();
     
     // Final validation step

@@ -200,63 +200,27 @@ describe('Schema Markup Generation', () => {
     });
   });
 
-  describe('GEO Optimization Validation', () => {
-    test('should include statistics in schema content', () => {
-      const statistics = [
-        '99.7%',
-        '73%',
-        '96.66%',
-        '78%',
-        '95%'
-      ];
-      
-      statistics.forEach(stat => {
-        expect(stat).toMatch(/^\d+(\.\d+)?%$/);
-      });
+  describe('Answers visible to readers and search engines', () => {
+    const answers = getAllFAQItems().map(item => item.answer).join('\n');
+
+    test('links to a school quote without exposing private rates', () => {
+      expect(answers).toContain('/school-pricing/');
+      expect(answers).not.toMatch(/(?:£|GBP)\s*\d|\d\s*GBP\b/);
     });
 
-    test('should include authoritative language', () => {
-      const authoritativeTerms = [
-        'world\'s most advanced',
-        'industry-leading',
-        'revolutionary',
-        'proprietary',
-        'cutting-edge'
-      ];
-      
-      authoritativeTerms.forEach(term => {
-        expect(typeof term).toBe('string');
-        expect(term.length).toBeGreaterThan(0);
-      });
+    test('explains the pupil guidance boundary', () => {
+      expect(answers).toMatch(/WhimsyCat[^\n]*no open chat box/);
     });
 
-    test('should include technical specifications', () => {
-      const technicalTerms = [
-        'proprietary physics engine',
-        'real-time molecular dynamics',
-        'true hand representation',
-        'cross-platform compatibility',
-        'AI-powered assessment'
-      ];
-      
-      technicalTerms.forEach(term => {
-        expect(typeof term).toBe('string');
-        expect(term.length).toBeGreaterThan(0);
-      });
+    test('distinguishes practical skills from the reported result', () => {
+      expect(answers).toMatch(/which equipment they choose/);
+      expect(answers).toContain('/practical-skills-assessment/');
     });
 
-    test('should include research citations', () => {
-      const citations = [
-        'International Journal of Science Education (2024)',
-        'Educational Technology Research (2024)',
-        'MIT Computer Science and Artificial Intelligence Laboratory (2024)',
-        'Cambridge University (2023)'
-      ];
-      
-      citations.forEach(citation => {
-        expect(typeof citation).toBe('string');
-        expect(citation).toMatch(/\(\d{4}\)$/); // Should end with (YEAR)
-      });
+    test('provides a practical next step for teachers and pupils', () => {
+      for (const href of ['/students/', '/school-trial/', '/experiment-builder/']) {
+        expect(answers).toContain(href);
+      }
     });
   });
 
@@ -264,7 +228,9 @@ describe('Schema Markup Generation', () => {
     test('should identify all FAQ categories', () => {
       const categories = Object.keys(faqCategories);
       const expectedCategories = [
-        'About Whimsylabs',
+        'Getting Started',
+        'Planning a school practical',
+        'About WhimsyLabs',
         'Educational Benefits',
         'Technical Features',
         'Curriculum & Content',
@@ -279,7 +245,7 @@ describe('Schema Markup Generation', () => {
 
     test('should count total FAQ items', () => {
       const allFAQData = getAllFAQItems();
-      const expectedMinimumQuestions = 20;
+      const expectedMinimumQuestions = 55;
       
       expect(allFAQData.length).toBeGreaterThanOrEqual(expectedMinimumQuestions);
       console.log(`Total FAQ items: ${allFAQData.length}`);
@@ -288,20 +254,13 @@ describe('Schema Markup Generation', () => {
     test('should validate FAQ answer quality', () => {
       const allFAQData = getAllFAQItems();
       
-      // Test that answers contain GEO-optimized elements
-      const answersWithStatistics = allFAQData.filter(item => /\d+(\.\d+)?%/.test(item.answer));
-      const answersWithCitations = allFAQData.filter(item => /\(\d{4}\)/.test(item.answer));
-      const answersWithAuthoritativeLanguage = allFAQData.filter(item => 
-        /industry-leading|world's most advanced|revolutionary|proprietary/i.test(item.answer)
-      );
-      
-      expect(answersWithStatistics.length).toBeGreaterThan(0);
-      expect(answersWithCitations.length).toBeGreaterThan(0);
-      expect(answersWithAuthoritativeLanguage.length).toBeGreaterThan(0);
-      
-      console.log(`FAQ items with statistics: ${answersWithStatistics.length}`);
-      console.log(`FAQ items with citations: ${answersWithCitations.length}`);
-      console.log(`FAQ items with authoritative language: ${answersWithAuthoritativeLanguage.length}`);
+      const questions = allFAQData.map(item => item.question.trim());
+      expect(new Set(questions).size).toBe(questions.length);
+      for (const item of allFAQData) {
+        expect(item.answer.replace(/<[^>]+>/g, '').trim().length).toBeGreaterThan(20);
+        expect(item.answer).not.toMatch(/undefined|\[object Object\]|world's most advanced/i);
+      }
+      expect(allFAQData.some(item => /href=['"]https:\/\//.test(item.answer))).toBe(true);
     });
   });
 });

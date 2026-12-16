@@ -141,7 +141,7 @@ export const content = (
       <ul>
         <li>
           <a href="/fr/blog/oecd-ai-learning-paradox-virtual-labs/">
-            L'IA a fait bondir les notes de 127 %. Puis les élèves ont cessé de penser.
+            Que font les élèves sans les indices de l’IA ?
           </a>
         </li>
         <li>
@@ -156,7 +156,7 @@ export const content = (
         </li>
         <li>
           <a href="/blog/dfe-ai-safety-standards-tutor-checklist/">
-            Comment WhimsyCat respecte les normes de sécurité IA du DfE sans chat
+            Évaluer l’IA en classe de sciences
           </a>
         </li>
       </ul>

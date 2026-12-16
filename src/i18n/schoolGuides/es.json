@@ -1,0 +1,203 @@
+{
+  "back": "Para docentes",
+  "trial": "Planificar una prueba gratuita",
+  "request": "Solicitar una prueba gratuita",
+  "quote": "Pedir un presupuesto",
+  "mediaLabel": "Vídeo en preparación",
+  "related": "Más información",
+  "resources": "Retos gratuitos con fichas docentes para imprimir",
+  "circuit": "Que la segunda bombilla siga encendida",
+  "titration": "Detente en el punto final",
+  "displacement": "Mide una piedra misteriosa",
+  "number": "¿Cuántos estudiantes necesitan acceso?",
+  "sizeHint": "Basta una estimación. Puedes dejarlo en blanco y confirmarlo más adelante.",
+  "experiment-builder": {
+    "intro": "Elige una práctica del currículo, úsala tal cual, modifícala o escribe la tuya. En el editor beta decides qué hay en la mesa y qué ve tu clase.",
+    "optional": "El editor está en fase beta. La ayuda opcional de IA puede preparar un borrador en segundos o minutos. Tú eliges material, instrucciones y criterios de evaluación y decides qué asignar.",
+    "imageAlt": "Lista del creador de experimentos con bureta, pipeta, tres matraces y reactivos para una valoración.",
+    "caption": "Cómo modificar una valoración y comprobar qué verá el alumnado. La imagen muestra la lista de materiales del editor.",
+    "title": "«Profe, queda agua en el matraz»",
+    "lead": "Una alumna ha enjuagado el matraz Erlenmeyer con agua destilada. ¿Tendrá que empezar de nuevo? Convierte su pregunta en una pequeña investigación para toda la clase.",
+    "sections": [
+      [
+        "Parte de tu valoración habitual",
+        "Mantén el volumen de la muestra de ácido, la concentración de la base y el indicador. Pide que anoten el volumen de base necesario para alcanzar el cambio de color."
+      ],
+      [
+        "Cambia una instrucción",
+        "«Repite la valoración con un poco de agua destilada en el matraz antes de añadir la misma cantidad medida de ácido. Predice cómo cambiará la lectura y compruébalo». Deja que elijan cómo hacerlo."
+      ],
+      [
+        "Decide qué vas a valorar",
+        "Busca una comparación válida y una explicación razonada. El agua diluye el ácido del matraz, pero la cantidad de ácido es la misma. Los volúmenes deberían coincidir dentro del margen de incertidumbre. Revisa la grabación para ver qué cambió cada estudiante."
+      ]
+    ],
+    "links": [
+      [
+        "Probar el reto de valoración",
+        "/students/titration/"
+      ],
+      [
+        "Ver cómo se revisa una práctica",
+        "/practical-skills-assessment/"
+      ],
+      [
+        "Explorar el laboratorio de química",
+        "/chemistry/"
+      ]
+    ]
+  },
+  "practical-skills-assessment": {
+    "session": {
+      "heading": "Cambió el husillo. ¿Cambió también el ajuste?",
+      "context": "WhimsyCat identificó las correcciones de un estudiante durante una medición de viscosidad. Después, formuló una pregunta a partir de las lecturas de pH de ese estudiante.",
+      "feedback": "Comentarios de la sesión",
+      "body": "Manejas bien el viscosímetro. Al instalar el husillo RV2 y cambiar el ajuste de RV1 a RV2, adaptaste la conversión al husillo instalado. Las lecturas se estabilizaron en 302,32 cP con un par cercano al 15 %. Cuando instalaste el RV1 y el ajuste seguía en RV2, cambiaste el ajuste a RV1 y las lecturas volvieron a unos 300,6 cP. Fue una corrección precisa. La próxima vez, tara la balanza antes de pesar el vaso de precipitados. La tara registrada fue de 0 g, por lo que los 340 g incluyen el recipiente. Calibra primero a pH 7 y luego a pH 4, dejando que la sonda se estabilice antes de leer.",
+      "question": "Pregunta para el estudiante",
+      "reflection": "Teniendo en cuenta tus lecturas de pH, ¿cómo ordenarías los pasos de calibración, estabilización y medición para que el valor registrado refleje el estado de la muestra y no el estado anterior de la sonda?"
+    },
+    "intro": "WhimsyLabs registra las acciones de cada estudiante durante la práctica virtual. Vuelve a un momento concreto, contrástalo con tus criterios y revisa la nota que propone WhimsyCat. La decisión final es tuya.",
+    "imageAlt": "Reproducción de una valoración en WhimsyLabs con 41 acciones. A los 42 segundos, el estudiante monta la bureta.",
+    "caption": "Cómo contrastar la nota propuesta con la grabación. El registro muestra el montaje de la bureta en el segundo 42.",
+    "title": "Dos estudiantes obtienen el mismo volumen",
+    "lead": "¿Cómo evaluarías su técnica? Prueba esta rúbrica de ejemplo al revisar las últimas gotas de una valoración.",
+    "sections": [
+      [
+        "2 puntos · Buen control",
+        "Al acercarse al punto final, el estudiante reduce el ritmo, añade la base gota a gota y agita el matraz para comprobar el color antes de parar."
+      ],
+      [
+        "1 punto · Control irregular",
+        "Reduce el ritmo, pero añade varias gotas antes de mezclar. Pregúntale qué podría haber pasado por alto entre una gota y otra."
+      ],
+      [
+        "0 puntos · Repasar el punto final",
+        "Mantiene la llave abierta durante el cambio de color. Volved a ver ese momento y pregúntale cuándo iría más despacio en el siguiente intento."
+      ]
+    ],
+    "note": "Este ejemplo se centra en una destreza. Las notas que propone WhimsyCat incluyen un nivel de confianza. Contrasta las evidencias con tus propios criterios antes de registrar la nota.",
+    "links": [
+      [
+        "Cómo propone notas WhimsyCat",
+        "/ai-assessment/#how-it-works"
+      ],
+      [
+        "Definir tus propios criterios",
+        "/experiment-builder/"
+      ],
+      [
+        "Probar el reto del punto final",
+        "/students/titration/"
+      ]
+    ]
+  },
+  "gcse-required-practicals": {
+    "intro": "Con WhimsyLabs, tu clase puede ensayar un paso difícil antes de usar el material real. Estos ejemplos se basan en los programas del GCSE británico de AQA para cada ciencia por separado.",
+    "imageAlt": "Vaso de precipitados sobre un trípode en el laboratorio virtual de WhimsyLabs.",
+    "title": "¿Qué destrezas pueden practicar antes de la clase?",
+    "lead": "Elige la destreza que quieres observar. Plantea una pregunta durante el ensayo y vuelve a comprobarla en el laboratorio del centro.",
+    "sections": [
+      [
+        "Química 8462 · Práctica 2",
+        "Valoración, solo en la asignatura independiente de química. Pide que identifiquen el punto final de una valoración entre un ácido fuerte y una base fuerte y justifiquen por qué repetirían el ensayo. En el laboratorio, comparad los volúmenes medidos.",
+        "Probar el reto del punto final",
+        "/students/titration/"
+      ],
+      [
+        "Biología 8461 · Práctica 1",
+        "Microscopía. Ensayad la colocación del portaobjetos, el ajuste de la luz y el enfoque. Después, que cada estudiante observe, dibuje y rotule las células vegetales y animales con el microscopio óptico.",
+        "Explorar la microscopía virtual",
+        "/biology/"
+      ],
+      [
+        "Física 8463 · Práctica 5",
+        "Densidad. Practicad el desplazamiento de agua con una piedra irregular. ¿Qué dos lecturas permiten calcular el volumen? ¿Qué otra medición hace falta para hallar la densidad?",
+        "Probar el desplazamiento de agua",
+        "/students/water-displacement/"
+      ]
+    ],
+    "note": "AQA pide a los centros que confirmen qué medidas han tomado para que cada estudiante realice y documente las prácticas obligatorias. Usa estos ejemplos para ensayar y repasar. Consulta los requisitos completos de tu asignatura.",
+    "links": [
+      [
+        "Química GCSE de AQA 8462",
+        "chemistry"
+      ],
+      [
+        "Biología GCSE de AQA 8461",
+        "biology"
+      ],
+      [
+        "Física GCSE de AQA 8463",
+        "physics"
+      ]
+    ]
+  },
+  "school-pricing": {
+    "included": "Todos los planes incluyen acceso desde ordenador y en realidad virtual.",
+    "intro": "Preparamos un presupuesto según el número de alumnos y lo que quieras enseñar. Para empezar basta con una cifra aproximada.",
+    "title": "¿Qué debe incluir el presupuesto del departamento?",
+    "lead": "¿Ya tienes un presupuesto para un laboratorio virtual 3D? Indícanos cuántos alumnos necesitan acceso, durante cuánto tiempo y qué funciones necesitas. Prepararemos una contrapropuesta para los mismos requisitos. Puedes mantener en privado el presupuesto del otro proveedor.",
+    "sections": [
+      [
+        "¿Quién utilizará el laboratorio?",
+        "Dinos qué cursos y asignaturas necesitan acceso. Para estimar el número de usuarios, cuenta una sola vez a quien curse tres ciencias."
+      ],
+      [
+        "¿Qué funciones necesitáis?",
+        "Si el profesorado quiere modificar prácticas, revisar grabaciones o usar las notas propuestas, pídenos que confirmemos qué incluye la licencia."
+      ],
+      [
+        "¿Qué necesitaréis para empezar?",
+        "Indícanos los dispositivos, las necesidades de formación y la plataforma educativa que usáis. Pide que se detallen por separado los posibles costes de configuración o soporte."
+      ]
+    ],
+    "links": [
+      [
+        "Planificar una prueba gratuita",
+        "/school-trial/"
+      ],
+      [
+        "Explorar opciones de financiación",
+        "/grants/"
+      ],
+      [
+        "Consultar la seguridad de los datos",
+        "/data-security/"
+      ]
+    ]
+  },
+  "school-trial": {
+    "intro": "El profesorado puede solicitar una prueba gratuita de WhimsyLabs para su centro. Elige una práctica que tengas prevista y cuéntanos qué destreza te gustaría observar en la grabación.",
+    "imageAlt": "Montaje de una valoración en WhimsyLabs",
+    "title": "Una prueba para tu próxima clase",
+    "lead": "¿Te ha pasado este enlace un estudiante? Ya puedes usar los tres retos breves con tu clase. Cada reto trae una ficha docente para imprimir.",
+    "sections": [
+      [
+        "Antes de la clase",
+        "Anota en el formulario la asignatura, el curso, el tamaño del grupo y los dispositivos disponibles. Hablaremos de la práctica, confirmaremos el acceso y acordaremos las fechas contigo."
+      ],
+      [
+        "Plantea un problema",
+        "Para trabajar los circuitos, pide que conecten dos bombillas de modo que una siga encendida al desconectar la otra. Deja tiempo para probar una segunda idea."
+      ],
+      [
+        "Comparte una grabación con el departamento",
+        "Elige un intento en el que alguien cambió de idea. Tras ver la grabación, pregunta a un compañero qué enseñaría a continuación. ¿Podrías incorporar esa sugerencia a la siguiente clase?"
+      ]
+    ],
+    "links": [
+      [
+        "Pedir un presupuesto",
+        "/school-pricing/"
+      ],
+      [
+        "Diseñar una práctica propia",
+        "/experiment-builder/"
+      ],
+      [
+        "Ver una rúbrica de ejemplo",
+        "/practical-skills-assessment/"
+      ]
+    ]
+  }
+}

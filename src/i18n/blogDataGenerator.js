@@ -59,6 +59,9 @@ import * as Post52 from '../Components/blog/Post52';
 import * as Post53 from '../Components/blog/Post53';
 import * as Post54 from '../Components/blog/Post54';
 import * as Post55 from '../Components/blog/Post55';
+import * as Post56 from '../Components/blog/Post56';
+import * as Post57 from '../Components/blog/Post57';
+import * as Post58 from '../Components/blog/Post58';
 
 // Per-post language allowlist (keyed by slug). Region-specific posts only appear
 // in the listed languages; posts not listed appear in all languages.
@@ -70,8 +73,20 @@ const ALL_POSTS = [
   Post8, Post9, Post10, Post11, Post12, Post13, Post14, Post15, Post16,
   Post17, Post18, Post19, Post20, Post21, Post22, Post23, Post24, Post25, Post26, Post27, Post28, Post29, Post30,
   Post31, Post32, Post33, Post34, Post35, Post36, Post37, Post38, Post39, Post40, Post41, Post42, Post43, Post44, Post45, Post46, Post47, Post48, Post49, Post50,
-  Post51, Post52, Post53, Post54, Post55
+  Post51, Post52, Post53, Post54, Post55, Post56, Post57, Post58
 ];
+
+// The listing and adjacent-article links use the same full catalogue as the translation loader.
+export const fallbackPosts = ALL_POSTS.filter(post => post?.slug && post.date)
+  .map(({ slug, title, date, description, content }) => ({ id: slug, slug, title, date, description, content }))
+  .sort((a, b) => new Date(b.date) - new Date(a.date));
+
+export function formatPostDate(value, language = 'en') {
+  const locale = { en: 'en-GB', es: 'es', fr: 'fr', de: 'de', jp: 'ja' }[language] || 'en-GB';
+  return new Date(value).toLocaleDateString(locale, {
+    year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC'
+  });
+}
 
 // Generate blog post IDs dynamically
 const blogPosts = ALL_POSTS.map((_, index) => `post${index + 1}`).filter((postId, index) => {
@@ -248,10 +263,12 @@ export async function hasBlogTranslation(language, postNumber) {
   }
 }
 
-export default {
+const blogDataGenerator = {
   getBlogPostTranslation,
   getAllBlogPosts,
   getAvailableBlogLanguages,
   getAvailableBlogPosts,
   hasBlogTranslation
 };
+
+export default blogDataGenerator;

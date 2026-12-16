@@ -1,8 +1,8 @@
 // Spanish - post8: Cómo los laboratorios virtuales resuelven la crisis de escasez de docentes STEM: Una perspectiva británica y global
 import React from "react";
 
-export const title = "Laboratorios Virtuales Resuelven Escasez de Docentes STEM";
-export const description = "Los laboratorios virtuales con IA de WhimsyLabs abordan la escasez de docentes STEM con tutoría 24/7 y evaluación automatizada.";
+export const title = "Laboratorios virtuales ante la escasez de docentes";
+export const description = "El profesorado necesita tiempo para observar el trabajo práctico. Descubre cómo aprovechar los laboratorios virtuales en clase.";
 export const keywords = [
   "escasez de docentes STEM",
   "laboratorios virtuales para escuelas",
@@ -48,15 +48,7 @@ export const content = (
     </p>
 
     <p>
-      La escasez proviene de múltiples factores interconectados. Aproximadamente el 50% de los docentes que planean dejar la profesión en 2024/25 citaron altos niveles de estrés y agotamiento como su razón principal. Las asignaturas basadas en laboratorio enfrentan cargas adicionales: gestionar químicos peligrosos, mantener equipos costosos, supervisar trabajos prácticos complejos y proporcionar retroalimentación individualizada sobre la técnica, todo mientras se gestionan proporciones de clase que a menudo exceden 30:1. La investigación indica que los docentes STEM reportan un estrés de carga de trabajo significativamente mayor en comparación con otras asignaturas, con la preparación de laboratorio y la calificación consumiendo un promedio de 3.5 horas adicionales por semana (
-      <a
-        href="https://www.employment-studies.co.uk/news/why-recruitment-and-retainment-teachers-so-challenging"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        Institute for Employment Studies, 2024
-      </a>
-      ).
+      El profesorado necesita tiempo para observar el trabajo práctico. Descubre cómo aprovechar los laboratorios virtuales en clase.
     </p>
 
     <p>
@@ -84,15 +76,7 @@ export const content = (
     </p>
 
     <p>
-      Nuestro sistema reduce el tiempo de calificación en aproximadamente 3.5 horas por semana por docente mientras proporciona simultáneamente retroalimentación más completa de lo que es humanamente posible entregar a escala. La investigación sobre evaluación habilitada por IA demuestra que los sistemas de tutoría inteligentes pueden igualar o superar la precisión de calificación humana mientras proporcionan retroalimentación inmediata que mejora los resultados de aprendizaje (
-      <a
-        href="https://slejournal.springeropen.com/articles/10.1186/s40561-025-00389-y"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        Zhang et al., 2025
-      </a>
-      ).
+      Revisa cómo se acercaron dos estudiantes al punto final de una valoración. Compara sus lecturas con los pasos que siguieron y decide qué técnica practicar después.
     </p>
 
     <p>

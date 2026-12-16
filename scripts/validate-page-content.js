@@ -13,6 +13,7 @@
 
 const fs = require('fs');
 const path = require('path');
+const englishOnlyRoutes = require('../src/i18n/englishOnlyRoutes.json');
 const { isRedirectStub } = require('./is-redirect-stub');
 
 const BUILD_DIR = path.join(__dirname, '..', 'build');
@@ -208,6 +209,45 @@ const PAGE_EXPECTATIONS = {
     forbiddenText: ['undefined'],
     minLength: 2000,
   },
+  ...Object.fromEntries(Object.keys(require('../src/i18n/learningPageMetadata')('en')).map(route => [route, {
+    requiredText: ['WhimsyLabs'],
+    requiredElements: route.startsWith('/students/')
+      ? ['nav', 'footer', 'student-notes', 'textarea',
+        ...(['/students/titration', '/students/microscopy', '/students/circuits'].includes(route) ? ['wl-tour', 'wl-gallery', 'wl-studio', 'wl-cover'] : ['student-play'])]
+      : ['nav', 'footer', 'h1', 'main'],
+    forbiddenText: ['undefined', '[object Object]'],
+    minLength: 1500,
+  }])),
+  ...Object.fromEntries(['/chemistry', '/physics', '/biology'].map(route => [route, {
+    requiredText: ['WhimsyLabs', '/experiment-builder/', '/practical-skills-assessment/'],
+    requiredElements: ['nav', 'footer', 'h1', 'lab-hero', 'lab-band'],
+    forbiddenText: ['undefined', 'NaN', '[object Object]', 'Error:', 'Loading...'],
+    minLength: 5000,
+  }])),
+  '/students': {
+    requiredText: ['WhimsyLabs'],
+    requiredElements: ['nav', 'footer', 'student-challenge-list', 'textarea'],
+    forbiddenText: ['undefined'],
+    minLength: 1500,
+  },
+  '/choose-virtual-lab': {
+    requiredText: ['WhimsyLabs', '/students/titration/', '/experiment-builder/', '/practical-skills-assessment/'],
+    requiredElements: ['nav', 'footer', 'cvl-sheet', 'select', 'textarea'],
+    forbiddenText: ['undefined', '[object Object]'],
+    minLength: 5000,
+  },
+  '/industrial': {
+    requiredText: ['SafeLab', 'pilot enquiry'],
+    requiredElements: ['nav', 'footer', 'form'],
+    forbiddenText: ['undefined'],
+    minLength: 2000,
+  },
+  '/industrial-v2': {
+    requiredText: ['SafeLab', 'pilot'],
+    requiredElements: ['nav', 'footer', 'ind-header'],
+    forbiddenText: ['undefined'],
+    minLength: 2000,
+  },
   '/services': {
     requiredText: ['service', 'WhimsyLabs'],
     requiredElements: ['nav', 'footer'],
@@ -244,12 +284,30 @@ const PAGE_EXPECTATIONS = {
     forbiddenText: ['undefined'],
     minLength: 1500,
   },
-  '/grants/royal-society': {
-    requiredText: ['Royal Society', 'WhimsyLabs'],
-    requiredElements: ['nav', 'footer'],
-    forbiddenText: ['undefined'],
+  '/ai-assessment': {
+    requiredText: ['WhimsyCat', '/practical-skills-assessment/#compare-attempts', 'how-it-works'],
+    requiredElements: ['nav', 'footer', 'h1'],
+    forbiddenText: ['undefined', 'never trained on pupils', 'AI-proof assessment'],
     minLength: 2000,
   },
+  // Check the relevant funder's guidance on each detail page in every
+  // language. The English phrase “virtual lab” can't identify a grant.
+  ...Object.fromEntries(Object.entries({
+    'royal-society': 'royalsociety.org',
+    'science-community': 'royalsociety.org',
+    'armourers': 'armourershall.co.uk',
+    'british-science-week': 'britishscienceweek.org',
+    'inclusive-mainstream-fund': 'www.gov.uk',
+    'uk-school-funding': 'www.gov.uk',
+    'us-education': 'www.ed.gov',
+    'erasmus-plus': 'erasmus-plus.ec.europa.eu',
+    'japan-education': 'www.pef.or.jp',
+  }).map(([slug, authority]) => ['/grants/' + slug, {
+    requiredText: [authority, 'WhimsyLabs', 'rsg-hero-title'],
+    requiredElements: ['nav', 'footer', 'h1'],
+    forbiddenText: ['undefined', 'Free software throughout', '2026 Application Deadlines'],
+    minLength: 2000,
+  }])),
 };
 
 // Common forbidden patterns (appear on ANY page = failure)
@@ -372,6 +430,30 @@ function validateFile(filePath, relativePath) {
   // Extract root content (what React rendered)
   const rootContent = extractRootContent(html);
 
+  // Block raw translation keys in visible text even when a page renders enough HTML to pass.
+  const rawKey = rootContent.match(/>\s*((?:dataSecurity|faq|home|contact|services|students|common|footer|header|physics|chemistry|biology)(?:\.[\w-]+)+)\s*</);
+  if (rawKey) errors.push('Untranslated text in static HTML: ' + rawKey[1]);
+  if (rootContent.includes('href="#main-content"') && !rootContent.includes('id="main-content"')) {
+    errors.push('The keyboard skip link has no main-content target.');
+  }
+
+  // School quotes are private. Check visible copy and metadata, including FAQ schema.
+  const route = relativePath.replace(/\\/g, '/').replace(/^(?:es|fr|de|jp)\//, '');
+  const money = /(?:[£$€¥]|&pound;|GBP)\s*\d|\d\s*(?:£|GBP\b|ポンド)/i;
+  if (route === 'school-pricing/index.html' && money.test(html.replace(/<script(?![^>]*ld\+json)[^>]*>[\s\S]*?<\/script>/gi, ''))) {
+    errors.push('School pricing must be quote-only. Check amounts in page copy, metadata and schema.');
+  }
+  if (route === 'faq/index.html' && /(?:£|&pound;|GBP)\s*\d[^<>]{0,40}(?:pupil|student|alumn|élève|Schüler|生徒)|\d\s*(?:£|GBP\b|ポンド)[^<>]{0,35}(?:élève|生徒|Schüler)/i.test(html)) {
+    errors.push('Check the FAQ and schema for a per-pupil rate.');
+  }
+
+  // Check both JSX links and the single-quoted links in translated FAQ HTML.
+  for (const [, prefix, route] of rootContent.matchAll(/<a\b[^>]*\bhref=["']\/([a-z]{2})(\/[^"'?#]+)["'?#]/gi)) {
+    if (englishOnlyRoutes.includes(route.replace(/\/$/, ''))) {
+      errors.push(`Link /${prefix}${route} points to a non-existent translation. Use ${route}`);
+    }
+  }
+
   // 1. Check page has minimum content length
   if (rootContent.length < expectations.minLength) {
     errors.push(`Content too short: ${rootContent.length} chars (expected >= ${expectations.minLength})`);
@@ -470,7 +552,8 @@ function validateFile(filePath, relativePath) {
   if (!htmlLangMatch) {
     errors.push('Missing lang attribute on <html> tag');
   } else {
-    const expectedLang = getExpectedLanguage(relativePath);
+    const prefix = getExpectedLanguage(relativePath);
+    const expectedLang = prefix === "jp" ? "ja" : prefix;
     if (htmlLangMatch[1] !== expectedLang) {
       warnings.push(`Language mismatch: expected "${expectedLang}", found "${htmlLangMatch[1]}"`);
     }

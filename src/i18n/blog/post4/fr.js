@@ -94,12 +94,7 @@ export const content = (
     </p>
 
     <p>
-      Ce niveau de commentaires détaillés et exploitables transforme la façon dont les
-      étudiants apprennent les compétences de laboratoire, fournissant des insights qui
-      nécessiteraient typiquement une instruction individuelle d'un enseignant expert.
-      Pour les éducateurs, notre système réduit le temps de notation d'environ 3,5 heures
-      par semaine tout en fournissant des insights plus profonds sur la compréhension et
-      la compétence procédurale de chaque étudiant.
+      Revoyez comment deux élèves ont repéré la fin du titrage. Comparez leurs mesures et leurs gestes avant de choisir la technique à retravailler.
     </p>
 
     <h3>Moteur de Simulation Hyper-Réaliste : Physique au Niveau Fondamental</h3>
@@ -150,17 +145,11 @@ export const content = (
     </p>
 
     <h3>
-      Démocratiser l'Accès : Compatibilité Universelle et Capacités Hors Ligne
+      Accès aux travaux pratiques en classe et à la maison
     </h3>
 
     <p>
-      L'inégalité éducative est exacerbée lorsque les outils d'apprentissage avancés
-      nécessitent du matériel coûteux ou des connexions Internet fiables. WhimsyLabs
-      aborde ce défi grâce à la compatibilité multi-plateforme et l'architecture
-      hors ligne d'abord. Notre plateforme fonctionne de manière transparente sur
-      les casques VR, ordinateurs de bureau, tablettes et appareils mobiles, des
-      équipements haut de gamme aux Chromebooks de base, avec 96,66% de compatibilité
-      d'appareils à travers les configurations matérielles.
+      Chaque offre inclut l’ordinateur et la réalité virtuelle. Les devoirs sont déjà disponibles sur ordinateur. La prise en charge des tablettes est prévue pour 2027. Les devoirs sur casque personnel et téléphone ne sont pas encore disponibles.
     </p>
 
     <p>

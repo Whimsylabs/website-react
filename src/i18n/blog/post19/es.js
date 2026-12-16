@@ -1,10 +1,8 @@
 // Spanish - Post 19: OECD AI Learning Paradox
 import React from "react";
 
-export const title =
-  "La IA Subió Notas 127%. Luego los Alumnos No Pensaban Sin Ella.";
-export const description =
-  "Nueva investigación de la OCDE revela un patrón preocupante: los tutores de IA mejoran drásticamente las calificaciones, pero los estudiantes pierden la capacidad de resolver problemas de forma independiente. Aquí explicamos por qué los laboratorios virtuales prácticos ofrecen un mejor camino.";
+export const title = "¿Qué hace el alumnado cuando la IA deja de dar pistas?";
+export const description = "Un estudio de matemáticas separó la práctica con IA del trabajo autónomo. Comprueba en ciencias cómo realiza el alumnado una valoración sin pistas.";
 export const keywords = [
   "OCDE educación IA",
   "paradoja de aprendizaje IA",
@@ -30,51 +28,25 @@ export const content = (
       </figcaption>
     </figure>
 
-    <p>
-      Los números parecían un gran avance: los estudiantes que usaban herramientas de tutoría con IA vieron sus calificaciones aumentar hasta un 127%. Las escuelas celebraron. Los titulares proclamaban que el futuro del aprendizaje personalizado había llegado.
-    </p>
-    <p>
-      Luego los investigadores retiraron la IA.
-    </p>
-    <p>
-      En evaluaciones de seguimiento sin asistencia de IA, esos mismos estudiantes obtuvieron un 17% <em>menos</em> que sus compañeros que nunca habían usado herramientas de IA. El nuevo informe{" "}
-      <a href="https://www.oecd.org/en/publications/oecd-digital-education-outlook-2026_062a7394-en.html" target="_blank" rel="noopener noreferrer">
+    <p>Si alguien resuelve un problema con una pista, ¿qué ocurrirá cuando lo intente a solas? El informe <a href="https://www.oecd.org/en/publications/oecd-digital-education-outlook-2026_062a7394-en.html" target="_blank" rel="noopener noreferrer">
         <em>Perspectivas de la Educación Digital de la OCDE 2026</em>
-      </a>{" "}
-      aporta datos concretos sobre lo que muchos educadores sospechaban en silencio: cuando la IA hace el trabajo de pensar, los estudiantes pueden dejar de aprender a pensar.
-    </p>
+      </a> de la OCDE analiza la diferencia entre la práctica guiada y la evaluación individual.</p>
 
-    <h2>El Estudio Que Cambió la Conversación</h2>
-    <p>
-      El informe de la OCDE destaca{" "}
-      <a href="https://www.pnas.org/doi/10.1073/pnas.2422633122" target="_blank" rel="noopener noreferrer">
-        una investigación realizada por la Wharton School de la Universidad de Pensilvania
-      </a>
-      , siguiendo a más de 1.000 estudiantes de secundaria en Türkiye durante un año académico completo. Los estudiantes se dividieron en tres grupos:
-    </p>
+    <h2>Dos tipos de apoyo</h2>
+
+    <p>En <a href="https://www.pnas.org/doi/10.1073/pnas.2422633122" target="_blank" rel="noopener noreferrer">un estudio de Bastani y su equipo</a>, estudiantes de secundaria de Turquía practicaron matemáticas en tres grupos.</p>
     <ul>
       <li><strong>IA basada en respuestas:</strong> Un chatbot que proporciona soluciones directas a los problemas</li>
       <li><strong>IA estilo tutor:</strong> Un chatbot que ofrece pistas paso a paso en lugar de respuestas</li>
       <li><strong>Grupo de control:</strong> Métodos de estudio tradicionales sin IA</li>
     </ul>
-    <p>
-      Durante el período con asistencia de IA, los resultados parecían prometedores. Los estudiantes que usaban chatbots basados en respuestas obtuvieron un 48% más que el grupo de control. Los que usaban IA estilo tutor obtuvieron resultados aún mejores, con mejoras de hasta el 127%.
-    </p>
-    <p>
-      La reversión llegó cuando se eliminó el acceso a la IA. Los estudiantes que habían dependido de la IA obtuvieron un promedio de 17% menos que aquellos que nunca la usaron. Su capacidad para resolver problemas de forma independiente se había debilitado.
-    </p>
+    <p>En los ejercicios de práctica, GPT Base superó al grupo de control en un 48 % y GPT Tutor en un 127 %.</p>
 
-    <h2>La OCDE Lo Llama "Dominio Falso"</h2>
-    <p>
-      El informe introduce un término que debería preocupar a cada educador: <strong>dominio falso</strong>. Los estudiantes sienten que entienden los conceptos porque han visto explicaciones pulidas de la IA. Las calificaciones mejoran. La confianza aumenta. Pero el trabajo cognitivo subyacente, la lucha que construye una comprensión genuina, ha sido externalizado.
-    </p>
-    <p>
-      Como lo expresa la OCDE: "El pensamiento ocurre en otro lugar. Lo que queda es una sensación de comprensión que se desmorona bajo presión."
-    </p>
-    <p>
-      Esto no es un argumento en contra de la tecnología en la educación. Es una advertencia sobre el <em>tipo</em> de tecnología que implementamos. Las herramientas que piensan por los estudiantes son fundamentalmente diferentes de las herramientas que ayudan a los estudiantes a pensar.
-    </p>
+    <p>En el examen posterior sin IA, GPT Base obtuvo un 17 % menos que el grupo de control. No hubo una diferencia estadísticamente significativa entre GPT Tutor y el grupo de control.</p>
 
+    <h2>¿Qué evaluarías en ciencias?</h2>
+
+    <p>El estudio trataba de matemáticas. Un departamento de ciencias puede comprobar si, tras ensayar una valoración con ayuda, el alumnado reconoce el punto final de forma autónoma.</p>
     <h2>Por Qué el Esfuerzo Importa en la Educación Científica</h2>
     <p>
       Considera lo que sucede cuando un estudiante aprende a hacer una titulación en un laboratorio de química. Se pasan del punto final. La solución se vuelve demasiado rosa. Tienen que empezar de nuevo.
@@ -92,49 +64,24 @@ export const content = (
       "La lucha, la confusión y el progreso lento no son defectos en la educación. Son el objetivo."
     </blockquote>
 
-    <h2>Laboratorios Virtuales Que Desarrollan Habilidades Reales</h2>
-    <p>
-      En WhimsyLabs, esta investigación valida lo que hemos incorporado en nuestra plataforma desde el primer día. Nuestros laboratorios virtuales están diseñados en torno a un principio simple: <strong>los estudiantes deben hacer el trabajo</strong>.
-    </p>
-    <p>
-      Cuando un estudiante realiza un experimento en WhimsyLabs:
-    </p>
-    <ul>
-      <li><strong>Toman decisiones:</strong> Qué reactivos usar, cuánto, en qué orden</li>
-      <li><strong>Cometen errores:</strong> Derraman líquidos, mezclan incorrectamente, olvidan pasos de seguridad</li>
-      <li><strong>Generan datos únicos:</strong> Nuestro motor de física produce resultados auténticos basados en lo que realmente hicieron, no resultados predeterminados</li>
-      <li><strong>Interpretan resultados:</strong> Sacando conclusiones de sus propios datos experimentales, no copiando análisis generados por IA</li>
-    </ul>
-    <p>
-      Nuestro tutor de IA, WhimsyCat, proporciona retroalimentación y orientación, pero nunca hace el experimento por el estudiante. No hay botón de "muéstrame la respuesta". El aprendizaje ocurre a través del hacer.
-    </p>
+    <h2>Prueba dos veces la misma práctica</h2>
 
-    <h3>Evaluación a Prueba de IA por Diseño</h3>
-    <p>
-      Quizás lo más importante es que el enfoque de evaluación dinámica de WhimsyLabs hace que usar herramientas de IA externas para responder preguntas sea fundamentalmente ineficaz. He aquí por qué:
-    </p>
-    <ul>
-      <li><strong>Evaluamos el proceso, no solo los resultados:</strong> Nuestro sistema rastrea las entradas físicas dentro del laboratorio virtual (manejo del equipo, tiempos de reacción, precisión procedimental) que la IA no puede simular ni falsificar</li>
-      <li><strong>Preguntas vinculadas a datos únicos:</strong> Las preguntas de evaluación de seguimiento se generan estrictamente a partir de los datos experimentales propios de cada estudiante, lo que significa que las respuestas genéricas generadas por IA son inútiles</li>
-      <li><strong>Ningún experimento es idéntico:</strong> Nuestro motor de física introduce variación realista (perturbaciones de temperatura, impurezas, desviación de muestras) para que los resultados de cada estudiante sean genuinamente únicos</li>
-    </ul>
-    <p>
-      Cuando un estudiante le pregunta a ChatGPT "¿Qué pH medí?", la IA no tiene forma de saberlo. Cuando se le pregunta "¿Por qué tu titulación requirió más NaOH que la cantidad teórica?", solo el estudiante que realizó ese experimento específico puede responder de manera significativa. Esto no es una solución alternativa para evitar las trampas con IA; es una reimaginación fundamental de cómo funciona la evaluación.
-    </p>
+    <p>En WhimsyLabs puedes elegir una práctica del currículo o adaptarla. WhimsyCat puede orientar al alumnado según sus acciones. No hay un chat abierto.</p>
 
+    <p>Pide que repitan la tarea sin ayuda y revisad las últimas gotas. ¿Qué material eligieron? ¿Cuándo redujeron el caudal? ¿Qué vieron al agitar?</p>
+
+    <h2>Evalúa el método</h2>
+
+    <p>El docente puede variar la concentración de la muestra. Una pregunta se basa en las acciones de cada estudiante. Una respuesta genérica puede omitir una observación clave, aunque sigue siendo posible pedir ayuda externa.</p>
+
+    <p>Contrasta la nota propuesta con tus criterios. Ante la duda, pide que repitan el paso. El docente decide la nota.</p>
     <h2>La Diferencia Entre Asistencia y Reemplazo</h2>
     <p>
       No toda la IA educativa es problemática. La propia investigación de la OCDE muestra que la tutoría con IA bien diseñada, que proporciona pistas en lugar de respuestas, puede ser genuinamente beneficiosa. La distinción clave es si la tecnología <em>asiste</em> el trabajo cognitivo o lo <em>reemplaza</em>.
     </p>
     <p>
-      WhimsyLabs se sitúa firmemente en la categoría de asistencia:
+      Pide al alumnado que explique su siguiente decisión antes de recibir otra pista. ¿Qué resultado le haría cambiar de opinión?
     </p>
-    <ul>
-      <li><strong>Simulamos la realidad:</strong> Los estudiantes interactúan con equipos y materiales físicamente precisos</li>
-      <li><strong>Proporcionamos retroalimentación:</strong> WhimsyCat identifica dónde se puede mejorar la técnica, sin hacer la técnica por el estudiante</li>
-      <li><strong>Permitimos la práctica:</strong> Los intentos ilimitados significan que los estudiantes pueden desarrollar una competencia genuina a través de la repetición</li>
-      <li><strong>Preservamos el esfuerzo:</strong> Los experimentos pueden fallar, y ese fracaso es educativo</li>
-    </ul>
 
     <h2>Qué Deben Preguntar las Escuelas Antes de Adoptar Herramientas de IA</h2>
     <p>
@@ -147,7 +94,7 @@ export const content = (
       <li><strong>¿Hay esfuerzo productivo, o solo respuestas pulidas?</strong></li>
     </ol>
     <p>
-      Los laboratorios virtuales que proporcionan experiencias con script de hacer clic para continuar fallan estas pruebas tan seguramente como los chatbots de IA que generan respuestas de ensayos. La pregunta no es si hay tecnología involucrada. Es si el estudiante sigue siendo quien hace el trabajo cognitivo.
+      Una demostración puede presentar el método. Después, pide que elijan los materiales y justifiquen su elección.
     </p>
 
     <h2>Preparando a los Estudiantes para un Mundo con IA</h2>
@@ -157,20 +104,7 @@ export const content = (
     <p>
       No puedes evaluar críticamente el análisis químico de una IA si nunca has desarrollado tu propia comprensión de la química a través de la práctica práctica. La OCDE llama a esto la necesidad de "habilidades híbridas humano-IA": saber cuándo usar la IA y cuándo alejarse.
     </p>
-    <p>
-      Desarrollar esas habilidades híbridas requiere exactamente lo que WhimsyLabs proporciona: experiencias auténticas que desarrollan una comprensión genuina, que los estudiantes pueden aplicar ya sea que las herramientas de IA estén disponibles o no.
-    </p>
-
-    <h2>El Camino a Seguir</h2>
-    <p>
-      Los hallazgos de la OCDE no deberían desalentar el uso de tecnología en la educación. Deberían agudizar nuestro enfoque en la tecnología <em>correcta</em>. Herramientas que mejoran la capacidad humana en lugar de reemplazarla. Plataformas que preservan el esfuerzo productivo esencial para el aprendizaje profundo.
-    </p>
-    <p>
-      En la educación científica, eso significa laboratorios virtuales donde los estudiantes realmente experimentan, realmente fallan y realmente aprenden: el enfoque de WhimsyLabs.
-    </p>
-    <p>
-      Las calificaciones están subiendo en las aulas asistidas por IA. Pero como muestra la investigación, las calificaciones no son lo mismo que el aprendizaje.
-    </p>
+    <p>Pide a la clase que explique una decisión autónoma. Observa ese mismo paso en la siguiente práctica presencial.</p>
     <p>
       ¿Listo para ver laboratorios virtuales que desarrollan habilidades reales? <a href="/es/contact/">Contáctanos</a> para experimentar la diferencia de WhimsyLabs.
     </p>

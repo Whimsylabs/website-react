@@ -1,0 +1,17 @@
+{
+  "name": "whimsylabs-virtual-booth",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test booth.test.js",
+    "preview": "node serve.mjs"
+  },
+  "devDependencies": {
+    "@napi-rs/canvas": "0.1.80",
+    "esbuild": "0.25.12"
+  },
+  "dependencies": {
+    "three": "0.180.0"
+  }
+}

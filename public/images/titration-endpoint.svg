@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 424" width="960" height="424">
+  <defs>
+    <linearGradient id="paper" x2="0" y2="1">
+      <stop stop-color="#eeedff"/>
+      <stop offset="1" stop-color="#dceefe"/>
+    </linearGradient>
+    <g id="flask" stroke-linejoin="round">
+      <ellipse cy="300" rx="120" ry="13" fill="#cccfe9"/>
+      <path d="M-34 62V136L-111 267Q-129 300-90 300H90Q129 300 111 267L34 136V62Z"
+        fill="#fff" stroke="#28235f" stroke-width="6"/>
+      <path d="M-66 203L-103 268Q-116 292-89 292H89Q116 292 103 268L66 203Z" fill="currentColor"/>
+      <ellipse cy="203" rx="66" ry="7" fill="currentColor" stroke="#383068" stroke-opacity=".32" stroke-width="2"/>
+      <path d="M-89 267L-44 188M-21 139V88" stroke="white" stroke-opacity=".72" stroke-width="11" stroke-linecap="round"/>
+      <path d="M36 165H51M47 183H61M58 202H72M69 221H83M80 240H94" stroke="#28235f" stroke-width="4"/>
+      <rect x="-45" y="46" width="90" height="17" rx="8" fill="#d3eaff" stroke="#28235f" stroke-width="6"/>
+    </g>
+  </defs>
+  <rect width="960" height="424" fill="url(#paper)"/>
+  <rect x="330" y="18" width="300" height="388" rx="30" fill="white" fill-opacity=".8"/>
+  <g color="#e6f5ff"><use href="#flask" x="168"/></g>
+  <g color="#ffd3e5"><use href="#flask" x="480"/></g>
+  <g color="#d72e83"><use href="#flask" x="792"/></g>
+  <g font-family="Arial, sans-serif" font-weight="bold" font-size="36" text-anchor="middle" fill="#211d59">
+    <text x="168" y="370">24.00 mL</text>
+    <text x="480" y="370">24.35 mL</text>
+    <text x="792" y="370">25.00 mL</text>
+  </g>
+</svg>

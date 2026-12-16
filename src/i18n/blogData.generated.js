@@ -1,13 +1,64 @@
 // Auto-generated blog data for build script
-// Generated on 2026-11-27T01:08:11.244Z
+// Generated on 2026-12-12T21:26:14.369Z
 
 module.exports = {
   "en": [
     {
+      "id": "post56",
+      "slug": "school-ai-chatbot-bans-whimsycat",
+      "title": "School AI chatbot bans and how WhimsyCat works",
+      "description": "Can pupils chat with WhimsyCat? See how it responds to lab actions, what teachers can replay and what to check when a school restricts AI chatbots.",
+      "keywords": [
+        "school AI chatbot bans",
+        "AI tutor without chat",
+        "WhimsyCat",
+        "NYC school AI policy",
+        "UK chatbot consultation",
+        "virtual lab feedback"
+      ],
+      "date": "2026-12-12",
+      "hasFullTranslation": true,
+      "language": "en"
+    },
+    {
+      "id": "post57",
+      "slug": "ofqual-gcse-science-practical-skills-2029",
+      "title": "Ofqual proposes 20% for GCSE science practical skills",
+      "description": "Ofqual wants more GCSE science marks for practical skills. Try a free titration challenge and a written question that makes pupils explain their method.",
+      "keywords": [
+        "GCSE science practical skills",
+        "Ofqual GCSE reforms 2029",
+        "practical exam questions",
+        "titration endpoint",
+        "virtual chemistry lab",
+        "GCSE chemistry teaching"
+      ],
+      "date": "2026-12-12",
+      "hasFullTranslation": false,
+      "language": "en"
+    },
+    {
+      "id": "post58",
+      "slug": "pisa-2025-science-series-parallel-circuits",
+      "title": "Teaching PISA 2025 science skills with two lamps",
+      "description": "Turn PISA 2025 science results into a classroom task. Use a free virtual circuit to test a prediction, explain a surprise and spot a gap in the evidence.",
+      "keywords": [
+        "PISA 2025 science results",
+        "UNESCO STEM education",
+        "series and parallel circuits",
+        "scientific reasoning",
+        "physics lesson",
+        "virtual physics lab"
+      ],
+      "date": "2026-12-12",
+      "hasFullTranslation": true,
+      "language": "en"
+    },
+    {
       "id": "post55",
       "slug": "student-owned-vr-headsets-school-licence",
       "title": "Student-Owned VR Headsets: Practicals at Home",
-      "description": "Plenty of students already own a VR headset. Letting a school licence extend to it turns idle consumer hardware into practical science capacity, at no cost.",
+      "description": "WhimsyLabs supports desktop homework today. Here’s what schools should check before pupils can use their own VR headsets for practicals.",
       "keywords": [
         "student owned VR headsets",
         "BYOD VR schools",
@@ -102,7 +153,7 @@ module.exports = {
       "id": "post50",
       "slug": "inclusive-mainstream-fund-practical-science",
       "title": "How to Spend the Inclusive Mainstream Fund on Practical Science",
-      "description": "Schools receive Inclusive Mainstream Fund money this year, with inclusion strategies due from December. A practical-science spend guide for SENCOs.",
+      "description": "Review a proposed practical science intervention against England’s Inclusive Mainstream Fund conditions, evidence requirements and strategy deadline.",
       "keywords": [
         "Inclusive Mainstream Fund",
         "IMF schools spending",
@@ -111,7 +162,7 @@ module.exports = {
         "inclusive practice fund",
         "SEND practical science funding",
         "virtual labs SEND funding",
-        "Â£400 million inclusion fund"
+        "£400 million inclusion fund"
       ],
       "date": "2026-07-17",
       "hasFullTranslation": false,
@@ -139,17 +190,14 @@ module.exports = {
     {
       "id": "post46",
       "slug": "ai-chatbot-lawsuits-2026-schools",
-      "title": "The Chatbot Reckoning: What 2026's Lawsuits Mean for School AI",
-      "description": "Character.AI settlements, the first state lawsuit, and the GUARD Act: 2026 is the year chatbot liability got real. What it means for AI in schools.",
+      "title": "What should a school ask about AI chatbots?",
+      "description": "A practical supplier demo for school leaders. Compare open chat, written answers and lab guidance, then check who can act if a pupil needs help.",
       "keywords": [
-        "AI chatbot lawsuits",
-        "GUARD Act schools",
-        "AI companion minors",
-        "safe AI for schools",
-        "AI safeguarding children",
-        "Character.AI settlement",
-        "AI tutor safety",
-        "AI tutor without chatbot"
+        "school AI chatbots",
+        "AI companion lawsuits",
+        "pupil support",
+        "WhimsyCat",
+        "science teaching"
       ],
       "date": "2026-07-16",
       "hasFullTranslation": false,
@@ -178,16 +226,13 @@ module.exports = {
       "id": "post48",
       "slug": "us-federal-ai-education-grant-priority-2026",
       "title": "How to Write AI Into Your US Federal Education Grant Application",
-      "description": "The US Education Department now prioritizes AI in discretionary grants. How districts can write AI into applications, and which tools qualify.",
+      "description": "Check whether a grant competition uses the AI priority. Then describe a classroom need, a teacher-led pilot, its costs and the evidence you will collect.",
       "keywords": [
         "AI education grant priority",
-        "Department of Education AI grants",
-        "discretionary grants AI 2026",
-        "Title IV-A virtual labs",
-        "Perkins V simulation software",
-        "AI personalized learning grant",
-        "grant writing AI schools",
-        "virtual lab funding"
+        "science classroom pilot",
+        "US education grants",
+        "grant application",
+        "virtual science labs"
       ],
       "date": "2026-07-16",
       "hasFullTranslation": false,
@@ -197,16 +242,13 @@ module.exports = {
       "id": "post49",
       "slug": "ofsted-inclusion-2026-science-evidence",
       "title": "How to Evidence Inclusion in Science for Ofsted's New Toolkit",
-      "description": "Ofsted's September 2026 updates make inclusion everyone's responsibility. How science departments can show every pupil accesses practical work.",
+      "description": "Use pupil voice, lesson observations and a practical replay to see who takes part in school science. Check whether a change helps at the physical bench.",
       "keywords": [
         "Ofsted inclusion 2026",
-        "Ofsted September 2026 changes",
-        "inclusion in science",
-        "SEND practical science",
-        "Ofsted report cards",
-        "evidence inclusive practice",
-        "accessible science labs",
-        "virtual labs SEND"
+        "practical science",
+        "SEND science",
+        "Inclusive Mainstream Fund",
+        "science department"
       ],
       "date": "2026-07-16",
       "hasFullTranslation": false,
@@ -234,17 +276,14 @@ module.exports = {
     {
       "id": "post43",
       "slug": "dfe-ai-safety-standards-tutor-checklist",
-      "title": "How WhimsyCat Meets the DfE AI Safety Standards Without a Chat Box",
-      "description": "WhimsyCat has no student chat window; it infers everything from lab actions. Here is how that design meets the DfE's 2026 AI safety standards.",
+      "title": "A teacher’s checklist for AI in the science classroom",
+      "description": "Try a practical twice and check what the AI sees, what feedback pupils get, how written reflections work and when a teacher needs to step in.",
       "keywords": [
         "DfE AI product safety standards",
-        "safe AI tutor schools",
-        "AI tutor without chatbot",
-        "action-based AI tutor",
-        "WhimsyCat",
-        "AI safeguarding schools",
-        "cognitive offloading AI",
-        "purpose-built AI education"
+        "AI in science teaching",
+        "school AI checklist",
+        "practical assessment",
+        "WhimsyCat"
       ],
       "date": "2026-06-27",
       "hasFullTranslation": false,
@@ -273,7 +312,7 @@ module.exports = {
       "id": "post41",
       "slug": "send-white-paper-2026-science-practicals",
       "title": "What the 2026 SEND White Paper Means for Science Teaching",
-      "description": "The 2026 SEND White Paper gives every pupil with SEND a statutory Individual Support Plan and makes inclusion an Ofsted focus from September. Here is what it means for science teaching.",
+      "description": "What England’s proposed SEND reforms could mean in science lessons. Check a pupil’s access to practical work and discuss the result with your SENCO.",
       "keywords": [
         "SEND White Paper 2026",
         "Individual Support Plan",
@@ -310,14 +349,14 @@ module.exports = {
     {
       "id": "post40",
       "slug": "student-ai-use-assessment-crisis-solution",
-      "title": "94% of Students Use AI for Assessed Work, Not the Problem",
-      "description": "The HEPI 2026 survey shows near-universal AI use among UK students. The real crisis is not AI use itself, but that we are still assessing outputs that AI can easily produce. Process-based assessment offers a solution.",
+      "title": "Assessing Practical Science When Students Use AI",
+      "description": "The HEPI 2026 survey asked UK undergraduates about AI use. See how a replay and a follow-up question can help teachers assess practical technique.",
       "keywords": [
         "AI in education",
         "student AI use",
         "assessment crisis",
         "process-based assessment",
-        "AI-proof assessment",
+        "practical skills assessment",
         "virtual lab assessment",
         "HEPI AI survey 2026",
         "AI detection failures"
@@ -451,8 +490,8 @@ module.exports = {
     {
       "id": "post31",
       "slug": "uk-government-ai-education-funding-2026",
-      "title": "UK Invests £49m in AI Education: What This Means for Schools",
-      "description": "The UK government announces £49m AI education funding plus £187m TechFirst programme. Learn how schools can access these funds for AI tutoring and assessment tools.",
+      "title": "UK school AI funding and the £49m figure",
+      "description": "The £49m figure combines separate investments in school connectivity and AI development. Check what these programmes mean for your science department.",
       "keywords": [
         "UK AI education funding 2026",
         "government EdTech investment",
@@ -468,8 +507,8 @@ module.exports = {
     {
       "id": "post30",
       "slug": "premium-science-education-accessible-grants",
-      "title": "Making Premium Science Education Accessible to Every School",
-      "description": "Premium EdTech shouldn't only go to wealthy schools. Learn how grants and funding can bring physics-accurate virtual labs to every classroom.",
+      "title": "How to Budget for a School Science Lab Trial",
+      "description": "Build a budget for one practical, compare school funding with project grants and decide what evidence would justify a virtual lab licence for your pupils.",
       "keywords": [
         "science education funding",
         "school grants",
@@ -592,8 +631,8 @@ module.exports = {
     {
       "id": "post21",
       "slug": "royal-society-partnership-grants-vr-science-labs",
-      "title": "UK Schools: Get £3,000 for VR Science Labs | Royal Society Grants",
-      "description": "Royal Society Partnership Grants offer UK schools up to £3,000 for STEM projects. WhimsyLabs helps you apply and provides free VR science lab software.",
+      "title": "Royal Society Partnership Grants for schools in 2027",
+      "description": "The Royal Society reopens Partnership Grants in February 2027. Plan a pupil-led science investigation, find a STEM partner and check what the grant can cover.",
       "keywords": null,
       "date": "2026-01-30",
       "hasFullTranslation": false,
@@ -623,8 +662,8 @@ module.exports = {
     {
       "id": "post19",
       "slug": "oecd-ai-learning-paradox-virtual-labs",
-      "title": "AI Boosted Test Scores 127%. Then Students Couldn't Think Without It.",
-      "description": "New OECD research reveals a troubling pattern: AI tutors dramatically improve test scores, but students lose the ability to problem-solve independently. Here's why hands-on virtual labs offer a better path forward.",
+      "title": "What Can Pupils Do After the AI Hints Stop?",
+      "description": "A maths study separated practice with AI from independent work. Try the same question in practical science by watching pupils repeat a titration without hints.",
       "keywords": [
         "OECD AI education",
         "AI learning paradox",
@@ -662,17 +701,10 @@ module.exports = {
     {
       "id": "post17",
       "slug": "whimsylabs-wins-techlearning-best-of-bett-2026",
-      "title": "WhimsyLabs Wins Tech&Learning #1 Best of BETT 2026",
-      "description": "WhimsyLabs has been awarded Tech&Learning's #1 Best of BETT 2026, recognising our physics-first virtual laboratory as the top educational technology product at the world's largest edtech event.",
+      "title": "WhimsyLabs in Tech & Learning’s Best of BETT 2026",
+      "description": "Tech & Learning included WhimsyLabs in its Best of BETT 2026 picks. Here’s what a teacher can see when two pupils get the same titration result.",
       "keywords": [
-        "BETT 2026",
-        "Tech and Learning Award",
-        "Best of BETT",
-        "virtual laboratory",
-        "edtech award",
-        "WhimsyLabs award",
-        "physics simulation",
-        "STEM education innovation"
+        "BETT 2026\", \"Tech & Learning\", \"virtual science lab\", \"Kids Judge Bett\", \"titration"
       ],
       "date": "2026-01-22",
       "hasFullTranslation": false,
@@ -681,8 +713,8 @@ module.exports = {
     {
       "id": "post16",
       "slug": "why-traditional-virtual-labs-fail-physics-engine",
-      "title": "Why Other Virtual Labs Fail: The Physics Engine Solution",
-      "description": "Why scripted virtual labs fail to build real skills, and how WhimsyLabs' physics engine delivers authentic STEM learning.",
+      "title": "What a Physics Engine Changes in a Virtual Lab",
+      "description": "Two pupils record the same titre. Compare the steps they took, replay the colour change and decide what to ask each pupil next in a virtual lab.",
       "keywords": [
         "virtual lab limitations",
         "physics engine simulation",
@@ -698,8 +730,8 @@ module.exports = {
     {
       "id": "post15",
       "slug": "whimsylabs-bett-2026-exhibition-announcement",
-      "title": "We're Exhibiting at Bett 2026: Join Us in London",
-      "description": "WhimsyLabs returns to Bett UK 2026 in the Startup Zone to showcase our award-winning virtual laboratory platform. Come see what's new at stand FS10.",
+      "title": "From the archive · Our plans for Bett 2026",
+      "description": "Our original invitation to Bett 2026 in London. The exhibition has ended. Read what we showed or try a classroom practical with your department.",
       "keywords": [
         "Bett 2026",
         "Bett UK exhibition",
@@ -755,8 +787,8 @@ module.exports = {
     {
       "id": "post11",
       "slug": "virtual-labs-vs-physical-labs-cost-benefit-analysis",
-      "title": "Virtual vs Physical Labs: A Cost-Benefit Analysis",
-      "description": "Comprehensive cost-benefit comparison between traditional physical laboratories and WhimsyLabs' virtual solution. UK statistics show 27% of schools can't afford science equipment while practical work has halved since 2016. Learn how virtual labs address this crisis.",
+      "title": "Comparing physical and virtual lab costs at your school",
+      "description": "Use a class titration to compare the cost of physical and virtual lab practice. Count pupil attempts, staff time, devices and consumables.",
       "keywords": [
         "virtual vs physical labs",
         "cost-benefit analysis",
@@ -794,8 +826,8 @@ module.exports = {
     {
       "id": "post8",
       "slug": "virtual-labs-solve-stem-teacher-shortage-crisis",
-      "title": "Virtual Labs Solve STEM Teacher Shortage: UK & Global Perspective",
-      "description": "Exploring how WhimsyLabs' AI-powered virtual laboratories address the catastrophic STEM teacher shortage affecting the UK and schools worldwide through 24/7 tutoring and automated assessment.",
+      "title": "How virtual labs can support short-staffed science teams",
+      "description": "Science teachers need time to watch pupils work. Explore where practice and replay in a virtual lab can help a stretched department.",
       "keywords": null,
       "date": "2025-07-15",
       "hasFullTranslation": false,
@@ -805,7 +837,7 @@ module.exports = {
       "id": "post7",
       "slug": "green-labs-sustainability-virtual-stem-education",
       "title": "Green Labs: Virtual Labs Transforming Sustainability in STEM",
-      "description": "Exploring how WhimsyLabs' virtual laboratory platform addresses the environmental crisis in traditional science education while advancing sustainable development goals.",
+      "description": "A virtual rehearsal uses no extra reagents. Compare waste, electricity and device use when planning practical science at your school.",
       "keywords": null,
       "date": "2025-07-01",
       "hasFullTranslation": false,
@@ -865,7 +897,7 @@ module.exports = {
       "id": "post1",
       "slug": "whimsylabs-education-revolution",
       "title": "WhimsyLabs Story: From Startup to BETT 2025 Winner",
-      "description": "How Whimsylabs, founded by Marisa French, is addressing STEM challenges with fully simulated labs, impactful partnerships, and award-winning innovation.",
+      "description": "How WhimsyLabs, founded by Marisa French, is addressing STEM challenges with fully simulated labs, impactful partnerships, and award-winning innovation.",
       "keywords": [
         "virtual laboratory history",
         "BETT 2025 winner",
@@ -884,10 +916,59 @@ module.exports = {
   ],
   "de": [
     {
+      "id": "post56",
+      "slug": "school-ai-chatbot-bans-whimsycat",
+      "title": "Chatbot-Verbote an Schulen und wie WhimsyCat hilft",
+      "description": "Kann mein Kind mit WhimsyCat chatten? Erfahren Sie, wie die Lernhilfe auf Laborarbeit reagiert und was Schulen bei einem KI-Verbot prüfen sollten.",
+      "keywords": [
+        "Chatbot-Verbot an Schulen",
+        "KI-Tutor ohne Chat",
+        "WhimsyCat",
+        "KI im Unterricht",
+        "virtuelles Labor",
+        "Feedback zu Experimenten"
+      ],
+      "date": "2026-12-12",
+      "hasFullTranslation": true,
+      "language": "de"
+    },
+    {
+      "id": "post57",
+      "slug": "ofqual-gcse-science-practical-skills-2029",
+      "title": "GCSE-Reform für Naturwissenschaften – 20 % für Praxis?",
+      "description": "Englands Prüfungsaufsicht schlägt 20 % der Punkte für praktische Fähigkeiten vor. Mit einer kostenlosen Titration übt die Klasse, Messfehler zu erklären.",
+      "keywords": [
+        "GCSE Naturwissenschaften",
+        "Ofqual Reform",
+        "praktische Fähigkeiten",
+        "Endpunkt einer Titration",
+        "virtuelles Chemielabor"
+      ],
+      "date": "2026-12-12",
+      "hasFullTranslation": false,
+      "language": "de"
+    },
+    {
+      "id": "post58",
+      "slug": "pisa-2025-science-series-parallel-circuits",
+      "title": "PISA 2025 im Physikunterricht mit zwei Lampen",
+      "description": "Eine kostenlose Schaltungsaufgabe zu PISA 2025 für den Physikunterricht. Lassen Sie die Klasse eine Vorhersage prüfen und den Stromweg einzeichnen.",
+      "keywords": [
+        "PISA 2025 Naturwissenschaften",
+        "UNESCO MINT-Bildung",
+        "Reihenschaltung und Parallelschaltung",
+        "wissenschaftliches Denken",
+        "virtuelles Physiklabor"
+      ],
+      "date": "2026-12-12",
+      "hasFullTranslation": true,
+      "language": "de"
+    },
+    {
       "id": "post55",
       "slug": "student-owned-vr-headsets-school-licence",
       "title": "Eigene VR-Brillen der Schüler: Praktika zu Hause machen",
-      "description": "Viele Jugendliche besitzen längst eine VR-Brille. Wenn die Schullizenz auch dort gilt, wird ungenutzte Consumer-Hardware ohne zusätzliche Kosten zu echter Kapazität für naturwissenschaftliche Praktika.",
+      "description": "Hausaufgaben mit WhimsyLabs sind am Computer möglich. Was sollten Schulen vor dem geplanten Einsatz privater VR-Brillen zu Hause prüfen?",
       "keywords": [
         "VR-Brille Schüler",
         "BYOD VR Schule",
@@ -1000,17 +1081,14 @@ module.exports = {
     {
       "id": "post46",
       "slug": "ai-chatbot-lawsuits-2026-schools",
-      "title": "KI-Chatbot-Klagen 2026: Was sie für KI an Schulen bedeuten",
-      "description": "Vergleiche von Character.AI, die erste Klage eines US-Bundesstaats und der GUARD Act: 2026 wurde die Haftung für Chatbots real. Was das für KI an Schulen heißt.",
+      "title": "Was sollten Schulen über KI-Chatbots wissen?",
+      "description": "Prüfen Sie im Unterrichtsbeispiel, wie sich Chat, schriftliche Antworten und Hinweise im Labor unterscheiden und wer auf einen Hilferuf reagieren kann.",
       "keywords": [
-        "KI Chatbot Klage",
-        "GUARD Act Minderjährige",
-        "KI Companion Kinder",
-        "sichere KI für Schulen",
-        "Kinderschutz und KI",
-        "Character.AI Vergleich",
-        "KI Tutor Sicherheit",
-        "KI Tutor ohne Chatbot"
+        "KI-Chatbots in der Schule",
+        "KI im Unterricht",
+        "Kinderschutz",
+        "WhimsyCat",
+        "Schülerversuche"
       ],
       "date": "2026-07-16",
       "hasFullTranslation": false,
@@ -1077,14 +1155,14 @@ module.exports = {
     {
       "id": "post40",
       "slug": "student-ai-use-assessment-crisis-solution",
-      "title": "94% der Studierenden nutzen KI, und das ist nicht das Problem",
-      "description": "Die HEPI-Umfrage 2026 zeigt nahezu universelle KI-Nutzung unter britischen Studierenden. Die eigentliche Krise liegt nicht in der KI-Nutzung selbst, sondern darin, dass wir weiterhin Ergebnisse bewerten, die KI leicht produzieren kann. Prozessbasierte Bewertung bietet eine Lösung.",
+      "title": "Praktische Leistungen beim Einsatz von KI beurteilen",
+      "description": "Die HEPI-Umfrage 2026 untersucht die KI-Nutzung im Studium. Aufzeichnungen und gezielte Rückfragen helfen, praktische Laborarbeit zu beurteilen.",
       "keywords": [
         "KI in der Bildung",
         "Studierende KI-Nutzung",
         "Bewertungskrise",
         "prozessbasierte Bewertung",
-        "KI-sichere Bewertung",
+        "Bewertung von Laborarbeit",
         "virtuelles Labor Bewertung",
         "HEPI KI-Umfrage 2026",
         "KI-Erkennung Fehler"
@@ -1210,8 +1288,8 @@ module.exports = {
     {
       "id": "post30",
       "slug": "premium-science-education-accessible-grants",
-      "title": "Premium-Naturwissenschaftsunterricht für jede Schule zugänglich machen",
-      "description": "Premium-EdTech sollte nicht nur wohlhabenden Schulen vorbehalten sein. Erfahren Sie, wie Fördermittel und Zuschüsse physikgenaue virtuelle Labore in jeden Klassenraum bringen können.",
+      "title": "Einen Schulversuch mit virtuellem Labor kalkulieren",
+      "description": "Kalkulieren Sie eine Laborstunde, vergleichen Sie Schulbudget und Projektförderung und prüfen Sie, ob sich eine Lizenz für Ihre Klasse lohnt.",
       "keywords": [
         "Finanzierung naturwissenschaftlicher Bildung",
         "Schulförderungen",
@@ -1348,8 +1426,8 @@ module.exports = {
     {
       "id": "post19",
       "slug": "oecd-ai-learning-paradox-virtual-labs",
-      "title": "KI Steigerte Noten um 127%. Dann Dachten Schüler Nicht Mehr.",
-      "description": "OECD-Forschung zeigt: KI-Tutoren steigern Noten, aber Schüler verlieren Problemlösungsfähigkeiten. Praktische Labore helfen.",
+      "title": "Was gelingt der Klasse ohne Hinweise der KI?",
+      "description": "Eine Mathematikstudie trennt Üben mit KI und selbstständige Leistung. Prüfen Sie im Chemieunterricht, wie die Klasse ohne Hilfen titriert.",
       "keywords": [
         "OECD KI Bildung",
         "KI Lernparadoxon",
@@ -1387,17 +1465,10 @@ module.exports = {
     {
       "id": "post17",
       "slug": "whimsylabs-wins-techlearning-best-of-bett-2026",
-      "title": "WhimsyLabs Gewinnt Tech&Learning #1 Best of BETT 2026",
-      "description": "WhimsyLabs wurde mit dem prestigeträchtigen Tech&Learning #1 Best of BETT 2026 als bestes Bildungstechnologieprodukt ausgezeichnet.",
+      "title": "WhimsyLabs in Tech & Learnings Best of BETT 2026",
+      "description": "Tech & Learning hat WhimsyLabs für Best of BETT 2026 ausgewählt. Zwei Lernende erreichen dasselbe Titrationsergebnis auf unterschiedlichen Wegen.",
       "keywords": [
-        "BETT 2026",
-        "Tech and Learning Auszeichnung",
-        "Best of BETT",
-        "virtuelles Labor",
-        "EdTech Auszeichnung",
-        "WhimsyLabs Auszeichnung",
-        "Physiksimulation",
-        "MINT-Bildung Innovation"
+        "BETT 2026\", \"Tech & Learning\", \"virtual science lab\", \"Kids Judge Bett\", \"titration"
       ],
       "date": "2026-01-22",
       "hasFullTranslation": false,
@@ -1406,8 +1477,8 @@ module.exports = {
     {
       "id": "post16",
       "slug": "why-traditional-virtual-labs-fail-physics-engine",
-      "title": "Warum andere virtuelle Labore scheitern",
-      "description": "Warum skriptbasierte virtuelle Labore keine echten Fähigkeiten vermitteln und wie die Physik-Engine von WhimsyLabs authentisches MINT-Lernen ermöglicht.",
+      "title": "Was eine Physiksimulation im virtuellen Labor verändert",
+      "description": "Zwei Schüler lesen das gleiche Volumen ab. Vergleichen Sie die Arbeitsschritte, sehen Sie den Farbumschlag erneut an und stellen Sie gezielte Rückfragen.",
       "keywords": [
         "Einschränkungen virtueller Labore",
         "Physik-Engine-Simulation",
@@ -1423,8 +1494,8 @@ module.exports = {
     {
       "id": "post15",
       "slug": "whimsylabs-bett-2026-exhibition-announcement",
-      "title": "Bett 2026: WhimsyLabs lädt Sie nach London ein",
-      "description": "WhimsyLabs kehrt zur Bett UK 2026 in die Startup Zone zurück, um unsere preisgekrönte virtuelle Laborplattform zu präsentieren. Besuchen Sie uns am Stand FS10.",
+      "title": "Archiv · Unsere Pläne für die Bett 2026",
+      "description": "Unsere ursprüngliche Einladung zur Bett 2026 in London. Die Messe ist vorbei. Lesen Sie den Rückblick und testen Sie einen Versuch.",
       "keywords": [
         "Bett 2026",
         "Bett UK Ausstellung",
@@ -1492,8 +1563,8 @@ module.exports = {
     {
       "id": "post11",
       "slug": "virtual-labs-vs-physical-labs-cost-benefit-analysis",
-      "title": "Virtuelle vs. Physische Labore: Kosten-Nutzen-Analyse",
-      "description": "Umfassender Kosten-Nutzen-Vergleich: Physische Labore vs. WhimsyLabs' virtuelle Lösung für demokratisierte MINT-Bildung.",
+      "title": "Reale und virtuelle Labore im Kostenvergleich",
+      "description": "Vergleichen Sie bei einer Titration die Kosten für Material, Arbeitszeit und Geräte pro Versuch in der Schule und im virtuellen Labor.",
       "keywords": [
         "Bildungsgerechtigkeit",
         "zugängliche STEM-Bildung",
@@ -1540,8 +1611,8 @@ module.exports = {
     {
       "id": "post8",
       "slug": "virtual-labs-solve-stem-teacher-shortage-crisis",
-      "title": "Virtuelle Labore lösen MINT-Lehrermangel: UK & Global",
-      "description": "Erfahren Sie, wie WhimsyLabs' KI-Labore den MINT-Lehrkräftemangel durch 24/7-Nachhilfe und automatisierte Bewertung lösen.",
+      "title": "Virtuelle Labore bei Lehrkräftemangel",
+      "description": "Wie Lehrkräfte mit virtuellen Versuchen und Aufzeichnungen gezielt Zeit für die Beobachtung praktischer Fertigkeiten einplanen können.",
       "keywords": [
         "STEM-Lehrkräftemangel",
         "virtuelle Labore für Schulen",
@@ -1557,7 +1628,7 @@ module.exports = {
       "id": "post7",
       "slug": "green-labs-sustainability-virtual-stem-education",
       "title": "Grüne Labore: Nachhaltigkeit in der MINT-Bildung",
-      "description": "Erfahren Sie, wie WhimsyLabs' virtuelle Labore die Umweltkrise in der Bildung angehen und Nachhaltigkeitsziele vorantreiben.",
+      "description": "Ein virtueller Probelauf verbraucht keine Reagenzien. Vergleichen Sie Abfall, Strombedarf und Gerätenutzung im Unterricht.",
       "keywords": [
         "grüne Labore",
         "nachhaltige MINT-Bildung",
@@ -1672,10 +1743,58 @@ module.exports = {
   ],
   "fr": [
     {
+      "id": "post56",
+      "slug": "school-ai-chatbot-bans-whimsycat",
+      "title": "Quand l’école interdit les chatbots, que fait WhimsyCat ?",
+      "description": "Un élève peut-il discuter avec WhimsyCat ? Voyez comment ses gestes au laboratoire déclenchent des conseils et quelles fonctions examiner avec votre équipe.",
+      "keywords": [
+        "chatbots à l’école",
+        "tuteur IA sans chat",
+        "WhimsyCat",
+        "IA générative en classe",
+        "évaluation des travaux pratiques"
+      ],
+      "date": "2026-12-12",
+      "hasFullTranslation": true,
+      "language": "fr"
+    },
+    {
+      "id": "post57",
+      "slug": "ofqual-gcse-science-practical-skills-2029",
+      "title": "Sciences au GCSE, 20 % des points pour la pratique ?",
+      "description": "En Angleterre, Ofqual propose de donner plus de poids aux compétences pratiques. Un titrage virtuel gratuit aide les élèves à expliquer une erreur de mesure.",
+      "keywords": [
+        "GCSE sciences",
+        "réforme Ofqual",
+        "compétences expérimentales",
+        "titrage colorimétrique",
+        "TP de chimie virtuel"
+      ],
+      "date": "2026-12-12",
+      "hasFullTranslation": false,
+      "language": "fr"
+    },
+    {
+      "id": "post58",
+      "slug": "pisa-2025-science-series-parallel-circuits",
+      "title": "Les sciences de PISA 2025 à la lumière de deux lampes",
+      "description": "À partir de PISA 2025, proposez un circuit virtuel gratuit à vos élèves. Faites tester une prédiction et justifier le résultat par un tracé sur papier.",
+      "keywords": [
+        "sciences PISA 2025",
+        "éducation STEM UNESCO",
+        "circuits en série et en dérivation",
+        "raisonnement scientifique",
+        "cours de physique"
+      ],
+      "date": "2026-12-12",
+      "hasFullTranslation": true,
+      "language": "fr"
+    },
+    {
       "id": "post55",
       "slug": "student-owned-vr-headsets-school-licence",
       "title": "Casques VR des élèves : faire ses TP de sciences chez soi",
-      "description": "De nombreux élèves possèdent déjà un casque VR. Étendre la licence de l'établissement à ce matériel transforme un équipement grand public inutilisé en véritable capacité de travaux pratiques, sans aucun coût.",
+      "description": "Les devoirs sur WhimsyLabs sont déjà disponibles sur ordinateur. Que vérifier avant que les élèves puissent utiliser leur casque de réalité virtuelle personnel ?",
       "keywords": [
         "casque VR élève",
         "AVEC matériel personnel école",
@@ -1788,17 +1907,14 @@ module.exports = {
     {
       "id": "post46",
       "slug": "ai-chatbot-lawsuits-2026-schools",
-      "title": "Procès contre les chatbots IA : ce que 2026 change pour l'école",
-      "description": "Accords de Character.AI, première action d'un État américain et GUARD Act : en 2026, la responsabilité juridique des chatbots devient réelle. Ce que cela implique pour l'IA à l'école.",
+      "title": "Quelles questions poser sur les chatbots à l’école ?",
+      "description": "Comparez le dialogue libre, la réponse écrite et les indices pendant un TP. Vérifiez qui peut intervenir si un élève demande de l’aide.",
       "keywords": [
-        "proces chatbot IA",
-        "GUARD Act mineurs",
-        "compagnon IA enfants",
-        "IA sure pour les ecoles",
-        "protection de l'enfance IA",
-        "accord Character.AI",
-        "securite tuteur IA",
-        "tuteur IA sans chatbot"
+        "chatbots à l’école",
+        "IA en classe",
+        "protection des élèves",
+        "WhimsyCat",
+        "travaux pratiques"
       ],
       "date": "2026-07-16",
       "hasFullTranslation": false,
@@ -1865,14 +1981,14 @@ module.exports = {
     {
       "id": "post40",
       "slug": "student-ai-use-assessment-crisis-solution",
-      "title": "94% des étudiants utilisent l'IA, et ce n'est pas le problème",
-      "description": "L'enquête HEPI 2026 montre une utilisation quasi universelle de l'IA parmi les étudiants britanniques. La véritable crise n'est pas l'utilisation de l'IA elle-même, mais le fait que nous continuons à évaluer des résultats que l'IA peut facilement produire. L'évaluation basée sur les processus offre une solution.",
+      "title": "Évaluer les TP quand les étudiants utilisent l’IA",
+      "description": "L’enquête HEPI 2026 porte sur l’IA à l’université au Royaume-Uni. Une relecture des gestes et une question ciblée aident à évaluer le travail pratique.",
       "keywords": [
         "IA dans l'éducation",
         "utilisation IA étudiants",
         "crise de l'évaluation",
         "évaluation basée sur les processus",
-        "évaluation résistante à l'IA",
+        "évaluation des gestes en TP",
         "évaluation laboratoire virtuel",
         "enquête HEPI IA 2026",
         "échecs détection IA"
@@ -1988,8 +2104,8 @@ module.exports = {
     {
       "id": "post30",
       "slug": "premium-science-education-accessible-grants",
-      "title": "Rendre l'éducation scientifique premium accessible à toutes les écoles",
-      "description": "L'EdTech premium ne devrait pas être réservée aux écoles aisées. Découvrez comment les subventions et les financements peuvent apporter des laboratoires virtuels avec physique précise dans chaque classe.",
+      "title": "Chiffrer un essai de laboratoire virtuel en classe",
+      "description": "Calculez le coût d’un TP, comparez budget scolaire et subventions, puis définissez les observations qui justifieraient une licence de laboratoire virtuel.",
       "keywords": [
         "financement de l'éducation scientifique",
         "subventions scolaires",
@@ -2126,8 +2242,8 @@ module.exports = {
     {
       "id": "post19",
       "slug": "oecd-ai-learning-paradox-virtual-labs",
-      "title": "L'IA a Boosté les Notes de 127%. Puis Plus de Pensée.",
-      "description": "L'OCDE révèle que les tuteurs IA améliorent les notes mais les élèves perdent leur autonomie. Les labos virtuels offrent mieux.",
+      "title": "Que font les élèves sans les indices de l’IA ?",
+      "description": "Une étude de maths distingue les exercices avec IA du travail autonome. En sciences, observez comment les élèves refont un titrage sans indices.",
       "keywords": [
         "OCDE éducation IA",
         "paradoxe d'apprentissage IA",
@@ -2165,17 +2281,10 @@ module.exports = {
     {
       "id": "post17",
       "slug": "whimsylabs-wins-techlearning-best-of-bett-2026",
-      "title": "WhimsyLabs Remporte le #1 Meilleur de BETT 2026",
-      "description": "WhimsyLabs reçoit le prestigieux prix #1 Meilleur de BETT 2026 de Tech&Learning pour son laboratoire virtuel basé sur la physique.",
+      "title": "WhimsyLabs dans le Best of BETT 2026 de Tech & Learning",
+      "description": "Tech & Learning a retenu WhimsyLabs dans son Best of BETT 2026. Découvrez deux démarches qui aboutissent au même résultat de titrage.",
       "keywords": [
-        "BETT 2026",
-        "Prix Tech and Learning",
-        "Meilleur de BETT",
-        "laboratoire virtuel",
-        "prix edtech",
-        "prix WhimsyLabs",
-        "simulation physique",
-        "innovation éducation STEM"
+        "BETT 2026\", \"Tech & Learning\", \"virtual science lab\", \"Kids Judge Bett\", \"titration"
       ],
       "date": "2026-01-22",
       "hasFullTranslation": false,
@@ -2184,8 +2293,8 @@ module.exports = {
     {
       "id": "post16",
       "slug": "why-traditional-virtual-labs-fail-physics-engine",
-      "title": "Pourquoi les labos virtuels échouent : La solution physique",
-      "description": "Les labos virtuels scriptés ne développent pas de vraies compétences pratiques. Le moteur physique WhimsyLabs offre une meilleure solution.",
+      "title": "Le rôle du moteur physique dans un laboratoire virtuel",
+      "description": "Deux élèves relèvent le même volume. Comparez leurs gestes, revoyez le changement de couleur et choisissez la question à poser à chacun après le titrage.",
       "keywords": [
         "limites des laboratoires virtuels",
         "simulation par moteur physique",
@@ -2201,8 +2310,8 @@ module.exports = {
     {
       "id": "post15",
       "slug": "whimsylabs-bett-2026-exhibition-announcement",
-      "title": "Nous exposons au Bett 2026 : Rejoignez-nous à Londres",
-      "description": "WhimsyLabs revient au Bett UK 2026 dans la Startup Zone pour présenter notre laboratoire virtuel primé. Rendez-vous au stand FS10.",
+      "title": "Archives · Nos projets pour Bett 2026",
+      "description": "Notre invitation à Bett 2026 à Londres. Le salon est terminé. Retrouvez le compte rendu et essayez un TP avec vos collègues.",
       "keywords": [
         "Bett 2026",
         "Bett UK exposition",
@@ -2270,8 +2379,8 @@ module.exports = {
     {
       "id": "post11",
       "slug": "virtual-labs-vs-physical-labs-cost-benefit-analysis",
-      "title": "Labos Virtuels vs. Physiques: Analyse Coûts-Avantages",
-      "description": "Analyse coûts-avantages complète entre labos physiques et virtuels WhimsyLabs pour démocratiser l'éducation STEM mondiale.",
+      "title": "Comparer les coûts des laboratoires réels et virtuels",
+      "description": "Comparez le coût d’un titrage en classe et en simulation. Comptez les essais, le temps de préparation, le matériel et les consommables.",
       "keywords": [
         "équité éducative",
         "éducation STEM accessible",
@@ -2318,8 +2427,8 @@ module.exports = {
     {
       "id": "post8",
       "slug": "virtual-labs-solve-stem-teacher-shortage-crisis",
-      "title": "Labos Virtuels Résolvent la Pénurie d'Enseignants STEM",
-      "description": "Comment les labos virtuels IA de WhimsyLabs répondent à la pénurie d'enseignants STEM avec tutorat 24/7 et évaluation automatisée.",
+      "title": "Laboratoires virtuels et pénurie de professeurs",
+      "description": "Les enseignants ont besoin de temps pour observer les élèves. Comment la simulation et le replay peuvent-ils aider une équipe en sous-effectif ?",
       "keywords": [
         "pénurie d'enseignants STEM",
         "laboratoires virtuels pour les écoles",
@@ -2335,7 +2444,7 @@ module.exports = {
       "id": "post7",
       "slug": "green-labs-sustainability-virtual-stem-education",
       "title": "Labos Verts : Durabilité dans l'Enseignement STEM",
-      "description": "Comment WhimsyLabs répond à la crise environnementale des labos traditionnels et fait progresser le développement durable.",
+      "description": "Un essai virtuel ne consomme pas de réactif. Comparez les déchets, l’électricité et les appareils pour préparer les travaux pratiques en classe.",
       "keywords": [
         "laboratoires verts",
         "éducation STEM durable",
@@ -2450,10 +2559,58 @@ module.exports = {
   ],
   "es": [
     {
+      "id": "post56",
+      "slug": "school-ai-chatbot-bans-whimsycat",
+      "title": "Chatbots prohibidos en clase y cómo funciona WhimsyCat",
+      "description": "¿Puede mi hijo hablar con WhimsyCat? Vea cómo el tutor responde a las acciones en el laboratorio y qué revisar si el centro restringe los chatbots de IA.",
+      "keywords": [
+        "chatbots en el aula",
+        "tutor de IA sin chat",
+        "WhimsyCat",
+        "IA en centros educativos",
+        "evaluación de prácticas"
+      ],
+      "date": "2026-12-12",
+      "hasFullTranslation": true,
+      "language": "es"
+    },
+    {
+      "id": "post57",
+      "slug": "ofqual-gcse-science-practical-skills-2029",
+      "title": "¿Un 20 % para las destrezas prácticas en ciencias?",
+      "description": "Ofqual propone dar más peso a las destrezas prácticas en los GCSE de ciencias. Pruebe una valoración virtual y pida a su clase que explique un error.",
+      "keywords": [
+        "GCSE de ciencias",
+        "propuesta de Ofqual",
+        "destrezas prácticas",
+        "punto final de una valoración",
+        "laboratorio virtual de química"
+      ],
+      "date": "2026-12-12",
+      "hasFullTranslation": false,
+      "language": "es"
+    },
+    {
+      "id": "post58",
+      "slug": "pisa-2025-science-series-parallel-circuits",
+      "title": "Ciencias en PISA 2025 con dos bombillas",
+      "description": "Lleve PISA 2025 al aula con un circuito virtual gratuito. Pida a sus estudiantes que comprueben una predicción y justifiquen el resultado con un dibujo.",
+      "keywords": [
+        "PISA 2025 ciencias",
+        "educación STEM UNESCO",
+        "circuitos en serie y en paralelo",
+        "razonamiento científico",
+        "clase de física"
+      ],
+      "date": "2026-12-12",
+      "hasFullTranslation": true,
+      "language": "es"
+    },
+    {
       "id": "post55",
       "slug": "student-owned-vr-headsets-school-licence",
       "title": "Gafas de VR del alumnado: prácticas de ciencias en casa",
-      "description": "Muchos estudiantes ya tienen unas gafas de VR. Si la licencia del centro llega hasta ese equipo, un dispositivo parado se convierte en capacidad real para prácticas de ciencias, sin coste alguno.",
+      "description": "WhimsyLabs ya permite hacer prácticas en casa en ordenador. ¿Qué conviene revisar antes de que el alumnado pueda usar sus propios visores de realidad virtual?",
       "keywords": [
         "gafas VR alumnos",
         "BYOD VR centros educativos",
@@ -2566,17 +2723,14 @@ module.exports = {
     {
       "id": "post46",
       "slug": "ai-chatbot-lawsuits-2026-schools",
-      "title": "Demandas contra chatbots de IA en 2026: qué implican para las aulas",
-      "description": "Acuerdos de Character.AI, la primera demanda estatal y la GUARD Act: en 2026 la responsabilidad legal de los chatbots se volvió real. Qué significa para la IA escolar.",
+      "title": "¿Qué debería preguntar un centro sobre los chatbots de IA?",
+      "description": "Compara el chat abierto, las respuestas escritas y las pistas en el laboratorio. Comprueba quién puede intervenir cuando un alumno pide ayuda.",
       "keywords": [
-        "demandas contra chatbots de IA",
-        "GUARD Act menores",
-        "acompanantes de IA menores",
-        "IA segura para colegios",
-        "proteccion infantil e IA",
-        "acuerdo Character.AI",
-        "seguridad tutor IA",
-        "tutor de IA sin chatbot"
+        "chatbots en el aula",
+        "IA en centros educativos",
+        "protección del alumnado",
+        "WhimsyCat",
+        "prácticas de ciencias"
       ],
       "date": "2026-07-16",
       "hasFullTranslation": false,
@@ -2643,14 +2797,14 @@ module.exports = {
     {
       "id": "post40",
       "slug": "student-ai-use-assessment-crisis-solution",
-      "title": "El 94% usa IA en trabajos evaluados, y no es el problema",
-      "description": "La encuesta HEPI 2026 muestra un uso casi universal de IA entre estudiantes británicos. La verdadera crisis no es el uso de IA en sí, sino que seguimos evaluando resultados que la IA puede producir fácilmente. La evaluación basada en procesos ofrece una solución.",
+      "title": "Cómo evaluar las prácticas cuando el alumnado usa IA",
+      "description": "La encuesta HEPI de 2026 estudió el uso de IA entre universitarios británicos. Una repetición y una pregunta ayudan a evaluar la técnica de laboratorio.",
       "keywords": [
         "IA en educación",
         "uso de IA por estudiantes",
         "crisis de evaluación",
         "evaluación basada en procesos",
-        "evaluación a prueba de IA",
+        "evaluación de prácticas",
         "evaluación laboratorio virtual",
         "encuesta HEPI IA 2026",
         "fallos detección IA"
@@ -2766,8 +2920,8 @@ module.exports = {
     {
       "id": "post30",
       "slug": "premium-science-education-accessible-grants",
-      "title": "Educación científica premium accesible para todas las escuelas",
-      "description": "La EdTech premium no debería ser solo para escuelas adineradas. Descubra cómo las subvenciones y la financiación pueden llevar laboratorios virtuales con física precisa a cada aula.",
+      "title": "Cómo presupuestar una prueba de laboratorio escolar",
+      "description": "Calcula el coste de una práctica, compara el presupuesto del centro con las subvenciones y decide qué datos justificarían una licencia de laboratorio virtual.",
       "keywords": [
         "financiación de educación científica",
         "subvenciones escolares",
@@ -2904,8 +3058,8 @@ module.exports = {
     {
       "id": "post19",
       "slug": "oecd-ai-learning-paradox-virtual-labs",
-      "title": "La IA Subió Notas 127%. Luego los Alumnos No Pensaban Sin Ella.",
-      "description": "Nueva investigación de la OCDE revela un patrón preocupante: los tutores de IA mejoran drásticamente las calificaciones, pero los estudiantes pierden la capacidad de resolver problemas de forma independiente. Aquí explicamos por qué los laboratorios virtuales prácticos ofrecen un mejor camino.",
+      "title": "¿Qué hace el alumnado cuando la IA deja de dar pistas?",
+      "description": "Un estudio de matemáticas separó la práctica con IA del trabajo autónomo. Comprueba en ciencias cómo realiza el alumnado una valoración sin pistas.",
       "keywords": [
         "OCDE educación IA",
         "paradoja de aprendizaje IA",
@@ -2943,17 +3097,10 @@ module.exports = {
     {
       "id": "post17",
       "slug": "whimsylabs-wins-techlearning-best-of-bett-2026",
-      "title": "WhimsyLabs Gana el #1 Mejor de BETT 2026 de Tech&Learning",
-      "description": "WhimsyLabs ha sido galardonado con el #1 Mejor de BETT 2026 de Tech&Learning, reconociendo nuestro laboratorio virtual basado en física como el mejor producto de tecnología educativa en el evento de edtech más grande del mundo.",
+      "title": "WhimsyLabs en Best of BETT 2026 de Tech & Learning",
+      "description": "Tech & Learning incluyó a WhimsyLabs en Best of BETT 2026. Descubre cómo revisar el método de dos estudiantes que obtienen el mismo resultado.",
       "keywords": [
-        "BETT 2026",
-        "Premio Tech and Learning",
-        "Mejor de BETT",
-        "laboratorio virtual",
-        "premio edtech",
-        "premio WhimsyLabs",
-        "simulación física",
-        "innovación educación STEM"
+        "BETT 2026\", \"Tech & Learning\", \"virtual science lab\", \"Kids Judge Bett\", \"titration"
       ],
       "date": "2026-01-22",
       "hasFullTranslation": false,
@@ -2962,8 +3109,8 @@ module.exports = {
     {
       "id": "post16",
       "slug": "why-traditional-virtual-labs-fail-physics-engine",
-      "title": "Por qué fallan los laboratorios virtuales: Solución física",
-      "description": "Por qué los laboratorios virtuales con scripts no desarrollan habilidades reales y cómo el motor de física de WhimsyLabs ofrece aprendizaje STEM auténtico.",
+      "title": "Qué cambia un motor físico en el laboratorio virtual",
+      "description": "Dos alumnos anotan el mismo volumen. Compara los pasos que siguieron, revisa el cambio de color y decide qué preguntar a cada uno en el laboratorio virtual.",
       "keywords": [
         "limitaciones de laboratorios virtuales",
         "simulación con motor de física",
@@ -2979,8 +3126,8 @@ module.exports = {
     {
       "id": "post15",
       "slug": "whimsylabs-bett-2026-exhibition-announcement",
-      "title": "Expondremos en Bett 2026: Únete a nosotros en Londres este enero",
-      "description": "WhimsyLabs regresa a Bett UK 2026 en la Zona de Startups para mostrar nuestra plataforma de laboratorio virtual galardonada. Ven a ver las novedades en el stand FS10.",
+      "title": "Archivo · Nuestros planes para Bett 2026",
+      "description": "Nuestra invitación original a Bett 2026 en Londres. La feria terminó. Consulta la crónica y prueba una práctica con tu departamento.",
       "keywords": [
         "Bett 2026",
         "Bett UK exposición",
@@ -3048,8 +3195,8 @@ module.exports = {
     {
       "id": "post11",
       "slug": "virtual-labs-vs-physical-labs-cost-benefit-analysis",
-      "title": "Laboratorios Virtuales vs. Físicos: Análisis Costo-Beneficio",
-      "description": "Comparación completa de costo-beneficio entre laboratorios físicos tradicionales y la solución virtual de WhimsyLabs, explorando cómo nuestro enfoque centrado en el impacto y no en el lucro democratiza la educación STEM.",
+      "title": "Cómo comparar el coste de los laboratorios físicos y virtuales",
+      "description": "Compara los costes de una valoración en el laboratorio físico y el virtual. Cuenta los intentos, el tiempo del personal, los equipos y el material.",
       "keywords": [
         "equidad educativa",
         "educación STEM accesible",
@@ -3096,8 +3243,8 @@ module.exports = {
     {
       "id": "post8",
       "slug": "virtual-labs-solve-stem-teacher-shortage-crisis",
-      "title": "Laboratorios Virtuales Resuelven Escasez de Docentes STEM",
-      "description": "Los laboratorios virtuales con IA de WhimsyLabs abordan la escasez de docentes STEM con tutoría 24/7 y evaluación automatizada.",
+      "title": "Laboratorios virtuales ante la escasez de docentes",
+      "description": "El profesorado necesita tiempo para observar el trabajo práctico. Descubre cómo aprovechar los laboratorios virtuales en clase.",
       "keywords": [
         "escasez de docentes STEM",
         "laboratorios virtuales para escuelas",
@@ -3113,7 +3260,7 @@ module.exports = {
       "id": "post7",
       "slug": "green-labs-sustainability-virtual-stem-education",
       "title": "Laboratorios Verdes: Transformando la Sostenibilidad en STEM",
-      "description": "Cómo los laboratorios virtuales de WhimsyLabs abordan la crisis ambiental en educación científica y avanzan objetivos sostenibles.",
+      "description": "Una práctica virtual no consume reactivos. Compara los residuos, la electricidad y los dispositivos al planificar las prácticas.",
       "keywords": [
         "laboratorios verdes",
         "educación STEM sostenible",
@@ -3228,10 +3375,58 @@ module.exports = {
   ],
   "ja": [
     {
+      "id": "post56",
+      "slug": "school-ai-chatbot-bans-whimsycat",
+      "title": "学校のAIチャットボット規制とWhimsyCatの仕組み",
+      "description": "WhimsyCatと生徒は会話できるのでしょうか。英国とニューヨーク市の動きを踏まえ、実験中の操作に応じて助言する仕組みと、学校でAI教材を選ぶ際の確認点を紹介します。",
+      "keywords": [
+        "学校のAI規制",
+        "チャットボット禁止",
+        "WhimsyCat",
+        "AIチューター",
+        "実験のフィードバック"
+      ],
+      "date": "2026-12-12",
+      "hasFullTranslation": true,
+      "language": "ja"
+    },
+    {
+      "id": "post57",
+      "slug": "ofqual-gcse-science-practical-skills-2029",
+      "title": "英国GCSE理科の実験技能を配点の20％に引き上げる案",
+      "description": "英国の試験監督機関Ofqualが、理科の実験技能を問う設問の配点引き上げを提案しました。無料の滴定シミュレーションで、生徒が測定誤差の理由を自分の言葉で説明する授業を紹介します。",
+      "keywords": [
+        "GCSE理科",
+        "Ofqual改革案",
+        "実験技能の評価",
+        "滴定の終点",
+        "化学の仮想実験"
+      ],
+      "date": "2026-12-12",
+      "hasFullTranslation": false,
+      "language": "ja"
+    },
+    {
+      "id": "post58",
+      "slug": "pisa-2025-science-series-parallel-circuits",
+      "title": "PISA 2025の科学的思考力を豆電球2個で考える",
+      "description": "PISA 2025の科学の結果を授業に生かすため、無料の回路実験で予想を検証します。豆電球が点灯し続ける理由を、生徒が電流の通り道を描きながら説明する授業例です。",
+      "keywords": [
+        "PISA 2025 科学的リテラシー",
+        "ユネスコ STEM教育",
+        "直列回路と並列回路",
+        "科学的思考力",
+        "物理の授業"
+      ],
+      "date": "2026-12-12",
+      "hasFullTranslation": true,
+      "language": "ja"
+    },
+    {
       "id": "post55",
       "slug": "student-owned-vr-headsets-school-licence",
       "title": "生徒所有のVRヘッドセット：自宅で理科の実験を",
-      "description": "多くの生徒はすでにVRヘッドセットを持っています。学校のライセンスをその端末まで広げれば、使われていない民生用機器が追加費用なしで理科実験の実施能力に変わります。",
+      "description": "WhimsyLabsではパソコンで実験の宿題に取り組めます。個人所有のVRヘッドセットへの対応に向け、学校が事前に確認したい点を紹介します。",
       "keywords": [
         "生徒所有VRヘッドセット",
         "学校 BYOD VR",
@@ -3344,17 +3539,14 @@ module.exports = {
     {
       "id": "post46",
       "slug": "ai-chatbot-lawsuits-2026-schools",
-      "title": "AIチャットボット訴訟2026：学校のAI選びに何を意味するか",
-      "description": "Character.AIの和解、米国州による初の提訴、そしてGUARD Act。2026年、チャットボットの法的責任は現実になりました。学校で使うAIにとっての意味を解説します。",
+      "title": "学校がAIチャットボットの導入前に確かめたいこと",
+      "description": "自由な対話、記述式の解答、実験中のヒントの違いを授業の例で確認します。生徒が助けを求めたとき、誰がいつ対応できるかも確かめましょう。",
       "keywords": [
-        "AIチャットボット 訴訟",
-        "GUARD Act 未成年",
-        "AIコンパニオン 子ども",
-        "学校向け 安全なAI",
-        "児童保護 AI",
-        "Character.AI 和解",
-        "AI家庭教師 安全性",
-        "チャットなし AIチューター"
+        "学校のAIチャットボット",
+        "授業でのAI利用",
+        "生徒の安全",
+        "WhimsyCat",
+        "理科実験"
       ],
       "date": "2026-07-16",
       "hasFullTranslation": false,
@@ -3422,14 +3614,14 @@ module.exports = {
     {
       "id": "post40",
       "slug": "student-ai-use-assessment-crisis-solution",
-      "title": "学生の94%が評価課題でAIを使用：それは問題ではない",
-      "description": "HEPI 2026年調査は、英国の学生の間でAI利用がほぼ普遍的であることを示しています。本当の危機はAIの利用そのものではなく、AIが容易に生成できる成果物を依然として評価していることです。プロセスベースの評価が解決策を提供します。",
+      "title": "学生がAIを使う時代の実験技能評価",
+      "description": "英国の大学生のAI利用を調べたHEPIの2026年調査を踏まえ、実験の操作記録を再生し、個別の問いと組み合わせて実験技能を評価する方法を紹介します。",
       "keywords": [
         "教育におけるAI",
         "学生のAI利用",
         "評価の危機",
         "プロセスベース評価",
-        "AI耐性評価",
+        "実験技能の評価",
         "仮想実験室評価",
         "HEPI AI調査2026",
         "AI検出の失敗"
@@ -3555,8 +3747,8 @@ module.exports = {
     {
       "id": "post30",
       "slug": "premium-science-education-accessible-grants",
-      "title": "プレミアム科学教育をすべての学校に届ける",
-      "description": "プレミアムEdTechは裕福な学校だけのものであってはなりません。助成金と資金援助がどのように物理学に基づいた仮想ラボをすべての教室に届けられるかをご紹介します。",
+      "title": "学校で仮想実験室を試すための予算の立て方",
+      "description": "理科の授業1回にかかる費用を見積もり、学校予算と助成金の違いを確認します。仮想実験室のライセンスを導入する判断材料を授業で集める方法を紹介します。",
       "keywords": [
         "科学教育資金",
         "学校助成金",
@@ -3693,8 +3885,8 @@ module.exports = {
     {
       "id": "post19",
       "slug": "oecd-ai-learning-paradox-virtual-labs",
-      "title": "AIがテストの点数を127%向上させた。その後、学生はAIなしでは考えられなくなった。",
-      "description": "AIチューターでテスト点数が127%向上→AIなしでは17%低下。OECDデジタル教育アウトルック2026の「偽りの習熟」研究が示す懸念すべきパターンと、WhimsyLabsの実践的バーチャルラボが真の学習スキルを構築する理由を解説します。",
+      "title": "AIのヒントがなくても自力で解けるか",
+      "description": "数学の研究では、AIを使った練習と自力で取り組む試験を区別しました。理科の授業でもヒントなしで滴定を繰り返し、身についた技能を確かめます。",
       "keywords": [
         "OECD AI教育",
         "AI学習パラドックス",
@@ -3732,17 +3924,10 @@ module.exports = {
     {
       "id": "post17",
       "slug": "whimsylabs-wins-techlearning-best-of-bett-2026",
-      "title": "WhimsyLabsがTech&Learning #1 Best of BETT 2026を受賞",
-      "description": "WhimsyLabsがTech&Learning誌の「#1 Best of BETT 2026」を受賞！600社以上の出展者から第1位に選出され、物理ファーストの仮想実験室アプローチが世界最大のエドテックイベントで最高の教育テクノロジー製品として認められました。",
+      "title": "Tech & Learningの「Best of BETT 2026」にWhimsyLabsが登場",
+      "description": "Tech & Learningの「Best of BETT 2026」でWhimsyLabsが紹介されました。同じ滴定結果を得た2人の操作を比較してみましょう。",
       "keywords": [
-        "BETT 2026",
-        "Tech and Learning Award",
-        "Best of BETT",
-        "仮想実験室",
-        "エドテック賞",
-        "WhimsyLabs受賞",
-        "物理シミュレーション",
-        "STEM教育イノベーション"
+        "BETT 2026\", \"Tech & Learning\", \"virtual science lab\", \"Kids Judge Bett\", \"titration"
       ],
       "date": "2026-01-22",
       "hasFullTranslation": false,
@@ -3751,8 +3936,8 @@ module.exports = {
     {
       "id": "post16",
       "slug": "why-traditional-virtual-labs-fail-physics-engine",
-      "title": "他の仮想実験室が失敗する理由：物理エンジンによる解決策",
-      "description": "65%以上の大学教授が新入生の実践的スキル不足を報告しています。クリックスルー型スクリプト仮想実験室の根本的な限界と、WhimsyLabsのリアルタイム物理エンジンが創発的データと生産的失敗を通じて本格的なSTEM学習を実現する方法を解説。",
+      "title": "仮想実験室で物理シミュレーションを使う意味",
+      "description": "2人の生徒が同じ滴定量を記録しました。仮想実験室で操作の順序と色の変化を見直し、それぞれの生徒にどんな問いを投げかけるかを考えます。",
       "keywords": [
         "仮想実験室の限界",
         "物理エンジンシミュレーション",
@@ -3768,8 +3953,8 @@ module.exports = {
     {
       "id": "post15",
       "slug": "whimsylabs-bett-2026-exhibition-announcement",
-      "title": "Bett 2026に出展いたします：1月にロンドンでお会いしましょう",
-      "description": "WhimsyLabsがBett UK 2026に出展！Kids Judge Bett受賞の翌年、さらに進化したバーチャル実験室プラットフォームをスタートアップゾーンFS10ブースで展示。1月21〜23日、ExCeL Londonでお会いしましょう。",
+      "title": "アーカイブ · Bett 2026の出展予定",
+      "description": "ロンドンのBett 2026の出展案内です。イベントは終了しました。当日のレポートと学校の理科の授業で試せる実験例をご覧ください。",
       "keywords": [
         "Bett 2026",
         "Bett UK 展示会",
@@ -3837,8 +4022,8 @@ module.exports = {
     {
       "id": "post11",
       "slug": "virtual-labs-vs-physical-labs-cost-benefit-analysis",
-      "title": "シミュレーション教材 vs. 実際の実験:学校のための費用対効果分析と当社の社会的使命",
-      "description": "従来の理科実験室は年間8〜12万ポンドのコストがかかります。WhimsyLabsのシミュレーション教材は85〜90%のコスト削減を実現し、無制限の実験アクセスを提供。社会的企業として教育格差解消とSTEM教育民主化に取り組む私たちの使命をご紹介。",
+      "title": "実験室とバーチャル実験室の費用を比較する方法",
+      "description": "30人のクラスで行う滴定を例に、実験回数、教職員の準備時間、機器、消耗品を含めて、実際の実験室とバーチャル実験室の費用を比較します。",
       "keywords": [
         "教育の公平性",
         "アクセス可能なSTEM教育",
@@ -3885,8 +4070,8 @@ module.exports = {
     {
       "id": "post8",
       "slug": "virtual-labs-solve-stem-teacher-shortage-crisis",
-      "title": "仮想実験室がSTEM教師不足を解決：英国と世界の視点",
-      "description": "英国では物理教師の採用率がわずか17%、教師の30%が5年以内に辞職。WhimsyLabsのAI搭載シミュレーション教材が、24時間対応チューターリングと自動評価で週3.5時間の教師負担を軽減し、STEM教師不足危機に対処する方法を探ります。",
+      "title": "理科教員の不足とバーチャル実験室の活用",
+      "description": "理科の授業を担当する教員が生徒一人ひとりの実験を観察する時間をどのように確保できるか、シミュレーションとリプレイを使って考えます。",
       "keywords": [
         "STEM教師不足",
         "学校向け仮想実験室",
@@ -3902,7 +4087,7 @@ module.exports = {
       "id": "post7",
       "slug": "green-labs-sustainability-virtual-stem-education",
       "title": "グリーンラボ：STEM教育における持続可能性の変革",
-      "description": "従来の理科実験室は大学全体のエネルギー消費の60〜65%を占め、年間約550万トンものプラスチック廃棄物を生成。WhimsyLabsのシミュレーション教材が廃棄物ゼロ、エネルギー消費95%削減で国連SDGs目標達成に貢献する方法を探ります。",
+      "description": "バーチャル実験では試薬を消費しません。学校で滴定の授業を計画する際に、実際の実験と画面での練習について、廃棄物の量、電力、端末の使用状況を比べてみましょう。",
       "keywords": [
         "グリーンラボ",
         "持続可能なSTEM教育",

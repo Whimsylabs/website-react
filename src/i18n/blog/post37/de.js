@@ -138,7 +138,7 @@ export const content = (
     </p>
 
     <p>
-      Genau deshalb haben wir WhimsyLabs so gebaut, dass es in Standard-Webbrowsern läuft. Schulen müssen keine VR-Headsets kaufen oder spezialisierte Einrichtungen bauen. Studierende können physikalisch genaue Experimente auf ihren vorhandenen Chromebooks, Tablets oder Computern durchführen. Die Prozessdaten werden automatisch erfasst.
+      WhimsyLabs zeichnet die Arbeitsschritte im Browser am Computer auf. So können Lehrkräfte die Labortechnik beurteilen, ohne VR-Brillen anschaffen zu müssen. Alle Pakete umfassen Desktop und VR. Hausaufgaben sind schon jetzt am Computer möglich. Die Unterstützung für Tablets ist für 2027 geplant. Hausaufgaben mit privaten VR-Brillen oder Smartphones sind noch nicht verfügbar.
     </p>
 
     <p>

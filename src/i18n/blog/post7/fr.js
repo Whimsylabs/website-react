@@ -2,7 +2,7 @@
 import React from "react";
 
 export const title = "Labos Verts : Durabilité dans l'Enseignement STEM";
-export const description = "Comment WhimsyLabs répond à la crise environnementale des labos traditionnels et fait progresser le développement durable.";
+export const description = "Un essai virtuel ne consomme pas de réactif. Comparez les déchets, l’électricité et les appareils pour préparer les travaux pratiques en classe.";
 export const keywords = [
   "laboratoires verts",
   "éducation STEM durable",
@@ -51,46 +51,14 @@ export const content = (
       Les implications financières sont tout aussi importantes. Les écoles au Royaume-Uni dépensent environ 500 à 1 000 livres par étudiant et par an en fournitures et équipements de laboratoire, dont une grande partie devient des déchets après une seule utilisation. Pour les établissements d'enseignement aux budgets serrés, cela représente une charge financière insoutenable en plus des coûts environnementaux.
     </p>
 
-    <h2>Laboratoires virtuels : Une solution éducative zéro déchet</h2>
-
-    <p>
-      La plateforme de laboratoire virtuel de WhimsyLabs élimine pratiquement tous les déchets physiques associés à l'enseignement de laboratoire traditionnel. Il n'y a pas d'embouts de pipette en plastique à jeter, pas de réactifs chimiques à éliminer, pas de verrerie cassée à remplacer et pas de déchets dangereux nécessitant un traitement spécialisé. Les étudiants peuvent effectuer des expériences illimitées sans générer un seul gramme de déchets physiques, transformant fondamentalement l'équation de durabilité de l'enseignement scientifique.
-    </p>
-
-    <p>
-      La recherche sur les implémentations de laboratoires virtuels démontre des avantages environnementaux significatifs. Des études ont révélé que les laboratoires virtuels basés sur les principes de chimie verte offrent des expériences d'apprentissage plus engageantes tout en réduisant considérablement la consommation de matériaux et la génération de déchets (
-      <a
-        href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11772533/"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        Crans et al., 2025
-      </a>
-      ). Notre plateforme va plus loin en offrant des expériences de laboratoire complètes en chimie, physique et biologie sans aucun matériel physique.
-    </p>
-
+    <h2>Que change un titrage virtuel ?</h2>
+    <p>En répétant un titrage à l’écran, les élèves manipulent le robinet sans consommer plus de solution. Prévoyez aussi une séance à la paillasse.</p>
     <img
       src="/images/Sandbox.jpg"
       alt="Virtual lab experiment showing sustainability"
       className="rounded shadow center limited-size"
     />
-    <p className="caption">
-      WhimsyLabs permet une expérimentation illimitée sans impact environnemental – cet étudiant apprend sur les substances inflammables par une exploration virtuelle sûre et sans déchets.
-    </p>
-
-    <h2>Efficacité énergétique : Réductions drastiques de l'empreinte carbone</h2>
-
-    <p>
-      Les économies d'énergie des laboratoires virtuels vont au-delà de l'élimination de l'équipement physique. Les laboratoires traditionnels nécessitent une ventilation constante, un contrôle climatique et des équipements spécialisés qui fonctionnent en continu quelle que soit l'utilisation. Les hottes aspirantes seules – équipement de sécurité essentiel dans les laboratoires de chimie – consomment des quantités énormes d'énergie grâce à la circulation et au remplacement constants de l'air.
-    </p>
-
-    <p>
-      La plateforme WhimsyLabs fonctionne efficacement sur des appareils informatiques standard, des Chromebooks de base aux casques VR, avec une consommation d'énergie d'ordres de grandeur inférieure à l'infrastructure de laboratoire physique. Notre analyse indique qu'une classe de 30 étudiants utilisant des laboratoires virtuels pendant une année académique consomme approximativement la même énergie que le fonctionnement d'un seul congélateur à ultra-basse température pendant trois mois. Cela représente une réduction de la consommation d'énergie de plus de 95% par rapport à l'enseignement traditionnel en laboratoire.
-    </p>
-
-    <p>
-      De plus, les capacités hors ligne et l'architecture efficace de notre plateforme signifient que les écoles dans les zones à infrastructure électrique limitée peuvent toujours fournir un enseignement de laboratoire de haute qualité sans les demandes énergétiques massives des installations traditionnelles. Cela démocratise l'accès tout en faisant progresser simultanément les objectifs de durabilité.
-    </p>
+    <p>Le matériel consomme de l’énergie. Comparez les appareils nécessaires, leur durée d’utilisation et les déchets mesurés en classe.</p>
 
     <h2>Faire progresser les objectifs de développement durable par l'éducation</h2>
 
@@ -115,26 +83,7 @@ export const content = (
     </p>
 
     <h2>Principes de chimie verte dans la conception de laboratoires virtuels</h2>
-
-    <p>
-      La plateforme WhimsyLabs incarne les principes fondamentaux de la chimie verte – prévention des déchets, économie d'atomes, synthèse chimique moins dangereuse, conception de produits chimiques plus sûrs, solvants et auxiliaires plus sûrs, efficacité énergétique, utilisation de matières premières renouvelables et réduction des dérivés. En effectuant des expériences virtuellement, nous atteignons l'expression ultime de ces principes : zéro déchet, zéro matériaux dangereux et zéro impact environnemental.
-    </p>
-
-    <p>
-      L'organisation Beyond Benign, un leader dans l'enseignement de la chimie verte, souligne que l'intégration de la durabilité dans l'enseignement de la chimie nécessite des changements fondamentaux dans notre approche de l'enseignement en laboratoire (
-      <a
-        href="https://www.beyondbenign.org/news_categories/green-chemistry-education/"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        Beyond Benign, 2024
-      </a>
-      ). Les laboratoires virtuels représentent peut-être la mise en œuvre la plus complète de ces principes, éliminant entièrement l'impact environnemental tout en maintenant la rigueur éducative.
-    </p>
-
-    <p>
-      Nos expériences sont conçues pour mettre en évidence les pratiques durables et les principes de chimie verte, préparant les étudiants à appliquer ces concepts dans leurs futures carrières. Lorsque les étudiants travaillent finalement dans des laboratoires physiques, ils portent en avant une compréhension de la durabilité qui a été intégrée dans leur formation fondamentale plutôt qu'ajoutée après coup.
-    </p>
+    <p>Mesurez les déchets produits pendant un TP. Quelle modification du protocole réduirait ce volume tout en préservant la fiabilité des mesures ?</p>
 
     <h2>Accessibilité et équité : Durabilité au-delà de l'impact environnemental</h2>
 

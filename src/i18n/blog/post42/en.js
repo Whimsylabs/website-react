@@ -126,7 +126,7 @@ export const content = (
         </li>
         <li>
           <a href="/blog/virtual-labs-solve-stem-teacher-shortage-crisis/">
-            How Virtual Labs Help Solve the STEM Teacher Shortage Crisis
+            How virtual labs can support short-staffed science teams
           </a>
         </li>
         <li>

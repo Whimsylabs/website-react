@@ -1,6 +1,10 @@
 import React, { useEffect, useRef } from "react";
 import "./SubjectLab.css";
 import "./ChemistryPage.css";
+import labCopy from "../i18n/subjectLabs/chemistry.json";
+import assessmentModes from "../i18n/assessmentModes.json";
+import journeys from "../i18n/journeys.json";
+import studentCopy from "../i18n/students.json";
 import Header from "./Header";
 import Footer from "./Footer";
 import withTranslation from "./withTranslation";
@@ -19,6 +23,8 @@ const EXTRA = {
     assessment2:
       "There is no student chat window: WhimsyCat infers everything from actions in the lab. Teachers get a skill-by-skill breakdown covering technique, safety, data collection, and scientific communication.",
     faqTitle: "Virtual Chemistry Lab FAQ",
+    reagentQuestion: "What if my practical needs a different reagent?",
+    reagentAnswer: "We can create virtual reagents for custom practicals. For some reagents we use compound data from PubChem. If you have a particular substance in mind, tell us what you want pupils to investigate.",
     faqs: [
       {
         q: "Can students practise GCSE required practicals virtually?",
@@ -43,71 +49,6 @@ const EXTRA = {
     crossBiology: "Virtual Biology Lab",
     crossPhysics: "Virtual Physics Lab",
 
-    // --- Copy added for the rebuilt page. English only for now, on purpose:
-    // `extra` below merges over EXTRA.en, so every language falls back to
-    // these until the wording has settled and is worth translating. ---
-    safetyTitle: "Every Hazard, None of the Risk",
-    safetyText1:
-      "Reagents in the lab carry their real hazards. Concentrated acids burn, solvents catch, and gases build pressure in a sealed vessel, and students meet all of it, with consequences that follow from what they actually did.",
-    safetyText2:
-      "That is the part a physical school lab cannot teach. Technicians remove the dangerous reagent before the lesson starts, so students never learn what makes it dangerous. Here they can get it wrong, see what happens, and try again.",
-    safetyNote:
-      "Hazard data, pictograms and handling rules are attached to every substance, so safety is something students read off the bottle rather than something a worksheet tells them.",
-    hazards: [
-      { name: "Corrosive", note: "Concentrated acids and alkalis burn skin and etch glass" },
-      { name: "Flammable", note: "Solvent vapour ignites from an unattended Bunsen" },
-      { name: "Pressure", note: "Gas evolved in a stoppered flask has to go somewhere" },
-      { name: "Toxic", note: "Fume-cupboard reagents behave badly on an open bench" },
-    ],
-    detailWhat: "What students do",
-    detailSkills: "What WhimsyCat marks",
-    details: {
-      titration: {
-        what: "Fill the burette, choose an indicator, and run the titre down to a colour change they have to judge themselves. Concordant results need repeating, because the first run is rarely the good one.",
-        skills: ["Burette technique", "Indicator choice", "Endpoint judgement", "Concordance"],
-      },
-      reactions: {
-        what: "Change concentration, temperature or surface area and watch the rate respond in real time. Nothing is on rails, the reaction runs on simulated chemistry, so the data has scatter in it.",
-        skills: ["Variable control", "Timing accuracy", "Data recording", "Rate analysis"],
-      },
-      combustion: {
-        what: "Burn fuels under a calorimeter, lose heat to the room, and find out why the measured enthalpy never matches the data book.",
-        skills: ["Apparatus setup", "Heat-loss awareness", "Calculation", "Error analysis"],
-      },
-      electrolysis: {
-        what: "Wire the cell, pick the electrodes, and identify what collects where, with electrode choice actually changing the products.",
-        skills: ["Circuit assembly", "Product prediction", "Gas testing", "Half equations"],
-      },
-    },
-    moreTitle: "Also in the library",
-    more: [
-      { name: "Flame tests", note: "Metal-ion identification by emission colour" },
-      { name: "Chromatography", note: "Separating mixtures and calculating Rf values" },
-      { name: "Organic synthesis", note: "Reflux, distillation and yield calculation" },
-      { name: "Qualitative analysis", note: "Identifying unknown salts by test sequence" },
-      { name: "Molar volume of gas", note: "Collecting and measuring evolved gas" },
-      { name: "Custom practicals", note: "Any procedure a teacher writes, built by the AI Experiment Builder" },
-    ],
-    variabilityTitle: "Every bench, a different sample",
-    variabilityNote: "Generated per student",
-    whyLead:
-      "Because a simulation that always gives the right answer teaches students that experiments always give the right answer.",
-    stats: [
-      { n: "∞", l: "runs per student" },
-      { n: "0", l: "cost per repeat" },
-      { n: "100%", l: "of hazards simulated" },
-      { n: "24/7", l: "access in any browser" },
-    ],
-    compareTitle: "Virtual vs physical bench",
-    compareCol0: "",
-    compareCol1: "WhimsyLabs",
-    compareCol2: "Physical bench",
-    compareRows: [
-      { label: "Runs per student", virtual: "Unlimited", physical: "One, if the class is lucky" },
-      { label: "Cost per repeat", virtual: "None", physical: "Reagents and technician time" },
-      { label: "Dangerous reagents", virtual: "All of them", physical: "Removed before the lesson" },
-      { label: "Evidence of technique", virtual: "Every action logged", physical: "Whatever the teacher saw" },
-    ],
     eyebrows: {
       overview: "Overview",
       safety: "Safety",
@@ -127,6 +68,8 @@ const EXTRA = {
     assessment2:
       "No hay ventana de chat para estudiantes: WhimsyCat lo infiere todo a partir de las acciones en el laboratorio. El profesorado recibe un desglose por competencia: técnica, seguridad, recogida de datos y comunicación científica.",
     faqTitle: "Preguntas frecuentes sobre el laboratorio virtual de química",
+    reagentQuestion: "¿Qué pasa si mi práctica necesita otro reactivo?",
+    reagentAnswer: "Podemos crear reactivos virtuales para prácticas personalizadas. Para algunos utilizamos datos de compuestos de PubChem. Si tienes en mente una sustancia concreta, cuéntanos qué quieres que investigue tu clase.",
     faqs: [
       {
         q: "¿Pueden los estudiantes practicar virtualmente las prácticas obligatorias?",
@@ -168,6 +111,8 @@ const EXTRA = {
     assessment2:
       "Il n'y a pas de fenêtre de discussion pour les élèves : WhimsyCat déduit tout de leurs actions dans le laboratoire. Les enseignants reçoivent un bilan compétence par compétence : technique, sécurité, collecte de données et communication scientifique.",
     faqTitle: "FAQ du laboratoire virtuel de chimie",
+    reagentQuestion: "Et si mon TP nécessite un autre réactif ?",
+    reagentAnswer: "Nous pouvons créer des réactifs virtuels pour des TP sur mesure. Pour certains réactifs, nous utilisons les données de PubChem sur les composés. Si vous pensez à une substance précise, dites-nous ce que vous aimeriez faire étudier à vos élèves.",
     faqs: [
       {
         q: "Les élèves peuvent-ils s'entraîner virtuellement aux travaux pratiques obligatoires ?",
@@ -209,6 +154,8 @@ const EXTRA = {
     assessment2:
       "Es gibt kein Chatfenster für Lernende: WhimsyCat leitet alles aus den Handlungen im Labor ab. Lehrkräfte erhalten eine Aufschlüsselung nach Kompetenzen: Technik, Sicherheit, Datenerfassung und wissenschaftliche Kommunikation.",
     faqTitle: "FAQ zum virtuellen Chemielabor",
+    reagentQuestion: "Was ist, wenn ich für meinen Versuch ein anderes Reagenz brauche?",
+    reagentAnswer: "Für eigene Versuche können wir virtuelle Reagenzien erstellen. Bei manchen verwenden wir Stoffdaten aus PubChem. Wenn Sie einen bestimmten Stoff im Sinn haben, erzählen Sie uns, was Ihre Klasse damit untersuchen soll.",
     faqs: [
       {
         q: "Können Pflichtpraktika virtuell geübt werden?",
@@ -250,6 +197,8 @@ const EXTRA = {
     assessment2:
       "生徒用のチャット画面はありません。WhimsyCatはラボでの行動からすべてを推定します。教師には、技術・安全・データ収集・科学的コミュニケーションのスキル別の評価が提供されます。",
     faqTitle: "バーチャル化学実験室 よくある質問",
+    reagentQuestion: "授業で別の試薬を使いたい場合はどうすればよいですか？",
+    reagentAnswer: "授業に合わせて仮想の試薬を作成できます。一部の試薬の作成には、PubChemに収録されている化合物のデータを利用しています。使いたい物質と、生徒に何を調べてほしいかをお知らせください。",
     faqs: [
       {
         q: "必修実験をバーチャルで練習できますか？",
@@ -316,12 +265,10 @@ const HAZARD_HUES = [
 ];
 
 const ChemistryPage = ({ t, language }) => {
-  // Merge over English so copy added since the last translation pass still
-  // renders in every language instead of coming out undefined.
-  const extra = { ...EXTRA.en, ...(EXTRA[language] || {}) };
-  // Nested objects need their own merge, a shallow spread would replace the
-  // English eyebrows wholesale and lose any key the translation predates.
-  const eb = { ...EXTRA.en.eyebrows, ...(extra.eyebrows || {}) };
+  const locale = language === "ja" ? "jp" : language;
+  const guide = journeys[locale];
+  const extra = { ...EXTRA[locale], ...labCopy[locale] };
+  const eb = extra.eyebrows;
   const pageRef = useRef(null);
 
   // Progressive enhancement only, the page is complete without this running.
@@ -367,21 +314,19 @@ const ChemistryPage = ({ t, language }) => {
       </svg>
 
       {/* ================= Hero ================= */}
-      <section className="lab-hero lab-hero--liquid">
+      <section id="main-content" className="lab-hero lab-hero--liquid">
         <div className="container">
           <div className="lab-hero-grid">
             <div>
-              {/* Keeps the exact "Virtual Lab" phrase validate-page-content
-                  requires on every language, as the old brand tag did. */}
-              <span className="lab-eyebrow">WhimsyLabs Virtual Lab · Chemistry</span>
+              <span className="lab-eyebrow">WhimsyLabs · {t("footer.chemistry")}</span>
               <h1 className="lab-hero-title">{t("chemistry.hero.title")}</h1>
               <p className="lab-hero-sub">{t("chemistry.hero.subtitle")}</p>
               <div className="lab-hero-cta">
-                <a href={getLocalizedPath("/contact/", language)} className="lab-btn">
-                  {t("chemistry.hero.cta")}
+                <a href={getLocalizedPath("/school-trial/", language) + '?from=chemistry'} className="lab-btn">
+                  {guide.trial}
                 </a>
-                <a href={getLocalizedPath("/features/", language)} className="lab-btn-ghost">
-                  {t("chemistry.hero.ctaSecondary")}
+                <a href={getLocalizedPath("/students/titration/", language)} className="lab-btn-ghost">
+                  {guide.titrate}
                 </a>
               </div>
             </div>
@@ -491,7 +436,7 @@ const ChemistryPage = ({ t, language }) => {
                 <line x1={x - 7} y1={top} x2={x + w + 7} y2={top} stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" />
                 <g data-lab-grads />
               </svg>
-              <div className="lab-readout" data-lab-readout>0.0 mL dispensed</div>
+              <div className="lab-readout" data-lab-readout data-unit={extra.unit}>0.0 {extra.unit}</div>
             </div>
           </div>
         </div>
@@ -512,7 +457,7 @@ const ChemistryPage = ({ t, language }) => {
                 <span className="lab-eyebrow">{eb.overview}</span>
                 <h2 className="section-title">{t("chemistry.intro.title")}</h2>
                 <p className="section-text">{t("chemistry.intro.text1")}</p>
-                <p className="section-text">{t("chemistry.intro.text2")}</p>
+                <p className="section-text">{assessmentModes[locale].variation}</p>
               </div>
               <div className="section-visual animate-on-scroll">
                 <div className="mockup-container">
@@ -522,41 +467,34 @@ const ChemistryPage = ({ t, language }) => {
                   </div>
                   <div className="mockup-content">
                     <div className="actual-row">
-                      <span className="actual-property">Concentration</span>
+                      <span className="actual-property">{extra.concentration}</span>
                       <span className="actual-value highlight">0.0987 M</span>
                       <span className="actual-deviation">-1.3%</span>
                     </div>
                     <div className="actual-row">
-                      <span className="actual-property">Room temp</span>
+                      <span className="actual-property">{extra.temp}</span>
                       <span className="actual-value">21.3°C</span>
-                      <span className="actual-deviation subtle">ambient</span>
+                      <span className="actual-deviation subtle">{extra.ambient}</span>
                     </div>
                     <div className="actual-row">
-                      <span className="actual-property">Purity</span>
+                      <span className="actual-property">{extra.purity}</span>
                       <span className="actual-value">99.2%</span>
                       <span className="actual-deviation">-0.8%</span>
                     </div>
                     <div className="impurities-section">
-                      <span className="impurities-label">Trace impurities</span>
+                      <span className="impurities-label">{extra.traces}</span>
                       <div className="impurities-list">
                         <span className="impurity">Fe³⁺ 0.3ppm</span>
                         <span className="impurity">SO₄²⁻ 0.5ppm</span>
-                        <span className="impurity">Cl⁻ residue</span>
+                        <span className="impurity">Cl⁻ {extra.residue}</span>
                       </div>
                     </div>
                   </div>
                 </div>
 
-                {/* Placeholder, a real embed drops straight in here. The
-                    blurred frame behind the play button is a product capture,
-                    so the box reads as a video and not a flat gradient. */}
-                <div
-                  className="lab-video lab-video--poster"
-                  style={{ marginTop: "18px", "--poster": "url(/images/finalLab.png)" }}
-                >
-                  <span className="lab-video-play" aria-hidden="true"></span>
-                  <span className="lab-video-label">VIDEO, LAB WALKTHROUGH</span>
-                </div>
+                <a className="lab-btn" style={{ marginTop: "18px" }} href={getLocalizedPath("/students/titration/", language)}>
+                  {guide.titrate} →
+                </a>
               </div>
             </div>
           </div>
@@ -567,7 +505,7 @@ const ChemistryPage = ({ t, language }) => {
           <div className="container">
             <div className="animate-on-scroll lab-head-center">
               <span className="lab-eyebrow">{eb.library}</span>
-              <h2 className="section-title">{t("chemistry.experiments.title")}</h2>
+              <h2 id="experiments" className="section-title">{t("chemistry.experiments.title")}</h2>
               <p className="section-text">{t("chemistry.experiments.subtitle")}</p>
             </div>
 
@@ -605,7 +543,7 @@ const ChemistryPage = ({ t, language }) => {
                   <div className="mockup-container">
                     <div className="mockup-header">
                       <span className="mockup-title">{t(`chemistry.experiments.${f.key}.title`)}</span>
-                      <span className="mockup-badge">Live simulation</span>
+                      <span className="mockup-badge">{extra.capture}</span>
                     </div>
                     <div className="mockup-content">
                       <div className="lab-panel-grid">
@@ -628,8 +566,8 @@ const ChemistryPage = ({ t, language }) => {
                           </div>
                         </div>
                         <figure className="lab-shot">
-                          <img src={f.shot} alt={`${t(`chemistry.experiments.${f.key}.title`)} in the WhimsyLabs virtual chemistry lab`} loading="lazy" />
-                          <figcaption>In-app capture</figcaption>
+                          <img src={f.shot} alt={extra.capture} loading="lazy" />
+                          <figcaption>WhimsyLabs · {extra.capture}</figcaption>
                         </figure>
                       </div>
                     </div>
@@ -645,6 +583,7 @@ const ChemistryPage = ({ t, language }) => {
                   <li key={m.name}><b>{m.name}</b>, {m.note}</li>
                 ))}
               </ul>
+              <a className="lab-link" href={getLocalizedPath("/experiment-builder/", language)}>{guide.builder} →</a>
             </div>
           </div>
         </section>
@@ -715,18 +654,12 @@ const ChemistryPage = ({ t, language }) => {
               <div className="section-visual animate-on-scroll">
                 <div className="mockup-container">
                   <div className="mockup-header">
-                    <span className="mockup-title">Titration · skills breakdown</span>
-                    <span className="mockup-badge">From actions, not answers</span>
+                    <span className="mockup-title">{t("chemistry.experiments.titration.title")}</span>
+                    <span className="mockup-badge">{extra.marks}</span>
                   </div>
                   <div className="mockup-content">
                     <div className="skills-section">
-                      {[
-                        ["Burette technique", 88],
-                        ["Indicator choice", 95],
-                        ["Endpoint judgement", 76],
-                        ["Concordant results", 84],
-                        ["Lab safety", 92],
-                      ].map(([name, score]) => (
+                      {[...extra.details.titration.skills, extra.labSafety].map((name, index) => [name, [88, 95, 76, 84, 92][index]]).map(([name, score]) => (
                         <div className="skill-row" key={name}>
                           <span className="skill-name">{name}</span>
                           <div className="skill-bar-container">
@@ -744,8 +677,9 @@ const ChemistryPage = ({ t, language }) => {
               <div className="section-content animate-on-scroll">
                 <span className="lab-eyebrow">{eb.assessment}</span>
                 <h2 className="section-title">{extra.assessmentTitle}</h2>
-                <p className="section-text">{extra.assessment1}</p>
+                <p className="section-text">{assessmentModes[locale].method}</p>
                 <p className="section-text">{extra.assessment2}</p>
+                <a className="lab-link" href={getLocalizedPath("/practical-skills-assessment/", language)}>{guide.assessment} →</a>
               </div>
             </div>
           </div>
@@ -819,6 +753,7 @@ const ChemistryPage = ({ t, language }) => {
               <span className="lab-eyebrow">{eb.curriculum}</span>
               <h2 className="section-title">{t("chemistry.curriculum.title")}</h2>
               <p className="section-text">{t("chemistry.curriculum.text")}</p>
+              <a className="lab-link" href={getLocalizedPath("/gcse-required-practicals/", language)}>{guide.gcse} →</a>
               <div className="lab-tags">
                 {[
                   "GCSE", "A-Level", "KS3", "KS4",
@@ -865,6 +800,10 @@ const ChemistryPage = ({ t, language }) => {
                     <p className="lab-faq-a">{item.a}</p>
                   </details>
                 ))}
+                <details id="custom-reagents" className="lab-faq-item">
+                  <summary><h3 className="lab-faq-q">{extra.reagentQuestion}</h3></summary>
+                  <p className="lab-faq-a">{extra.reagentAnswer} <a href="https://pubchem.ncbi.nlm.nih.gov/docs/about">PubChem</a> · <a href={getLocalizedPath("/experiment-builder/", language) + "#reagent-editor"}>{guide.builder}</a></p>
+                </details>
               </div>
             </div>
           </div>
@@ -925,9 +864,10 @@ const ChemistryPage = ({ t, language }) => {
             <h2 className="section-title">{t("chemistry.cta.title")}</h2>
             <p className="section-text">{t("chemistry.cta.text")}</p>
             <div className="lab-hero-cta" style={{ marginTop: "24px" }}>
-              <a href={getLocalizedPath("/contact/", language)} className="lab-btn">
-                {t("chemistry.cta.button")}
+              <a href={getLocalizedPath("/school-trial/", language) + '?from=chemistry'} className="lab-btn">
+                {guide.trial}
               </a>
+                <a className="lab-btn-ghost" href={getLocalizedPath("/students/", language)}>{studentCopy[language].students} →</a>
             </div>
           </div>
         </div>

@@ -98,7 +98,7 @@ export const content = (
         <tr>
           <td style={{ padding: '0.75rem', borderBottom: '1px solid #ddd' }}>Hausaufgaben-Zugang</td>
           <td style={{ padding: '0.75rem', borderBottom: '1px solid #ddd' }}>Nicht möglich</td>
-          <td style={{ padding: '0.75rem', borderBottom: '1px solid #ddd' }}>Jedes Gerät zu Hause</td>
+          <td style={{ padding: '0.75rem', borderBottom: '1px solid #ddd' }}>Desktop-PC oder Laptop</td>
         </tr>
         <tr>
           <td style={{ padding: '0.75rem', borderBottom: '1px solid #ddd' }}>Technologie-Obsoleszenz-Risiko</td>
@@ -122,7 +122,7 @@ export const content = (
     </p>
     <ul>
       <li><strong>Wenn VR floriert:</strong> Unsere Plattform unterstützt sie bereits. Fügen Sie Headsets hinzu, wann immer es für Ihren Kontext sinnvoll ist.</li>
-      <li><strong>Wenn VR stagniert:</strong> Ihre Investition in WhimsyLabs liefert weiterhin Wert durch Web- und mobilen Zugang</li>
+      <li><strong>Wenn VR stagniert:</strong> Experimente laufen weiterhin im Browser am Computer.</li>
       <li><strong>Wenn etwas Neues entsteht:</strong> Unser plattformunabhängiger Ansatz bedeutet, dass wir uns an alles anpassen können, was kommt</li>
     </ul>
 
@@ -148,7 +148,7 @@ export const content = (
       WhimsyLabs funktioniert auf den Geräten, die Ihre Schule bereits hat, skaliert mit Ihren Bedürfnissen und bleibt wertvoll, unabhängig davon, was auf dem VR-Markt passiert. Das ist kein Kompromiss; das ist kluge Beschaffung von Bildungstechnologie.
     </p>
     <p>
-      Bereit, physikbasierte virtuelle Labore zu sehen, die auf jedem Gerät funktionieren? <a href="/de/contact/">Kontaktieren Sie uns</a>, um eine Demonstration zu vereinbaren.
+      Möchten Sie ein virtuelles Labor an Ihren Schulcomputern ausprobieren? <a href="/de/contact/">Kontaktieren Sie uns</a>, um eine Demonstration zu vereinbaren.
     </p>
   </div>
 );

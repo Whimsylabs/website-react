@@ -115,13 +115,13 @@ export const content = (
 
     <h3>Manejar situaciones verdaderamente nuevas</h3>
     <p>
-      Los tutores de IA funcionan bien cuando el comportamiento del estudiante cae dentro de patrones esperados. Están entrenados con datos de estudiantes anteriores, y responden basándose en lo que funcionó antes.
+      Un error repetido puede dar lugar a una pista. El docente puede preguntar por qué se tomó esa decisión.
     </p>
     <p>
       Pero los estudiantes son creativos. Cometen errores que nadie anticipó. Hacen preguntas que revelan conceptos erróneos que el sistema no fue diseñado para abordar. Encuentran formas de romper cosas que los desarrolladores nunca imaginaron.
     </p>
     <p>
-      Cuando una situación cae fuera de los datos de entrenamiento, los tutores de IA pueden dar respuestas que van desde inútiles hasta activamente confusas. Un docente humano puede improvisar. La IA no puede.
+      Quizá el estudiante esté probando una idea. El docente puede preguntar qué esperaba y decidir si interviene.
     </p>
 
     <h2>El enfoque de WhimsyCat</h2>

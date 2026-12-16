@@ -1,0 +1,47 @@
+.student-grid-paper, .student-preview, .stone-bench {
+  background-color: #24204f;
+  background-image: linear-gradient(#ffffff0e 1px, transparent 1px), linear-gradient(90deg,#ffffff0e 1px,transparent 1px);
+  background-size: 18px 18px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.student-grid-paper {
+  min-height: 232px;
+  padding: 1.2rem .75rem;
+  border: 1px solid #514870;
+  border-radius: .85rem;
+  gap: clamp(1rem, 4vw, 3.25rem);
+}
+.student-activity {
+  padding: clamp(1.1rem, 3vw, 2rem);
+  color: #fff;
+  background: #191644;
+  border-radius: 1.4rem;
+  box-shadow: 0 8px 0 #8171ca;
+}
+.student-controls, .student-earned { display: flex; align-items: center; gap: .6rem; margin-top: 1rem; flex-wrap: wrap; }
+.student-controls button, .student-earned button {
+  color: #fff;
+  border: 1px solid #aea6d5;
+  border-radius: .6rem;
+  padding: .6rem .9rem;
+  background: transparent;
+  min-height: 44px;
+}
+.student-controls button[aria-pressed=true], .student-controls .stone-action {
+  background: #cfbcff;
+  color: #1f1968;
+  border-color: #cfbcff;
+}
+.student-activity button:disabled { cursor: default; opacity: .65; }
+.student-activity button:enabled:hover { text-decoration: underline; }
+.student-activity [role=status] { margin-bottom: 0; }
+.student-earned { border-top: 1px solid #887ebe; padding-top: 1rem; }
+.student-earned > div { flex: 1 1 10rem; }
+.student-earned p { margin: .2rem 0 .5rem; color: #a4f4ff; }
+.student-earned img { transform: rotate(-8deg); }
+
+@media (max-width: 490px) {
+  .student-grid-paper { gap: .6rem; }
+}

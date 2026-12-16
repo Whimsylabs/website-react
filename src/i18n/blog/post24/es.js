@@ -37,7 +37,7 @@ export const content = (
       El acceso al laboratorio afecta directamente los resultados de los estudiantes. La investigación muestra consistentemente que el trabajo práctico mejora la comprensión conceptual en ciencias (<a href="https://doi.org/10.1002/tea.3660310904" target="_blank" rel="noopener noreferrer">Hofstein & Lunetta, 2004</a>). Los estudiantes que participan regularmente en experimentos prácticos desarrollan habilidades de resolución de problemas más fuertes y retienen la información por más tiempo.
     </p>
     <p>
-      Pero los laboratorios físicos tienen limitaciones reales. Los equipos se rompen. Los productos químicos se agotan. Los horarios se llenan. Muchos centros simplemente no tienen suficiente tiempo de laboratorio para dar a los estudiantes práctica adecuada.
+      Si hay pocas horas de laboratorio, anota qué pasos necesita ensayar el alumnado antes de compartir los equipos.
     </p>
     <p>
       Los laboratorios virtuales pueden llenar este vacío. Pero solo si eliges uno que realmente funcione. Una mala elección significa presupuesto desperdiciado, profesores frustrados y estudiantes que hacen clic en animaciones sin aprender nada significativo.
@@ -47,10 +47,10 @@ export const content = (
 
     <h3>1. Precisión física (no solo animaciones)</h3>
     <p>
-      Esta es la característica más importante, y la que la mayoría de los proveedores hacen mal.
+      Pide que repitan una tarea cambiando un paso. ¿Qué diferencia se observa en el resultado?
     </p>
     <p>
-      Muchos "laboratorios virtuales" son solo videos pregrabados con puntos interactivos. Los estudiantes ven una valoración ocurrir de la misma manera cada vez. No pueden cometer errores. No pueden explorar. No están aprendiendo a hacer ciencia. Están aprendiendo a seguir un guión.
+      Tras la demostración, pide manejar la bureta. ¿Puede el alumno pasarse del punto final y explicar qué ocurrió?
     </p>
     <p>
       Busca software que use simulación física real. Cuando un estudiante añade demasiado ácido, el pH debería pasarse. Cuando calienta una sustancia, la curva de temperatura debería seguir la termodinámica real.
@@ -102,10 +102,10 @@ export const content = (
 
     <h2>Por qué construimos WhimsyLabs así</h2>
     <p>
-      Diseñamos WhimsyLabs para cumplir todos los criterios de esta guía. Nuestro motor de física ejecuta simulaciones reales, no animaciones. Los estudiantes pueden cometer errores, explorar y aprender del fracaso. Nuestro tutor IA, WhimsyCat, proporciona retroalimentación en tiempo real sobre la técnica, no solo sobre las respuestas.
+      En una prueba de WhimsyLabs, adapta una práctica del currículo. Pide a dos alumnos que elijan material distinto y compara las repeticiones. WhimsyCat puede orientarles según sus acciones sin un chat abierto. El docente revisa las notas propuestas con sus propios criterios.
     </p>
     <p>
-      Somos transparentes sobre los datos: la información de los estudiantes permanece aislada por centro, nunca se usa para entrenar IA, y cumple totalmente con el RGPD.
+      Antes de utilizar datos del alumnado, pide la documentación y revisa la configuración, los plazos de conservación y los accesos con el responsable de protección de datos del centro.
     </p>
     <p>
       Si estás evaluando software de laboratorio virtual, nos encantaría mostrarte cómo se compara WhimsyLabs. <a href="/es/contact/">Contáctanos</a> para organizar una demostración con tu equipo de ciencias.

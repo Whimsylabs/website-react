@@ -1,8 +1,8 @@
 // English - post8: How Virtual Labs Solve the STEM Teacher Shortage Crisis: A UK and Global Perspective
 import React from "react";
 
-export const title = "Virtual Labs Solve STEM Teacher Shortage: UK & Global Perspective";
-export const description = "Exploring how WhimsyLabs' AI-powered virtual laboratories address the catastrophic STEM teacher shortage affecting the UK and schools worldwide through 24/7 tutoring and automated assessment.";
+export const title = "How virtual labs can support short-staffed science teams";
+export const description = "Science teachers need time to watch pupils work. Explore where practice and replay in a virtual lab can help a stretched department.";
 
 export const content = (
   <>

@@ -142,7 +142,7 @@ export const content = (
       style={{ margin: "20px 0", textAlign: "center" }}
     >
       <bsky-embed
-        search="Not only am I a scientist thanks to Whimsylabs, I'm also a professional beaker inspector!"
+        search="Not only am I a scientist thanks to WhimsyLabs, I'm also a professional beaker inspector!"
         limit="1"
         link-target="_blank"
         custom-styles=".border-slate-300 { border-color: #e1e8ed; border-radius: 12px; max-width: 600px; margin: 0 auto; }"

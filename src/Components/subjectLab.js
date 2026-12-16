@@ -331,7 +331,7 @@ export default function initSubjectLab(root, opts) {
         btn.style.width = "58px";
         btn.style.height = "24px";
         const heading = sec.querySelector(".section-title, .lab-h3");
-        btn.setAttribute("aria-label", `Jump to ${heading ? heading.textContent : "section"}`);
+        btn.setAttribute("aria-label", heading?.textContent || "WhimsyLabs");
         btn.addEventListener("click", () => {
           window.scrollTo({ top: offset - 24, behavior: reduced ? "auto" : "smooth" });
         });
@@ -356,7 +356,7 @@ export default function initSubjectLab(root, opts) {
       const d = `M${mx},${y} Q${mx + mw / 2},${y + 11} ${mx + mw},${y}`;
       if (men) men.setAttribute("d", `${d} Z`);
       if (menLine) menLine.setAttribute("d", d);
-      if (readout) readout.textContent = `${(current * 50).toFixed(1)} mL dispensed`;
+      if (readout) readout.textContent = `${(current * 50).toFixed(1)} ${readout.dataset.unit}`;
     };
 
     const bands = Array.from(root.querySelectorAll("[data-lab-band]"));
@@ -460,7 +460,7 @@ export default function initSubjectLab(root, opts) {
         btn.style.width = `${Math.max(60, box.width - 12)}px`;
         btn.style.height = "30px";
         const heading = sec.querySelector(".section-title, .lab-faq-q");
-        btn.setAttribute("aria-label", `Jump to ${heading ? heading.textContent : "section"}`);
+        btn.setAttribute("aria-label", heading?.textContent || "WhimsyLabs");
         btn.addEventListener("click", () => {
           window.scrollTo({ top: offset - 24, behavior: reduced ? "auto" : "smooth" });
         });
@@ -540,7 +540,7 @@ export default function initSubjectLab(root, opts) {
         });
       });
 
-      if (readout) readout.textContent = `${(current * 8).toFixed(1)} turns`;
+      if (readout) readout.textContent = `${(current * 8).toFixed(1)} ${readout.dataset.unit}`;
     };
 
     layout();
@@ -632,7 +632,7 @@ export default function initSubjectLab(root, opts) {
       if (gear) {
         gear.setAttribute("transform", `rotate(${(run / (2 * Math.PI * R)) * 360})`);
       }
-      if (readout) readout.textContent = `${(current * 2.4).toFixed(2)} m payout`;
+      if (readout) readout.textContent = `${(current * 2.4).toFixed(2)} ${readout.dataset.unit}`;
     };
 
     const bands = Array.from(root.querySelectorAll("[data-lab-band]"));

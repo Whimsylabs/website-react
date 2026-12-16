@@ -3,6 +3,9 @@ import Header from "./Header";
 import Footer from "./Footer";
 import BubbleContainer from "./BubbleContainer";
 import { getLocalizedPath } from "../i18n";
+import { useTranslation } from "../i18n/translations";
+import assessmentModes from "../i18n/assessmentModes.json";
+import journeys from "../i18n/journeys.json";
 import "./AIAssessmentPage.css";
 
 // Pillar page consolidating the AI-assessment blog cluster
@@ -24,27 +27,71 @@ const LogRow = ({ time, cat, catClass, text, flag }) => (
   </div>
 );
 
-const AIAssessmentPage = ({ language }) => {
+const pupilFeedback = {
+  en: {
+    question: "Can pupils chat with WhimsyCat?",
+    answer: "WhimsyCat has no open-ended pupil chat. It uses the actions and readings from a practical to give each pupil personalised feedback and ask a question about their method.",
+    example: "For example, one pupil corrected a setting on a viscometer. WhimsyCat picked up that correction in the feedback. It also used the pupil’s pH readings to ask how they would check the probe was ready to use.",
+    safety: "Read our guide to the DfE’s AI safety standards for schools",
+    guide: "Guide.",
+    detail: "WhimsyCat can offer a hint when a pupil gets stuck. Afterwards, a reflection question invites them to explain a decision from their own experiment."
+  },
+  es: {
+    question: "¿Puede el alumnado chatear con WhimsyCat?",
+    answer: "WhimsyCat no ofrece un chat abierto al alumnado. A partir de las acciones y mediciones de cada estudiante, ofrece comentarios personalizados y plantea una pregunta sobre el método empleado.",
+    example: "En una práctica, un estudiante corrigió un ajuste del viscosímetro. WhimsyCat destacó la corrección y, a partir de las lecturas de pH, le preguntó cómo comprobaría que la sonda estaba lista.",
+    safety: "Consulta nuestra guía sobre las normas de seguridad de la IA del Ministerio de Educación de Inglaterra",
+    guide: "Orientación.",
+    detail: "WhimsyCat puede dar una pista si alguien se atasca. Al terminar, una pregunta invita a cada estudiante a explicar una decisión que tomó durante su experimento."
+  },
+  fr: {
+    question: "Les élèves peuvent-ils discuter avec WhimsyCat ?",
+    answer: "WhimsyCat ne propose pas de conversation libre aux élèves. Il s’appuie sur les gestes et les mesures de chaque élève pour lui donner un retour personnalisé et l’interroger sur sa méthode.",
+    example: "Lors d’un TP, un élève a corrigé le réglage d’un viscosimètre. WhimsyCat a relevé cette correction. À partir des mesures de pH de l’élève, il lui a aussi demandé comment il vérifierait que la sonde était prête.",
+    safety: "Consulter notre guide des normes de sécurité de l’IA du ministère de l’Éducation anglais",
+    guide: "Accompagnement.",
+    detail: "WhimsyCat peut donner un indice à un élève qui bloque. Après le TP, une question l’invite à expliquer une décision prise pendant son expérience."
+  },
+  de: {
+    question: "Können Schülerinnen und Schüler mit WhimsyCat chatten?",
+    answer: "WhimsyCat bietet keinen offenen Chat. Anhand der Arbeitsschritte und Messwerte gibt WhimsyCat jeder Schülerin und jedem Schüler eine persönliche Rückmeldung und stellt eine Frage zum eigenen Vorgehen.",
+    example: "In einem Versuch wurde die Einstellung am Viskosimeter korrigiert. WhimsyCat hob diese Korrektur hervor und fragte anhand der gemessenen pH-Werte, wie sich prüfen ließe, ob die Sonde einsatzbereit ist.",
+    safety: "Unser Leitfaden zu den KI-Sicherheitsstandards des englischen Bildungsministeriums",
+    guide: "Unterstützung.",
+    detail: "Wer nicht weiterkommt, kann von WhimsyCat einen Hinweis bekommen. Im Anschluss regt eine Frage dazu an, eine Entscheidung aus dem eigenen Versuch zu erklären."
+  },
+  jp: {
+    question: "生徒はWhimsyCatと自由にチャットできますか？",
+    answer: "WhimsyCatには、生徒が自由に対話するチャット機能はありません。実験中の操作や測定値をもとに、一人ひとりにフィードバックを返し、自分の実験方法を振り返る質問をします。",
+    example: "ある生徒は、実験の途中で粘度計の設定ミスに気づき、修正しました。WhimsyCatはその点を評価し、さらに生徒のpH測定値をもとに、プローブの準備が整ったことをどう確認するか尋ねました。",
+    safety: "英国教育省の学校向けAI安全基準についての解説を読む",
+    guide: "学習支援。",
+    detail: "生徒が行き詰まると、WhimsyCatがヒントを出すことがあります。実験後には、自分が下した判断の理由を考えるための質問が届きます。"
+  }
+};
+
+const AIAssessmentPage = ({ language = "en" }) => {
+  const locale = language === "ja" ? "jp" : language;
+  const { t } = useTranslation(locale);
+  const feedback = pupilFeedback[locale] || pupilFeedback.en;
+  const guide = journeys[locale] || journeys.en;
   return (
     <main className="container-fluid text-center p-0">
       <Header currentLang={language} />
 
       {/* Hero: dark band */}
-      <section className="aia-hero">
+      <section id="main-content" className="aia-hero">
         <div className="aia-hero-pattern"></div>
         <div className="aia-hero-card">
           <div className="aia-award-chips">
             <span className="aia-chip">🏆 BETT 2025 Kids&rsquo; Judge Award</span>
-            <span className="aia-chip">⭐ Tech&amp;Learning Best of BETT 2026</span>
+            <span className="aia-chip">⭐ Featured in Tech &amp; Learning’s Best of BETT 2026</span>
           </div>
           <h1 className="aia-title">
-            AI-Proof Assessment: Grade the Process, Not the Product
+            {t('aiAssessment.title').split(' | ')[0]}
           </h1>
           <p className="aia-subtitle">
-            Generative AI can write any lab report, but it can&rsquo;t do a
-            titration. WhimsyLabs grades what students actually do in the lab:
-            their technique, their decisions, their safety habits. There&rsquo;s
-            nothing for AI to fake, and nothing for you to police.
+            {assessmentModes[locale].method}
           </p>
           <p className="aia-byline">
             Written by{" "}
@@ -53,8 +100,8 @@ const AIAssessmentPage = ({ language }) => {
             </a>
           </p>
           <div className="aia-hero-ctas">
-            <a href={getLocalizedPath("/contact/", language)} className="aia-btn aia-btn-primary">
-              Book a Demo
+            <a href={getLocalizedPath("/practical-skills-assessment/", language) + "#compare-attempts"} className="aia-btn aia-btn-primary">
+              {guide.assessment}
             </a>
             <a href={getLocalizedPath("/features/", language)} className="aia-btn aia-btn-secondary">
               Explore Features
@@ -116,13 +163,9 @@ const AIAssessmentPage = ({ language }) => {
             <div className="aia-duo-card">
               <h2>What Is Process-Based Assessment?</h2>
               <p className="aia-answer">
-                <strong>Direct answer:</strong> Process-based assessment grades
-                <em> how</em> a student works: their hypotheses, technique,
-                decisions, and how they respond when something unexpected
-                happens, rather than only the final answer they hand in. The
-                reasoning and the physical actions have to be the
-                student&rsquo;s own, so there&rsquo;s nothing a chatbot can
-                produce on their behalf.
+                Process-based assessment gives credit for how a pupil
+                works. A written answer can describe careful technique. The
+                replay shows whether the pupil used it.
               </p>
               <p>
                 A correct molarity at the end of a titration tells you very
@@ -133,8 +176,7 @@ const AIAssessmentPage = ({ language }) => {
                 reading? Pearson&rsquo;s research found educators rank essays
                 and multiple-choice questions as the formats most vulnerable
                 to AI misuse, and simulations as the least<Cite n={3} />.
-                Practical, simulated work is where assessment can still be
-                trusted.
+                Compare the report with what the pupil actually did.
               </p>
             </div>
           </div>
@@ -148,28 +190,21 @@ const AIAssessmentPage = ({ language }) => {
             <div className="aia-row-text">
               <h2>How Does WhimsyLabs Grade the Process?</h2>
               <p className="aia-answer">
-                <strong>Direct answer:</strong> WhimsyLabs logs every action a
-                student takes in the virtual lab, from equipment handling to
-                measurement precision, timing, and safety. Its AI then
-                suggests grades across five dimensions (experimental
-                procedure, data collection, calculations, lab safety, and
-                scientific communication) for you to review and approve.
+                A pupil can write “I added the solution drop by drop”.
+                The replay gives you a way to check that claim. You can see
+                their equipment choices, how they handled the burette and
+                when they stopped adding liquid.
               </p>
               <p>
-                Each suggestion carries a confidence level, so you can see
-                where the automated marking is dependable and where your
-                judgement matters more. Student behaviour is compared with
-                expert pathways for each experiment, which surfaces the gaps
-                written reports never show, like the student who can explain
-                why swirling matters but never swirls the flask. Follow-up
-                questions are built from each student&rsquo;s own experimental
-                data, so a generic AI answer is no help.
+                Those actions contribute to the suggested mark. One reflection
+                question draws on the pupil’s own attempt. A generic answer
+                may describe the right method and still miss what happened
+                at their bench.
               </p>
               <p>
-                Physical actions also remove the ambiguity that breaks
-                text-based AI marking. A virtual pipette that recorded 2.47 mL
-                transferred needs no interpretation. There are no synonyms for
-                a physical action, and no wording to misread.
+                Review the evidence and decide which steps deserve credit.
+                You can also use a replay to choose what to demonstrate in
+                the next lesson.
               </p>
             </div>
             <div className="aia-row-image">
@@ -189,30 +224,20 @@ const AIAssessmentPage = ({ language }) => {
           <div className="aia-safety-card">
             <div className="aia-row reverse">
               <div className="aia-row-text">
-                <h2>Is the AI Safe for Students?</h2>
+                <h2>{feedback.question}</h2>
                 <p className="aia-answer">
-                  <strong>Direct answer:</strong> Yes, because WhimsyCat, our
-                  AI tutor and assessor, has no student chat window. It works
-                  everything out from students&rsquo; actions in the lab.
-                  Pupils never type prompts and never receive generated text.
+                  {feedback.answer}
                 </p>
                 <p>
-                  The risks the Department for Education&rsquo;s 2026
-                  generative AI product safety standards target (manipulation,
-                  dependence, harmful generated content, jailbreaking) all
-                  start with an open chat channel pointed at a
-                  child<Cite n={6} />. WhimsyCat removes that channel by
-                  design. There is nothing to jailbreak, no conversation to
-                  grow dependent on, and no free text to filter. Signs of
-                  struggle or frustration, like repeated failed attempts or a
-                  long hesitation, are picked up from behaviour and flagged to
-                  the teacher, who stays the human in the loop.
+                  {feedback.example}{" "}
+                  <a href={getLocalizedPath("/practical-skills-assessment/", locale)}>
+                    {guide.assessment}
+                  </a>
                 </p>
                 <p>
-                  Read the full breakdown in{" "}
                   <a href={getLocalizedPath("/blog/dfe-ai-safety-standards-tutor-checklist/", language)}>
-                    how WhimsyCat meets the DfE AI safety standards without a chat box
-                  </a>.
+                    {feedback.safety}
+                  </a><Cite n={6} />
                 </p>
               </div>
               <div className="aia-row-image">
@@ -232,65 +257,39 @@ const AIAssessmentPage = ({ language }) => {
         <div className="aia-inner">
           <h2>Under the Hood: How Action-Based Grading Actually Works</h2>
           <p className="aia-answer aia-answer-dark">
-            <strong>Direct answer:</strong> Every session runs through five
-            stages: capture, structure, assess, guide, and replay. Actions
-            are logged in the simulation, compared against the expected
-            pathway for that practical, and graded by a language model we
-            fine-tuned for lab work. At no stage does a student type
-            anything.
+            WhimsyLabs uses the equipment a pupil chose and the
+            steps they took to suggest marks. You can replay a particular
+            decision, check the feedback and decide on the final mark.
           </p>
           <div className="aia-pipeline-grid">
             <ol className="aia-pipeline-list">
               <li>
-                <strong>Capture.</strong> Our action logger records every
-                meaningful event in the lab across more than forty
-                categories: reagent additions, pours and pipette transfers,
-                heating and stirring, reaction milestones, equipment
-                connections, and safety events. Hand and head movement is
-                sampled five times a second, so hesitation and technique are
-                part of the record. The logger also knows <em>why</em> things
-                changed. It can tell a reagent the student added from one
-                produced by a reaction, so a lucky accident never grades the
-                same as a deliberate step.
+                <strong>Capture.</strong> The session records actions such
+                as choosing a pipette, transferring a liquid and adding an indicator.
               </li>
               <li>
-                <strong>Structure.</strong> The raw stream is condensed into
-                a compact session log: every action timestamped, with its
-                safety level and outcome. The same log exports as a
-                plain-English report, so nothing the AI sees is hidden from
-                you.
+                <strong>Follow the method.</strong> Check the order of those
+                actions alongside the readings. Did the pupil pause to check
+                the colour before adding another drop?
               </li>
               <li>
-                <strong>Assess.</strong> The log is compared with the
-                expected actions and outcomes for that practical: what a
-                competent scientist would have done, and what should have
-                resulted. A language model we fine-tuned for this job
-                suggests grades across the five skill areas, each with a
-                confidence level, for you to review. It was trained on
-                synthetic lab sessions we generate in-house, covering
-                correct and flawed procedures at every skill level. It is
-                never trained on pupils&rsquo; data.
+                <strong>Assess.</strong> Equipment choice and technique make
+                up a substantial part of the suggested mark. One reflection
+                question asks the pupil to explain a decision from their own attempt.
               </li>
               <li>
-                <strong>Guide.</strong> WhimsyCat runs off the same action
-                stream. When the pattern says a student is stuck, it
-                responds with guidance drawn from a library of pre-written,
-                cached responses. Nothing is generated live in front of a
-                student, and there is no text prompt anywhere in the student
-                experience.
+                <strong>{feedback.guide}</strong> {feedback.detail}
               </li>
               <li>
-                <strong>Replay.</strong> Because the log is complete, any
-                session can be replayed. You can scrub to the exact moment a
-                titration went wrong and watch it happen, students can
-                review their own technique, and every suggested grade has a
-                visible evidence trail behind it.
+                <strong>Replay.</strong> Watch the last few drops of the
+                titration. Use the replay to check a suggested mark or show
+                the pupil where to slow down next time.
               </li>
             </ol>
             <div className="aia-log-mockup" aria-hidden="true">
               <div className="aia-log-header">
                 <span className="aia-log-title">Lab Session Log</span>
-                <span className="aia-log-badge">Live</span>
+                <span className="aia-log-badge">Example</span>
               </div>
               <div className="aia-log-body">
                 <LogRow time="00:12" cat="Safety" catClass="cat-safety" text="Put on safety goggles" />
@@ -336,10 +335,9 @@ const AIAssessmentPage = ({ language }) => {
           <div className="aia-authorities">
             <h2>What Do the OECD and DfE Say?</h2>
             <p className="aia-answer">
-              <strong>Direct answer:</strong> Both point the same way. The OECD
-              recommends process-oriented assessment for the AI age, and the
-              DfE&rsquo;s AI safety standards reward tools that avoid open
-              generative chat with pupils.
+              Ask two questions when you review a tool. Can you see
+              how a pupil reached an answer? Can you choose when to switch
+              guidance off?
             </p>
             <ul className="aia-authority-list">
               <li>
@@ -367,11 +365,10 @@ const AIAssessmentPage = ({ language }) => {
                 >
                   DfE&rsquo;s generative AI product safety standards
                 </a>{" "}
-                (updated January 2026) require AI tools in schools to guard
-                against manipulation, dependence, harmful content, and
-                training on pupils&rsquo; work without consent. WhimsyCat
-                meets these requirements by architecture, not by retrofitted
-                filters<Cite n={6} />.
+                address harmful content, dependence and the risks of
+                outsourcing thinking to a tool<Cite n={6} />. WhimsyCat responds
+                to pupils’ actions during practice. There is no pupil chat box.
+                In exam mode pupils work without coaching.
               </li>
               <li>
                 <a
@@ -442,10 +439,10 @@ const AIAssessmentPage = ({ language }) => {
               </li>
               <li>
                 <a href={getLocalizedPath("/blog/dfe-ai-safety-standards-tutor-checklist/", language)}>
-                  How WhimsyCat Meets the DfE AI Safety Standards Without a Chat Box
+                  A teacher’s checklist for AI in the science classroom
                 </a>{" "}
-                Why an action-observing tutor with no student chat window
-                designs out the risks the standards regulate.
+                How a tutor uses lab observations to guide pupils without
+                an open-ended chat.
               </li>
             </ul>
           </div>
@@ -496,14 +493,13 @@ const AIAssessmentPage = ({ language }) => {
 
       {/* Band: dark. Final CTA */}
       <section className="aia-cta">
-        <h2>Make Your Practical Assessment AI-Proof</h2>
+        <h2>{guide.trialHeading}</h2>
         <p>
-          See how process-based grading works in your own lessons, from the
-          student&rsquo;s lab bench to your grading queue.
+          {guide.trialIntro}
         </p>
         <div className="aia-hero-ctas">
-          <a href={getLocalizedPath("/contact/", language)} className="aia-btn aia-btn-light">
-            Get in Touch
+          <a href={getLocalizedPath("/school-trial/", language) + '?from=ai-assessment'} className="aia-btn aia-btn-light">
+            {guide.trial}
           </a>
           <a href={getLocalizedPath("/features/", language)} className="aia-btn aia-btn-outline">
             See All Features

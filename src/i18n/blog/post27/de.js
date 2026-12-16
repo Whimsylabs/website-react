@@ -115,13 +115,13 @@ export const content = (
 
     <h3>Wirklich neuartige Situationen bewältigen</h3>
     <p>
-      KI-Tutoren funktionieren gut, wenn das Schülerverhalten in erwartete Muster fällt. Sie sind auf Daten von früheren Schülern trainiert und reagieren basierend auf dem, was vorher funktioniert hat.
+      Ein wiederholter Fehler kann einen Hinweis auslösen. Die Lehrkraft kann nach den Gründen für die Entscheidung fragen.
     </p>
     <p>
       Aber Schüler sind kreativ. Sie machen Fehler, die niemand erwartet hat. Sie stellen Fragen, die Missverständnisse offenbaren, für die das System nicht konzipiert wurde. Sie finden Wege, Dinge zu kaputt zu machen, die sich die Entwickler nie vorgestellt haben.
     </p>
     <p>
-      Wenn eine Situation außerhalb der Trainingsdaten liegt, können KI-Tutoren Antworten geben, die von unhilfreich bis aktiv verwirrend reichen. Eine menschliche Lehrkraft kann improvisieren. KI kann das nicht.
+      Vielleicht probiert jemand gerade eine Idee aus. Die Lehrkraft kann nach der Erwartung fragen und entscheiden, ob sie eingreift.
     </p>
 
     <h2>Der WhimsyCat-Ansatz</h2>

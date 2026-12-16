@@ -37,7 +37,7 @@ export const content = (
       L'accès au laboratoire affecte directement les résultats des élèves. La recherche montre systématiquement que le travail pratique améliore la compréhension conceptuelle en sciences (<a href="https://doi.org/10.1002/tea.3660310904" target="_blank" rel="noopener noreferrer">Hofstein & Lunetta, 2004</a>). Les élèves qui participent régulièrement à des expériences pratiques développent de meilleures compétences en résolution de problèmes et retiennent les informations plus longtemps.
     </p>
     <p>
-      Mais les laboratoires physiques ont de vraies contraintes. Les équipements tombent en panne. Les produits chimiques s'épuisent. Les créneaux horaires se remplissent. De nombreux établissements n'ont tout simplement pas assez de temps de laboratoire pour donner aux élèves une pratique adéquate.
+      Si les créneaux de TP sont rares, listez les gestes à répéter avant de partager le matériel.
     </p>
     <p>
       Les laboratoires virtuels peuvent combler ce vide. Mais seulement si vous en choisissez un qui fonctionne vraiment. Un mauvais choix signifie un budget gaspillé, des enseignants frustrés et des élèves qui cliquent sur des animations sans rien apprendre de significatif.
@@ -47,10 +47,10 @@ export const content = (
 
     <h3>1. Précision physique (pas seulement des animations)</h3>
     <p>
-      C'est la caractéristique la plus importante, et celle que la plupart des fournisseurs ratent.
+      Faites refaire une manipulation en changeant un seul geste. Quelle différence la classe observe-t-elle dans le résultat ?
     </p>
     <p>
-      De nombreux "laboratoires virtuels" ne sont que des vidéos préenregistrées avec des points cliquables. Les élèves regardent un titrage se dérouler de la même manière à chaque fois. Ils ne peuvent pas faire d'erreurs. Ils ne peuvent pas explorer. Ils n'apprennent pas à faire de la science. Ils apprennent à suivre un script.
+      Après la démonstration, demandez à manipuler la burette. L’élève peut-il dépasser le virage et expliquer ce qui s’est passé ?
     </p>
     <p>
       Recherchez un logiciel qui utilise une vraie simulation physique. Quand un élève ajoute trop d'acide, le pH devrait dépasser. Quand il chauffe une substance, la courbe de température devrait suivre la thermodynamique réelle.
@@ -102,10 +102,10 @@ export const content = (
 
     <h2>Pourquoi nous avons construit WhimsyLabs ainsi</h2>
     <p>
-      Nous avons conçu WhimsyLabs pour répondre à tous les critères de ce guide. Notre moteur physique exécute de vraies simulations, pas des animations. Les élèves peuvent faire des erreurs, explorer et apprendre de l'échec. Notre tuteur IA, WhimsyCat, fournit un feedback en temps réel sur la technique, pas seulement sur les réponses.
+      Pendant un essai de WhimsyLabs, adaptez un TP du programme. Demandez à deux élèves de choisir du matériel différent et comparez leurs gestes en replay. WhimsyCat peut les guider selon leurs actions, sans discussion libre. L’enseignant vérifie les notes proposées selon ses critères.
     </p>
     <p>
-      Nous sommes transparents sur les données : les informations des élèves restent isolées par établissement, ne sont jamais utilisées pour l'entraînement de l'IA, et sont entièrement conformes au RGPD.
+      Avant d’utiliser des données d’élèves, demandez les documents utiles. Examinez les réglages, les durées de conservation et les accès avec votre délégué à la protection des données.
     </p>
     <p>
       Si vous évaluez des logiciels de laboratoire virtuel, nous serions ravis de vous montrer comment WhimsyLabs se compare. <a href="/fr/contact/">Contactez-nous</a> pour organiser une démonstration avec votre équipe scientifique.

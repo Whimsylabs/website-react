@@ -419,30 +419,12 @@ export const content = (
 
 ### 3. Update Configuration Files
 
-Edit `scripts/generate-blog-data.js`:
-- Add `'post{N}'` to the `blogPosts` array (line ~9)
-- Add slug mapping to `postIdToSlug` object (line ~17)
-- Add date to `postDates` object (line ~34)
+1. Map `post{N}` to the article slug in `src/i18n/blogPostSlugs.json`.
+2. In `scripts/generate-blog-data.js`, update `blogPosts` and `postDates`. Keep the date identical to the date in the article component.
+3. In `src/i18n/blogDataGenerator.js`, import `Post{N}` and add it to `ALL_POSTS` in numerical order. Both blog components read the resulting shared catalogue. For a specific classroom link, add a `PRACTICAL_GUIDES` entry in `src/Components/BlogPost.js`.
+4. In `build.js`, follow the example of `Post58` for the two fallback paths. Require the component and include it in both fallback arrays.
 
-Edit `src/i18n/blogDataGenerator.js`:
-- Add `'post{N}'` to the `blogPosts` array (line ~6)
-
-Edit `src/Components/BlogPost.js`:
-- Add `import * as Post{N} from './blog/Post{N}';` (line ~10)
-- Add post to `fallbackPosts` array (line ~27)
-- Add slug mapping to `slugToPostId` object (line ~128)
-
-Edit `src/Components/Blog.js`:
-- Add `import * as Post{N} from './blog/Post{N}';` (line ~11)
-- Add post to `fallbackPosts` array (line ~27)
-- Add slug mapping to `slugToPostId` object (line ~130)
-
-Edit `build.js`:
-- Add `const Post{N} = require("./src/Components/blog/Post{N}.js");` in TWO places:
-  - Line ~324 (main blog post loading)
-  - Line ~361 (fallback blog post loading)
-- Add `Post{N}` to the `fallbackPosts` array in the first section (line ~339)
-- Add full post object to `fallbackPosts` array in the fallback section (line ~376)
+Keep the English component and translation in sync. The component can re-export the English translation's title, content, description and keywords as `Post58.js` does. The static English body uses the component, while the index description comes from the translated metadata.
 
 ### 4. Add Images (if needed)
 - `public/images/` (add any images your post uses)

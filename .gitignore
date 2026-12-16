@@ -72,6 +72,7 @@ data/seo-metrics/queries/*.json
 data/seo-metrics/pages/*.json
 data/geo-metrics/imports/*.csv
 data/geo-metrics/normalized/*.json
+data/geo-metrics/reviewed/
 data/reports/*.json
 data/reports/*.md
 data/reports/*.html
@@ -111,5 +112,9 @@ docs/pricing-copy-draft.md
 docs/pricing-research-aug-2026.md
 /packs
 
+# Internal search reports and pre-publication reviews
+/work/
+
 # Private business document
 private/
+AGENTS.md

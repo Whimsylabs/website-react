@@ -172,12 +172,12 @@ export const content = (
       <ul>
         <li>
           <a href="/blog/uk-government-ai-education-funding-2026/">
-            Le Royaume-Uni investit 49 millions de livres dans l'éducation IA : Ce que cela signifie pour les écoles
+            IA scolaire au Royaume-Uni et les 49 millions de livres
           </a>
         </li>
         <li>
           <a href="/fr/blog/whimsylabs-wins-techlearning-best-of-bett-2026/">
-            WhimsyLabs remporte le prix Tech&amp;Learning Best of BETT 2026
+            WhimsyLabs dans le Best of BETT 2026 de Tech &amp; Learning
           </a>
         </li>
         <li>

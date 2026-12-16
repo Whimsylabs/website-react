@@ -2,7 +2,7 @@
 import React from "react";
 
 export const title = "Green Labs: Virtual Labs Transforming Sustainability in STEM";
-export const description = "Exploring how WhimsyLabs' virtual laboratory platform addresses the environmental crisis in traditional science education while advancing sustainable development goals.";
+export const description = "A virtual rehearsal uses no extra reagents. Compare waste, electricity and device use when planning practical science at your school.";
 
 export const content = (
   <div>
@@ -73,75 +73,14 @@ export const content = (
       financial burden alongside the environmental costs.
     </p>
 
-    <h2>WhimsyLabs: A Zero-Waste Educational Solution</h2>
-
-    <p>
-      WhimsyLabs eliminates virtually all physical waste associated with
-      traditional laboratory education. There are no plastic pipette tips to
-      discard, no chemical reagents to dispose of, no broken glassware to
-      replace, and no hazardous waste requiring specialized treatment. Students
-      can perform unlimited experiments without generating a single gram of
-      physical waste, fundamentally transforming the sustainability equation of
-      science education.
-    </p>
-
-    <p>
-      Research on virtual laboratory implementations demonstrates significant
-      environmental benefits. Studies found that virtual laboratories based on
-      green chemistry principles provide more engaging learning experiences
-      while dramatically reducing material consumption and waste generation (
-      <a
-        href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11772533/"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        Crans et al., 2025
-      </a>
-      ). Our platform takes this concept further by providing comprehensive
-      laboratory experiences across chemistry, physics, and biology without any
-      physical materials whatsoever.
-    </p>
-
+    <h2>What changes when pupils rehearse a titration?</h2>
+    <p>Each time a pupil repeats a titration on screen, they can practise controlling the tap without using more solution or rinsing another flask. They still need time at a real bench to practise the physical technique.</p>
     <img
       src="/images/Sandbox.jpg"
       alt="Virtual lab experiment showing sustainability"
       className="rounded shadow center limited-size"
     />
-    <p className="caption">
-      WhimsyLabs enables unlimited experimentation without environmental
-      impact: this student is learning about flammable substances through safe,
-      waste-free virtual exploration.
-    </p>
-
-    <h2>Energy Efficiency: Dramatic Reductions in Carbon Footprint</h2>
-
-    <p>
-      The energy savings from WhimsyLabs extend beyond eliminating physical
-      equipment. Traditional laboratories require constant ventilation, climate
-      control, and specialized equipment that runs continuously regardless of
-      usage. Fume hoods alone (essential safety equipment in chemistry
-      labs) consume enormous amounts of energy through constant air circulation
-      and replacement.
-    </p>
-
-    <p>
-      WhimsyLabs' platform operates efficiently on standard computing devices,
-      from basic Chromebooks to VR headsets, with energy consumption orders of
-      magnitude lower than physical laboratory infrastructure. Our analysis
-      indicates that a class of 30 students using WhimsyLabs for an academic
-      year consumes approximately the same energy as running a single ultra-low
-      temperature freezer for three months. This represents a reduction in
-      energy consumption of over 95% compared to traditional laboratory-based
-      instruction.
-    </p>
-
-    <p>
-      Moreover, our platform's offline capabilities and efficient architecture
-      mean that schools in areas with limited electrical infrastructure can
-      still provide high-quality laboratory education without the massive energy
-      demands of traditional facilities. This democratizes access while
-      simultaneously advancing sustainability goals.
-    </p>
+    <p>A screen still uses electricity. Count any extra devices, how long they run and how much solution you actually discard in class before claiming an environmental saving.</p>
 
     <h2>Advancing Sustainable Development Goals Through Education</h2>
 
@@ -179,40 +118,7 @@ export const content = (
     </p>
 
     <h2>Green Chemistry Principles in WhimsyLabs Design</h2>
-
-    <p>
-      WhimsyLabs' platform embodies the core principles of green chemistry:
-      waste prevention, atom economy, less hazardous chemical synthesis,
-      designing safer chemicals, safer solvents and auxiliaries, energy
-      efficiency, use of renewable feedstocks, and reduction of derivatives. By
-      conducting experiments virtually, we achieve the ultimate expression of
-      these principles: zero waste, zero hazardous materials, and zero
-      environmental impact.
-    </p>
-
-    <p>
-      The Beyond Benign organization, a leader in green chemistry education,
-      emphasizes that integrating sustainability into chemistry education
-      requires fundamental changes in how we approach laboratory instruction (
-      <a
-        href="https://www.beyondbenign.org/news_categories/green-chemistry-education/"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        Beyond Benign, 2024
-      </a>
-      ). WhimsyLabs represent perhaps the most comprehensive implementation of
-      these principles, eliminating environmental impact entirely while
-      maintaining educational rigor.
-    </p>
-
-    <p>
-      Our experiments are designed to highlight sustainable practices and green
-      chemistry principles, preparing students to apply these concepts in their
-      future careers. When students eventually work in physical laboratories,
-      they carry forward an understanding of sustainability that was integrated
-      into their foundational education rather than added as an afterthought.
-    </p>
+    <p>Ask a class to count how much solution reaches the waste container during one lesson. Which change to their method could reduce that amount without making their measurements less reliable?</p>
 
     <h2>
       Accessibility and Equity: Sustainability Beyond Environmental Impact

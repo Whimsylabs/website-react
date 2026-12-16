@@ -102,8 +102,8 @@ export const content = (
       Con EdTech impulsado por IA cada vez más común, entender cómo los proveedores manejan la IA y los datos de estudiantes es crucial. La investigación del Future of Privacy Forum sobre gobernanza de IA proporciona marcos útiles para evaluar estas políticas (<a href="https://fpf.org/issue/ai-ml/" target="_blank" rel="noopener noreferrer">FPF, 2024</a>). Pregunte sobre:
     </p>
     <ul>
-      <li><strong>¿Utilizan datos de estudiantes para entrenar modelos de IA?</strong> Si es así, ¿es opt-in u opt-out?</li>
-      <li><strong>¿Pueden las escuelas elegir si participan?</strong></li>
+      <li><strong>¿Qué datos del alumnado trata cada función de IA y con qué fin?</strong></li>
+      <li><strong>Pregunta qué funciones puede activar o desactivar el docente para su clase.</strong></li>
       <li><strong>¿El procesamiento de IA se realiza en su infraestructura o se envía a terceros?</strong></li>
       <li><strong>¿Qué sucede con el trabajo de los estudiantes después de procesarlo?</strong></li>
     </ul>
@@ -113,7 +113,7 @@ export const content = (
 
     <h2>7. ¿Cuál es su política de retención de datos?</h2>
     <p>
-      Los datos que no existen no pueden ser robados. El principio de minimización de datos del RGPD requiere que las organizaciones conserven datos personales solo el tiempo necesario (<a href="https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/" target="_blank" rel="noopener noreferrer">ICO, 2024</a>). Pregunte:
+      Pide al proveedor los plazos de conservación y contrástalos con <a href="https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/" target="_blank" rel="noopener noreferrer">ICO, 2024</a>.
     </p>
     <ul>
       <li>¿Cuánto tiempo se conservan los datos de estudiantes después de que abandonan la plataforma?</li>
@@ -127,7 +127,7 @@ export const content = (
 
     <h2>8. ¿Qué sucede si hay una brecha?</h2>
     <p>
-      Todo proveedor debe tener un plan de respuesta a incidentes. El RGPD requiere notificación dentro de 72 horas (<a href="https://ico.org.uk/for-organisations/report-a-breach/personal-data-breach/" target="_blank" rel="noopener noreferrer">ICO, 2024</a>). Pregunte:
+      Pregunta quién avisará al centro tras un incidente y en qué plazo. Revisa <a href="https://ico.org.uk/for-organisations/report-a-breach/personal-data-breach/" target="_blank" rel="noopener noreferrer">ICO, 2024</a> con el responsable de protección de datos.
     </p>
     <ul>
       <li>¿Con qué rapidez nos notificarán de una brecha?</li>
@@ -170,13 +170,13 @@ export const content = (
 
     <h2>La nueva realidad para las escuelas</h2>
     <p>
-      La brecha de PowerSchool ha cambiado el panorama regulatorio. Los comisionados de privacidad han dejado claro que las escuelas no pueden simplemente confiar en los proveedores; deben verificar. Esto significa que estas diez preguntas no son solo buenas prácticas. Se están convirtiendo en un requisito legal.
+      Usa estas preguntas para organizar la revisión. Consulta al responsable de protección de datos qué obligaciones corresponden al centro y al servicio previsto.
     </p>
     <p>
       Documente las respuestas que reciba. Incluya requisitos de seguridad en sus contratos. Y no tenga miedo de alejarse de proveedores que no pueden proporcionar respuestas claras.
     </p>
     <p>
-      En WhimsyLabs, creemos que la transparencia genera confianza. Estamos encantados de responder las diez preguntas para cualquier escuela que considere nuestros laboratorios de ciencias virtuales. <a href="/es/contact/">Contáctenos</a> y le enviaremos nuestra documentación de seguridad completa.
+      ¿Quieres probar WhimsyLabs? <a href="/es/contact/">Contáctenos</a> con el cuestionario de seguridad del centro y las funciones que quieras probar.
     </p>
 
     <div className="references-section">
@@ -257,7 +257,7 @@ export const content = (
 
     <h2>Lecturas adicionales</h2>
     <ul>
-      <li><a href="/blog/royal-society-partnership-grants-vr-science-labs/">Escuelas del Reino Unido: Obtenga £3,000 para laboratorios de ciencias VR</a></li>
+      <li><a href="/blog/royal-society-partnership-grants-vr-science-labs/">Ayudas de la Royal Society para centros en 2027</a></li>
       <li><a href="/es/blog/teachers-are-experts-custom-experiment-designer/">Los profesores son los expertos. Nosotros solo construimos las herramientas.</a></li>
       <li><a href="/es/blog/ai-assessment-crisis-solution/">La detección de IA no funciona. La evaluación basada en procesos sí.</a></li>
     </ul>

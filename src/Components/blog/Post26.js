@@ -14,7 +14,7 @@ export const content = (
     <figure className="blog-image">
       <img
         src="/images/finalLab.png"
-        alt="Teacher and students using virtual lab software on tablets and computers"
+        alt="Teacher and pupils exploring a virtual lab"
         style={{ width: '100%', maxWidth: '700px', margin: '0 auto 1.5rem', display: 'block', borderRadius: '8px' }}
       />
       <figcaption style={{ textAlign: 'center', fontStyle: 'italic', color: '#666', marginBottom: '1.5rem' }}>
@@ -26,12 +26,12 @@ export const content = (
       The virtual lab software market has transformed dramatically over the past five years. What began as a pandemic necessity has matured into a sophisticated sector with genuine pedagogical benefits that extend well beyond emergency remote learning.
     </p>
     <p>
-      If you're evaluating virtual lab solutions for your school or district in 2026, this guide will help you understand the landscape, compare different approaches, and make the case to your leadership team.
+      If you select practical teaching tools for a university or college science department, start with one module. Ask the lecturer and a laboratory technician to map the simulation to the techniques students must demonstrate at the bench.
     </p>
 
     <h2>The State of Virtual Labs in 2026</h2>
     <p>
-      We're now in what researchers call the "post-pandemic maturity phase" of educational technology. The frantic adoption of 2020 and 2021 has given way to careful evaluation of what actually works. Schools are no longer asking "do we need virtual labs?" but rather "which virtual labs deliver real learning outcomes?"
+      We're now in what researchers call the "post-pandemic maturity phase" of educational technology. The frantic adoption of 2020 and 2021 has given way to careful evaluation of what actually works. Departments are now asking which virtual labs deliver real learning outcomes.
     </p>
     <p>
       Research from the <a href="https://www.oecd.org/education/" target="_blank" rel="noopener noreferrer">OECD</a> confirms that well-designed digital learning tools can improve outcomes, but implementation matters enormously. The quality gap between virtual lab solutions has widened. Some platforms have invested heavily in genuine simulation technology. Others remain glorified video players with multiple choice questions bolted on.
@@ -80,10 +80,10 @@ export const content = (
       VR provides superior immersion and spatial understanding. Manipulating 3D objects in virtual space builds intuition that flat screens struggle to match. The Meta Quest 3 and Apple Vision Pro have brought standalone VR to reasonable price points.
     </p>
     <p>
-      However, web-based delivery offers significant practical advantages. No special hardware required. Works on existing school devices. No headset hygiene concerns. No individual fitting adjustments eating into lesson time. For schools without dedicated VR equipment, web-first solutions remove adoption barriers entirely.
+      However, web-based delivery offers significant practical advantages. No special hardware required. Works on existing campus devices. No headset hygiene concerns. No individual fitting adjustments eating into lesson time. For departments without dedicated VR equipment, web-first solutions remove adoption barriers entirely.
     </p>
     <p>
-      The pragmatic choice for many schools in 2026 is a platform that delivers primarily via web browsers but supports VR for schools that have the hardware. This hybrid approach maximises flexibility without locking you into expensive equipment purchases.
+      The pragmatic choice for many departments in 2026 is a platform that delivers primarily via web browsers but supports VR for departments that have the hardware. This hybrid approach maximises flexibility without locking you into expensive equipment purchases.
     </p>
 
     <h2>Key Evaluation Criteria</h2>
@@ -96,7 +96,7 @@ export const content = (
       This should be non-negotiable. Does the simulation produce scientifically accurate results? Are measurements realistic? Does equipment behave the way real equipment behaves?
     </p>
     <p>
-      Request a trial and have your science teachers run experiments they know well. Do the results match what you'd expect in a real lab? Are error ranges appropriate? Can students generate anomalous results through poor technique, as they would in reality?
+      Request a trial and have your lecturers and technicians run experiments they know well. Do the results match what you'd expect in a real lab? Are error ranges appropriate? Can students generate anomalous results through poor technique, as they would in reality?
     </p>
 
     <h3>Pedagogical Approach</h3>
@@ -120,7 +120,7 @@ export const content = (
 
     <h3>Integration with Existing Systems</h3>
     <p>
-      Your school already has a learning management system, probably an SIS for student records, and various other platforms. How well does the virtual lab solution integrate?
+      Your institution already has a learning management system, probably an SIS for student records, and various other platforms. How well does the virtual lab solution integrate?
     </p>
     <p>
       Look for LTI (Learning Tools Interoperability) compliance, which is the standard for connecting educational software. Ask about single sign-on. Will teachers need to manage yet another set of logins, or can students access the virtual lab through your existing systems?
@@ -146,7 +146,7 @@ export const content = (
     </p>
     <ul>
       <li><strong>Per-student licensing:</strong> Simple to understand, scales with enrolment</li>
-      <li><strong>Per-seat licensing:</strong> Based on concurrent users, cheaper for schools with staggered schedules</li>
+      <li><strong>Per-seat licensing:</strong> Based on concurrent users, cheaper for departments with staggered schedules</li>
       <li><strong>Site licensing:</strong> Unlimited access for a fixed annual fee</li>
       <li><strong>Content bundles:</strong> Base platform plus add-on modules for specific subjects or curricula</li>
     </ul>
@@ -161,15 +161,15 @@ export const content = (
 
     <h3>AI Tutoring Gets Real</h3>
     <p>
-      After years of hype, AI tutoring in virtual labs has become genuinely useful. The best systems now offer contextual guidance that responds to what students actually do, not just what buttons they press. They can detect when students are struggling and offer appropriate scaffolding without giving away answers.
+      Ask to see the feedback after a missed calibration. Which action prompted it, and what can the lecturer change?
     </p>
     <p>
-      The key development is emotional intelligence. Advanced AI tutors can now detect signs of frustration through interaction patterns and adjust their approach accordingly (<a href="https://doi.org/10.1016/j.compedu.2023.104789" target="_blank" rel="noopener noreferrer">D'Mello & Graesser, 2023</a>). A frustrated student needs encouragement and scaffolding. A bored student needs challenge. Getting this balance right dramatically improves learning outcomes.
+      Repeated attempts can have several explanations. Before inferring frustration, ask what the student was testing. Discuss how guidance fits the task (<a href="https://doi.org/10.1016/j.compedu.2023.104789" target="_blank" rel="noopener noreferrer">D'Mello & Graesser, 2023</a>).
     </p>
 
     <h3>Better VR Hardware</h3>
     <p>
-      The latest generation of VR headsets has addressed many previous concerns. Higher resolution reduces motion sickness. Pass-through cameras allow teachers to get students' attention without removing headsets. Battery life has improved. And critically, prices have dropped to the point where class sets are feasible for many schools.
+      The latest generation of VR headsets has addressed many previous concerns. Higher resolution reduces motion sickness. Pass-through cameras allow teachers to get students' attention without removing headsets. Battery life has improved. And critically, prices have dropped to the point where class sets are feasible for many departments.
     </p>
     <p>
       That said, VR still isn't mandatory for effective virtual labs. The hardware is better, but web-based delivery remains the pragmatic choice for most schools.
@@ -180,7 +180,7 @@ export const content = (
       High-profile data breaches in EdTech have made schools more cautious about student data. The <a href={getLocalizedPath("/blog/edtech-vendor-security-questions-powerschool", language)}>PowerSchool breach</a> exposed millions of student records and raised urgent questions about vendor security practices.
     </p>
     <p>
-      When evaluating virtual lab solutions, scrutinise their data practices carefully. Where is student data stored? Is it encrypted? Who has access? Is data used to train AI models? Does the vendor comply with GDPR, FERPA, and COPPA? Can you request data deletion if you leave the platform?
+      Ask which data each feature processes, who has access and how long records are retained. Review the proposed settings with the institution’s data protection team.
     </p>
     <p>
       Vendors should be able to answer these questions clearly and specifically. Vague assurances about "taking privacy seriously" aren't sufficient.
@@ -188,28 +188,28 @@ export const content = (
 
     <h2>Making the Business Case to Leadership</h2>
     <p>
-      Convincing school leadership to invest in virtual lab software requires addressing their priorities directly.
+      Convincing faculty leadership to invest in virtual lab software requires addressing their priorities directly.
     </p>
 
     <h3>The Cost Argument</h3>
     <p>
-      Virtual labs don't eliminate the need for physical labs, but they dramatically reduce consumable costs and equipment replacement. Research from <a href="https://www.schoolsweek.co.uk/science-practicals/" target="_blank" rel="noopener noreferrer">Schools Week</a> suggests typical secondary schools spend £15,000-25,000 annually on science consumables. Virtual labs let students practice unlimited experiments without using physical materials.
+      Cost a pilot for one undergraduate module. Record the cohort size, practical groups, technician preparation time, consumables and concurrent licences needed. Use your own figures to estimate the cost per student who completes the practical.
     </p>
     <p>
-      There's also the time equation. With AI-assisted grading of practical work, teachers spend less time on assessment administration and more on actual teaching. If your science department is stretched thin, this efficiency gain has real value.
+      Time the review of a sample of practicals, including any corrections to suggested marks. Compare that workload with your current marking process.
     </p>
 
     <h3>The Access Argument</h3>
     <p>
-      Physical labs have capacity constraints. Equipment breaks. Rooms are booked. Weather affects fieldwork. Virtual labs are available 24/7, from anywhere, on any device. Students can practice at home. Absent students can catch up. Gifted students can extend their learning.
+      If the teaching lab is fully booked, a student who missed a session can rehearse the procedure on a computer. Check which devices the simulation supports before assigning independent work.
     </p>
     <p>
-      For schools serving disadvantaged communities, this access equity matters. Not every student has a safe, quiet space at home, but many have a phone or tablet. Virtual labs meet students where they are.
+      Ask whether students have a suitable computer at home. If they share a laptop or only have a phone, reserve time in a campus computer room.
     </p>
 
     <h3>The Outcomes Argument</h3>
     <p>
-      Ultimately, leadership cares about results. Research consistently shows that well-implemented virtual labs improve learning outcomes, particularly for practical skills and conceptual understanding (<a href="https://doi.org/10.1002/tea.21634" target="_blank" rel="noopener noreferrer">Potkonjak et al., 2016</a>). Students who practice procedures in virtual labs before entering physical labs perform better and make fewer errors.
+      Choose one learning outcome for the pilot. For example, check whether students can focus a microscope independently at the bench after practising online. Compare your observations with the research (<a href="https://doi.org/10.1002/tea.21634" target="_blank" rel="noopener noreferrer">Potkonjak et al., 2016</a>).
     </p>
     <p>
       Gather data from your trial period. Compare assessment results between classes using virtual labs and those using traditional methods. Show leadership concrete evidence, not just vendor marketing materials.
@@ -220,10 +220,10 @@ export const content = (
       We built WhimsyLabs with these principles in mind. Our platform runs on a genuine physics engine, not scripted animations. Students experience realistic cause and effect. Mistakes produce incorrect results, creating learning opportunities rather than dead ends.
     </p>
     <p>
-      Our AI tutor, <a href={getLocalizedPath("/blog/whimsycat-ai-tutor-transforming-science-education", language)}>WhimsyCat</a>, provides contextual guidance based on what students actually do. It detects frustration and adjusts its approach. Teachers retain full control over learning objectives and can customise experiments using our <a href={getLocalizedPath("/blog/teachers-are-experts-custom-experiment-designer", language)}>experiment designer</a>.
+      <a href={getLocalizedPath("/blog/whimsycat-ai-tutor-transforming-science-education", language)}>WhimsyCat</a> offers guidance based on the student’s actions. Students have no open chat box. Lecturers can use the <a href={getLocalizedPath("/blog/teachers-are-experts-custom-experiment-designer", language)}>experiment designer</a> to adapt the method, then review the replay and decide the mark.
     </p>
     <p>
-      We prioritise web-first delivery for maximum accessibility, with VR support for schools that want immersive experiences. Our platform integrates via LTI with major learning management systems. And we're serious about data privacy: per-school encryption, GDPR and FERPA compliance, and we never use student data to train AI models.
+      Every package includes desktop and classroom VR. Students can complete homework on desktop now. Tablet homework is planned for 2027. Ask your IT team to test the intended devices and access settings before rollout.
     </p>
 
     <h2>How to Compare Solutions</h2>
@@ -262,7 +262,7 @@ export const content = (
 
     <h2>Further Reading</h2>
     <ul>
-      <li><a href={getLocalizedPath("/blog/why-traditional-virtual-labs-fail-physics-engine", language)}>Why Traditional Virtual Labs Fail: The Physics Engine Difference</a></li>
+      <li><a href={getLocalizedPath("/blog/why-traditional-virtual-labs-fail-physics-engine", language)}>What a Physics Engine Changes in a Virtual Lab</a></li>
       <li><a href={getLocalizedPath("/blog/whimsycat-ai-tutor-transforming-science-education", language)}>Meet WhimsyCat: The AI Tutor That Understands Frustration</a></li>
       <li><a href={getLocalizedPath("/blog/virtual-labs-vs-physical-labs-cost-benefit-analysis", language)}>Virtual Labs vs Physical Labs: A Complete Cost-Benefit Analysis</a></li>
       <li><a href={getLocalizedPath("/blog/edtech-vendor-security-questions-powerschool", language)}>10 Questions to Ask EdTech Vendors About Data Security</a></li>

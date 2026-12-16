@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="data:,">
+  <title>Free titration practice with an optional 3D view | WhimsyLabs</title>
+  <meta name="description" content="Practise spotting a titration endpoint in your browser. Add alkali drop by drop, inspect the apparatus in 3D and compare the endpoint with an overshoot.">
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"LearningResource",
+    "name":"Spot the titration endpoint",
+    "description":"Add alkali in small steps, stop at the first lasting pale pink and compare a second run. The optional 3D view lets you turn the apparatus.",
+    "teaches":"Recognise the phenolphthalein endpoint and explain the effect of adding an extra drop.",
+    "learningResourceType":"Interactive exercise",
+    "educationalLevel":"Secondary school",
+    "isAccessibleForFree":true,
+    "inLanguage":"en",
+    "publisher":{"@type":"Organization","name":"WhimsyLabs","url":"https://whimsylabs.ai/"}
+  }
+  </script>
+  <!--STYLE-->
+  <script type="module" src="./practice.js"></script>
+</head>
+<body>
+  <main>
+    <header><a href="https://whimsylabs.ai/">WhimsyLabs</a><span>Secondary chemistry</span></header>
+    <h1>Spot the titration endpoint</h1>
+    <p class="intro">Practise an acid–base titration in your browser. Add alkali one drop at a time, then stop at the first pale pink that lasts after mixing. Choose <strong>Inspect in 3D</strong> to turn the apparatus. This free exercise works without 3D or a sign-in.</p>
+    <section class="bench" aria-label="Titration practice">
+      <div class="media">
+        <div class="picture">
+          <img id="still" src="./clear.webp" width="860" height="700" alt="A burette above a conical flask containing a colourless solution.">
+          <canvas id="rig" hidden aria-label="3D titration apparatus. Use the angle slider below to rotate it."></canvas>
+        </div>
+        <div class="tools">
+          <button id="view" hidden aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 7v10l9 5 9-5V7L12 2Zm-9 5 9 5 9-5m-9 5v10"/></svg><span>Inspect in 3D</span></button>
+          <label id="turn" hidden>Angle <input type="range" min="-36" max="36" value="0" aria-label="Apparatus angle in degrees"></label>
+          <span role="status" id="mode">Illustrated view</span>
+        </div>
+      </div>
+      <div class="controls">
+        <h2>When would you stop?</h2>
+        <p>The rough titre was about 24.4 mL. You’ve added 24.00 mL. Each drop adds 0.05 mL and the flask mixes automatically.</p>
+        <div aria-live="polite" aria-atomic="true">
+          <div class="reading"><strong id="volume">24.00 mL</strong><span id="colour">Colourless</span></div>
+          <p id="hint">Watch the indicator as you approach the endpoint.</p>
+        </div>
+        <div class="actions">
+          <button data-act="drop" disabled>+ 1 drop</button>
+          <button data-act="pair" disabled>+ 2 drops</button>
+          <button data-act="stop" disabled>Stop</button>
+        </div>
+        <button data-act="reset" disabled>Start again</button>
+        <noscript><p>Turn on JavaScript to add drops. The explanation below also works without it.</p></noscript>
+      </div>
+    </section>
+    <section class="lesson">
+      <h2>Why does one extra drop matter?</h2>
+      <p>In this model, phenolphthalein turns pale pink at the endpoint. One more drop deepens the pink and makes the recorded titre too high. Try a second run and compare the volumes.</p>
+      <a href="https://whimsylabs.ai/chemistry/">Explore the WhimsyLabs chemistry lab →</a>
+    </section>
+  </main>
+</body>
+</html>

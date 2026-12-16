@@ -1,0 +1,57 @@
+{
+  "en": {
+    "title": "One practical. A different sample for each pupil.",
+    "variation": "You can keep the same conditions for everyone or vary concentrations and trace impurities slightly from pupil to pupil. Each pupil then works with the readings from their own bench.",
+    "highlight": "A classmate’s result may be a poor fit for their sample.",
+    "method": "Choosing apparatus and using it well count for a substantial part of the mark. One question asks pupils about an action they took. A generic pasted answer can’t demonstrate that technique or explain their decisions.",
+    "modes": "How would you set this practical?",
+    "homework": "Homework",
+    "access": "Every package includes desktop and VR. Pupils can do homework on desktop now. Tablet support is planned for 2027.",
+    "exam": "Exam mode",
+    "examText": "Choose assessment only. Pupils complete the practical without coaching from WhimsyCat. Review their method and the suggested marks against your exam criteria."
+  },
+  "es": {
+    "title": "Una práctica, una muestra distinta para cada alumno",
+    "variation": "Puedes mantener las mismas condiciones para toda la clase o variar un poco las concentraciones y las impurezas de cada muestra. Cada alumno trabaja con sus propias lecturas.",
+    "highlight": "El resultado de un compañero puede no encajar con su muestra.",
+    "method": "La elección y el uso del material cuentan mucho en la nota. Una pregunta pide explicar una acción concreta. Pegar una respuesta genérica no demuestra esa técnica ni explica las decisiones.",
+    "modes": "¿Cómo quieres asignar la práctica?",
+    "homework": "Deberes",
+    "access": "Todos los planes incluyen ordenador y realidad virtual. Ya se pueden hacer los deberes en el ordenador. La compatibilidad con tabletas está prevista para 2027.",
+    "exam": "Modo examen",
+    "examText": "Solo evaluación. El alumnado trabaja sin pistas de WhimsyCat. Revisa el método y las notas propuestas según tus criterios de examen."
+  },
+  "fr": {
+    "title": "Un TP, un échantillon par élève",
+    "variation": "Gardez les mêmes conditions pour tous ou faites varier légèrement les concentrations et les traces d’impuretés. Chaque élève travaille alors avec ses propres mesures.",
+    "highlight": "Le résultat du voisin peut mal correspondre à son échantillon.",
+    "method": "Le choix et le maniement du matériel comptent pour une grande part de la note. Une question porte sur un geste de l’élève. Coller une réponse générique ne démontre pas la technique et n’explique pas les décisions.",
+    "modes": "Comment proposer ce TP ?",
+    "homework": "Devoir à la maison",
+    "access": "Chaque offre inclut l’ordinateur et la réalité virtuelle. Les devoirs sont déjà disponibles sur ordinateur. La prise en charge des tablettes est prévue pour 2027.",
+    "exam": "Mode examen",
+    "examText": "Évaluation seule. Les élèves effectuent le TP sans les conseils de WhimsyCat. Vérifiez leur méthode et les notes proposées en fonction de votre barème."
+  },
+  "de": {
+    "title": "Ein Versuch, individuelle Proben",
+    "variation": "Sie können die Bedingungen für alle gleich lassen oder Konzentrationen und Spuren von Verunreinigungen leicht variieren. So arbeitet jede Person mit ihren eigenen Messwerten.",
+    "highlight": "Das Ergebnis vom Nachbartisch passt vielleicht nicht zur eigenen Probe.",
+    "method": "Auswahl und Handhabung der Geräte machen einen wesentlichen Teil der Note aus. Eine Frage bezieht sich auf das eigene Vorgehen. Eine kopierte Standardantwort belegt weder die Technik noch die Entscheidungen.",
+    "modes": "Wie möchten Sie den Versuch einsetzen?",
+    "homework": "Hausaufgabe",
+    "access": "Alle Pakete umfassen Desktop und VR. Hausaufgaben sind schon jetzt am Computer möglich. Die Unterstützung für Tablets ist für 2027 geplant.",
+    "exam": "Prüfungsmodus",
+    "examText": "Reine Bewertung. Die Klasse arbeitet ohne Hinweise von WhimsyCat. Sie prüfen das Vorgehen und die vorgeschlagenen Punkte anhand Ihrer Prüfungskriterien."
+  },
+  "jp": {
+    "title": "同じ実験でも試料は一人ずつ変えられます",
+    "variation": "全員を同じ条件にすることも、濃度や微量不純物を少しずつ変えることもできます。生徒は自分の実験台で得た測定値を使います。",
+    "highlight": "隣の生徒の結果が自分の試料に合うとは限りません。",
+    "method": "器具の選択と操作が評価の大きな部分を占めます。生徒自身の操作を問う設問もあり、一般的な解答を貼り付けても技能や判断の理由は示せません。",
+    "modes": "どのように課題を出しますか？",
+    "homework": "宿題",
+    "access": "全プランでパソコンとVRを利用できます。宿題には現在パソコンで取り組めます。タブレットへの対応は2027年を予定しています。",
+    "exam": "試験モード",
+    "examText": "評価に専念するモードです。WhimsyCatの助言なしに生徒が実験し、先生が試験の基準に合わせて手順と採点案を確認します。"
+  }
+}

@@ -1,0 +1,23 @@
+.reagent-preview { background: #f3f3ff; color: #1f1968; text-align: start; }
+.reagent-layout {
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  gap: 1.25rem 2.5rem;
+  align-items: center;
+  max-width: 1170px;
+  margin-inline: auto;
+  padding: clamp(2rem, 5vw, 4rem) clamp(1.25rem, 5vw, 3.5rem);
+}
+.reagent-preview h2 { text-align: start; font-size: clamp(1.8rem, 3vw, 2.5rem); color: #1f1968; font-weight: 800; }
+.reagent-preview p { margin-block: 1rem; font-size: 1.05rem; line-height: 1.65; text-align: start; }
+.reagent-preview figure { min-width: 0; margin: 0; }
+.reagent-preview figcaption { padding-top: .8rem; font-size: .95rem; color: #342959; text-align: start; }
+/* Frame the chart and beaker within the original 1280 by 900 beta screenshots. */
+.reagent-screen { position: relative; overflow: hidden; aspect-ratio: 936 / 300; border-radius: .8rem; background: white; box-shadow: 0 6px 20px #1f196818; }
+.reagent-screen img { position: absolute; width: 136.752%; max-width: none; height: auto; left: -31.41%; top: -32.33%; }
+.reagent-preview details { grid-column: 1 / -1; border-top: 1px solid #c6c2eb; padding-top: 1rem; }
+.reagent-preview summary { font-weight: 700; cursor: pointer; }
+.reagent-preview details img { max-width: 100%; height: auto; display: block; margin: 1rem auto 0; }
+@media (max-width: 800px) {
+  .reagent-layout { grid-template-columns: minmax(0, 1fr); gap: .8rem; }
+}

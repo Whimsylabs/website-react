@@ -8,7 +8,7 @@ export const title =
 export const date = "2025-02-03";
 export const slug = "physicality-in-virtual-labs";
 export const description =
-  "Exploring how Whimsylabs' groundbreaking liquid physics and procedural training redefine science education.";
+  "Exploring how WhimsyLabs' groundbreaking liquid physics and procedural training redefine science education.";
 export const keywords = [
   "virtual lab physicality",
   "liquid physics simulation",
@@ -62,7 +62,7 @@ export const content = (
       only enhances technical proficiency but also fosters deeper conceptual
       understanding. In traditional educational settings, students often
       struggle with abstract concepts because they lack the opportunity to see
-      them in action. With Whimsylabs, concepts like fluid dynamics, chemical
+      them in action. With WhimsyLabs, concepts like fluid dynamics, chemical
       reactions, and instrument handling become intuitive, as students engage
       directly with the materials in a controlled yet realistic environment.
       Research in embodied cognition theory supports this approach, showing that
@@ -84,7 +84,7 @@ export const content = (
       className="rounded shadow center limited-size"
     />
     <p className="caption">
-      Whimsylabs' immersive simulation technology allows for precise, 360-degree
+      WhimsyLabs' immersive simulation technology allows for precise, 360-degree
       interactions with lab equipment, as demonstrated by the realistic handling
       of this beaker. This innovative approach bridges the gap between virtual
       training and real-world laboratory familiarity, fostering muscle memory
@@ -112,7 +112,7 @@ export const content = (
       before starting a titration, are detected and factored into assessment,
       reinforcing correct procedural techniques through experiential learning.
     </p>
-    {/* <img src={proceduralLab} alt="Procedural Training in Whimsylabs" className="rounded shadow center limited-size" /> */}
+    {/* <img src={proceduralLab} alt="Procedural Training in WhimsyLabs" className="rounded shadow center limited-size" /> */}
     <p className="caption">
       Performing real procedural actions develops muscle memory, just like in a
       physical lab.
@@ -123,7 +123,7 @@ export const content = (
       Traditional grading systems in virtual labs are often binary, either the
       student completes a procedure "correctly" or they fail. This simplistic
       approach does not reflect the nuanced way real-world laboratories
-      function. Whimsylabs introduces a groundbreaking grading system that
+      function. WhimsyLabs introduces a groundbreaking grading system that
       assesses performance across multiple parameters. Instead of a simple
       pass/fail model, our software evaluates a wide range of approaches and
       assigns scores accordingly, allowing students to explore different methods
@@ -157,7 +157,7 @@ export const content = (
       </a>
       ).
     </p>
-    {/* <img src={gradingSystem} alt="Whimsylabs Grading System" className="rounded shadow center limited-size" /> */}
+    {/* <img src={gradingSystem} alt="WhimsyLabs Grading System" className="rounded shadow center limited-size" /> */}
     <p className="caption">
       Our dynamic grading system assesses real procedural techniques rather than
       binary correctness.
@@ -174,7 +174,7 @@ export const content = (
     </p>
     <p>
       {" "}
-      Beyond education, Whimsylabs prepares students for real-world laboratory
+      Beyond education, WhimsyLabs prepares students for real-world laboratory
       environments in ways that conventional simulations cannot. Many industries
       require precision, dexterity, and adherence to strict procedural
       protocols, skills that cannot be developed through guided walkthrough
@@ -198,7 +198,7 @@ export const content = (
     <p>
       Our technology does not just simulate science, it teaches students how to
       do science. This commitment to fostering real skills, rather than rote
-      memorization, is why Whimsylabs is leading the next generation of STEM
+      memorization, is why WhimsyLabs is leading the next generation of STEM
       education.
     </p>
 

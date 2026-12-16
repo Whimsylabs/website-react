@@ -189,12 +189,12 @@ export const content = (
       <ul>
         <li>
           <a href="/blog/uk-government-ai-education-funding-2026/">
-            UK Invests £49m in AI Education: What This Means for Schools
+            UK school AI funding and the £49m figure
           </a>
         </li>
         <li>
           <a href="/blog/whimsylabs-wins-techlearning-best-of-bett-2026/">
-            WhimsyLabs Wins Tech&amp;Learning Best of BETT 2026 Award
+            WhimsyLabs in Tech &amp; Learning’s Best of BETT 2026
           </a>
         </li>
         <li>

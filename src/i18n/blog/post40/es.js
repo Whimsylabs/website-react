@@ -1,33 +1,25 @@
 import React from "react";
-export const title = "El 94% usa IA en trabajos evaluados, y no es el problema";
-export const description = "La encuesta HEPI 2026 muestra un uso casi universal de IA entre estudiantes británicos. La verdadera crisis no es el uso de IA en sí, sino que seguimos evaluando resultados que la IA puede producir fácilmente. La evaluación basada en procesos ofrece una solución.";
+export const title = "Cómo evaluar las prácticas cuando el alumnado usa IA";
+export const description = "La encuesta HEPI de 2026 estudió el uso de IA entre universitarios británicos. Una repetición y una pregunta ayudan a evaluar la técnica de laboratorio.";
 export const keywords = [
   "IA en educación",
   "uso de IA por estudiantes",
   "crisis de evaluación",
   "evaluación basada en procesos",
-  "evaluación a prueba de IA",
+  "evaluación de prácticas",
   "evaluación laboratorio virtual",
   "encuesta HEPI IA 2026",
   "fallos detección IA"
 ];
 export const content = (
   <>
-    <p>
-      La Encuesta de IA Generativa para Estudiantes 2026 del Higher Education Policy Institute llegó la semana pasada con una estadística que acaparó titulares: el 94% de los estudiantes universitarios británicos ahora usan IA generativa para ayudar con trabajos evaluados (
-      <a
+    <p>En la encuesta HEPI de 2026, el 94 % de los universitarios británicos encuestados declaró usar IA generativa en trabajos evaluados (<a
         href="https://www.hepi.ac.uk/reports/student-generative-ai-survey-2026/"
         target="_blank"
         rel="noopener noreferrer"
       >
         HEPI, 2026
-      </a>
-      ). La reacción fue predecible. Algunos comentaristas se lamentaron por la integridad académica. Otros pidieron herramientas de detección más estrictas. Unos pocos sugirieron simplemente aceptar la derrota y dejar que la IA escriba todo.
-    </p>
-
-    <p>
-      Todas estas respuestas pierden el punto. La cifra del 94% no es evidencia de que los estudiantes estén haciendo trampa en masa. Es evidencia de que la evaluación tradicional está rota, y lo ha estado por algún tiempo. Hemos estado calificando resultados que la IA ahora puede producir sin esfuerzo, y luego actuamos sorprendidos cuando los estudiantes usan IA para producirlos. El problema no son los estudiantes. El problema es que hemos estado evaluando las cosas equivocadas.
-    </p>
+      </a>). La cifra abarca distintos usos.</p>
 
     <h2>¿Qué muestra realmente la encuesta HEPI?</h2>
 
@@ -83,46 +75,22 @@ export const content = (
       Este no es un problema nuevo. Los estudiantes siempre han encontrado formas de acortar las evaluaciones: copiar de años anteriores, dividir el trabajo entre grupos de estudio, comprar ensayos en línea. La IA simplemente ha democratizado el atajo, haciéndolo accesible para todos en lugar de solo para aquellos con recursos o conexiones. La escala ha cambiado, pero el problema subyacente, que evaluamos resultados desconectados del proceso, ha existido por décadas.
     </p>
 
-    <h2>¿Cómo es la evaluación a prueba de IA?</h2>
+    <h2>¿Qué demuestra la técnica empleada?</h2>
 
-    <p>
-      El Panorama de la Educación Digital de la OCDE 2026 respondió a esta pregunta explícitamente: "En lugar de calificar el trabajo final, los profesores deberían evaluar cómo un estudiante interactuó con la IA, cómo criticó su resultado y cómo refinó sus ideas a lo largo del tiempo" (
-      <a
+    <p>Un informe puede describir una valoración perfecta. Para observar cómo se reconoció el punto final, revisa las últimas gotas y comenta cómo evaluar el proceso (<a
         href="https://www.oecd.org/en/publications/oecd-digital-education-outlook-2026_062a7394-en.html"
         target="_blank"
         rel="noopener noreferrer"
       >
         OCDE, 2026
-      </a>
-      ). Esta es la evaluación orientada a procesos: evaluar no lo que los estudiantes producen, sino cómo se involucran con el aprendizaje para producirlo.
-    </p>
-
-    <p>
-      En la práctica, esto significa capturar el proceso mismo. Cuando un estudiante trabaja en un problema, ¿qué decisiones toma? Cuando encuentra dificultades, ¿cómo responde? Cuando su primer enfoque falla, ¿se adapta o se rinde? Estas preguntas abordan lo que la educación realmente busca desarrollar: habilidades de pensamiento, capacidad de resolución de problemas y la capacidad de aprender de los errores.
-    </p>
-
-    <p>
-      La ciencia de laboratorio ofrece un ejemplo particularmente claro. No puedes usar IA para atravesar la técnica de pipeteo. No puedes pedirle a ChatGPT que desarrolle tu control motor fino, tu capacidad de observar cambios sutiles de color, o tu instinto para cuando un experimento se siente mal. Estas habilidades existen en el cuerpo y se desarrollan a través de la práctica. Un estudiante que observa a la IA generar un informe de laboratorio perfecto no ha aprendido nada sobre trabajar en un laboratorio.
-    </p>
-
+      </a>).</p>
     <h2>Cómo los laboratorios virtuales hacen posible la evaluación de procesos</h2>
 
-    <p>
-      En WhimsyLabs, la evaluación orientada a procesos no es una adaptación en respuesta a la IA. Es cómo diseñamos nuestra plataforma desde el principio. Nuestros laboratorios virtuales capturan cada acción que realiza un estudiante: qué equipo selecciona, en qué orden realiza los pasos, cómo responde a resultados inesperados y cómo mejora su técnica con el tiempo. Este registro de interacciones crea un registro detallado del pensamiento científico en acción.
-    </p>
+    <p>En WhimsyLabs el docente puede reproducir la práctica, comprobar el material elegido y comparar la secuencia de acciones con sus criterios.</p>
 
-    <p>
-      <strong>El registro de acciones</strong> es la base. Cuando un estudiante pipetea una solución, rastreamos su técnica: el ángulo en que sostiene la pipeta, la velocidad con que dispensa, si prehumedece la punta. Cuando mide la temperatura, registramos no solo la lectura final sino cuándo la tomó, cuántas lecturas hizo y si esperó al equilibrio. Estos detalles granulares revelan si un estudiante está desarrollando hábitos de laboratorio adecuados o simplemente pasando por los movimientos.
-    </p>
+    <p>Dos estudiantes anotan el mismo volumen. Uno agitó tras cada gota. Otro cerró el grifo antes de mezclar. Pregunta qué observaron y qué repetirían.</p>
 
-    <p>
-      <strong>La calificación de técnica</strong> se basa en el registro de acciones para evaluar la competencia procedimental. Un estudiante que alcanza el punto final correcto en una titulación a través de técnica descuidada recibe retroalimentación diferente que uno cuya técnica fue precisa pero que calculó mal la molaridad. Ambos necesitan mejorar, pero de diferentes maneras. La evaluación tradicional, enfocada solo en la respuesta final, no puede distinguir entre ellos.
-    </p>
-
-    <p>
-      <strong>La comparación de caminos expertos</strong> pone el comportamiento del estudiante en contexto. Hemos mapeado cómo los científicos expertos abordan experimentos comunes, identificando los árboles de decisión y patrones de resolución de problemas que caracterizan el pensamiento científico competente. Cuando el enfoque de un estudiante diverge significativamente de los caminos expertos, señala una oportunidad para orientación dirigida. Cuando su enfoque se alinea con el razonamiento experto incluso si llega a una conclusión incorrecta, sugiere que su pensamiento científico se está desarrollando apropiadamente.
-    </p>
-
+    <p>Una pregunta de reflexión parte de las acciones de cada estudiante. Contrasta la nota propuesta con su explicación. El docente decide la nota final.</p>
     <h2>La crisis de evaluación también es una oportunidad</h2>
 
     <p>
@@ -139,20 +107,14 @@ export const content = (
 
     <h2>Qué significa esto para la educación científica</h2>
 
-    <p>
-      La educación científica enfrenta un desafío particular porque las habilidades de laboratorio son centrales para la disciplina. Un estudiante que nunca ha sostenido una pipeta, ajustado un microscopio u observado una reacción química no puede afirmar entender la ciencia en ningún sentido significativo. Sin embargo, la evaluación tradicional de laboratorio, enfocada en informes escritos, siempre ha sido vulnerable a los atajos. La IA simplemente ha hecho imposible ignorar la vulnerabilidad.
-    </p>
-
-    <p>
-      La solución no es prohibir la IA de la educación científica. Es evaluar lo que la IA no puede hacer: las habilidades físicas, la competencia procedimental, la capacidad de responder a desafíos experimentales en tiempo real. Los laboratorios virtuales que capturan datos de procesos hacen esto posible a escala. El registro de interacciones de un estudiante proporciona evidencia más rica de su desarrollo científico que cualquier informe escrito podría, y no puede ser falsificado por ninguna IA.
-    </p>
+    <p>La repetición muestra la actividad en la simulación. No acredita la autoría ni descarta ayuda externa. Para evaluar la técnica física, observa también al estudiante en el laboratorio.</p>
 
     <p>
       Los autores de HEPI concluyen que "las instituciones tienen un papel crucial en asegurar que la IA mejore el aprendizaje en lugar de disminuirlo." Recomiendan inducción estructurada de IA, cambios curriculares para enseñar habilidades de IA explícitamente y orientación clara específica de evaluación. Todo esto es importante. Pero el cambio más fundamental requerido es repensar qué evaluamos en primer lugar.
     </p>
 
     <p>
-      El noventa y cuatro por ciento de los estudiantes usando IA no es una crisis. Es una señal de que la evaluación debe evolucionar. Las herramientas existen. La investigación lo respalda. La única pregunta es si la educación se adaptará, o continuará luchando una guerra de detección que ya ha perdido.
+      Tras la clase, compara varios informes con sus registros. ¿Qué decisiones habrían pasado inadvertidas si solo hubieras leído los informes?
     </p>
 
     <>

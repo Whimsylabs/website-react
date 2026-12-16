@@ -142,7 +142,7 @@ export const content = (
         </li>
         <li>
           <a href="/es/blog/why-traditional-virtual-labs-fail-physics-engine/">
-            Por qué fallan otros laboratorios virtuales: la solución del motor de física
+            Qué cambia un motor físico en el laboratorio virtual
           </a>
         </li>
         <li>

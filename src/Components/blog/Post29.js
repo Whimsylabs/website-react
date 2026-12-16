@@ -210,7 +210,7 @@ export const content = (
     <h2>Further Reading</h2>
     <ul>
       <li><a href={getLocalizedPath("/blog/science-real-time-physics-simulations-virtual-labs", language)}>Real-Time Physics in Virtual Labs: Making Learning Fun</a></li>
-      <li><a href={getLocalizedPath("/blog/why-traditional-virtual-labs-fail-physics-engine", language)}>Why Traditional Virtual Labs Fail: The Physics Engine Problem</a></li>
+      <li><a href={getLocalizedPath("/blog/why-traditional-virtual-labs-fail-physics-engine", language)}>What a Physics Engine Changes in a Virtual Lab</a></li>
       <li><a href={getLocalizedPath("/blog/sandbox-learning-revolution-stem-education", language)}>The Sandbox Learning Revolution: Why Freedom to Fail is Essential</a></li>
       <li><a href={getLocalizedPath("/blog/teachers-are-experts-custom-experiment-designer", language)}>Teachers Are the Experts: Custom Experiment Designer</a></li>
     </ul>

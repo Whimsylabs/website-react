@@ -1,0 +1,203 @@
+{
+  "back": "Für Lehrkräfte",
+  "trial": "Kostenlosen Klassentest planen",
+  "request": "Kostenlosen Schultest anfragen",
+  "quote": "Angebot für die Schule anfordern",
+  "mediaLabel": "Video in Vorbereitung",
+  "related": "Weiterführende Informationen",
+  "resources": "Kostenlose Aufgaben mit druckbaren Unterrichtshinweisen",
+  "circuit": "Die zweite Lampe soll weiterleuchten",
+  "titration": "Den Farbumschlag treffen",
+  "displacement": "Einen unbekannten Stein vermessen",
+  "number": "Wie viele Lernende brauchen Zugang?",
+  "sizeHint": "Eine Schätzung genügt. Sie können das Feld leer lassen und die Zahl später angeben.",
+  "experiment-builder": {
+    "intro": "Verwenden Sie einen Lehrplanversuch direkt, passen Sie ihn an oder erstellen Sie einen eigenen. Im Beta-Editor bestimmen Sie Aufbau und Aufgaben.",
+    "optional": "Der Editor ist in der Beta-Phase. Auf Wunsch erstellt die KI in Sekunden bis Minuten einen Entwurf. Sie wählen Geräte, Aufgaben und Bewertungskriterien und entscheiden über die Freigabe.",
+    "imageAlt": "Der Editor listet eine Bürette, eine Pipette, drei Kolben und die Reagenzien für eine Titration auf.",
+    "caption": "Eine Lehrkraft ändert eine Titrationsaufgabe und prüft die Schüleransicht. Das Bild zeigt die Materialliste im Editor.",
+    "title": "„Da ist noch Wasser im Kolben!“",
+    "lead": "Eine Schülerin hat ihren Erlenmeyerkolben mit destilliertem Wasser ausgespült. Muss sie noch einmal anfangen? Lassen Sie die ganze Klasse der Frage nachgehen.",
+    "sections": [
+      [
+        "Mit der üblichen Titration beginnen",
+        "Behalten Sie das Volumen der Säureprobe, die Konzentration der Lauge und den Indikator bei. Lassen Sie die Klasse den Verbrauch an Lauge bis zum Farbumschlag protokollieren."
+      ],
+      [
+        "Einen Arbeitsauftrag ändern",
+        "„Wiederholt den Versuch mit etwas destilliertem Wasser im Kolben. Gebt die gleiche abgemessene Säureprobe dazu. Sagt vorher, wie sich der Messwert ändern wird, und prüft eure Vermutung.“ Die Klasse wählt dafür einen eigenen Weg."
+      ],
+      [
+        "Bewertungskriterien festlegen",
+        "Achten Sie auf vergleichbare Bedingungen und eine gute Begründung. Das Wasser verdünnt die Säure, doch ihre Stoffmenge bleibt gleich. Die Messwerte sollten im Rahmen der Messunsicherheit übereinstimmen. Die Aufzeichnung zeigt, was tatsächlich verändert wurde."
+      ]
+    ],
+    "links": [
+      [
+        "Titrationsaufgabe ausprobieren",
+        "/students/titration/"
+      ],
+      [
+        "Einen Versuch auswerten",
+        "/practical-skills-assessment/"
+      ],
+      [
+        "Das Chemielabor erkunden",
+        "/chemistry/"
+      ]
+    ]
+  },
+  "practical-skills-assessment": {
+    "session": {
+      "heading": "Die Spindel wurde gewechselt. Auch die Einstellung?",
+      "context": "WhimsyCat erkannte die Korrekturen bei einer Viskositätsmessung. Die anschließende Frage bezog sich auf die eigenen pH-Messwerte der lernenden Person.",
+      "feedback": "Rückmeldung zur Sitzung",
+      "body": "Du gehst sicher mit dem Viskosimeter um. Nach Einsetzen der RV2-Spindel hast du die Einstellung von RV1 auf RV2 geändert. So passte die Umrechnung zur eingesetzten Spindel. Die Messwerte stabilisierten sich bei 302,32 cP und einem Drehmoment von etwa 15 %. Als RV1 eingesetzt war und die Einstellung noch RV2 anzeigte, hast du sie auf RV1 umgestellt. Die Werte lagen wieder bei etwa 300,6 cP. Das war eine präzise Korrektur. Tariere die Waage beim nächsten Mal vor dem Wiegen des Becherglases. Die aufgezeichnete Tara lag bei 0 g, sodass die 340 g das Gefäß einschließen. Kalibriere zunächst bei pH 7 und dann bei pH 4. Warte vor dem Ablesen, bis sich die Sonde stabilisiert hat.",
+      "question": "Frage zum Nachdenken",
+      "reflection": "Wie würdest du mit Blick auf deine pH-Messwerte Kalibrierung, Stabilisierung und Messung zeitlich anordnen, damit der Messwert die Probe und nicht den vorherigen Zustand der Sonde widerspiegelt?"
+    },
+    "intro": "WhimsyLabs zeichnet auf, wie Ihre Klasse im virtuellen Labor arbeitet. Schauen Sie sich eine Entscheidung erneut an und prüfen Sie den Bewertungsvorschlag von WhimsyCat anhand Ihrer Kriterien. Sie entscheiden über die Note.",
+    "imageAlt": "Im Titrationsprotokoll mit 41 Arbeitsschritten wird bei 00:42 die Bürette am Stativ befestigt.",
+    "caption": "Eine Lehrkraft prüft die vorgeschlagene Note anhand der Aufzeichnung. Das Protokoll zeigt bei 00:42 die Befestigung der Bürette.",
+    "title": "Zwei Lernende messen dasselbe Volumen",
+    "lead": "Würden Sie die Arbeitsweise beider gleich bewerten? Probieren Sie dieses Beispielraster für die letzten Tropfen einer Titration aus.",
+    "sections": [
+      [
+        "2 Punkte · Kontrolliert",
+        "Kurz vor dem Endpunkt wird die Lauge langsamer und tropfenweise zugegeben. Vor dem Stoppen wird der Kolben geschwenkt und die Farbe geprüft."
+      ],
+      [
+        "1 Punkt · Unregelmäßig",
+        "Die Zugabe wird langsamer, doch vor dem Mischen fallen mehrere Tropfen. Was könnte zwischen zwei Tropfen unbemerkt geblieben sein?"
+      ],
+      [
+        "0 Punkte · Endpunkt nochmals üben",
+        "Der Hahn bleibt während des Farbumschlags offen. Sehen Sie sich die Stelle gemeinsam an und fragen Sie, wann die Person beim nächsten Versuch langsamer werden würde."
+      ]
+    ],
+    "note": "Dieses Beispiel bewertet eine einzelne Fertigkeit. WhimsyCat gibt zu jedem Bewertungsvorschlag an, wie sicher die Einschätzung ist. Prüfen Sie die Beobachtungen anhand Ihrer Kriterien, bevor Sie die Note eintragen.",
+    "links": [
+      [
+        "So schlägt WhimsyCat Bewertungen vor",
+        "/ai-assessment/#how-it-works"
+      ],
+      [
+        "Eigene Kriterien festlegen",
+        "/experiment-builder/"
+      ],
+      [
+        "Die Aufgabe zum Farbumschlag ausprobieren",
+        "/students/titration/"
+      ]
+    ]
+  },
+  "gcse-required-practicals": {
+    "intro": "Mit WhimsyLabs kann Ihre Klasse einen schwierigen Handgriff vor dem Einsatz der echten Geräte üben. Die Beispiele orientieren sich an den britischen GCSE-Vorgaben der AQA für die einzelnen naturwissenschaftlichen Fächer.",
+    "imageAlt": "Ein Becherglas auf einem Dreifuß im virtuellen Labor von WhimsyLabs.",
+    "title": "Was lässt sich vor der Laborstunde üben?",
+    "lead": "Wählen Sie eine Fertigkeit, die Sie später im Labor sehen möchten. Geben Sie der Klasse eine Frage für die Übung mit und greifen Sie sie im Schullabor wieder auf.",
+    "sections": [
+      [
+        "Chemie 8462 · Versuch 2",
+        "Titration, nur im Einzelfach Chemie. Die Klasse bestimmt den Endpunkt bei der Titration einer starken Säure mit einer starken Lauge und begründet, weshalb sie den Versuch wiederholen würde. Vergleichen Sie im Labor die gemessenen Volumina.",
+        "Den Farbumschlag üben",
+        "/students/titration/"
+      ],
+      [
+        "Biologie 8461 · Versuch 1",
+        "Mikroskopie. Üben Sie, einen Objektträger zu positionieren, die Beleuchtung einzustellen und das Bild scharfzustellen. Anschließend beobachtet die Klasse Pflanzen- und Tierzellen unter dem Lichtmikroskop und fertigt beschriftete Zeichnungen an.",
+        "Virtuelle Mikroskopie erkunden",
+        "/biology/"
+      ],
+      [
+        "Physik 8463 · Versuch 5",
+        "Dichte. Üben Sie, das Volumen eines unregelmäßigen Steins durch Wasserverdrängung zu bestimmen. Welche beiden Messwerte braucht man dafür und welche weitere Größe fehlt zur Bestimmung der Dichte?",
+        "Wasserverdrängung ausprobieren",
+        "/students/water-displacement/"
+      ]
+    ],
+    "note": "Die AQA verlangt von Schulen eine Bestätigung, welche Schritte sie unternommen haben, damit alle Lernenden die Pflichtversuche durchführen und dokumentieren. Diese Beispiele dienen der Vorbereitung und Wiederholung. Prüfen Sie die vollständigen Vorgaben für Ihren Kurs.",
+    "links": [
+      [
+        "AQA GCSE Chemie 8462",
+        "chemistry"
+      ],
+      [
+        "AQA GCSE Biologie 8461",
+        "biology"
+      ],
+      [
+        "AQA GCSE Physik 8463",
+        "physics"
+      ]
+    ]
+  },
+  "school-pricing": {
+    "included": "Jedes Paket enthält den Zugang am Computer und in VR.",
+    "intro": "Wir erstellen ein Angebot für Ihre Schule anhand der Zahl der Lernenden und der geplanten Versuche. Eine ungefähre Zahl reicht zunächst aus.",
+    "title": "Was gehört ins Angebot für Ihre Fachschaft?",
+    "lead": "Liegt Ihnen bereits ein Angebot für ein virtuelles 3D-Labor vor? Nennen Sie uns die Zahl der Lernenden, die Nutzungsdauer und die gewünschten Funktionen. Wir erstellen ein Gegenangebot für dieselben Anforderungen. Das Angebot des anderen Anbieters können Sie vertraulich behandeln.",
+    "sections": [
+      [
+        "Wer braucht Zugang?",
+        "Teilen Sie uns die Jahrgänge und Fächer mit. Zählen Sie Personen, die drei naturwissenschaftliche Fächer belegen, für die Kalkulation nur einmal."
+      ],
+      [
+        "Welche Funktionen sind wichtig?",
+        "Möchten Sie Versuche bearbeiten, Aufzeichnungen ansehen oder Bewertungsvorschläge nutzen? Lassen Sie sich bestätigen, welche Funktionen im Angebot enthalten sind."
+      ],
+      [
+        "Was benötigen Sie für den Start?",
+        "Nennen Sie uns die Geräte, die Lernplattform und den Fortbildungsbedarf an Ihrer Schule. Bitten Sie darum, eventuelle Kosten für Einrichtung oder Betreuung getrennt auszuweisen."
+      ]
+    ],
+    "links": [
+      [
+        "Kostenlosen Test planen",
+        "/school-trial/"
+      ],
+      [
+        "Fördermöglichkeiten ansehen",
+        "/grants/"
+      ],
+      [
+        "Datensicherheit prüfen",
+        "/data-security/"
+      ]
+    ]
+  },
+  "school-trial": {
+    "intro": "Lehrkräfte können WhimsyLabs kostenlos mit ihrer Klasse testen. Wählen Sie einen Versuch aus dem kommenden Unterricht und sagen Sie uns, welche Fertigkeit Sie in der Aufzeichnung prüfen möchten.",
+    "imageAlt": "Titrationsaufbau in WhimsyLabs",
+    "title": "Ein Test für die nächste Unterrichtsstunde",
+    "lead": "Kam der Link aus Ihrer Klasse? Die drei kurzen Aufgaben können Sie sofort einsetzen. Zu jeder gibt es Unterrichtshinweise zum Ausdrucken.",
+    "sections": [
+      [
+        "Vor der Stunde",
+        "Geben Sie im Formular Fach, Jahrgang, Klassengröße und vorhandene Geräte an. Wir besprechen den Versuch, bestätigen die Zugänge und vereinbaren mit Ihnen den Testzeitraum."
+      ],
+      [
+        "Ein Problem stellen",
+        "Lassen Sie zwei Lampen so anschließen, dass eine weiterleuchtet, sobald die andere abgeklemmt wird. Geben Sie der Klasse Zeit für eine zweite Idee."
+      ],
+      [
+        "Die Aufzeichnung in der Fachschaft besprechen",
+        "Wählen Sie eine Stelle, an der jemand den Lösungsweg geändert hat. Fragen Sie im Kollegium, was die nächste Stunde nach dieser Beobachtung aufgreifen sollte. Lässt sich der Vorschlag gleich umsetzen?"
+      ]
+    ],
+    "links": [
+      [
+        "Schulangebot anfordern",
+        "/school-pricing/"
+      ],
+      [
+        "Einen eigenen Versuch entwerfen",
+        "/experiment-builder/"
+      ],
+      [
+        "Ein Bewertungsraster ansehen",
+        "/practical-skills-assessment/"
+      ]
+    ]
+  }
+}

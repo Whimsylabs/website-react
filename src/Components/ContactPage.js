@@ -1,14 +1,31 @@
-import React, { useState, useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import Header from './Header';
 import Footer from './Footer';
 import PageReader from './PageReader';
 import './ContactPage.css';
 import { Helmet } from 'react-helmet-async';
-import { sendToCRM, parseFullName } from '../utils/crmWebhook';
+import { submitWebsiteEnquiry } from '../utils/submitWebsiteEnquiry';
+import { trackAudienceEvent } from '../utils/audienceEvents';
+import { schoolEnquiry } from '../utils/schoolReferral';
+import schoolEnquiries from '../i18n/schoolEnquiries.json';
+import { getContactTranslations } from '../i18n/contactDataGenerator';
+import { useTranslation } from '../i18n/translations';
 import { getLocalizedPath } from '../i18n';
 
-const ContactPage = ({ language }) => {
+const ContactPage = ({ language = 'en' }) => {
+  const copy = getContactTranslations(language);
+  const school = schoolEnquiries[language] || schoolEnquiries.en;
+  const { t } = useTranslation(language);
   const [activeForm, setActiveForm] = useState('trial'); // 'general' or 'trial'
+  const [source, setSource] = useState(null);
+  const ready = source !== null;
+  const direct = ready && source !== 'education';
+  const quote = source === 'school-pricing';
+  const heading = quote ? school.quoteTitle : direct ? school.trialTitle : copy.mainHeading;
+  const intro = quote ? school.quoteIntro : direct ? school.trialIntro : copy.subheading;
+  const prompt = quote ? school.quoteExample : direct ? school.trialExample :
+    activeForm === 'trial' ? copy.trialPlaceholder : copy.generalPlaceholder;
+  const action = quote ? school.quoteAction : activeForm === 'trial' ? copy.requestTrial : copy.sendMessage;
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -21,25 +38,7 @@ const ContactPage = ({ language }) => {
   });
   const [formSubmitted, setFormSubmitted] = useState(false);
   const [formError, setFormError] = useState(false);
-  const [errorMessage, setErrorMessage] = useState('Please fill out all required fields.');
-  const [scriptURL, setScriptURL] = useState('');
-  
-  // Fetch the script URL from a secure source
-  useEffect(() => {
-    // Option 1: Load from config file that's in .gitignore
-    import('../config.js')
-      .then(config => {
-        setScriptURL(config.config.formScriptUrl);
-      })
-      .catch(error => {
-        console.error('Error loading config:', error);
-        // Fallback to environment variable if config fails
-        if (process.env.REACT_APP_FORM_SCRIPT_URL) {
-          setScriptURL(process.env.REACT_APP_FORM_SCRIPT_URL);
-        }
-      });
-  }, []);
-
+  const [errorMessage, setErrorMessage] = useState(copy.errorMessage);
   const handleInputChange = (e) => {
     const { name, value } = e.target;
     setFormData({
@@ -49,14 +48,25 @@ const ContactPage = ({ language }) => {
   };
 
   const [isSubmitting, setIsSubmitting] = useState(false);
+
+  useEffect(() => {
+    const referral = schoolEnquiry(window.location.search);
+    setSource(referral.source);
+    if (referral.source === 'school-pricing') {
+      setActiveForm('general');
+      setFormData(data => ({ ...data, studentCount: referral.count }));
+    }
+  }, []);
   
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     
+    if (!ready || isSubmitting || e.currentTarget.elements.website.value) return;
+
     // Basic validation
-    if (!formData.name || !formData.email || !formData.school || !formData.message) {
+    if (![formData.name, formData.email, formData.school, formData.message].every(value => value.trim())) {
       setFormError(true);
-      setErrorMessage('Please fill out all required fields.');
+      setErrorMessage(copy.errorMessage);
       return;
     }
     
@@ -64,162 +74,107 @@ const ContactPage = ({ language }) => {
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailRegex.test(formData.email)) {
       setFormError(true);
-      setErrorMessage('Please enter a valid email address.');
+      setErrorMessage(copy.emailError);
       return;
     }
     
     setIsSubmitting(true);
     
-    // Send to CRM (fire-and-forget - don't block form submission)
-    const { first_name, last_name } = parseFullName(formData.name);
-    sendToCRM({
-      form_type: activeForm === 'trial' ? 'trial_request' : 'contact',
-      email: formData.email,
-      first_name,
-      last_name,
-      company: formData.school,
-      job_title: formData.role,
-      phone: formData.phoneNumber,
-      message: formData.message,
-      metadata: {
-        student_count: formData.studentCount,
-        preferred_contact: formData.preferredContact
+    try {
+      // Keep a quote legible even if the sheet only reads general enquiry fields.
+      const { name, email, school, message, studentCount } = formData;
+      const fields = activeForm === 'trial' ? formData : { name, email, school, message };
+      if (quote) {
+        fields.studentCount = studentCount;
+        fields.message = ['School quote request', studentCount && `Pupils: ${studentCount}`, message]
+          .filter(Boolean).join('\n');
       }
-    });
-    
-    // Check if we have a script URL
-    if (!scriptURL) {
-      setFormError(true);
-      setErrorMessage('Unable to submit form at this time. Please email us directly.');
-      setIsSubmitting(false);
-      return;
-    }
-    
-    // Prepare form data for submission
-    const formDataToSend = new FormData();
-    Object.keys(formData).forEach(key => {
-      formDataToSend.append(key, formData[key]);
-    });
-    
-    // Add form type (trial or general)
-    formDataToSend.append('formType', activeForm);
-    
-    // Add user agent for spam detection
-    formDataToSend.append('userAgent', navigator.userAgent);
-    
-    // Add honeypot field (should be empty, used for spam protection)
-    formDataToSend.append('website', '');
-    
-    // Send data to Google Sheets
-    fetch(scriptURL, { method: 'POST', body: formDataToSend })
-      .then(response => {
-        console.log('Success!', response);
-        setFormSubmitted(true);
-        setFormError(false);
-        setIsSubmitting(false);
-        
-        // Reset form after submission
-        setFormData({
-          name: '',
-          email: '',
-          school: '',
-          role: '',
-          phoneNumber: '',
-          studentCount: '',
-          message: '',
-          preferredContact: 'email'
-        });
-      })
-      .catch(error => {
-        console.error('Error!', error.message);
-        setFormError(true);
-        setErrorMessage('There was a problem submitting your form. Please try again or email us directly.');
-        setIsSubmitting(false);
+      await submitWebsiteEnquiry({ ...fields, website: '', source }, {
+        formType: activeForm,
+        crmType: activeForm === 'trial' ? 'trial_request' : 'contact',
+        metadata: {
+          audience: 'education', referral: source, student_count: fields.studentCount,
+          preferred_contact: fields.preferredContact, language,
+          ...(quote && { enquiry: 'school_quote' })
+        }
       });
+      if (activeForm === 'trial') trackAudienceEvent('school_trial_request', source);
+      else if (source === 'school-pricing') trackAudienceEvent('school_quote_request', source);
+      setFormSubmitted(true);
+      setFormError(false);
+      setFormData({
+        name: '',
+        email: '',
+        school: '',
+        role: '',
+        phoneNumber: '',
+        studentCount: '',
+        message: '',
+        preferredContact: 'email'
+      });
+    } catch {
+      setFormError(true);
+      setErrorMessage(copy.submitError);
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
     <main className="container-fluid text-center p-0">
       <Helmet>
-        <title>Contact Us | WhimsyLabs Virtual Lab Software</title>
-        <meta name="description" content="Get in touch with WhimsyLabs to request a trial for your school or ask questions about our virtual lab software for STEM education." />
+        <title>{copy.title}</title>
+        <meta name="description" content={copy.description} />
         <meta name="keywords" content="contact WhimsyLabs, virtual lab trial, STEM education software, school lab simulation" />
       </Helmet>
       <Header currentLang={language} />
       <div id="contact-page-background" className="page-content">
-        <div className="container py-5">
-          {/* Trust Banner */}
-          <div className="contact-trust-banner">
-            <div className="trust-badge">
-              <span className="trust-icon">🏆</span>
-              <span className="trust-text">BETT 2025 Award Winner</span>
-            </div>
-            <div className="trust-badge">
-              <span className="trust-icon">🏫</span>
-              <span className="trust-text">Trusted by Schools Across the UK</span>
-            </div>
-            <div className="trust-badge">
-              <span className="trust-icon">⚡</span>
-              <span className="trust-text">Response Within 24 Hours</span>
-            </div>
-          </div>
-
+        <div id="main-content" className="container">
           <div className="contact-header-container">
-            <h1 className="contact-main-heading">Contact WhimsyLabs</h1>
-            <p className="contact-subheading">
-              We'd love to hear from you! Whether you're interested in trying our virtual labs at your school or have general questions, we're here to help.
-            </p>
+            <h1 className="contact-main-heading">{heading}</h1>
+            <p className="contact-subheading">{intro}</p>
           </div>
-          
-          {/* Social Proof / Testimonial */}
-          <div className="contact-testimonial">
-            <blockquote className="testimonial-quote">
-              "WhimsyLabs transformed how our students engage with science practicals. The virtual experiments feel genuinely hands-on, and the AI feedback helps students learn from mistakes safely."
-            </blockquote>
-            <cite className="testimonial-author">- Head of Science, Secondary School</cite>
-          </div>
-          
-          <div className="contact-form-selector">
-            <button 
-              className={`form-selector-button ${activeForm === 'trial' ? 'active' : ''}`}
-              onClick={() => setActiveForm('trial')}
-            >
-              Request a Trial for Your School
-            </button>
-            <button 
-              className={`form-selector-button ${activeForm === 'general' ? 'active' : ''}`}
-              onClick={() => setActiveForm('general')}
-            >
-              General Inquiries
-            </button>
-          </div>
-          
+          {ready && !direct && !formSubmitted && (
+            <div className="contact-form-selector">
+              {['trial', 'general'].map(form => (
+                <button key={form} type="button" disabled={isSubmitting}
+                  className={`form-selector-button ${activeForm === form ? 'active' : ''}`}
+                  aria-pressed={activeForm === form}
+                  onClick={() => { setActiveForm(form); setFormError(false); }}
+                >
+                  {form === 'trial' ? copy.requestTrialTab : copy.generalInquiriesTab}
+                </button>
+              ))}
+            </div>
+          )}
+
           {formSubmitted ? (
-            <div className="form-success-message">
-              <h2>Thank You!</h2>
-              <p>Your message has been sent successfully. We'll get back to you as soon as possible.</p>
+            <div className="form-success-message" role="status">
+              <h2>{copy.thankYou}</h2>
+              <p>{copy.successMessage}</p>
               <button 
                 className="submit-another-button"
                 onClick={() => setFormSubmitted(false)}
               >
-                Submit Another Message
+                {copy.submitAnother}
               </button>
             </div>
           ) : (
-            <div className="contact-form-container">
-              <form onSubmit={handleSubmit} className="contact-form">
+            <div className="contact-form-container" hidden={!ready}>
+              <form onSubmit={handleSubmit} method="post" className="contact-form">
                 {formError && (
-                  <div className="form-error-message">
+                  <div className="form-error-message" role="alert">
                     {errorMessage}
                   </div>
                 )}
                 
                 <div className="form-group">
-                  <label htmlFor="name">Name <span className="required">*</span></label>
+                  <label htmlFor="name">{copy.name} <span className="required">*</span></label>
                   <input
                     type="text"
                     id="name"
                     name="name"
+                    autoComplete="name"
                     value={formData.name}
                     onChange={handleInputChange}
                     required
@@ -228,11 +183,12 @@ const ContactPage = ({ language }) => {
                 </div>
                 
                 <div className="form-group">
-                  <label htmlFor="email">Email <span className="required">*</span></label>
+                  <label htmlFor="email">{copy.email} <span className="required">*</span></label>
                   <input
                     type="email"
                     id="email"
                     name="email"
+                    autoComplete="email"
                     value={formData.email}
                     onChange={handleInputChange}
                     required
@@ -241,11 +197,12 @@ const ContactPage = ({ language }) => {
                 </div>
                 
                 <div className="form-group">
-                  <label htmlFor="school">School/Organization <span className="required">*</span></label>
+                  <label htmlFor="school">{copy.school} <span className="required">*</span></label>
                   <input
                     type="text"
                     id="school"
                     name="school"
+                    autoComplete="organization"
                     value={formData.school}
                     onChange={handleInputChange}
                     required
@@ -253,10 +210,19 @@ const ContactPage = ({ language }) => {
                   />
                 </div>
                 
+                {(activeForm === 'trial' || quote) && (
+                  <div className="form-group">
+                    <label htmlFor="studentCount">{copy.studentCount}</label>
+                    <input type="number" inputMode="numeric" min="1" step="1"
+                      id="studentCount" name="studentCount" className="form-control"
+                      value={formData.studentCount} onChange={handleInputChange}
+                    />
+                  </div>
+                )}
                 {activeForm === 'trial' && (
                   <>
                     <div className="form-group">
-                      <label htmlFor="role">Your Role</label>
+                      <label htmlFor="role">{copy.role}</label>
                       <select
                         id="role"
                         name="role"
@@ -264,42 +230,31 @@ const ContactPage = ({ language }) => {
                         onChange={handleInputChange}
                         className="form-control"
                       >
-                        <option value="">Select your role</option>
-                        <option value="teacher">Teacher</option>
-                        <option value="administrator">Administrator</option>
-                        <option value="it_staff">IT Staff</option>
-                        <option value="department_head">Department Head</option>
-                        <option value="other">Other</option>
+                        <option value="">{copy.selectRole}</option>
+                        <option value="teacher">{copy.teacher}</option>
+                        <option value="administrator">{copy.administrator}</option>
+                        <option value="it_staff">{copy.itStaff}</option>
+                        <option value="department_head">{copy.departmentHead}</option>
+                        <option value="other">{copy.other}</option>
                       </select>
                     </div>
                     
                     <div className="form-group">
-                      <label htmlFor="phoneNumber">Phone Number</label>
+                      <label htmlFor="phoneNumber">{copy.phoneNumber}</label>
                       <input
                         type="tel"
                         id="phoneNumber"
                         name="phoneNumber"
+                        autoComplete="tel"
+                        required={formData.preferredContact === 'phone'}
                         value={formData.phoneNumber}
                         onChange={handleInputChange}
                         className="form-control"
                       />
                     </div>
                     
-                    <div className="form-group">
-                      <label htmlFor="studentCount">Number of Students</label>
-                      <input
-                        type="number"
-                        id="studentCount"
-                        name="studentCount"
-                        value={formData.studentCount}
-                        onChange={handleInputChange}
-                        className="form-control"
-                        min="1"
-                      />
-                    </div>
-                    
-                    <fieldset className="form-group">
-                      <legend>Preferred Contact Method</legend>
+                    <fieldset className="form-group contact-wide">
+                      <legend>{copy.preferredContact}</legend>
                       <div className="radio-group">
                         <label>
                           <input
@@ -309,7 +264,7 @@ const ContactPage = ({ language }) => {
                             checked={formData.preferredContact === 'email'}
                             onChange={handleInputChange}
                           />
-                          Email
+                          {copy.email}
                         </label>
                         <label>
                           <input
@@ -319,15 +274,15 @@ const ContactPage = ({ language }) => {
                             checked={formData.preferredContact === 'phone'}
                             onChange={handleInputChange}
                           />
-                          Phone
+                          {copy.phone}
                         </label>
                       </div>
                     </fieldset>
                   </>
                 )}
                 
-                <div className="form-group">
-                  <label htmlFor="message">Message <span className="required">*</span></label>
+                <div className="form-group contact-wide">
+                  <label htmlFor="message">{copy.message} <span className="required">*</span></label>
                   <textarea
                     id="message"
                     name="message"
@@ -335,10 +290,8 @@ const ContactPage = ({ language }) => {
                     onChange={handleInputChange}
                     required
                     className="form-control"
-                    rows="5"
-                    placeholder={activeForm === 'trial' 
-                      ? "Tell us about your school's needs and what subjects you're interested in for the trial."
-                      : "How can we help you?"}
+                    rows="3"
+                    placeholder={prompt}
                   ></textarea>
                 </div>
                 
@@ -355,23 +308,23 @@ const ContactPage = ({ language }) => {
                 </div>
 
                 <div className="form-group form-privacy-notice">
-                  <p>By submitting this form, you agree to our <a href={getLocalizedPath("/privacy", language)}>Privacy Policy</a>. We'll only use your information to respond to your inquiry.</p>
+                  <p>{copy.privacyNotice} <a href={getLocalizedPath("/privacy/", language)}>{t("footer.privacy")}</a></p>
                 </div>
                 
                 <button 
                   type="submit" 
                   className="submit-button"
-                  disabled={isSubmitting}
+                  disabled={!ready || isSubmitting}
                 >
-                  {isSubmitting ? 'Sending...' : (activeForm === 'trial' ? 'Request Trial' : 'Send Message')}
+                  {isSubmitting ? copy.sending : action}
                 </button>
               </form>
             </div>
           )}
           
           <div className="contact-alternative">
-            <h2>Prefer to email us directly?</h2>
-            <p>Reach out to <a href="mailto:inquiries@whimsylabs.ai">inquiries@whimsylabs.ai</a></p>
+            <h2>{ready ? copy.emailDirectly : copy.formUnavailable}</h2>
+            <p>{copy.reachOut} <a href="mailto:inquiries@whimsylabs.ai">inquiries@whimsylabs.ai</a></p>
           </div>
         </div>
       </div>

@@ -37,7 +37,7 @@ export const content = (
       Der Zugang zum Labor beeinflusst direkt die Lernergebnisse der Schüler. Forschungen zeigen konsequent, dass praktische Arbeit das konzeptuelle Verständnis in den Naturwissenschaften verbessert (<a href="https://doi.org/10.1002/tea.3660310904" target="_blank" rel="noopener noreferrer">Hofstein & Lunetta, 2004</a>). Schüler, die regelmäßig praktische Experimente durchführen, entwickeln stärkere Problemlösungsfähigkeiten und behalten Informationen länger.
     </p>
     <p>
-      Aber physische Labore haben echte Einschränkungen. Geräte gehen kaputt. Chemikalien sind aufgebraucht. Zeitfenster sind belegt. Viele Schulen haben einfach nicht genug Laborzeit, um Schülern ausreichend Übung zu bieten.
+      Bei knapper Laborzeit hilft eine Liste der Schritte, die die Klasse vor dem gemeinsamen Versuch üben soll.
     </p>
     <p>
       Virtuelle Labore können diese Lücke füllen. Aber nur, wenn Sie eines wählen, das tatsächlich funktioniert. Eine schlechte Wahl bedeutet verschwendetes Budget, frustrierte Lehrer und Schüler, die durch Animationen klicken, ohne etwas Bedeutsames zu lernen.
@@ -47,10 +47,10 @@ export const content = (
 
     <h3>1. Physikalische Genauigkeit (nicht nur Animationen)</h3>
     <p>
-      Dies ist die wichtigste Funktion, und diejenige, bei der die meisten Anbieter versagen.
+      Lassen Sie die Klasse einen Versuch wiederholen und einen Schritt ändern. Wie wirkt sich das auf das Ergebnis aus?
     </p>
     <p>
-      Viele "virtuelle Labore" sind nur voraufgezeichnete Videos mit anklickbaren Hotspots. Schüler sehen eine Titration jedes Mal auf die gleiche Weise ablaufen. Sie können keine Fehler machen. Sie können nicht experimentieren. Sie lernen nicht, Wissenschaft zu betreiben. Sie lernen, einem Skript zu folgen.
+      Bitten Sie nach der Vorführung darum, die Bürette selbst zu bedienen. Kann die Klasse den Endpunkt überschreiten und die Folgen erklären?
     </p>
     <p>
       Suchen Sie nach Software, die echte Physiksimulation verwendet. Wenn ein Schüler zu viel Säure hinzufügt, sollte der pH-Wert überschießen. Wenn er eine Substanz erhitzt, sollte die Temperaturkurve der realen Thermodynamik folgen.
@@ -102,10 +102,10 @@ export const content = (
 
     <h2>Warum wir WhimsyLabs so gebaut haben</h2>
     <p>
-      Wir haben WhimsyLabs so konzipiert, dass es alle Kriterien in diesem Leitfaden erfüllt. Unsere Physik-Engine führt echte Simulationen aus, keine Animationen. Schüler können Fehler machen, experimentieren und aus Fehlern lernen. Unser KI-Tutor, WhimsyCat, gibt Echtzeit-Feedback zur Technik, nicht nur zu Antworten.
+      Passen Sie beim Test von WhimsyLabs einen Versuch aus dem Lehrplan an. Vergleichen Sie die Aufzeichnungen zweier Versuche mit unterschiedlichen Geräten. WhimsyCat kann anhand der Arbeitsschritte Hinweise geben. Ein offener Chat ist nicht vorgesehen. Die Lehrkraft prüft die Notenvorschläge anhand eigener Kriterien.
     </p>
     <p>
-      Wir sind transparent in Bezug auf Daten: Schülerinformationen bleiben pro Schule isoliert, werden nie für KI-Training verwendet und sind vollständig DSGVO-konform.
+      Fordern Sie die Unterlagen an, bevor Sie Schülerdaten verwenden. Prüfen Sie Einstellungen, Aufbewahrungsfristen und Zugriffsrechte mit der Datenschutzstelle Ihrer Schule.
     </p>
     <p>
       Wenn Sie virtuelle Laborsoftware evaluieren, würden wir Ihnen gerne zeigen, wie WhimsyLabs im Vergleich abschneidet. <a href="/de/contact/">Kontaktieren Sie uns</a>, um eine Demo mit Ihrem Naturwissenschaftsteam zu vereinbaren.

@@ -2,8 +2,7 @@ import React from "react";
 
 export const title =
   "Grüne Labore: Nachhaltigkeit in der MINT-Bildung";
-export const description =
-  "Erfahren Sie, wie WhimsyLabs' virtuelle Labore die Umweltkrise in der Bildung angehen und Nachhaltigkeitsziele vorantreiben.";
+export const description = "Ein virtueller Probelauf verbraucht keine Reagenzien. Vergleichen Sie Abfall, Strombedarf und Gerätenutzung im Unterricht.";
 export const keywords = [
   "grüne Labore",
   "nachhaltige MINT-Bildung",
@@ -52,46 +51,14 @@ export const content = (
       Die finanziellen Auswirkungen sind ebenso erheblich. Schulen in Großbritannien geben schätzungsweise 500-1.000 Pfund pro Student jährlich für Laborbedarf und -ausrüstung aus, von denen viele nach einmaliger Verwendung zu Abfall werden. Für finanziell knappe Bildungseinrichtungen stellt dies neben den Umweltkosten eine nicht tragbare finanzielle Belastung dar.
     </p>
 
-    <h2>Virtuelle Labore: Eine abfallfreie Bildungslösung</h2>
-
-    <p>
-      WhimsyLabs' virtuelle Laborplattform eliminiert praktisch alle physischen Abfälle, die mit der traditionellen Laborausbildung verbunden sind. Es gibt keine Pipettenspitzen aus Plastik zum Entsorgen, keine chemischen Reagenzien zu beseitigen, kein zerbrochenes Glaswaren zu ersetzen und keinen gefährlichen Abfall, der eine spezielle Behandlung erfordert. Studierende können unbegrenzte Experimente durchführen, ohne ein einziges Gramm physischen Abfall zu erzeugen, was die Nachhaltigkeitsgleichung der naturwissenschaftlichen Bildung grundlegend transformiert.
-    </p>
-
-    <p>
-      Forschungen zur Implementierung virtueller Labore zeigen erhebliche Umweltvorteile. Studien ergaben, dass virtuelle Labore, die auf Prinzipien der grünen Chemie basieren, ansprechendere Lernerfahrungen bieten und gleichzeitig den Materialverbrauch und die Abfallerzeugung drastisch reduzieren (
-      <a
-        href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11772533/"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        Crans et al., 2025
-      </a>
-      ). Unsere Plattform führt dieses Konzept weiter, indem sie umfassende Laborerfahrungen in Chemie, Physik und Biologie ohne jegliche physischen Materialien bietet.
-    </p>
-
+    <h2>Was ändert eine virtuelle Titration?</h2>
+    <p>Am Bildschirm lässt sich das Dosieren üben, ohne weitere Lösung zu verbrauchen. Planen Sie zusätzlich Zeit an der echten Bürette ein.</p>
     <img
       src="/images/Sandbox.jpg"
       alt="Virtual lab experiment showing sustainability"
       className="rounded shadow center limited-size"
     />
-    <p className="caption">
-      WhimsyLabs ermöglicht unbegrenzte Experimente ohne Umweltauswirkungen – dieser Student lernt über brennbare Substanzen durch sichere, abfallfreie virtuelle Erkundung.
-    </p>
-
-    <h2>Energieeffizienz: Drastische Reduzierung des CO2-Fußabdrucks</h2>
-
-    <p>
-      Die Energieeinsparungen durch virtuelle Labore gehen über die Eliminierung physischer Ausrüstung hinaus. Traditionelle Labore erfordern konstante Belüftung, Klimatisierung und spezialisierte Ausrüstung, die kontinuierlich läuft, unabhängig von der Nutzung. Abzugshauben allein – essentielle Sicherheitsausrüstung in Chemielaboren – verbrauchen enorme Energiemengen durch konstante Luftzirkulation und -ersatz.
-    </p>
-
-    <p>
-      WhimsyLabs' Plattform arbeitet effizient auf Standard-Computergeräten, von einfachen Chromebooks bis zu VR-Headsets, mit einem Energieverbrauch, der um Größenordnungen niedriger ist als die physische Laborinfrastruktur. Unsere Analyse zeigt, dass eine Klasse von 30 Studierenden, die virtuelle Labore für ein akademisches Jahr nutzen, ungefähr die gleiche Energie verbraucht wie der Betrieb eines einzigen Ultratiefkühlschranks für drei Monate. Dies stellt eine Reduzierung des Energieverbrauchs um über 95% im Vergleich zur traditionellen laborbasierten Lehre dar.
-    </p>
-
-    <p>
-      Darüber hinaus bedeuten die Offline-Fähigkeiten und die effiziente Architektur unserer Plattform, dass Schulen in Gebieten mit begrenzter elektrischer Infrastruktur dennoch hochwertige Laborausbildung ohne die massiven Energieanforderungen traditioneller Einrichtungen anbieten können. Dies demokratisiert den Zugang und fördert gleichzeitig Nachhaltigkeitsziele.
-    </p>
+    <p>Computer benötigen Strom. Berücksichtigen Sie zusätzliche Geräte, Laufzeiten und die tatsächlich entsorgten Lösungen.</p>
 
     <h2>Förderung nachhaltiger Entwicklungsziele durch Bildung</h2>
 
@@ -116,26 +83,7 @@ export const content = (
     </p>
 
     <h2>Prinzipien der grünen Chemie im virtuellen Labordesign</h2>
-
-    <p>
-      WhimsyLabs' Plattform verkörpert die Kernprinzipien der grünen Chemie – Abfallvermeidung, Atomökonomie, weniger gefährliche chemische Synthese, Entwicklung sichererer Chemikalien, sicherere Lösungsmittel und Hilfsstoffe, Energieeffizienz, Verwendung erneuerbarer Rohstoffe und Reduzierung von Derivaten. Durch die virtuelle Durchführung von Experimenten erreichen wir den ultimativen Ausdruck dieser Prinzipien: null Abfall, null gefährliche Materialien und null Umweltauswirkungen.
-    </p>
-
-    <p>
-      Die Beyond Benign Organisation, ein führender Akteur in der grünen Chemiebildung, betont, dass die Integration von Nachhaltigkeit in die Chemiebildung grundlegende Änderungen in unserem Ansatz zur Laborausbildung erfordert (
-      <a
-        href="https://www.beyondbenign.org/news_categories/green-chemistry-education/"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        Beyond Benign, 2024
-      </a>
-      ). Virtuelle Labore stellen vielleicht die umfassendste Umsetzung dieser Prinzipien dar, indem sie Umweltauswirkungen vollständig eliminieren und gleichzeitig Bildungsrigorosität aufrechterhalten.
-    </p>
-
-    <p>
-      Unsere Experimente sind so konzipiert, dass sie nachhaltige Praktiken und Prinzipien der grünen Chemie hervorheben und Studierende darauf vorbereiten, diese Konzepte in ihren zukünftigen Karrieren anzuwenden. Wenn Studierende schließlich in physischen Laboren arbeiten, tragen sie ein Verständnis von Nachhaltigkeit weiter, das von Anfang an in ihre Grundausbildung integriert wurde, anstatt nachträglich hinzugefügt zu werden.
-    </p>
+    <p>Messen Sie die Abfallmenge einer Stunde. Wie kann die Klasse sie senken und trotzdem zuverlässig messen?</p>
 
     <h2>Zugänglichkeit und Gerechtigkeit: Nachhaltigkeit über Umweltauswirkungen hinaus</h2>
 

@@ -1,0 +1,342 @@
+{
+  "en": {
+    "unit": "mL dispensed",
+    "concentration": "Concentration",
+    "temp": "Room temperature",
+    "ambient": "ambient",
+    "purity": "Purity",
+    "traces": "Trace impurities",
+    "residue": "residue",
+    "capture": "Lab view",
+    "marks": "Illustrative marks",
+    "labSafety": "Safety",
+    "variabilityTitle": "A different sample at each bench",
+    "variabilityNote": "Example sample",
+    "detailWhat": "What pupils do",
+    "moreTitle": "More chemistry practicals",
+    "safetyTitle": "Read the bottle before opening it",
+    "safetyText1": "Give pupils a virtual bottle of ethanol. What can they find out about it before they pick up any other equipment?",
+    "safetyText2": "Ask which symbol they would look for and how it would affect their choice of apparatus.",
+    "safetyNote": "A hazard label on a virtual reagent bottle.",
+    "hazards": [
+      { "name": "Corrosive", "note": "What might a splash damage?" },
+      { "name": "Flammable", "note": "Where are the ignition sources?" },
+      { "name": "Pressure", "note": "Can the pressure change?" },
+      { "name": "Toxic", "note": "What does the label warn about?" }
+    ],
+    "details": {
+      "titration": {
+        "what": "Choose an indicator and judge when to stop adding solution. Repeat until the titres agree.",
+        "skills": ["Burette technique", "Indicator choice", "Endpoint judgement", "Concordance"]
+      },
+      "reactions": {
+        "what": "Change the concentration. What else has to stay the same for a fair comparison?",
+        "skills": ["Variable control", "Timing", "Recording data", "Reaction rate"]
+      },
+      "combustion": {
+        "what": "Compare two fuels and account for heat lost to the room.",
+        "skills": ["Apparatus setup", "Heat loss", "Calculation", "Sources of error"]
+      },
+      "electrolysis": {
+        "what": "Set up a cell, choose electrodes and compare the products at each one.",
+        "skills": ["Circuit assembly", "Prediction", "Product identification", "Half-equations"]
+      }
+    },
+    "more": [
+      { "name": "Flame tests", "note": "Identify ions by colour" },
+      { "name": "Chromatography", "note": "Compare Rf values" },
+      { "name": "Organic synthesis", "note": "Calculate the yield" },
+      { "name": "Qualitative analysis", "note": "Identify an unknown salt" },
+      { "name": "Molar gas volume", "note": "Measure gas collected" },
+      { "name": "Custom practicals", "note": "Adapt your own procedure" }
+    ],
+    "whyLead": "Two pupils get different titres. Which part of the method would you ask them to check?",
+    "stats": [
+      { "n": "∞", "l": "repeats" },
+      { "n": "0", "l": "reagents used up" },
+      { "n": "2", "l": "ways to access the lab" },
+      { "n": "1", "l": "questions based on pupil actions" }
+    ],
+    "compareTitle": "Before and during a practical",
+    "compareCol0": "Activity",
+    "compareCol1": "WhimsyLabs",
+    "compareCol2": "School lab",
+    "compareRows": [
+      { "label": "Repeating a run", "virtual": "Reset the bench", "physical": "Prepare fresh materials" },
+      { "label": "Observation", "virtual": "Review a replay", "physical": "Watch the pupil in person" },
+      { "label": "Technique", "virtual": "Practise the sequence", "physical": "Feel the equipment in your hands" }
+    ]
+  },
+  "es": {
+    "unit": "mL dispensados",
+    "concentration": "Concentración",
+    "temp": "Temperatura",
+    "ambient": "ambiente",
+    "purity": "Pureza",
+    "traces": "Trazas de impurezas",
+    "residue": "residual",
+    "capture": "Vista del laboratorio",
+    "marks": "Notas de ejemplo",
+    "labSafety": "Seguridad",
+    "variabilityTitle": "Una muestra por mesa",
+    "variabilityNote": "Muestra de ejemplo",
+    "detailWhat": "Qué hace el alumnado",
+    "moreTitle": "Más prácticas de química",
+    "safetyTitle": "Lee la etiqueta antes de abrir el frasco",
+    "safetyText1": "Entrega al alumnado un frasco virtual de etanol. ¿Qué pueden averiguar antes de coger el resto del material?",
+    "safetyText2": "Pregunta qué símbolo buscarían y cómo influiría en la elección del material.",
+    "safetyNote": "Etiqueta de peligro de un reactivo virtual.",
+    "hazards": [
+      { "name": "Corrosivo", "note": "¿Qué podría dañar una salpicadura?" },
+      { "name": "Inflamable", "note": "¿Dónde hay fuentes de ignición?" },
+      { "name": "Presión", "note": "¿Puede cambiar la presión?" },
+      { "name": "Tóxico", "note": "¿De qué advierte la etiqueta?" }
+    ],
+    "details": {
+      "titration": {
+        "what": "Elige un indicador y decide cuándo dejar de añadir disolución. Repite hasta obtener volúmenes concordantes.",
+        "skills": ["Uso de la bureta", "Elección del indicador", "Punto final", "Concordancia"]
+      },
+      "reactions": {
+        "what": "Cambia la concentración. ¿Qué debe mantenerse constante para poder comparar?",
+        "skills": ["Control de variables", "Cronometraje", "Registro de datos", "Velocidad de reacción"]
+      },
+      "combustion": {
+        "what": "Compara dos combustibles y considera el calor perdido al ambiente.",
+        "skills": ["Montaje", "Pérdida de calor", "Cálculo", "Fuentes de error"]
+      },
+      "electrolysis": {
+        "what": "Monta una celda, elige electrodos y compara los productos en cada uno.",
+        "skills": ["Circuito", "Predicción", "Identificación de productos", "Semirreacciones"]
+      }
+    },
+    "more": [
+      { "name": "Ensayos a la llama", "note": "Identifica iones por el color" },
+      { "name": "Cromatografía", "note": "Compara valores de Rf" },
+      { "name": "Síntesis orgánica", "note": "Calcula el rendimiento" },
+      { "name": "Análisis cualitativo", "note": "Identifica una sal desconocida" },
+      { "name": "Volumen molar", "note": "Mide el gas recogido" },
+      { "name": "Prácticas propias", "note": "Adapta tu procedimiento" }
+    ],
+    "whyLead": "Dos alumnos obtienen volúmenes distintos. ¿Qué parte del método les pedirías que revisaran?",
+    "stats": [
+      { "n": "∞", "l": "repeticiones" },
+      { "n": "0", "l": "reactivos consumidos" },
+      { "n": "2", "l": "formas de acceso" },
+      { "n": "1", "l": "pregunta basada en las acciones" }
+    ],
+    "compareTitle": "Antes y durante la práctica",
+    "compareCol0": "Actividad",
+    "compareCol1": "WhimsyLabs",
+    "compareCol2": "Laboratorio escolar",
+    "compareRows": [
+      { "label": "Repetición", "virtual": "Reiniciar la mesa", "physical": "Preparar más material" },
+      { "label": "Observación", "virtual": "Ver la repetición", "physical": "Observar en persona" },
+      { "label": "Técnica", "virtual": "Ensayar la secuencia", "physical": "Manipular material real" }
+    ]
+  },
+  "fr": {
+    "unit": "mL versés",
+    "concentration": "Concentration",
+    "temp": "Température",
+    "ambient": "ambiante",
+    "purity": "Pureté",
+    "traces": "Traces d’impuretés",
+    "residue": "résiduel",
+    "capture": "Vue du laboratoire",
+    "marks": "Notes fictives",
+    "labSafety": "Sécurité",
+    "variabilityTitle": "Un échantillon par paillasse",
+    "variabilityNote": "Exemple",
+    "detailWhat": "Manipulation",
+    "moreTitle": "Autres TP de chimie",
+    "safetyTitle": "Lire l’étiquette avant d’ouvrir le flacon",
+    "safetyText1": "Donnez aux élèves un flacon virtuel d’éthanol. Que peuvent-ils apprendre avant de toucher au matériel ?",
+    "safetyText2": "Quel pictogramme cherchent-ils et comment influence-t-il le choix du matériel ?",
+    "safetyNote": "Étiquette de danger d’un réactif virtuel.",
+    "hazards": [
+      { "name": "Corrosif", "note": "Que risque d’abîmer une projection ?" },
+      { "name": "Inflammable", "note": "Où sont les sources d’inflammation ?" },
+      { "name": "Pression", "note": "La pression peut-elle changer ?" },
+      { "name": "Toxique", "note": "Que signale l’étiquette ?" }
+    ],
+    "details": {
+      "titration": {
+        "what": "Choisir un indicateur et décider quand arrêter l’ajout de solution. Recommencer jusqu’à obtenir des volumes concordants.",
+        "skills": ["Maniement de la burette", "Indicateur", "Point final", "Concordance"]
+      },
+      "reactions": {
+        "what": "Modifier la concentration. Que faut-il maintenir constant pour pouvoir comparer ?",
+        "skills": ["Contrôle des variables", "Chronométrage", "Relevé des données", "Vitesse de réaction"]
+      },
+      "combustion": {
+        "what": "Comparer deux combustibles en tenant compte des pertes de chaleur vers la pièce.",
+        "skills": ["Montage", "Pertes thermiques", "Calcul", "Sources d’erreur"]
+      },
+      "electrolysis": {
+        "what": "Monter une cellule, choisir les électrodes et comparer les produits obtenus à chaque électrode.",
+        "skills": ["Circuit", "Prévision", "Identification des produits", "Demi-équations"]
+      }
+    },
+    "more": [
+      { "name": "Tests à la flamme", "note": "Identifier les ions par la couleur" },
+      { "name": "Chromatographie", "note": "Comparer les valeurs de Rf" },
+      { "name": "Synthèse organique", "note": "Calculer le rendement" },
+      { "name": "Analyse qualitative", "note": "Identifier un sel inconnu" },
+      { "name": "Volume molaire", "note": "Mesurer le gaz recueilli" },
+      { "name": "TP sur mesure", "note": "Adapter son protocole" }
+    ],
+    "whyLead": "Deux élèves trouvent des volumes différents. Quelle étape leur demanderiez-vous de vérifier ?",
+    "stats": [
+      { "n": "∞", "l": "répétitions" },
+      { "n": "0", "l": "réactif consommé" },
+      { "n": "2", "l": "modes d’accès" },
+      { "n": "1", "l": "question liée aux gestes" }
+    ],
+    "compareTitle": "Avant et pendant le TP",
+    "compareCol0": "Activité",
+    "compareCol1": "WhimsyLabs",
+    "compareCol2": "Laboratoire scolaire",
+    "compareRows": [
+      { "label": "Nouvel essai", "virtual": "Réinitialiser la paillasse", "physical": "Préparer le matériel" },
+      { "label": "Observation", "virtual": "Revoir la séance", "physical": "Observer sur place" },
+      { "label": "Technique", "virtual": "Répéter les gestes", "physical": "Manipuler le matériel réel" }
+    ]
+  },
+  "de": {
+    "unit": "mL abgegeben",
+    "concentration": "Konzentration",
+    "temp": "Temperatur",
+    "ambient": "Raumluft",
+    "purity": "Reinheit",
+    "traces": "Spurenstoffe",
+    "residue": "Rückstand",
+    "capture": "Laboransicht",
+    "marks": "Beispielwerte",
+    "labSafety": "Sicherheit",
+    "variabilityTitle": "Eine Probe pro Arbeitsplatz",
+    "variabilityNote": "Beispielprobe",
+    "detailWhat": "Aufgabe",
+    "moreTitle": "Weitere Chemieversuche",
+    "safetyTitle": "Vor dem Öffnen das Etikett lesen",
+    "safetyText1": "Geben Sie der Klasse eine virtuelle Flasche Ethanol. Was lässt sich herausfinden, bevor jemand ein Gerät anfasst?",
+    "safetyText2": "Welches Symbol suchen die Lernenden und wie beeinflusst es ihre Gerätewahl?",
+    "safetyNote": "Gefahrstoffetikett einer virtuellen Chemikalie.",
+    "hazards": [
+      { "name": "Ätzend", "note": "Was könnte ein Spritzer beschädigen?" },
+      { "name": "Entzündbar", "note": "Wo sind Zündquellen?" },
+      { "name": "Druck", "note": "Kann sich der Druck ändern?" },
+      { "name": "Giftig", "note": "Wovor warnt das Etikett?" }
+    ],
+    "details": {
+      "titration": {
+        "what": "Einen Indikator auswählen und die Zugabe im richtigen Moment stoppen. Wiederholen, bis die Volumina übereinstimmen.",
+        "skills": ["Bürettentechnik", "Indikatorwahl", "Endpunkt", "Übereinstimmung"]
+      },
+      "reactions": {
+        "what": "Die Konzentration ändern. Was muss für einen fairen Vergleich gleich bleiben?",
+        "skills": ["Variablenkontrolle", "Zeitmessung", "Messprotokoll", "Reaktionsgeschwindigkeit"]
+      },
+      "combustion": {
+        "what": "Zwei Brennstoffe vergleichen und die Wärmeverluste an die Umgebung berücksichtigen.",
+        "skills": ["Aufbau", "Wärmeverluste", "Berechnung", "Fehlerquellen"]
+      },
+      "electrolysis": {
+        "what": "Eine Zelle aufbauen, Elektroden wählen und die Produkte an beiden Elektroden vergleichen.",
+        "skills": ["Schaltung", "Vorhersage", "Produktnachweis", "Teilgleichungen"]
+      }
+    },
+    "more": [
+      { "name": "Flammenprobe", "note": "Ionen an der Farbe erkennen" },
+      { "name": "Chromatografie", "note": "Rf-Werte vergleichen" },
+      { "name": "Organische Synthese", "note": "Ausbeute berechnen" },
+      { "name": "Qualitative Analyse", "note": "Unbekanntes Salz bestimmen" },
+      { "name": "Molvolumen", "note": "Gasvolumen messen" },
+      { "name": "Eigene Versuche", "note": "Eigenes Protokoll anpassen" }
+    ],
+    "whyLead": "Zwei Lernende messen unterschiedliche Volumina. Welchen Schritt sollen sie zuerst prüfen?",
+    "stats": [
+      { "n": "∞", "l": "Wiederholungen" },
+      { "n": "0", "l": "verbrauchte Chemikalien" },
+      { "n": "2", "l": "Zugangsarten" },
+      { "n": "1", "l": "Frage zum eigenen Vorgehen" }
+    ],
+    "compareTitle": "Vor und während des Versuchs",
+    "compareCol0": "Aufgabe",
+    "compareCol1": "WhimsyLabs",
+    "compareCol2": "Schullabor",
+    "compareRows": [
+      { "label": "Wiederholung", "virtual": "Arbeitsplatz zurücksetzen", "physical": "Material vorbereiten" },
+      { "label": "Beobachtung", "virtual": "Ablauf erneut ansehen", "physical": "Direkt beobachten" },
+      { "label": "Technik", "virtual": "Abfolge üben", "physical": "Echte Geräte handhaben" }
+    ]
+  },
+  "jp": {
+    "unit": "mL 分注",
+    "concentration": "濃度",
+    "temp": "室温",
+    "ambient": "周囲",
+    "purity": "純度",
+    "traces": "微量不純物",
+    "residue": "残留",
+    "capture": "実験室の画面",
+    "marks": "評価例",
+    "labSafety": "安全",
+    "variabilityTitle": "実験台ごとに異なる試料",
+    "variabilityNote": "試料の例",
+    "detailWhat": "生徒の課題",
+    "moreTitle": "その他の化学実験",
+    "safetyTitle": "開ける前にラベルを読む",
+    "safetyText1": "仮想のエタノール瓶を生徒に渡します。他の器具を手に取る前に何が分かるでしょうか。",
+    "safetyText2": "どの絵表示を探すか、器具の選択にどう影響するかを聞いてみましょう。",
+    "safetyNote": "仮想試薬の危険有害性ラベル。",
+    "hazards": [
+      { "name": "腐食性", "note": "飛沫で何が傷む？" },
+      { "name": "引火性", "note": "発火源はどこ？" },
+      { "name": "圧力", "note": "圧力は変わる？" },
+      { "name": "毒性", "note": "ラベルの警告は？" }
+    ],
+    "details": {
+      "titration": {
+        "what": "指示薬を選び、滴下を止めるタイミングを判断します。滴定量が一致するまで繰り返します。",
+        "skills": ["ビュレット操作", "指示薬の選択", "終点の判断", "一致度"]
+      },
+      "reactions": {
+        "what": "濃度を変えます。比較のために何を一定にする必要がありますか。",
+        "skills": ["変数の制御", "時間測定", "データ記録", "反応速度"]
+      },
+      "combustion": {
+        "what": "2種類の燃料を比較し、周囲への熱損失を考慮します。",
+        "skills": ["装置の組み立て", "熱損失", "計算", "誤差の原因"]
+      },
+      "electrolysis": {
+        "what": "電解槽を組み立て、電極を選び、各電極の生成物を比較します。",
+        "skills": ["回路の組み立て", "予測", "生成物の同定", "半反応式"]
+      }
+    },
+    "more": [
+      { "name": "炎色反応", "note": "色でイオンを同定" },
+      { "name": "クロマトグラフィー", "note": "Rf値を比較" },
+      { "name": "有機合成", "note": "収率を計算" },
+      { "name": "定性分析", "note": "未知の塩を同定" },
+      { "name": "気体のモル体積", "note": "気体の体積を測定" },
+      { "name": "オリジナル実験", "note": "独自の手順を調整" }
+    ],
+    "whyLead": "2人の生徒の滴定量が異なりました。どの操作を見直すように伝えますか。",
+    "stats": [
+      { "n": "∞", "l": "繰り返し" },
+      { "n": "0", "l": "試薬の消費" },
+      { "n": "2", "l": "利用方法" },
+      { "n": "1", "l": "操作に応じた質問" }
+    ],
+    "compareTitle": "実験の前と当日",
+    "compareCol0": "活動",
+    "compareCol1": "WhimsyLabs",
+    "compareCol2": "学校の実験室",
+    "compareRows": [
+      { "label": "再実験", "virtual": "実験台をリセット", "physical": "材料を用意" },
+      { "label": "観察", "virtual": "リプレイで確認", "physical": "その場で観察" },
+      { "label": "技能", "virtual": "手順を練習", "physical": "実際の器具の感触を学ぶ" }
+    ]
+  }
+}

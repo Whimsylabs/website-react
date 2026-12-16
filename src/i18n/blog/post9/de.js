@@ -268,7 +268,7 @@ export const content = (
       </li>
       <li>
         <a href="/de/blog/virtual-labs-solve-stem-teacher-shortage-crisis/">
-          Bekämpfung der MINT-Lehrkräftemangel-Krise mit virtuellen Laboren
+          Virtuelle Labore bei Lehrkräftemangel
         </a>
       </li>
       <li>

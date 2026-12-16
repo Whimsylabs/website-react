@@ -184,7 +184,7 @@ export const content = (
         </li>
         <li>
           <a href="/blog/oecd-ai-learning-paradox-virtual-labs/">
-            The OECD AI Learning Paradox and What It Means for Virtual Labs
+            What Can Pupils Do After the AI Hints Stop?
           </a>
         </li>
         <li>

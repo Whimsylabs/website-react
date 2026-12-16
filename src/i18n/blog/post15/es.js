@@ -2,10 +2,8 @@
 import React from "react";
 import ScrollingMap from "../../../Components/ScrollingMap";
 
-export const title =
-  "Expondremos en Bett 2026: Únete a nosotros en Londres este enero";
-export const description =
-  "WhimsyLabs regresa a Bett UK 2026 en la Zona de Startups para mostrar nuestra plataforma de laboratorio virtual galardonada. Ven a ver las novedades en el stand FS10.";
+export const title = "Archivo · Nuestros planes para Bett 2026";
+export const description = "Nuestra invitación original a Bett 2026 en Londres. La feria terminó. Consulta la crónica y prueba una práctica con tu departamento.";
 export const keywords = [
   "Bett 2026",
   "Bett UK exposición",
@@ -20,6 +18,7 @@ export const keywords = [
 ];
 export const content = (
   <div>
+    <p><strong>Nuestra invitación original a Bett 2026 en Londres. La feria terminó. Consulta la crónica y prueba una práctica con tu departamento.</strong>{" "}<a href="/es/blog/whimsylabs-wins-techlearning-best-of-bett-2026/">WhimsyLabs en Best of BETT 2026 de Tech &amp; Learning</a></p>
     <p>
       ¡Me emociona anunciar que WhimsyLabs volverá a Bett UK en enero de 2026!
       Después de nuestra increíble experiencia en Bett 2025 donde recibimos el
@@ -150,15 +149,7 @@ export const content = (
       sus propios datos, terminan aprendiendo el material de todos modos!
     </p>
     <p>
-      Nuestro sistema de calificación automatizada también ha evolucionado
-      significativamente. Los maestros nos dicen consistentemente que calificar
-      informes de laboratorio es una de sus responsabilidades más consumidoras de
-      tiempo, con algunos gastando hasta 4-5 horas semanales solo en esta tarea.
-      Nuestro sistema evalúa la técnica de laboratorio y el enfoque experimental
-      en tiempo real, proporcionando retroalimentación inmediata a los
-      estudiantes mientras ahorra a los educadores un promedio de 3.5 horas por
-      semana. Ese es tiempo que los maestros pueden reinvertir en la enseñanza en
-      lugar de tareas administrativas.
+      Revisa cómo se acercaron dos estudiantes al punto final de una valoración. Compara sus lecturas con los pasos que siguieron y decide qué técnica practicar después.
     </p>
 
     <p>

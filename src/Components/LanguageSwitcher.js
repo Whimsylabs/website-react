@@ -1,17 +1,17 @@
 import React, { useState } from 'react';
 import { SUPPORTED_LANGUAGES, getCurrentLanguage, getLocalizedPath } from '../i18n';
+import { localisedEnquiryPath } from '../utils/schoolReferral';
 import './LanguageSwitcher.css';
 
-const LanguageSwitcher = ({ currentPath }) => {
+const LanguageSwitcher = ({ currentPath, currentLang = getCurrentLanguage() }) => {
   const [isOpen, setIsOpen] = useState(false);
-  const currentLang = getCurrentLanguage();
   const currentLanguage = SUPPORTED_LANGUAGES[currentLang];
 
   const handleLanguageChange = (langCode) => {
     // Get the current path from window.location if not provided
     const pathToUse = currentPath || (typeof window !== 'undefined' ? window.location.pathname : '/');
     const newPath = getLocalizedPath(pathToUse, langCode);
-    window.location.href = newPath;
+    window.location.href = localisedEnquiryPath(newPath, window.location.search);
   };
 
   return (

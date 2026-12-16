@@ -1,13 +1,14 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import "./Header.css";
 import LanguageSwitcher from "./LanguageSwitcher";
+import audienceCopy from "../i18n/students.json";
 import withTranslation from "./withTranslation";
 import { getLocalizedPath } from "../i18n";
 
 /* Below this width the bar collapses to a hamburger. Chosen so the longest
    label set (German) still fits on one line above it, rather than shrinking
    type until the links squash together. Mirrored in Header.css. */
-const MOBILE_BREAKPOINT = 900;
+const MOBILE_BREAKPOINT = 1141;
 
 /* Stroked glyphs on the same 24x24 grid the subject-lab tabs use, so the Labs
    menu reads as part of the same system as /features and /chemistry. */
@@ -42,8 +43,8 @@ const GLYPHS = {
 
 /* Links either side of the Labs group */
 const LEAD_LINKS = [
-  { route: "/", key: "nav.home" },
-  { route: "/features", key: "nav.features" },
+  { route: "/services", audience: "educators" },
+  { route: "/students", audience: "students" },
 ];
 
 const TRAIL_LINKS = [
@@ -51,6 +52,7 @@ const TRAIL_LINKS = [
   { route: "/faq", key: "nav.faq" },
   { route: "/grants", key: "nav.grants" },
   { route: "/contact", key: "nav.contact" },
+  { route: "/industrial", audience: "industry" },
 ];
 
 /* Subject pages plus the buyer's guide. Labels reuse the footer keys, which
@@ -162,15 +164,15 @@ const Header = ({ t, currentLang }) => {
   const isActive = (route) => activePath !== "" && activePath === normalisePath(route);
   const labsActive = [...LAB_LINKS, GUIDE_LINK].some((item) => isActive(item.route));
 
-  const renderLink = ({ route, key }) => (
+  const renderLink = ({ route, key, audience }) => (
     <li className="site-nav-item" key={route}>
       <a
-        href={getLocalizedPath(route, currentLang)}
+        href={route === "/industrial" ? "/industrial/" : getLocalizedPath(route, currentLang)}
         className={`site-nav-link ${isActive(route) ? "is-active" : ""}`}
         aria-current={isActive(route) ? "page" : undefined}
         onClick={() => closeMenu(false)}
       >
-        {t(key)}
+        {route === "/industrial" ? "SafeLab" : audience ? audienceCopy[currentLang][audience] : t(key)}
       </a>
     </li>
   );
@@ -207,14 +209,23 @@ const Header = ({ t, currentLang }) => {
         {t("nav.skipToContent")}
       </a>
 
-      <header className={headerClass} aria-label={t("nav.siteNavigation")}>
+      <header
+        className={headerClass}
+        aria-label={t("nav.siteNavigation")}
+        onBlur={event => {
+          const next = event.relatedTarget;
+          if ((menuOpen || labsOpen) && next && !event.currentTarget.contains(next)) {
+            closeMenu(false);
+          }
+        }}
+      >
         <div className="site-header-inner">
           <a
             className="site-logo"
             href={getLocalizedPath("/", currentLang)}
             aria-label={t("nav.home")}
           >
-            <img src="/images/logo.png" alt="Whimsylabs Logo" className="logo" />
+            <img src="/images/logo.png" alt="WhimsyLabs Logo" className="logo" />
           </a>
 
           <nav
@@ -270,7 +281,7 @@ const Header = ({ t, currentLang }) => {
 
           <div className="site-header-tools">
             <div className="site-lang">
-              <LanguageSwitcher />
+              <LanguageSwitcher currentLang={currentLang} />
             </div>
 
             <button

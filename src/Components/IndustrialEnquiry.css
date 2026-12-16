@@ -1,0 +1,15 @@
+.ind-enquiry { background: #f5f7fa; text-align: left; scroll-margin-top: 6rem; }
+.ind-enquiry-grid { display: grid; grid-template-columns: 1fr 1fr; align-items: start; gap: clamp(2rem,5vw,5rem); }
+.ind-enquiry a { color: #29388b; }
+.ind-enquiry-form { display: grid; gap: 1rem; }
+.ind-enquiry-form[hidden] { display: none; }
+.ind-enquiry-form label { display: grid; gap: .35rem; font-weight: 600; color: #243248; }
+.ind-enquiry-form input:not([hidden]), .ind-enquiry-form textarea {
+  box-sizing: border-box; width: 100%; padding: .7rem; background: white; color: #172435; font: inherit;
+  border: 1px solid #8a97a8; border-radius: 4px;
+}
+.ind-enquiry-form textarea { resize: vertical; }
+.ind-enquiry-form button { justify-self: start; }
+.ind-footer { padding: 1.6rem; display: flex; justify-content: center; flex-wrap: wrap; gap: 1.4rem; background: #101927; color: #fff; }
+.ind-footer a { color: inherit; }
+@media (max-width: 720px) { .ind-enquiry-grid { grid-template-columns: minmax(0,1fr); } }

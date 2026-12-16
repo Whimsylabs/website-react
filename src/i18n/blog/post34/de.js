@@ -155,7 +155,7 @@ export const content = (
       <ul>
         <li>
           <a href="/de/blog/oecd-ai-learning-paradox-virtual-labs/">
-            Das OECD-KI-Lernparadox: Warum GenAI bei Schülern versagt (und wie virtuelle Labore erfolgreich sind)
+            Was gelingt der Klasse ohne Hinweise der KI?
           </a>
         </li>
         <li>

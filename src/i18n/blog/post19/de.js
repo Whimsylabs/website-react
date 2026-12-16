@@ -1,10 +1,8 @@
 // German - Post 19: OECD AI Learning Paradox
 import React from "react";
 
-export const title =
-  "KI Steigerte Noten um 127%. Dann Dachten Schüler Nicht Mehr.";
-export const description =
-  "OECD-Forschung zeigt: KI-Tutoren steigern Noten, aber Schüler verlieren Problemlösungsfähigkeiten. Praktische Labore helfen.";
+export const title = "Was gelingt der Klasse ohne Hinweise der KI?";
+export const description = "Eine Mathematikstudie trennt Üben mit KI und selbstständige Leistung. Prüfen Sie im Chemieunterricht, wie die Klasse ohne Hilfen titriert.";
 export const keywords = [
   "OECD KI Bildung",
   "KI Lernparadoxon",
@@ -30,51 +28,25 @@ export const content = (
       </figcaption>
     </figure>
 
-    <p>
-      Die Zahlen schienen ein Durchbruch zu sein: Schüler, die KI-Tutoring-Tools nutzten, sahen ihre Testergebnisse um bis zu 127% steigen. Schulen feierten. Schlagzeilen verkündeten, die Zukunft des personalisierten Lernens sei angekommen.
-    </p>
-    <p>
-      Dann nahmen die Forscher die KI weg.
-    </p>
-    <p>
-      Bei Folgetests ohne KI-Unterstützung schnitten dieselben Schüler um 17% <em>schlechter</em> ab als Mitschüler, die nie KI-Tools verwendet hatten. Der neue{" "}
-      <a href="https://www.oecd.org/en/publications/oecd-digital-education-outlook-2026_062a7394-en.html" target="_blank" rel="noopener noreferrer">
+    <p>Ein Hinweis hilft beim Lösen einer Aufgabe. Wie gelingt die nächste ohne Hilfe? Der OECD-Bericht <a href="https://www.oecd.org/en/publications/oecd-digital-education-outlook-2026_062a7394-en.html" target="_blank" rel="noopener noreferrer">
         <em>OECD Digital Education Outlook 2026</em>
-      </a>{" "}
-      liefert harte Daten zu dem, was viele Pädagogen still vermutet haben: Wenn KI das Denken übernimmt, können Schüler aufhören zu lernen, wie man denkt.
-    </p>
+      </a> unterscheidet angeleitetes Üben von eigenständiger Leistung.</p>
 
-    <h2>Die Studie, Die Das Gespräch Veränderte</h2>
-    <p>
-      Der OECD-Bericht hebt{" "}
-      <a href="https://www.pnas.org/doi/10.1073/pnas.2422633122" target="_blank" rel="noopener noreferrer">
-        eine Studie der Wharton School der University of Pennsylvania
-      </a>{" "}
-      hervor, die über 1.000 Oberschüler in der Türkiye über ein ganzes Schuljahr begleitete. Die Schüler wurden in drei Gruppen eingeteilt:
-    </p>
+    <h2>Zwei Arten von Hilfestellung</h2>
+
+    <p>Bei der Studie <a href="https://www.pnas.org/doi/10.1073/pnas.2422633122" target="_blank" rel="noopener noreferrer">von Bastani und Kollegen</a> übten Jugendliche in der Türkei in drei Gruppen Mathematik.</p>
     <ul>
       <li><strong>Antwortbasierte KI:</strong> Ein Chatbot, der direkte Lösungen zu Problemen liefert</li>
       <li><strong>Tutor-Stil KI:</strong> Ein Chatbot, der schrittweise Hinweise statt Antworten gibt</li>
       <li><strong>Kontrollgruppe:</strong> Traditionelle Lernmethoden ohne KI</li>
     </ul>
-    <p>
-      Während der KI-unterstützten Phase sahen die Ergebnisse vielversprechend aus. Schüler, die antwortbasierte Chatbots nutzten, erzielten 48% höhere Ergebnisse als die Kontrollgruppe. Jene mit Tutor-Stil KI schnitten noch besser ab, mit Verbesserungen von bis zu 127%.
-    </p>
-    <p>
-      Die Umkehr kam, als der KI-Zugang entfernt wurde. Schüler, die sich auf KI verlassen hatten, erzielten durchschnittlich 17% weniger als jene, die sie nie genutzt hatten. Ihre Fähigkeit, Probleme eigenständig zu lösen, hatte sich verschlechtert.
-    </p>
+    <p>Bei den Übungen lag die Gruppe GPT Base 48 % und die Gruppe GPT Tutor 127 % über der Kontrollgruppe.</p>
 
-    <h2>Die OECD Nennt Es "Scheinbeherrschung"</h2>
-    <p>
-      Der Bericht führt einen Begriff ein, der jeden Pädagogen beunruhigen sollte: <strong>Scheinbeherrschung</strong>. Schüler fühlen, dass sie Konzepte verstehen, weil sie ausgefeilte KI-Erklärungen gesehen haben. Die Noten verbessern sich. Das Selbstvertrauen steigt. Aber die zugrundeliegende kognitive Arbeit, der Kampf, der echtes Verständnis aufbaut, wurde ausgelagert.
-    </p>
-    <p>
-      Wie die OECD es ausdrückt: "Das Denken geschieht anderswo. Was bleibt, ist ein Gefühl des Verstehens, das unter Druck zusammenbricht."
-    </p>
-    <p>
-      Dies ist kein Argument gegen Technologie in der Bildung. Es ist eine Warnung vor der <em>Art</em> von Technologie, die wir einsetzen. Werkzeuge, die für Schüler denken, sind grundlegend anders als Werkzeuge, die Schülern beim Denken helfen.
-    </p>
+    <p>In der anschließenden Prüfung ohne KI lag die Gruppe GPT Base 17 % unter der Kontrollgruppe. Zwischen GPT Tutor und der Kontrollgruppe gab es keinen statistisch signifikanten Unterschied.</p>
 
+    <h2>Was lässt sich im Labor prüfen?</h2>
+
+    <p>Die Studie untersuchte Mathematik. Im Chemieunterricht stellt sich eine ähnliche Frage. Erkennt die Klasse nach einer angeleiteten Titration den Endpunkt selbstständig?</p>
     <h2>Warum Anstrengung in Der Naturwissenschaftlichen Bildung Wichtig Ist</h2>
     <p>
       Betrachten Sie, was passiert, wenn ein Schüler lernt, im Chemielabor zu titrieren. Er überschreitet den Äquivalenzpunkt. Die Lösung wird zu rosa. Er muss von vorne beginnen.
@@ -92,49 +64,24 @@ export const content = (
       "Der Kampf, die Verwirrung und der langsame Fortschritt sind keine Mängel in der Bildung. Sie sind der Sinn."
     </blockquote>
 
-    <h2>Virtuelle Labore, Die Echte Fähigkeiten Aufbauen</h2>
-    <p>
-      Bei WhimsyLabs bestätigt diese Forschung, was wir von Anfang an in unsere Plattform eingebaut haben. Unsere virtuellen Labore sind um ein einfaches Prinzip herum konzipiert: <strong>Schüler müssen die Arbeit selbst machen</strong>.
-    </p>
-    <p>
-      Wenn ein Schüler ein Experiment in WhimsyLabs durchführt:
-    </p>
-    <ul>
-      <li><strong>Sie treffen Entscheidungen:</strong> Welche Reagenzien zu verwenden sind, wie viel, in welcher Reihenfolge</li>
-      <li><strong>Sie machen Fehler:</strong> Verschütten Flüssigkeiten, mischen falsch, vergessen Sicherheitsschritte</li>
-      <li><strong>Sie erzeugen einzigartige Daten:</strong> Unsere Physik-Engine produziert authentische Ergebnisse basierend auf dem, was sie tatsächlich getan haben, nicht vorbestimmte Ergebnisse</li>
-      <li><strong>Sie interpretieren Ergebnisse:</strong> Ziehen Schlussfolgerungen aus ihren eigenen experimentellen Daten, anstatt KI-generierte Analysen zu kopieren</li>
-    </ul>
-    <p>
-      Unser KI-Tutor WhimsyCat gibt Feedback und Anleitung, führt aber niemals das Experiment für den Schüler durch. Es gibt keinen "Zeig mir die Antwort"-Knopf. Das Lernen geschieht durch das Tun.
-    </p>
+    <h2>Einen Versuch zweimal durchführen</h2>
 
-    <h3>KI-Sichere Bewertung Durch Design</h3>
-    <p>
-      Vielleicht am wichtigsten ist, dass der dynamische Bewertungsansatz von WhimsyLabs die Verwendung externer KI-Tools zur Beantwortung von Fragen grundsätzlich unwirksam macht. Hier ist der Grund:
-    </p>
-    <ul>
-      <li><strong>Wir bewerten den Prozess, nicht nur die Ergebnisse:</strong> Unser System verfolgt physische Eingaben innerhalb des virtuellen Labors (Gerätehandhabung, Reaktionszeiten, prozedurale Genauigkeit), die KI nicht simulieren oder fälschen kann</li>
-      <li><strong>Fragen, die an einzigartige Daten gebunden sind:</strong> Folgebewertungsfragen werden streng aus den eigenen experimentellen Daten jedes Schülers generiert, was bedeutet, dass generische KI-generierte Antworten nutzlos sind</li>
-      <li><strong>Kein Experiment ist identisch:</strong> Unsere Physik-Engine führt realistische Variationen ein (Temperaturschwankungen, Verunreinigungen, Probenabweichung), sodass die Ergebnisse jedes Schülers wirklich einzigartig sind</li>
-    </ul>
-    <p>
-      Wenn ein Schüler ChatGPT fragt "Welchen pH-Wert habe ich gemessen?", hat die KI keine Möglichkeit, das zu wissen. Wenn gefragt wird "Warum hat Ihre Titration mehr NaOH benötigt als die theoretische Menge?", kann nur der Schüler, der dieses spezifische Experiment durchgeführt hat, sinnvoll antworten. Dies ist keine Umgehung für KI-Betrug; es ist eine grundlegende Neukonzeption, wie Bewertung funktioniert.
-    </p>
+    <p>Wählen Sie in WhimsyLabs einen Versuch aus dem Lehrplan und passen Sie ihn bei Bedarf an. WhimsyCat gibt auf Wunsch Hinweise zu den Arbeitsschritten. Es gibt kein offenes Chatfenster.</p>
 
+    <p>Lassen Sie den Versuch ohne Hilfe wiederholen. Spielen Sie die letzten Tropfen erneut ab. Welche Geräte wurden gewählt? Wann wurde der Zufluss gedrosselt? Was war nach dem Schwenken zu sehen?</p>
+
+    <h2>Den Versuchsablauf bewerten</h2>
+
+    <p>Die Lehrkraft kann die Konzentration der Probe variieren. Eine Rückfrage bezieht sich auf das eigene Vorgehen. Eine allgemeine Antwort lässt wichtige Beobachtungen leicht aus. Fremde Hilfe bleibt möglich.</p>
+
+    <p>Vergleichen Sie die vorgeschlagene Note mit Ihren Kriterien. Lassen Sie bei Unklarheiten den Schritt erneut zeigen. Die Lehrkraft entscheidet über die Note.</p>
     <h2>Der Unterschied Zwischen Unterstützung Und Ersatz</h2>
     <p>
       Nicht alle Bildungs-KI ist problematisch. Die eigene Forschung der OECD zeigt, dass gut gestaltetes KI-Tutoring, das Hinweise statt Antworten gibt, wirklich vorteilhaft sein kann. Die entscheidende Unterscheidung ist, ob Technologie kognitive Arbeit <em>unterstützt</em> oder <em>ersetzt</em>.
     </p>
     <p>
-      WhimsyLabs fällt eindeutig in die Kategorie der Unterstützung:
+      Lassen Sie die Klasse die nächste Entscheidung vor einem weiteren Hinweis erklären. Welche Beobachtung würde die Einschätzung ändern?
     </p>
-    <ul>
-      <li><strong>Wir simulieren die Realität:</strong> Schüler interagieren mit physikalisch genauen Geräten und Materialien</li>
-      <li><strong>Wir geben Feedback:</strong> WhimsyCat identifiziert, wo die Technik verbessert werden könnte, ohne die Technik für den Schüler auszuführen</li>
-      <li><strong>Wir ermöglichen Übung:</strong> Unbegrenzte Versuche bedeuten, dass Schüler durch Wiederholung echte Kompetenz aufbauen können</li>
-      <li><strong>Wir bewahren die Anstrengung:</strong> Experimente können scheitern, und dieses Scheitern ist lehrreich</li>
-    </ul>
 
     <h2>Was Schulen Fragen Sollten, Bevor Sie KI-Tools Einführen</h2>
     <p>
@@ -147,7 +94,7 @@ export const content = (
       <li><strong>Gibt es produktive Anstrengung, oder nur ausgefeilte Antworten?</strong></li>
     </ol>
     <p>
-      Virtuelle Labore, die geskriptete Klick-Erlebnisse bieten, versagen bei diesen Tests genauso sicher wie KI-Chatbots, die Aufsatzantworten generieren. Die Frage ist nicht, ob Technologie beteiligt ist. Es ist, ob der Schüler derjenige bleibt, der die kognitive Arbeit leistet.
+      Eine Vorführung zeigt einen möglichen Ablauf. Lassen Sie danach die Geräte auswählen und die Wahl begründen.
     </p>
 
     <h2>Schüler Auf Eine Welt Mit KI Vorbereiten</h2>
@@ -157,20 +104,7 @@ export const content = (
     <p>
       Man kann die Chemieanalyse einer KI nicht kritisch bewerten, wenn man nie durch praktische Erfahrung ein eigenes Verständnis von Chemie entwickelt hat. Die OECD nennt dies den Bedarf an "hybriden Mensch-KI-Fähigkeiten": zu wissen, wann man KI nutzt und wann man sich davon entfernt.
     </p>
-    <p>
-      Der Aufbau dieser hybriden Fähigkeiten erfordert genau das, was WhimsyLabs bietet: authentische Erfahrungen, die echtes Verständnis entwickeln, das Schüler dann anwenden können, ob KI-Tools verfügbar sind oder nicht.
-    </p>
-
-    <h2>Der Weg Nach Vorn</h2>
-    <p>
-      Die Erkenntnisse der OECD sollten den Technologieeinsatz in der Bildung nicht entmutigen. Sie sollten unseren Fokus auf die <em>richtige</em> Technologie schärfen. Werkzeuge, die menschliche Fähigkeiten verbessern, anstatt sie zu ersetzen. Plattformen, die die produktive Anstrengung bewahren, die für tiefes Lernen wesentlich ist.
-    </p>
-    <p>
-      In der naturwissenschaftlichen Bildung bedeutet das virtuelle Labore, in denen Schüler wirklich experimentieren, wirklich scheitern und wirklich lernen: der WhimsyLabs-Ansatz.
-    </p>
-    <p>
-      Die Noten steigen in KI-unterstützten Klassenzimmern. Aber wie die Forschung zeigt, sind Noten nicht dasselbe wie Lernen.
-    </p>
+    <p>Lassen Sie die Klasse eine eigene Entscheidung erläutern. Beobachten Sie denselben Schritt beim nächsten Versuch im Labor.</p>
     <p>
       Bereit, virtuelle Labore zu sehen, die echte Fähigkeiten aufbauen? <a href="/de/contact/">Kontaktieren Sie uns</a>, um den WhimsyLabs-Unterschied zu erleben.
     </p>

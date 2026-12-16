@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <title>Visit the WhimsyLabs virtual booth | Bett season</title>
+  <link rel="icon" href="data:,">
+  <!--STYLE-->
+</head>
+<body class="flat">
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="bulb" viewBox="0 0 32 32">
+        <path d="M12 23h8v-3a9 9 0 1 0-8 0Z M13 27h6m-4 3h2M16 23V13m-3-2 3 3 3-3"/>
+      </symbol>
+      <symbol id="glass" viewBox="0 0 32 32">
+        <path d="M11 4h10m-8 0v9L5 25q-2 4 3 4h16q5 0 3-4l-8-12V4M10 19q3-2 6 0t6 0m-7 5h.5"/>
+      </symbol>
+      <symbol id="bolt" viewBox="0 0 32 32"><path d="M19 2 5 19h10l-2 11 14-17H17Z"/></symbol>
+      <symbol id="right" viewBox="0 0 32 32"><path d="m12 7 9 9-9 9"/></symbol>
+      <symbol id="pause" viewBox="0 0 32 32"><path d="M11 8v16m10-16v16" stroke-width="4"/></symbol>
+      <symbol id="play" viewBox="0 0 32 32"><path d="M10 6v20l15-10Z"/></symbol>
+    </defs>
+  </svg>
+  <div id="scene" aria-hidden="true">
+    <img id="poster" alt="" src="<!--POSTER-->">
+    <canvas id="stage"></canvas>
+  </div>
+  <header>
+    <div class="brand">
+      <div><h1>WhimsyLabs</h1><span>Virtual booth</span></div>
+    </div>
+    <div class="tools">
+      <button id="motion" class="round" aria-label="Pause animation" title="Pause animation"><svg aria-hidden="true"><use href="#pause"/></svg></button>
+      <a class="contact" href="https://whimsylabs.ai/contact/" target="_blank" rel="noopener noreferrer">Talk to us <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+  <main>
+    <div id="overview">
+      <p id="welcome">Exploring Bett from home? <strong>Pick a station.</strong></p>
+      <nav aria-label="Visit a station">
+        <button data-go="1"><svg aria-hidden="true"><use href="#glass"/></svg>Titration<svg aria-hidden="true"><use href="#right"/></svg></button>
+        <button data-go="2"><img class="face" alt="">WhimsyCat<svg aria-hidden="true"><use href="#right"/></svg></button>
+        <button data-go="3"><svg aria-hidden="true"><use href="#bolt"/></svg>Circuits<svg aria-hidden="true"><use href="#right"/></svg></button>
+      </nav>
+      <div id="look">
+        <button id="left" class="round" aria-label="View from the left"><svg aria-hidden="true"><use href="#right"/></svg></button>
+        <span>Drag to look around</span>
+        <button id="rightward" class="round" aria-label="View from the right"><svg aria-hidden="true"><use href="#right"/></svg></button>
+      </div>
+      <p id="flat-note">2D view · All stations available</p>
+    </div>
+    <aside hidden aria-label="Station" id="station">
+      <button id="back" data-go="0">← &nbsp; Back to booth</button>
+      <section id="titration" hidden>
+        <p class="label">Chemistry</p>
+        <h2 tabindex="-1">Catch the first pink</h2>
+        <p>Your rough titre was about 24.4 mL. Add alkali until a faint pink lasts after mixing, then stop. Each drop adds 0.05 mL.</p>
+        <div aria-live="polite" aria-atomic="true">
+          <div class="meter"><strong id="ml"></strong><span><i id="sample"></i><span id="colour"></span></span></div>
+          <p class="hint"><img class="face" alt="WhimsyCat"><span id="feedback"></span></p>
+        </div>
+        <div class="row">
+          <button data-act="pair">+ 2 drops</button>
+          <button data-act="drop">+ 1 drop</button>
+          <button data-act="stop" class="primary">Stop</button>
+        </div>
+        <div class="row">
+          <button data-act="reset" class="text">Restart</button>
+          <button data-go="2" class="text review">Review with WhimsyCat →</button>
+        </div>
+        <a class="more" href="https://whimsylabs.ai/chemistry/" target="_blank" rel="noopener noreferrer">Explore the chemistry lab ↗</a>
+      </section>
+      <section id="review" hidden>
+        <p class="label">Teacher view</p>
+        <h2 tabindex="-1">Meet WhimsyCat</h2>
+        <p>WhimsyCat responds to what pupils do in the lab. Pupils never see a chat box.</p>
+        <div id="no-steps">
+          <p>Try a station, then come back to see how a single decision can prompt a useful question.</p>
+          <div class="row"><button data-go="1" class="primary">Try titration</button><button data-go="3">Try circuits</button></div>
+        </div>
+        <div id="steps" hidden>
+          <div class="log" aria-live="polite" aria-atomic="true">
+            <div id="counter" class="label"></div>
+            <strong id="event"></strong>
+            <p id="result"></p>
+            <p id="prompt"></p>
+          </div>
+          <div class="row"><button id="prev">← Earlier</button><button id="next">Later →</button><button id="again" class="primary">Try again</button></div>
+        </div>
+        <p class="small">This booth uses prewritten prompts. Only the last 80 steps are kept, in this tab, until you reload.</p>
+        <a class="more" href="https://whimsylabs.ai/ai-assessment/" target="_blank" rel="noopener noreferrer">See WhimsyCat’s assessment tools ↗</a>
+      </section>
+      <section id="circuit" hidden>
+        <p class="label">Physics</p>
+        <h2 tabindex="-1">Keep the light on</h2>
+        <p>Can one lamp stay lit when the other goes out? Test both circuits. Switching circuits reconnects both lamps.</p>
+        <div class="row"><button data-act="series">Series</button><button data-act="parallel">Parallel</button></div>
+        <div aria-live="polite" aria-atomic="true">
+          <div class="meter board">
+            <span id="lampA"><svg aria-hidden="true"><use href="#bulb"/></svg><b></b></span>
+            <span id="lampB"><svg aria-hidden="true"><use href="#bulb"/></svg><b></b></span>
+          </div>
+          <p class="hint"><img class="face" alt="WhimsyCat"><span id="reason"></span></p>
+        </div>
+        <div class="row"><button data-act="toggle" class="primary">Disconnect A</button><button data-go="2" class="text review">Review steps →</button></div>
+        <a class="more" href="https://whimsylabs.ai/physics/" target="_blank" rel="noopener noreferrer">Explore circuits in the physics lab ↗</a>
+      </section>
+    </aside>
+  </main>
+  <noscript>Turn on JavaScript to try the experiments.</noscript>
+  <!--APP-->
+</body>
+</html>

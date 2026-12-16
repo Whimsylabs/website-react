@@ -1,0 +1,114 @@
+.wire-tracker {
+  display: flex; align-items: center; justify-content: center;
+  flex-wrap: wrap; gap: .42rem; padding: .75rem;
+  font-size: clamp(.80rem, 1.2vw, .94rem);
+}
+.wire-tracker span { color: #e1dcff; margin-inline-end: .32rem; }
+.wire-tracker button {
+  padding: .5rem .85rem; border: 1px dashed #b7b4de; color: white;
+  background: transparent; border-radius: .6rem; min-height: 38px;
+}
+.wire-tracker button[aria-pressed=true] { background: #beefff; color: #162153; }
+.wl-window.wire-bench {
+  background: #8b92a1 center / cover;
+}
+.wire-shadow {
+  position: absolute; left: 34%; top: 34%; width: 31%; height: 15%;
+  background: #0b192e91; border-radius: 18%; filter: blur(1.3cqw);
+  box-shadow: -7cqw -4cqw 2cqw #0c162f59;
+}
+.wire-sa, .wire-sb { top: 66%; width: 19.8%; height: 11%; border-radius: 100%; }
+.wire-sa { left: 12.5%; }
+.wire-sb { left: 67.5%; }
+.wire-ss { left: 39%; width: 22%; height: 7%; top: 89%; }
+.wire-panel {
+  position: absolute; left: 37.65%; top: 18.2%; width: 15.7%; height: 14.5%;
+  border-radius: .56cqw;
+  display: grid; box-sizing: border-box; place-items: center;
+  background: linear-gradient(150deg, #1c3543, #10182a 78%);
+  color: #a8ffea; box-shadow: 0 0 0 .48cqw #363946, inset 0 0 1cqw #000;
+  font: 700 3.55cqw/1 monospace;
+  text-shadow: 0 0 .7cqw #70ffce80;
+}
+.wire-panel b + b { font-size: 3.1cqw; color: #ffdf93; }
+.wire-panel.trip b { color: #ff7f86; }
+.wire-bench button, .wire-dial {
+  padding: 0; border: none; position: absolute; background: transparent;
+  color: white; transform: translate(-50%, -50%); outline-offset: .25cqw;
+}
+.wire-bench button:focus-visible, .wire-dial:focus-visible { outline: 3px solid #ffe78c; }
+.wire-dial { width: 9%; height: 13%; border-radius: 50%; cursor: ew-resize; touch-action: none; }
+.wire-dial::before {
+  content: ""; position: absolute; inset: 14% 13% 29%; border-radius: 55%;
+  border: .36cqw solid #e89b1f; border-bottom-color: transparent;
+}
+.wire-dial:hover::before, .wire-dial:active::before { border-color: #fff; box-shadow: 0 0 1cqw #ffd45c; }
+.wire-lamp { position: absolute; width: 26%; height: 61%; top: 29%; pointer-events: none; }
+.wire-A { left: 9.5%; }
+.wire-B { right: 9.5%; }
+.wire-halo {
+  position: absolute; inset: -22% -26% 26%; opacity: var(--glow);
+  background: radial-gradient(ellipse, #fffcb0cc 0%, #ffcb5977 36%, #ffba4000 70%);
+  mix-blend-mode: screen;
+}
+.wire-id {
+  position: absolute; bottom: 1%; left: 50%; transform: translateX(-50%);
+  border-radius: 1cqw; padding: .65cqw 1.5cqw; border: .2cqw solid #c6efff99;
+  font: 700 clamp(11px, 2.65cqw, 16px)/1.4 system-ui, sans-serif; white-space: nowrap;
+  background: #14253aef; font-variant-numeric: tabular-nums;
+}
+.wire-id b { color: #ffe69e; margin-inline-start: .5cqw; }
+.wire-lift { width: 75%; height: 52%; left: 50%; top: 21%; pointer-events: auto; border-radius: 50%; }
+.wire-bench .wire-lift:focus-visible { outline: none; }
+.wire-lift:is(:hover, :focus-visible) + .wire-id {
+  outline: 3px solid #ffe78c; outline-offset: 2px;
+}
+.wire-lever:hover { box-shadow: inset 0 0 0 .4cqw #fff; }
+.wire-lever { width: 15%; height: 16%; border-radius: 1cqw; }
+.wire-lever span {
+  position: absolute; top: 72%; left: 50%; transform: translateX(-50%);
+  width: 6cqw; padding: .5cqw; font: bold 2.6cqw/1 monospace; color: #ffd4c6;
+  border-radius: .7cqw; background: #542839;
+}
+.wire-lever[aria-pressed=true] span { background: #095242; color: #abffe5; }
+.wire-trails { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; pointer-events: none; }
+.wire-cut { stroke: transparent; stroke-width: 28px; cursor: pointer; pointer-events: stroke; }
+.wire-cut:hover { stroke: #fff5; }
+.wire-hint, .wire-ghost { stroke-width: 8px; stroke-dasharray: 14 14; stroke-linecap: round; }
+.wire-hint { filter: drop-shadow(0 0 3px white); }
+.wire-ghost { stroke: white; }
+.wire-bench .wire-pin {
+  display: grid; place-items: center; width: max(10cqw, 36px); aspect-ratio: 1;
+  border-radius: 100%; touch-action: none; cursor: crosshair;
+}
+.wire-pin span {
+  width: max(5.8cqw, 24px); aspect-ratio: 1; display: grid; place-items: center;
+  border-radius: 100%; background: #202e45; color: white;
+  border: .44cqw solid #fff; box-shadow: 0 0 0 .52cqw #2a394c, 0 .7cqw 0 .6cqw #1319328a;
+  font: 750 clamp(11px, 2.7cqw, 16px)/1 system-ui, sans-serif;
+}
+.wire-pin[data-pin="0"] span, .wire-pin[data-pin="1"] span { font-size: 4.4cqw; }
+.wire-pin[data-pin="0"] span { background: #bd1639; }
+.wire-pin.wired span { border-color: #83ebf9; }
+.wire-pin:is(:focus-visible,.wire-snap,[aria-pressed=true]) span {
+  background: #ffe39a; color: #18234c; border-color: #fff; box-shadow: 0 0 2cqw .45cqw #fff8cf;
+}
+@media (hover:hover) { .wire-pin:hover span { box-shadow: 0 0 1.4cqw .45cqw #fff8cf; } }
+.wire-state {
+  background: #3f396c; border-radius: .65rem; padding: .45rem .68rem;
+  color: #eeedff; font-size: .95em; font-weight: 700;
+}
+.wire-state.short { color: #541736; background: #ffbfd0; }
+.wire-state.series, .wire-state.parallel { background: #8aebd6; color: #192250; }
+.wire-lab .wl-valve b { min-width: 5ch; }
+.wire-pairs {
+  display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .5rem;
+  color: #beefff; margin-top: .5rem;
+}
+.wire-pairs span { padding: .15em .6em; background: #403975; border-radius: .4rem; }
+@media (max-width: 480px) {
+  .wire-tracker { padding: .6rem .2rem; gap: .38rem; }
+  .wire-tracker button { padding: .5rem; }
+  .wire-tracker span { flex-basis: 100%; text-align: center; }
+  .wire-state { padding-inline: .45rem; }
+}

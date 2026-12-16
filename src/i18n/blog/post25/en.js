@@ -177,7 +177,7 @@ export const content = (
       <strong>"What about students without home computer access?"</strong>
     </p>
     <p>
-      This is a genuine concern. Options include: school computer lab time, library access, tablets during registration periods, or paired work where one student has access and shares. Good virtual labs also work on smartphones, which improves accessibility.
+      Give pupils time on a school or library computer before the deadline. For WhimsyLabs homework, pupils need access to the desktop version. A phone alone won’t do yet.
     </p>
     <p>
       <strong>"How do I know students actually did the practice?"</strong>
@@ -215,7 +215,7 @@ export const content = (
       Virtual chemistry labs are a tool. Like any tool, they're useful when applied appropriately and unhelpful when misused. The teachers who get the most value are the ones who think carefully about how these tools fit their specific context, students, and curriculum goals.
     </p>
     <p>
-      If you'd like to see how WhimsyLabs chemistry simulations work in practice, <a href="/contact/">get in touch</a> for a demo. We'll walk you through the platform and discuss how it might fit your teaching.
+      <a href="/contact/">Request a virtual chemistry lab trial for your class</a>. Tell us which practical you teach and which devices your students use.
     </p>
 
     <div className="references-section">
@@ -246,7 +246,7 @@ export const content = (
 
     <h2>Further Reading</h2>
     <ul>
-      <li><a href="/blog/why-traditional-virtual-labs-fail-physics-engine/">Why Traditional Virtual Labs Fail: The Physics Engine Difference</a></li>
+      <li><a href="/blog/why-traditional-virtual-labs-fail-physics-engine/">What a Physics Engine Changes in a Virtual Lab</a></li>
       <li><a href="/blog/virtual-labs-vs-physical-labs-cost-benefit-analysis/">Virtual Labs vs Physical Labs: A Cost-Benefit Analysis</a></li>
       <li><a href="/blog/whimsycat-ai-tutor-transforming-science-education/">Meet WhimsyCat: The AI Tutor That Knows When You're Stuck</a></li>
       <li><a href="/blog/teachers-are-experts-custom-experiment-designer/">Teachers Are the Experts. We Just Build the Tools.</a></li>

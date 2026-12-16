@@ -2,8 +2,12 @@ import React from "react";
 import { HelmetProvider } from "react-helmet-async";
 import MetaTags from "./Components/MetaTags";
 import SchemaMarkup from "./Components/SchemaMarkup";
-import MainContent from "./Components/MainContent";
+import { observeSchoolActions } from "./utils/audienceEvents";
 import Blog from "./Components/Blog";
+import StudentsPage, { WaterDisplacementPage, CircuitsChallengePage, TitrationChallengePage, MicroscopyChallengePage } from "./Components/StudentsPage";
+import {
+  ExperimentBuilderPage, PracticalSkillsAssessmentPage, GCSERequiredPracticalsPage, SchoolPricingPage, SchoolTrialPage
+} from "./Components/SchoolGuidePage";
 import Services from "./Components/Services";
 import Features from "./Components/FeaturesPage";
 import FAQPage from "./Components/FAQPage";
@@ -39,6 +43,18 @@ import "./i18n/i18n"; // Initialize i18next
 // import CashflowProjection from "./Components/CashflowProjection";
 // import PricingPage from "./Components/PricingPage";
 
+const learningPages = {
+  "/experiment-builder": ExperimentBuilderPage,
+  "/practical-skills-assessment": PracticalSkillsAssessmentPage,
+  "/gcse-required-practicals": GCSERequiredPracticalsPage,
+  "/school-pricing": SchoolPricingPage,
+  "/school-trial": SchoolTrialPage,
+  "/students/water-displacement": WaterDisplacementPage,
+  "/students/circuits": CircuitsChallengePage,
+  "/students/titration": TitrationChallengePage,
+  "/students/microscopy": MicroscopyChallengePage,
+};
+
 function App(props = {}) {
   // Get language from props (for SSR) or detect from URL (for client-side)
   const language = props.language || getCurrentLanguage();
@@ -53,9 +69,12 @@ function App(props = {}) {
   const getComponentForPath = (path) => {
     // Remove language prefix to get the base path
     const basePath = path.replace(/^\/[a-z]{2}(?=\/|$)/, "") || "/";
+    const LearningPage = learningPages[basePath.replace(/\/$/, "")];
+    if (LearningPage) return <LearningPage language={language} />;
 
     if (basePath === "/") return <LandingDemo language={language} />;
     if (basePath === "/blog/" || basePath === "/blog") return <Blog language={language} />;
+    if (basePath === "/students/" || basePath === "/students") return <StudentsPage language={language} />;
     if (basePath === "/services/" || basePath === "/services")
       return <Services language={language} />;
     if (basePath === "/features/" || basePath === "/features")
@@ -130,20 +149,22 @@ function App(props = {}) {
       if (slug.endsWith("/index.html")) {
         slug = slug.replace("/index.html", "");
       }
-      return <BlogPost slug={slug} language={language} />;
+      return <BlogPost {...props.initialPost} slug={slug} language={language} />;
     }
 
     // Default to LandingDemo (homepage)
     return <LandingDemo language={language} />;
   };
 
-  // Get current language for context
-  const currentLanguage = getCurrentLanguage();
+  React.useEffect(observeSchoolActions, []);
 
   return (
     <HelmetProvider>
-      <MetaTags />
-      <SchemaMarkup />
+      {/* Static pages already have route-specific metadata and schema in their HTML. */}
+      {!(typeof window !== "undefined" && window.__INITIAL_ROUTE__) && <>
+        <MetaTags />
+        <SchemaMarkup />
+      </>}
       {getComponentForPath(currentPath)}
     </HelmetProvider>
   );

@@ -208,9 +208,6 @@
   margin-bottom: 1rem;
 }
 
-.grants-card-flag {
-  font-size: 1.5rem;
-}
 
 .grants-card-country {
   font-size: 0.9rem;
@@ -426,3 +423,30 @@
     font-size: 1.75rem;
   }
 }
+
+.grants-project-pair {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr));
+  max-width: 56rem;
+}
+
+.grants-archive {
+  margin: 2rem auto;
+  max-width: 52rem;
+  text-align: left;
+  color: #1f1968;
+  background: white;
+  border-radius: 1rem;
+  padding: 1rem 1.25rem;
+}
+.grants-archive summary { cursor: pointer; font-weight: bold; }
+.grants-archive li { margin-top: 0.75rem; }
+.grants-archive a { color: inherit; text-decoration: underline; }
+.grants-cta-button, .grants-card, .grants-card-button {
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.grants-card-header .grants-card-country { margin: 0; }
+.grants-grid .grants-card-title { font-size: clamp(1.25rem, 2vw, 1.5rem); }
+.grants-grid .grants-card-amount { font-size: 1.05rem; color: #514187; }

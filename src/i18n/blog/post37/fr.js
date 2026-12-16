@@ -138,7 +138,7 @@ export const content = (
     </p>
 
     <p>
-      C'est précisément pourquoi nous avons construit WhimsyLabs pour fonctionner dans des navigateurs web standards. Les écoles n'ont pas besoin d'acheter des casques VR ou de construire des installations spécialisées. Les étudiants peuvent réaliser des expériences physiquement précises sur leurs Chromebooks, tablettes ou ordinateurs existants. Les données de processus sont capturées automatiquement.
+      WhimsyLabs enregistre les étapes suivies par les élèves dans le navigateur de leur ordinateur. Les enseignants peuvent ainsi évaluer les gestes de laboratoire sans acheter de casques. Chaque offre inclut l’ordinateur et la réalité virtuelle. Les devoirs sont déjà disponibles sur ordinateur. La prise en charge des tablettes est prévue pour 2027. Les devoirs sur casque personnel et téléphone ne sont pas encore disponibles.
     </p>
 
     <p>

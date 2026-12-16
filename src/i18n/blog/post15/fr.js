@@ -2,10 +2,8 @@
 import React from "react";
 import ScrollingMap from "../../../Components/ScrollingMap";
 
-export const title =
-  "Nous exposons au Bett 2026 : Rejoignez-nous à Londres";
-export const description =
-  "WhimsyLabs revient au Bett UK 2026 dans la Startup Zone pour présenter notre laboratoire virtuel primé. Rendez-vous au stand FS10.";
+export const title = "Archives · Nos projets pour Bett 2026";
+export const description = "Notre invitation à Bett 2026 à Londres. Le salon est terminé. Retrouvez le compte rendu et essayez un TP avec vos collègues.";
 export const keywords = [
   "Bett 2026",
   "Bett UK exposition",
@@ -20,6 +18,7 @@ export const keywords = [
 ];
 export const content = (
   <div>
+    <p><strong>Notre invitation à Bett 2026 à Londres. Le salon est terminé. Retrouvez le compte rendu et essayez un TP avec vos collègues.</strong>{" "}<a href="/fr/blog/whimsylabs-wins-techlearning-best-of-bett-2026/">WhimsyLabs dans le Best of BETT 2026 de Tech &amp; Learning</a></p>
     <p>
       Je suis ravie d'annoncer que WhimsyLabs retourne au Bett UK en janvier
       2026 ! Après notre expérience incroyable au Bett 2025 où nous avons reçu
@@ -155,15 +154,7 @@ export const content = (
       toute façon !
     </p>
     <p>
-      Notre système de notation automatisée a également considérablement évolué.
-      Les enseignants nous disent régulièrement que la correction des rapports
-      de laboratoire est l'une de leurs responsabilités les plus chronophages,
-      certains y consacrant jusqu'à 4-5 heures par semaine. Notre système évalue
-      la technique de laboratoire et l'approche expérimentale en temps réel,
-      fournissant un retour immédiat aux étudiants tout en faisant économiser
-      aux éducateurs en moyenne 3,5 heures par semaine. C'est du temps que les
-      enseignants peuvent réinvestir dans l'enseignement plutôt que dans des
-      tâches administratives.
+      Revoyez comment deux élèves ont repéré la fin du titrage. Comparez leurs mesures et leurs gestes avant de choisir la technique à retravailler.
     </p>
 
     <p>

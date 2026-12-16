@@ -1,86 +1,32 @@
 #!/usr/bin/env node
 
-/**
- * Validation script to ensure all FAQ translation files have the same number of questions
- */
+// Check the same source questions and translation keys that the FAQ page renders.
+require('@babel/register')();
+const { faqCategories } = require('../src/data/faqData');
+const { faqTranslationKey } = require('../src/i18n/faqDataGenerator');
+const translations = require('../src/i18n/faq').default;
 
-const fs = require('fs-extra');
-const path = require('path');
+const questionCount = Object.values(faqCategories).flat().length;
+console.log(`EN: ${questionCount} source questions`);
 
-async function validateTranslations() {
-  const faqDir = './src/i18n/faq';
-  const languages = ['en', 'es', 'fr', 'de', 'ja'];
-  
-  console.log('🔍 Validating FAQ translations...\n');
-  
-  const results = {};
-  
-  for (const lang of languages) {
-    const filePath = path.join(faqDir, `${lang}.js`);
-    
-    if (!await fs.pathExists(filePath)) {
-      console.log(`❌ ${lang}.js: File not found`);
-      continue;
-    }
-    
-    const content = await fs.readFile(filePath, 'utf8');
-    
-    // Count categories
-    const categoryMatches = content.match(/"[^"]+"\s*:\s*"[^"]+"/g) || [];
-    const categoryCount = categoryMatches.length;
-    
-    // Count FAQs
-    const faqMatches = content.match(/"[^"]+"\s*:\s*{\s*"question"/g) || [];
-    const faqCount = faqMatches.length;
-    
-    // Count untranslated items
-    const untranslatedMatches = content.match(/\[TRANSLATE\]/g) || [];
-    const untranslatedCount = untranslatedMatches.length;
-    
-    results[lang] = {
-      categories: categoryCount,
-      faqs: faqCount,
-      untranslated: untranslatedCount,
-      translated: faqCount * 2 - untranslatedCount, // questions + answers
-      completionPercent: Math.round(((faqCount * 2 - untranslatedCount) / (faqCount * 2)) * 100)
-    };
-    
-    const status = untranslatedCount === 0 ? '✅' : '🔄';
-    console.log(`${status} ${lang.toUpperCase()}: ${faqCount} questions, ${categoryCount} categories, ${untranslatedCount} untranslated (${results[lang].completionPercent}% complete)`);
-  }
-  
-  // Check consistency
-  console.log('\n📊 Consistency Check:');
-  const englishFaqCount = results.en?.faqs || 0;
-  let allConsistent = true;
-  
-  for (const lang of languages) {
-    if (results[lang] && results[lang].faqs !== englishFaqCount) {
-      console.log(`❌ ${lang.toUpperCase()}: Has ${results[lang].faqs} questions, expected ${englishFaqCount}`);
-      allConsistent = false;
+for (const language of ['es', 'fr', 'de', 'ja']) {
+  const { categories, faqs } = translations[language];
+  const issues = [];
+  for (const [category, questions] of Object.entries(faqCategories)) {
+    if (!categories[category]?.trim()) issues.push(`Missing heading for ${category}`);
+    for (const { question } of questions) {
+      const entry = faqs[faqTranslationKey(question)];
+      if (!entry?.question?.trim() || !entry.answer?.trim() ||
+          entry.question.includes('[TRANSLATE]') || entry.answer.includes('[TRANSLATE]')) {
+        issues.push(`Missing translation for ${question}`);
+      }
     }
   }
-  
-  if (allConsistent) {
-    console.log('✅ All translation files have the same number of questions');
+
+  if (issues.length) {
+    process.exitCode = 1;
+    console.error(`${language.toUpperCase()}:\n${issues.join('\n')}`);
+  } else {
+    console.log(`${language.toUpperCase()}: all ${questionCount} questions and ${Object.keys(faqCategories).length} headings translated`);
   }
-  
-  // Summary
-  console.log('\n📋 Translation Progress:');
-  for (const lang of languages) {
-    if (results[lang]) {
-      const progressBars = Math.max(0, Math.min(10, Math.floor(results[lang].completionPercent / 10)));
-    const progress = '█'.repeat(progressBars) + '░'.repeat(10 - progressBars);
-      console.log(`   ${lang.toUpperCase()}: [${progress}] ${results[lang].completionPercent}%`);
-    }
-  }
-  
-  console.log(`\n🎯 Total Questions: ${englishFaqCount}`);
-  console.log(`📁 Translation files: src/i18n/faq/`);
-  console.log(`🔍 Search for "[TRANSLATE]" to find items needing translation`);
 }
-
-validateTranslations().catch(error => {
-  console.error('❌ Error validating translations:', error);
-  process.exit(1);
-});

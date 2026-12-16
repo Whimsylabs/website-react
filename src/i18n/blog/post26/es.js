@@ -17,7 +17,7 @@ export const content = (
     <figure className="blog-image">
       <img
         src="/images/finalLab.png"
-        alt="Profesor y estudiantes usando software de laboratorio virtual en tablets y ordenadores"
+        alt="Docente y estudiantes en un laboratorio virtual"
         style={{ width: '100%', maxWidth: '700px', margin: '0 auto 1.5rem', display: 'block', borderRadius: '8px' }}
       />
       <figcaption style={{ textAlign: 'center', fontStyle: 'italic', color: '#666', marginBottom: '1.5rem' }}>
@@ -29,7 +29,7 @@ export const content = (
       El mercado de software de laboratorio virtual se ha transformado drásticamente en los últimos cinco años. Lo que comenzó como una necesidad pandémica ha madurado hasta convertirse en un sector sofisticado con beneficios pedagógicos genuinos que van mucho más allá del aprendizaje remoto de emergencia.
     </p>
     <p>
-      Si está evaluando soluciones de laboratorio virtual para su centro educativo o distrito en 2026, esta guía le ayudará a comprender el panorama, comparar diferentes enfoques y presentar el caso a su equipo directivo.
+      Al elegir un laboratorio virtual para una facultad de ciencias, empieza por una asignatura. Pide al profesorado y al personal técnico que comparen la simulación con las técnicas que debe demostrar el alumnado en el laboratorio.
     </p>
 
     <h2>El estado de los laboratorios virtuales en 2026</h2>
@@ -164,10 +164,10 @@ export const content = (
 
     <h3>La tutoría con IA se vuelve real</h3>
     <p>
-      Después de años de expectación, la tutoría con IA en los laboratorios virtuales se ha vuelto genuinamente útil. Los mejores sistemas ahora ofrecen orientación contextual que responde a lo que los estudiantes realmente hacen, no solo a qué botones presionan. Pueden detectar cuándo los estudiantes están teniendo dificultades y ofrecer andamiaje apropiado sin revelar las respuestas.
+      Pide que te muestren los comentarios tras omitir una calibración. ¿Qué acción los provocó y qué puede cambiar el docente?
     </p>
     <p>
-      El desarrollo clave es la inteligencia emocional. Los tutores de IA avanzados ahora pueden detectar signos de frustración a través de patrones de interacción y ajustar su enfoque en consecuencia (<a href="https://doi.org/10.1016/j.compedu.2023.104789" target="_blank" rel="noopener noreferrer">D'Mello & Graesser, 2023</a>). Un estudiante frustrado necesita ánimo y andamiaje. Un estudiante aburrido necesita desafío. Conseguir este equilibrio correctamente mejora drásticamente los resultados de aprendizaje.
+      Repetir un paso puede tener varias explicaciones. Antes de suponer frustración, pregunta qué estaba probando el estudiante. Valora si la orientación se ajusta a la tarea (<a href="https://doi.org/10.1016/j.compedu.2023.104789" target="_blank" rel="noopener noreferrer">D'Mello & Graesser, 2023</a>).
     </p>
 
     <h3>Mejor hardware de VR</h3>
@@ -183,7 +183,7 @@ export const content = (
       Las brechas de datos de alto perfil en EdTech han hecho que los centros sean más cautelosos con los datos de los estudiantes. La <a href="/es/blog/edtech-vendor-security-questions-powerschool/">brecha de PowerSchool</a> expuso millones de registros de estudiantes y planteó preguntas urgentes sobre las prácticas de seguridad de los proveedores.
     </p>
     <p>
-      Al evaluar soluciones de laboratorio virtual, examine cuidadosamente sus prácticas de datos. ¿Dónde se almacenan los datos de los estudiantes? ¿Están encriptados? ¿Quién tiene acceso? ¿Se utilizan los datos para entrenar modelos de IA? ¿Cumple el proveedor con GDPR, FERPA y COPPA? ¿Puede solicitar la eliminación de datos si abandona la plataforma?
+      Pregunta qué datos trata cada función, quién tiene acceso y cuánto se conservan. Revisa la configuración con el equipo de protección de datos de la institución.
     </p>
     <p>
       Los proveedores deberían poder responder a estas preguntas de manera clara y específica. Las garantías vagas sobre "tomarse la privacidad en serio" no son suficientes.
@@ -196,23 +196,23 @@ export const content = (
 
     <h3>El argumento del coste</h3>
     <p>
-      Los laboratorios virtuales no eliminan la necesidad de laboratorios físicos, pero reducen drásticamente los costes de consumibles y el reemplazo de equipos. La investigación de <a href="https://www.schoolsweek.co.uk/science-practicals/" target="_blank" rel="noopener noreferrer">Schools Week</a> sugiere que los centros de secundaria típicos gastan entre 15.000 y 25.000 libras anuales en consumibles de ciencias. Los laboratorios virtuales permiten a los estudiantes practicar experimentos ilimitados sin usar materiales físicos.
+      Calcula el coste de una prueba en una asignatura de grado. Incluye el número de grupos, la preparación técnica, los consumibles y las licencias simultáneas para estimar el coste por estudiante.
     </p>
     <p>
-      También está la ecuación del tiempo. Con la calificación asistida por IA del trabajo práctico, los profesores pasan menos tiempo en administración de evaluaciones y más en la enseñanza real. Si su departamento de ciencias está al límite, esta ganancia de eficiencia tiene un valor real.
+      Cronometra la revisión de varias prácticas, incluidas las correcciones de las notas propuestas. Compara el tiempo con tu proceso habitual.
     </p>
 
     <h3>El argumento del acceso</h3>
     <p>
-      Los laboratorios físicos tienen restricciones de capacidad. Los equipos se rompen. Las salas están reservadas. El clima afecta al trabajo de campo. Los laboratorios virtuales están disponibles 24/7, desde cualquier lugar, en cualquier dispositivo. Los estudiantes pueden practicar en casa. Los estudiantes ausentes pueden ponerse al día. Los estudiantes dotados pueden ampliar su aprendizaje.
+      Cuando el laboratorio está ocupado, quien haya faltado a una sesión puede practicar el método en ordenador. Comprueba la compatibilidad antes de encargar el trabajo autónomo.
     </p>
     <p>
-      Para los centros que atienden a comunidades desfavorecidas, esta equidad de acceso importa. No todos los estudiantes tienen un espacio seguro y tranquilo en casa, pero muchos tienen un teléfono o tablet. Los laboratorios virtuales encuentran a los estudiantes donde están.
+      Pregunta si disponen de un ordenador adecuado en casa. Si comparten un portátil o solo tienen teléfono, reserva tiempo en un aula informática del campus.
     </p>
 
     <h3>El argumento de los resultados</h3>
     <p>
-      En última instancia, a la dirección le importan los resultados. La investigación muestra consistentemente que los laboratorios virtuales bien implementados mejoran los resultados de aprendizaje, particularmente para las habilidades prácticas y la comprensión conceptual (<a href="https://doi.org/10.1002/tea.21634" target="_blank" rel="noopener noreferrer">Potkonjak et al., 2016</a>). Los estudiantes que practican procedimientos en laboratorios virtuales antes de entrar en laboratorios físicos rinden mejor y cometen menos errores.
+      Elige un objetivo para la prueba. Comprueba si, tras practicar en línea, el alumnado puede enfocar el microscopio sin ayuda. Compara las observaciones con la investigación (<a href="https://doi.org/10.1002/tea.21634" target="_blank" rel="noopener noreferrer">Potkonjak et al., 2016</a>).
     </p>
     <p>
       Recopile datos de su período de prueba. Compare los resultados de evaluación entre las clases que usan laboratorios virtuales y las que usan métodos tradicionales. Muestre a la dirección evidencia concreta, no solo materiales de marketing de los proveedores.
@@ -223,10 +223,10 @@ export const content = (
       Construimos WhimsyLabs con estos principios en mente. Nuestra plataforma funciona con un motor de física genuino, no animaciones programadas. Los estudiantes experimentan causa y efecto realistas. Los errores producen resultados incorrectos, creando oportunidades de aprendizaje en lugar de callejones sin salida.
     </p>
     <p>
-      Nuestro tutor de IA, <a href="/es/blog/whimsycat-ai-tutor-transforming-science-education/">WhimsyCat</a>, proporciona orientación contextual basada en lo que los estudiantes realmente hacen. Detecta la frustración y ajusta su enfoque. Los profesores mantienen el control total sobre los objetivos de aprendizaje y pueden personalizar experimentos usando nuestro <a href="/es/blog/teachers-are-experts-custom-experiment-designer/">diseñador de experimentos</a>.
+      <a href="/es/blog/whimsycat-ai-tutor-transforming-science-education/">WhimsyCat</a> ofrece ayuda según las acciones del alumnado, sin chat abierto. El docente puede adaptar el método con <a href="/es/blog/teachers-are-experts-custom-experiment-designer/">el editor de prácticas</a>, revisar la repetición y decidir la nota.
     </p>
     <p>
-      Priorizamos la entrega web-first para máxima accesibilidad, con soporte de VR para centros que quieren experiencias inmersivas. Nuestra plataforma se integra vía LTI con los principales sistemas de gestión del aprendizaje. Y nos tomamos en serio la privacidad de datos: despliegues aislados por centro, encriptación completa, cumplimiento de GDPR y FERPA, y nunca usamos datos de estudiantes para entrenar modelos de IA.
+      Todos los planes incluyen la versión de escritorio y la realidad virtual en el aula. Ya se pueden hacer tareas en ordenador. Está previsto admitir tabletas para las tareas en 2027. Comprueba los equipos y accesos con informática.
     </p>
 
     <h2>Cómo comparar soluciones</h2>
@@ -265,7 +265,7 @@ export const content = (
 
     <h2>Lecturas adicionales</h2>
     <ul>
-      <li><a href="/es/blog/why-traditional-virtual-labs-fail-physics-engine/">Por qué fallan los laboratorios virtuales tradicionales: La diferencia del motor de física</a></li>
+      <li><a href="/es/blog/why-traditional-virtual-labs-fail-physics-engine/">Qué cambia un motor físico en el laboratorio virtual</a></li>
       <li><a href="/es/blog/whimsycat-ai-tutor-transforming-science-education/">Conoce a WhimsyCat: El tutor de IA que entiende la frustración</a></li>
       <li><a href="/es/blog/virtual-labs-vs-physical-labs-cost-benefit-analysis/">Laboratorios virtuales vs laboratorios físicos: Un análisis completo de coste-beneficio</a></li>
       <li><a href="/es/blog/edtech-vendor-security-questions-powerschool/">10 preguntas que hacer a los proveedores de EdTech sobre seguridad de datos</a></li>

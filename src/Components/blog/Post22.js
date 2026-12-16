@@ -105,8 +105,8 @@ export const content = (
       With AI-powered EdTech becoming common, understanding how vendors handle AI and student data is crucial. The Future of Privacy Forum's research on AI governance provides useful frameworks for evaluating these policies (<a href="https://fpf.org/issue/ai-ml/" target="_blank" rel="noopener noreferrer">FPF, 2024</a>). Ask about:
     </p>
     <ul>
-      <li><strong>Do you use student data to train AI models?</strong> If so, is this opt-in or opt-out?</li>
-      <li><strong>Can schools choose whether to participate?</strong></li>
+      <li><strong>Which pupil data does each AI feature process, and for what purpose?</strong></li>
+      <li><strong>Ask what a teacher can enable or disable for a class.</strong></li>
       <li><strong>Is the AI processing done on your infrastructure or sent to third parties?</strong></li>
       <li><strong>What happens to student work after it's processed?</strong></li>
     </ul>
@@ -116,7 +116,7 @@ export const content = (
 
     <h2>7. What's Your Data Retention Policy?</h2>
     <p>
-      Data that doesn't exist can't be breached. GDPR's data minimisation principle requires organisations to keep personal data only as long as necessary (<a href="https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/" target="_blank" rel="noopener noreferrer">ICO, 2024</a>). Ask:
+      Ask the supplier about its retention schedule and compare it with <a href="https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/" target="_blank" rel="noopener noreferrer">ICO, 2024</a>.
     </p>
     <ul>
       <li>How long is student data kept after they leave the platform?</li>
@@ -130,7 +130,7 @@ export const content = (
 
     <h2>8. What Happens If There's a Breach?</h2>
     <p>
-      Every vendor should have an incident response plan. GDPR requires notification within 72 hours (<a href="https://ico.org.uk/for-organisations/report-a-breach/personal-data-breach/" target="_blank" rel="noopener noreferrer">ICO, 2024</a>). Ask:
+      Ask who contacts your school after an incident and when. Review <a href="https://ico.org.uk/for-organisations/report-a-breach/personal-data-breach/" target="_blank" rel="noopener noreferrer">ICO, 2024</a> with your data protection lead.
     </p>
     <ul>
       <li>How quickly will you notify us of a breach?</li>
@@ -173,13 +173,13 @@ export const content = (
 
     <h2>The New Reality for Schools</h2>
     <p>
-      The PowerSchool breach has changed the regulatory landscape. Privacy commissioners have made clear that schools can't simply trust vendors; they must verify. This means these ten questions aren't just good practice. They're becoming a legal requirement.
+      Use these questions to organise your review. Ask your data protection lead which obligations apply to your school and the proposed service.
     </p>
     <p>
       Document the answers you receive. Include security requirements in your contracts. And don't be afraid to walk away from vendors who can't provide clear answers.
     </p>
     <p>
-      At WhimsyLabs, we believe transparency builds trust. We're happy to answer all ten of these questions for any school considering our virtual science labs. <a href={getLocalizedPath("/contact", language)}>Get in touch</a> and we'll send you our complete security documentation.
+      Considering a WhimsyLabs trial? <a href={getLocalizedPath("/contact", language)}>Get in touch</a> with your school’s security questionnaire and the features you want to test.
     </p>
 
     <div className="references-section">
@@ -260,7 +260,7 @@ export const content = (
 
     <h2>Further Reading</h2>
     <ul>
-      <li><a href={getLocalizedPath("/blog/royal-society-partnership-grants-vr-science-labs", language)}>UK Schools: Get £3,000 for VR Science Labs</a></li>
+      <li><a href={getLocalizedPath("/blog/royal-society-partnership-grants-vr-science-labs", language)}>Royal Society Partnership Grants for schools in 2027</a></li>
       <li><a href={getLocalizedPath("/blog/teachers-are-experts-custom-experiment-designer", language)}>Teachers Are the Experts. We Just Build the Tools.</a></li>
       <li><a href={getLocalizedPath("/blog/ai-assessment-crisis-solution", language)}>AI Detection Doesn't Work. Process-Based Assessment Does.</a></li>
     </ul>

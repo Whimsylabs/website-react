@@ -1,33 +1,25 @@
 import React from "react";
-export const title = "94% der Studierenden nutzen KI, und das ist nicht das Problem";
-export const description = "Die HEPI-Umfrage 2026 zeigt nahezu universelle KI-Nutzung unter britischen Studierenden. Die eigentliche Krise liegt nicht in der KI-Nutzung selbst, sondern darin, dass wir weiterhin Ergebnisse bewerten, die KI leicht produzieren kann. Prozessbasierte Bewertung bietet eine Lösung.";
+export const title = "Praktische Leistungen beim Einsatz von KI beurteilen";
+export const description = "Die HEPI-Umfrage 2026 untersucht die KI-Nutzung im Studium. Aufzeichnungen und gezielte Rückfragen helfen, praktische Laborarbeit zu beurteilen.";
 export const keywords = [
   "KI in der Bildung",
   "Studierende KI-Nutzung",
   "Bewertungskrise",
   "prozessbasierte Bewertung",
-  "KI-sichere Bewertung",
+  "Bewertung von Laborarbeit",
   "virtuelles Labor Bewertung",
   "HEPI KI-Umfrage 2026",
   "KI-Erkennung Fehler"
 ];
 export const content = (
   <>
-    <p>
-      Die Umfrage des Higher Education Policy Institute zur generativen KI unter Studierenden 2026 wurde letzte Woche mit einer Statistik veröffentlicht, die Schlagzeilen machte: 94% der britischen Studierenden nutzen mittlerweile generative KI zur Unterstützung bei bewerteten Arbeiten (
-      <a
+    <p>In der HEPI-Umfrage 2026 gaben 94 % der befragten Studierenden im britischen Grundstudium an, generative KI für benotete Arbeiten zu nutzen (<a
         href="https://www.hepi.ac.uk/reports/student-generative-ai-survey-2026/"
         target="_blank"
         rel="noopener noreferrer"
       >
         HEPI, 2026
-      </a>
-      ). Die Reaktion war vorhersehbar. Einige Kommentatoren beklagten die akademische Integrität. Andere forderten strengere Erkennungstools. Einige wenige schlugen vor, einfach die Niederlage zu akzeptieren und KI alles schreiben zu lassen.
-    </p>
-
-    <p>
-      All diese Reaktionen verfehlen den Punkt. Die 94%-Zahl ist kein Beweis dafür, dass Studierende massenhaft betrügen. Sie ist ein Beweis dafür, dass traditionelle Bewertung defekt ist, und das schon seit einiger Zeit. Wir haben Ergebnisse bewertet, die KI jetzt mühelos produzieren kann, und uns dann gewundert, wenn Studierende KI nutzen, um sie zu produzieren. Das Problem sind nicht die Studierenden. Das Problem ist, dass wir die falschen Dinge bewertet haben.
-    </p>
+      </a>). Die Nutzungsarten unterscheiden sich.</p>
 
     <h2>Was zeigt die HEPI-Umfrage tatsächlich?</h2>
 
@@ -83,46 +75,22 @@ export const content = (
       Dies ist kein neues Problem. Studierende haben immer Wege gefunden, Bewertungen abzukürzen: Kopieren von Vorjahren, Aufteilen der Arbeit unter Studiengruppen, Online-Kauf von Aufsätzen. KI hat einfach die Abkürzung demokratisiert und sie allen zugänglich gemacht, nicht nur denen mit Ressourcen oder Verbindungen. Das Ausmaß hat sich geändert, aber das zugrundeliegende Problem, dass wir vom Prozess losgelöste Ergebnisse bewerten, existiert seit Jahrzehnten.
     </p>
 
-    <h2>Wie sieht KI-sichere Bewertung aus?</h2>
+    <h2>Welche Beobachtungen belegen eine Fertigkeit?</h2>
 
-    <p>
-      Der OECD Digital Education Outlook 2026 beantwortete diese Frage explizit: "Anstatt die Abschlussarbeit zu benoten, sollten Lehrkräfte bewerten, wie ein Studierender mit KI interagiert hat, wie er deren Ausgabe kritisiert hat und wie er seine Ideen im Laufe der Zeit verfeinert hat" (
-      <a
+    <p>Ein Bericht kann eine perfekte Titration beschreiben. Sehen Sie die letzten Tropfen erneut an. Wie wurde der Endpunkt erkannt? Besprechen Sie die Bewertung des Vorgehens (<a
         href="https://www.oecd.org/en/publications/oecd-digital-education-outlook-2026_062a7394-en.html"
         target="_blank"
         rel="noopener noreferrer"
       >
         OECD, 2026
-      </a>
-      ). Dies ist prozessorientierte Bewertung: nicht bewerten, was Studierende produzieren, sondern wie sie sich mit dem Lernen beschäftigen, um es zu produzieren.
-    </p>
-
-    <p>
-      In der Praxis bedeutet dies, den Prozess selbst zu erfassen. Wenn ein Studierender ein Problem durcharbeitet, welche Entscheidungen trifft er? Wenn er auf Schwierigkeiten stößt, wie reagiert er? Wenn sein erster Ansatz scheitert, passt er sich an oder gibt er auf? Diese Fragen zielen auf das ab, was Bildung tatsächlich entwickeln soll: Denkfähigkeiten, Problemlösungskompetenz und die Fähigkeit, aus Fehlern zu lernen.
-    </p>
-
-    <p>
-      Die Laborwissenschaft bietet ein besonders klares Beispiel. Man kann nicht mit KI durch Pipettiertechnik navigieren. Man kann ChatGPT nicht auffordern, Feinmotorik zu entwickeln, die Fähigkeit, subtile Farbveränderungen zu beobachten, oder das Instinkt dafür, wenn ein Experiment sich falsch anfühlt. Diese Fähigkeiten existieren im Körper und entwickeln sich durch Übung. Ein Studierender, der zuschaut, wie KI einen perfekten Laborbericht generiert, hat nichts über die Arbeit im Labor gelernt.
-    </p>
-
+      </a>).</p>
     <h2>Wie virtuelle Labore Prozessbewertung ermöglichen</h2>
 
-    <p>
-      Bei WhimsyLabs ist prozessorientierte Bewertung keine nachträgliche Reaktion auf KI. Es ist die Art, wie wir unsere Plattform von Anfang an entworfen haben. Unsere virtuellen Labore erfassen jede Aktion, die ein Studierender vornimmt: welche Geräte er auswählt, in welcher Reihenfolge er Schritte ausführt, wie er auf unerwartete Ergebnisse reagiert und wie sich seine Technik im Laufe der Zeit verbessert. Diese Interaktionsprotokollierung erstellt einen detaillierten Bericht über wissenschaftliches Denken in Aktion.
-    </p>
+    <p>In WhimsyLabs können Lehrende die Aufzeichnung ansehen, die Gerätewahl prüfen und den Ablauf mit den Bewertungskriterien vergleichen.</p>
 
-    <p>
-      <strong>Aktionsprotokollierung</strong> ist die Grundlage. Wenn ein Studierender eine Lösung pipettiert, verfolgen wir seine Technik: den Winkel, in dem er die Pipette hält, die Geschwindigkeit, mit der er dosiert, ob er die Spitze vorbefeuchtet. Wenn er die Temperatur misst, zeichnen wir nicht nur den Endwert auf, sondern wann er ihn genommen hat, wie viele Messungen er durchgeführt hat und ob er auf das Gleichgewicht gewartet hat. Diese granularen Details zeigen, ob ein Studierender ordnungsgemäße Laborgewohnheiten entwickelt oder nur die Bewegungen durchführt.
-    </p>
+    <p>Zwei Studierende notieren dasselbe Volumen. Eine Person schwenkte nach jedem Tropfen, die andere schloss den Hahn vor dem Mischen. Welche Beobachtung war entscheidend? Was würden sie wiederholen?</p>
 
-    <p>
-      <strong>Technikbewertung</strong> baut auf der Aktionsprotokollierung auf, um Verfahrenskompetenz zu bewerten. Ein Studierender, der den richtigen Endpunkt bei einer Titration durch schlampige Technik erreicht, erhält anderes Feedback als einer, dessen Technik präzise war, aber der die Molarität falsch berechnet hat. Beide müssen sich verbessern, aber auf unterschiedliche Weise. Traditionelle Bewertung, die sich nur auf die Endantwort konzentriert, kann zwischen ihnen nicht unterscheiden.
-    </p>
-
-    <p>
-      <strong>Expertenpfad-Vergleich</strong> setzt Studierendenverhalten in Kontext. Wir haben kartiert, wie Expertenwissenschaftler häufige Experimente angehen und dabei die Entscheidungsbäume und Problemlösungsmuster identifiziert, die kompetentes wissenschaftliches Denken charakterisieren. Wenn der Ansatz eines Studierenden erheblich von Expertenpfaden abweicht, signalisiert dies eine Gelegenheit für gezielte Anleitung. Wenn sein Ansatz mit der Expertenlogik übereinstimmt, selbst wenn er zu einer falschen Schlussfolgerung kommt, deutet dies darauf hin, dass sich sein wissenschaftliches Denken angemessen entwickelt.
-    </p>
-
+    <p>Eine Reflexionsfrage greift das eigene Vorgehen auf. Vergleichen Sie die vorgeschlagene Note mit der Erklärung. Lehrende entscheiden über die endgültige Note.</p>
     <h2>Die Bewertungskrise ist auch eine Chance</h2>
 
     <p>
@@ -139,20 +107,14 @@ export const content = (
 
     <h2>Was das für die naturwissenschaftliche Bildung bedeutet</h2>
 
-    <p>
-      Die naturwissenschaftliche Bildung steht vor einer besonderen Herausforderung, da Laborfähigkeiten für die Disziplin zentral sind. Ein Studierender, der nie eine Pipette gehalten, ein Mikroskop eingestellt oder eine chemische Reaktion beobachtet hat, kann nicht behaupten, Naturwissenschaft in irgendeinem bedeutsamen Sinne zu verstehen. Doch traditionelle Laborbewertung, die sich auf schriftliche Berichte konzentriert, war immer anfällig für Abkürzungen. KI hat diese Anfälligkeit einfach unmöglich zu ignorieren gemacht.
-    </p>
-
-    <p>
-      Die Lösung ist nicht, KI aus der naturwissenschaftlichen Bildung zu verbannen. Es geht darum zu bewerten, was KI nicht kann: die praktischen Fähigkeiten, die Verfahrenskompetenz, die Fähigkeit, auf Echtzeit-Experimentierherausforderungen zu reagieren. Virtuelle Labore, die Prozessdaten erfassen, machen dies in großem Maßstab möglich. Das Interaktionsprotokoll eines Studierenden liefert reichhaltigere Beweise für seine wissenschaftliche Entwicklung als jeder schriftliche Bericht es könnte, und es kann von keiner KI gefälscht werden.
-    </p>
+    <p>Die Aufzeichnung zeigt Handlungen in der Simulation. Sie beweist keine Urheberschaft und schließt fremde Hilfe nicht aus. Prüfen Sie praktische Handgriffe auch im Labor.</p>
 
     <p>
       Die HEPI-Autoren schließen, dass "Institutionen eine entscheidende Rolle dabei spielen, sicherzustellen, dass KI das Lernen verbessert statt es zu vermindern." Sie empfehlen strukturierte KI-Einführung, Lehrplanänderungen zur expliziten Vermittlung von KI-Fähigkeiten und klare bewertungsspezifische Leitlinien. All das ist wichtig. Aber die grundlegendste erforderliche Änderung ist das Überdenken dessen, was wir überhaupt bewerten.
     </p>
 
     <p>
-      Vierundneunzig Prozent der Studierenden, die KI nutzen, sind keine Krise. Es ist ein Signal, dass sich Bewertung weiterentwickeln muss. Die Werkzeuge existieren. Die Forschung unterstützt es. Die einzige Frage ist, ob sich die Bildung anpasst oder weiterhin einen Erkennungskrieg führt, den sie bereits verloren hat.
+      Vergleichen Sie nach dem Kurs einige Berichte mit den Aufzeichnungen. Welche Entscheidungen wären beim Lesen allein unbemerkt geblieben?
     </p>
 
     <>

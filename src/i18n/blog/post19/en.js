@@ -1,10 +1,8 @@
 // English - Post 19: OECD AI Learning Paradox
 import React from "react";
 
-export const title =
-  "AI Boosted Test Scores 127%. Then Students Couldn't Think Without It.";
-export const description =
-  "New OECD research reveals a troubling pattern: AI tutors dramatically improve test scores, but students lose the ability to problem-solve independently. Here's why hands-on virtual labs offer a better path forward.";
+export const title = "What Can Pupils Do After the AI Hints Stop?";
+export const description = "A maths study separated practice with AI from independent work. Try the same question in practical science by watching pupils repeat a titration without hints.";
 export const keywords = [
   "OECD AI education",
   "AI learning paradox",
@@ -30,51 +28,25 @@ export const content = (
       </figcaption>
     </figure>
 
-    <p>
-      The numbers seemed like a breakthrough: students using AI tutoring tools saw test scores rise by up to 127%. Schools celebrated. Headlines proclaimed the future of personalised learning had arrived.
-    </p>
-    <p>
-      Then researchers took the AI away.
-    </p>
-    <p>
-      In follow-up assessments without AI assistance, those same students scored 17% <em>lower</em> than peers who had never used AI tools at all. The OECD's new{" "}
-      <a href="https://www.oecd.org/en/publications/oecd-digital-education-outlook-2026_062a7394-en.html" target="_blank" rel="noopener noreferrer">
+    <p>When a pupil gets a tricky problem right with a hint, what happens the next time they meet it alone? The OECD’s <a href="https://www.oecd.org/en/publications/oecd-digital-education-outlook-2026_062a7394-en.html" target="_blank" rel="noopener noreferrer">
         <em>Digital Education Outlook 2026</em>
-      </a>{" "}
-      report puts hard data behind what many educators have quietly suspected: when AI does the thinking, students may stop learning how to think.
-    </p>
+      </a> discusses what teachers can learn from separating guided practice from independent assessment.</p>
 
-    <h2>The Study That Changed the Conversation</h2>
-    <p>
-      The OECD report highlights{" "}
-      <a href="https://www.pnas.org/doi/10.1073/pnas.2422633122" target="_blank" rel="noopener noreferrer">
-        research conducted by the Wharton School at the University of Pennsylvania
-      </a>
-      , following over 1,000 high school students in Türkiye across a full academic year. Students were divided into three groups:
-    </p>
+    <h2>Two kinds of support</h2>
+
+    <p>In <a href="https://www.pnas.org/doi/10.1073/pnas.2422633122" target="_blank" rel="noopener noreferrer">a study by Bastani and colleagues</a>, secondary pupils in Türkiye practised maths in three groups.</p>
     <ul>
       <li><strong>Answer-based AI:</strong> A chatbot providing direct solutions to problems</li>
       <li><strong>Tutor-style AI:</strong> A chatbot offering step-by-step hints rather than answers</li>
       <li><strong>Control group:</strong> Traditional study methods without AI</li>
     </ul>
-    <p>
-      During the AI-assisted period, results looked promising. Students using answer-based chatbots scored 48% higher than the control group. Those with tutor-style AI performed even better, with gains up to 127%.
-    </p>
-    <p>
-      The reversal came when AI access was removed. Students who had relied on AI scored an average of 17% lower than those who never used it. Their ability to solve problems independently had weakened.
-    </p>
+    <p>On practice problems, the GPT Base group scored 48% above the control group and the GPT Tutor group scored 127% above it.</p>
 
-    <h2>The OECD Calls It "False Mastery"</h2>
-    <p>
-      The report introduces a term that should concern every educator: <strong>false mastery</strong>. Students feel they understand concepts because they've seen polished AI explanations. Grades improve. Confidence rises. But the underlying cognitive work, the struggle that builds genuine understanding, has been outsourced.
-    </p>
-    <p>
-      As the OECD puts it: "The thinking happens elsewhere. What remains is a sense of understanding that collapses under pressure."
-    </p>
-    <p>
-      This isn't an argument against technology in education. It's a warning about the <em>type</em> of technology we deploy. Tools that do the thinking for students are fundamentally different from tools that help students think.
-    </p>
+    <p>On a later exam without AI, the GPT Base group scored 17% below the control group. The researchers found no statistically significant difference between GPT Tutor and the control group on that exam.</p>
 
+    <h2>What would you check in science?</h2>
+
+    <p>The researchers studied maths. A science department can test a similar question in its own lessons. After pupils rehearse a titration with help, can they recognise the endpoint independently?</p>
     <h2>Why Struggle Matters in Science Education</h2>
     <p>
       Consider what happens when a student learns to titrate in a chemistry lab. They overshoot the endpoint. The solution turns too pink. They have to start again.
@@ -92,49 +64,24 @@ export const content = (
       "The struggle, the confusion, and the slow progress are not flaws in education. They are the point."
     </blockquote>
 
-    <h2>Virtual Labs That Build Real Skills</h2>
-    <p>
-      At WhimsyLabs, this research validates what we've built into our platform from day one. Our virtual laboratories are designed around a simple principle: <strong>students must do the work</strong>.
-    </p>
-    <p>
-      When a student performs an experiment in WhimsyLabs:
-    </p>
-    <ul>
-      <li><strong>They make decisions:</strong> Which reagents to use, how much, in what order</li>
-      <li><strong>They make mistakes:</strong> Spill liquids, mix incorrectly, forget safety steps</li>
-      <li><strong>They generate unique data:</strong> Our physics engine produces authentic results based on what they actually did, not predetermined outcomes</li>
-      <li><strong>They interpret results:</strong> Drawing conclusions from their own experimental data, not copying AI-generated analysis</li>
-    </ul>
-    <p>
-      Our AI tutor, WhimsyCat, provides feedback and guidance, but never does the experiment for the student. There's no "show me the answer" button. The learning happens through doing.
-    </p>
+    <h2>Try one practical twice</h2>
 
-    <h3>AI-Proof Assessment by Design</h3>
-    <p>
-      Perhaps most importantly, WhimsyLabs' dynamic assessment approach makes using external AI tools for answering questions fundamentally ineffective. Here's why:
-    </p>
-    <ul>
-      <li><strong>We grade the process, not just results:</strong> Our system tracks physical inputs within the virtual lab (equipment handling, reaction times, procedural accuracy) which AI cannot simulate or fake</li>
-      <li><strong>Questions tied to unique data:</strong> Follow-up assessment questions are strictly generated from each student's own experimental data, meaning generic AI-generated answers are useless</li>
-      <li><strong>No two experiments are identical:</strong> Our physics engine introduces realistic variation (temperature perturbations, impurities, sample deviation) so every student's results are genuinely unique</li>
-    </ul>
-    <p>
-      When a student asks ChatGPT "What pH did I measure?", the AI has no way to know. When asked "Why did your titration require more NaOH than the theoretical amount?", only the student who performed that specific experiment can answer meaningfully. This isn't a workaround for AI cheating; it's a fundamental reimagining of how assessment works.
-    </p>
+    <p>In WhimsyLabs, choose a curriculum practical or adapt it for your class. During practice, WhimsyCat can offer guidance based on actions in the lab. Pupils have no open chat box.</p>
 
+    <p>Ask pupils to repeat the task independently. Replay the last few drops with them. Which piece of equipment did they choose? When did they slow down? What did they see after swirling?</p>
+
+    <h2>Mark the method</h2>
+
+    <p>The teacher can vary the sample concentration. One reflection question draws on what the pupil did. A generic explanation may miss the observation that mattered, although a pupil could still seek outside help.</p>
+
+    <p>Compare the suggested mark with your own criteria. If the evidence is unclear, ask the pupil to demonstrate the step again. The teacher decides the mark.</p>
     <h2>The Difference Between Assistance and Replacement</h2>
     <p>
       Not all educational AI is problematic. The OECD's own research shows that well-designed AI tutoring, which provides hints rather than answers, can be genuinely beneficial. The key distinction is whether technology <em>assists</em> cognitive work or <em>replaces</em> it.
     </p>
     <p>
-      WhimsyLabs falls firmly in the assistance category:
+      A useful test is whether pupils can explain their next decision before they see another hint. Ask them to write a prediction and say what would change their mind.
     </p>
-    <ul>
-      <li><strong>We simulate reality:</strong> Students interact with physics-accurate equipment and materials</li>
-      <li><strong>We provide feedback:</strong> WhimsyCat identifies where technique could improve, without doing the technique for the student</li>
-      <li><strong>We enable practice:</strong> Unlimited attempts mean students can build genuine proficiency through repetition</li>
-      <li><strong>We preserve struggle:</strong> Experiments can fail, and that failure is educational</li>
-    </ul>
 
     <h2>What Schools Should Ask Before Adopting AI Tools</h2>
     <p>
@@ -147,7 +94,7 @@ export const content = (
       <li><strong>Is there productive struggle, or just polished answers?</strong></li>
     </ol>
     <p>
-      Virtual laboratories that provide scripted, click-through experiences fail these tests just as surely as AI chatbots that generate essay answers. The question isn't whether technology is involved. It's whether the student remains the one doing the cognitive work.
+      A demonstration can introduce a method. Follow it with a task where pupils choose equipment and explain their choice.
     </p>
 
     <h2>Preparing Students for a World With AI</h2>
@@ -157,20 +104,7 @@ export const content = (
     <p>
       You cannot critically assess an AI's chemistry analysis if you've never developed your own understanding of chemistry through hands-on practice. The OECD calls this the need for "hybrid human-AI skills": knowing when to use AI and when to step away.
     </p>
-    <p>
-      Building those hybrid skills requires exactly what WhimsyLabs provides: authentic experiences that develop genuine understanding, which students can then apply whether or not AI tools are available.
-    </p>
-
-    <h2>The Path Forward</h2>
-    <p>
-      The OECD's findings shouldn't discourage technology use in education. They should sharpen our focus on the <em>right</em> technology. Tools that enhance human capability rather than replacing it. Platforms that preserve the productive struggle essential for deep learning.
-    </p>
-    <p>
-      In science education, that means virtual laboratories where students actually experiment, actually fail, and actually learn: the WhimsyLabs approach.
-    </p>
-    <p>
-      Grades are rising in AI-assisted classrooms. But as the research shows, grades aren't the same as learning.
-    </p>
+    <p>Ask the class to explain one decision they made independently. In the next physical practical, check the same step at the bench.</p>
     <p>
       Ready to see virtual labs that build real skills? <a href="/contact/">Get in touch</a> to experience the WhimsyLabs difference.
     </p>

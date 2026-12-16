@@ -3,6 +3,12 @@
  */
 
 // Import translations for multilingual metadata
+const studentCopy = require("../src/i18n/students.json");
+const { socialImage, imageAltTag } = require('./seo-social-image');
+const learningPageMetadata = require("../src/i18n/learningPageMetadata");
+const titration = require("../src/i18n/titrationStudio.json");
+const microscopy = require("../src/i18n/microscopyStudio.json");
+const circuits = require("../src/i18n/circuitsStudio.json");
 const { translations } = require('../src/i18n/translations.js');
 // Single source of truth for localized grant-page metadata (shared with build.js)
 const { getGrantMetadata } = require('../src/data/grantMetadata');
@@ -54,10 +60,11 @@ class MetadataInjector {
     const t = translations[lang] || translations.en;
     
     // Normalize route by stripping language prefix (e.g., /jp/blog/ → /blog/, /es/services/ → /services/)
-    const normalizedRoute = route.replace(/^\/[a-z]{2}(?=\/|$)/, '') || '/';
+    const normalizedRoute = route.replace(/^\/[a-z]{2}(?=\/|$)/, '').replace(/\/$/, '') || '/';
 
     // Use translated metadata where available, with English fallbacks
     const metaInfo = {
+      ...learningPageMetadata(lang),
       '/': {
         title: t.landingDemo?.title || 'WhimsyLabs Virtual Science Lab | Award-Winning Software for STEM Education',
         description: t.landingDemo?.description || 'WhimsyLabs provides interactive virtual lab software for Biology, Chemistry, and Physics. Our online lab simulations enhance STEM education in schools across the EU.',
@@ -68,6 +75,7 @@ class MetadataInjector {
         description: t.blog?.description || 'Stay updated with WhimsyLabs\' latest developments in virtual laboratory technology, teaching strategies, and STEM education resources for educators.',
         keywords: 'virtual laboratory technology, STEM education resources, AI in science education, VR STEM learning, gamified science learning, science teaching tools, EdTech blog, science education',
       },
+      '/students': { title: studentCopy[lang].title, description: studentCopy[lang].description, keywords: 'student virtual science lab, classroom trial, water displacement' },
       '/services': {
         title: t.services?.title || 'Virtual Lab for Schools | WhimsyLabs Education Services',
         description: t.services?.description || 'Discover WhimsyLabs\' customizable virtual lab solutions for enhancing science education through AI-driven simulations, remote learning, and interactive experiments.',
@@ -89,9 +97,9 @@ class MetadataInjector {
         keywords: 'contact WhimsyLabs, virtual lab trial, virtual lab demo request, school science software inquiry',
       },
       '/bett': {
-        title: t.bett?.title || 'Award-Winning Virtual Lab: Best of BETT 2026 | WhimsyLabs',
-        description: t.bett?.description || 'WhimsyLabs won Tech&Learning Best of BETT 2026 and the BETT 2025 Kids Judge Award. Book a virtual demo of our award-winning virtual science lab.',
-        keywords: 'Best of BETT 2026, BETT award winner, award-winning virtual lab, virtual lab demo, science education technology, WhimsyLabs',
+        title: t.bett?.title || 'WhimsyLabs at BETT | Virtual Science Labs',
+        description: t.bett?.description || 'WhimsyLabs was featured in Tech & Learning’s Best of BETT 2026 and won the 2025 Kids Judge Bett award for Best Science Lab (Start Up).',
+        keywords: 'Tech & Learning Best of BETT 2026, Kids Judge Bett, virtual science lab, science education technology',
       },
       '/privacy': {
         title: t.privacy?.title || 'Privacy Policy | WhimsyLabs Virtual Lab Software',
@@ -100,8 +108,8 @@ class MetadataInjector {
       },
       '/industrial': {
         // English-only route (src/i18n/englishOnlyRoutes.json): no translation lookup.
-        title: 'Virtual Process & Safety Training for Industry | WhimsyLabs',
-        description: 'SafeLab by WhimsyLabs: simulation training where process and lab staff practise COSHH handling, spill response and quality procedures repeatedly, on standard PCs or VR. Ufi VocTech funded. Free pilot places open.',
+        title: 'SafeLab by WhimsyLabs | Industrial Safety Training',
+        description: 'SafeLab is a UK pilot for process operators and lab technicians. Rehearse safety and quality procedures on desktop or in VR, then review the session with a supervisor.',
         keywords: 'industrial safety training simulation, COSHH training, spill response training, VR safety training, process operator training, lab technician training, competency assessment, ISO 9001 training records',
       },
       '/industrial-v2': {
@@ -112,8 +120,8 @@ class MetadataInjector {
       },
       '/data-security': {
         title: t.dataSecurity?.title || 'Student Data Security | WhimsyLabs Virtual Lab Software',
-        description: t.dataSecurity?.description || 'How WhimsyLabs protects student data with per-school encryption keys, no AI training on student data, full GDPR/FERPA/COPPA compliance.',
-        keywords: 'student data privacy, EdTech security, FERPA compliance, GDPR education, COPPA compliance, school data security, virtual lab data protection',
+        description: t.dataSecurity?.description || 'Find out how WhimsyLabs handles student data, what schools can review and who to contact with security questions.',
+        keywords: 'student data privacy, EdTech security, virtual lab data protection, school data security',
       },
       '/grants': getGrantMetadata('/grants', routeLang),
       '/grants/royal-society': getGrantMetadata('/grants/royal-society', routeLang),
@@ -141,13 +149,13 @@ class MetadataInjector {
         keywords: 'virtual physics lab, physics simulations, online physics experiments, circuit simulation, mechanics simulation, GCSE physics, A-level physics, IB physics, AP physics',
       },
       '/ai-assessment': {
-        title: t.aiAssessment?.title || 'AI-Proof Assessment for Science Labs | WhimsyLabs',
-        description: t.aiAssessment?.description || "AI can write a lab report but can't do a titration. WhimsyLabs grades technique, decisions and safety in the lab, nothing to fake.",
-        keywords: 'AI-proof assessment, process-based assessment, AI detection alternative, practical skills assessment, science lab grading, AI assessment schools',
+        title: t.aiAssessment?.title || 'AI Assessment of Practical Science Skills | WhimsyLabs',
+        description: t.aiAssessment?.description || "Review how WhimsyLabs assesses pupils’ technique and equipment choices. Replay a practical and see how a question can follow from the pupil’s own actions.",
+        keywords: 'Practical assessment, process-based assessment, teacher review, practical skills assessment, science lab grading, AI assessment schools',
       },
       '/choose-virtual-lab': {
         title: t.chooseVirtualLab?.title || "How to Choose Virtual Lab Software: A Buyer's Guide",
-        description: t.chooseVirtualLab?.description || 'A 12-point checklist for choosing virtual lab software: physics vs animation, AI assessment, accessibility, data protection and cost.',
+        description: t.chooseVirtualLab?.description || 'Try a titration in your browser, then see how to check for pupil freedom, teacher replays and practical marking in a school trial.',
         keywords: "choose virtual lab software, virtual lab comparison, best virtual lab software, virtual lab buyer's guide, virtual lab checklist",
       },
       '/send': {
@@ -284,14 +292,14 @@ class MetadataInjector {
 
   /**
    * Resolve the best social-share image for a route.
-   * Blog posts use their first in-content image when available; everything
-   * else uses the 1280x720 demo-video thumbnail (logo.png is only 180x137,
-   * far too small for social cards).
+   * Prefer the route screenshot or the first blog image, then the demo thumbnail.
    * @param {string} route - The route path
    * @param {Object} data - Route data (data.contentHtml for blog posts)
    * @returns {{url: string, width: number|null, height: number|null}}
    */
   resolveOgImage(route, data = {}) {
+    const shot = socialImage(this.baseUrl, route);
+    if (shot) return shot;
     if (typeof data.contentHtml === 'string') {
       const imgMatch = data.contentHtml.match(/<img[^>]+src=["']([^"']+)["']/i);
       if (imgMatch) {
@@ -360,7 +368,7 @@ class MetadataInjector {
     <meta property="og:type" content="${ogType}">
     <meta property="og:site_name" content="WhimsyLabs">
     <meta property="og:locale" content="${ogLocale}">
-    <meta property="og:image" content="${ogImage.url}">${ogImageDimensions}${articleTags}`;
+    <meta property="og:image" content="${ogImage.url}">${ogImageDimensions}${imageAltTag('og', ogImage)}${articleTags}`;
   }
 
   /**
@@ -370,6 +378,7 @@ class MetadataInjector {
    * @returns {string} - HTML Twitter Card meta tags
    */
   generateTwitterCardTags(route, customMeta = {}) {
+    const image = this.resolveOgImage(route, customMeta);
     const defaultMeta = this.getDefaultMetadata(route);
     const meta = { ...defaultMeta, ...customMeta };
 
@@ -377,7 +386,7 @@ class MetadataInjector {
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="${meta.title}">
     <meta name="twitter:description" content="${meta.description}">
-    <meta name="twitter:image" content="${this.resolveOgImage(route, customMeta).url}">`;
+    <meta name="twitter:image" content="${image.url}">${imageAltTag('twitter', image)}`;
   }
 
   /**
@@ -392,19 +401,9 @@ class MetadataInjector {
     const language = langMatch ? langMatch[1] : 'en';
     const langCode = language === 'jp' ? 'ja' : language;
 
-    // Schema translations for Course and LearningResource
+    // Schema translations for blog learning resources
     const schemaTranslations = {
       en: {
-        courseName: "WhimsyLabs Virtual Laboratory - Interactive STEM Education",
-        courseDescription: "Learn biology, chemistry, and physics through interactive virtual laboratory simulations. Hands-on experimentation in a safe, engaging virtual environment with AI-powered tutoring and automated assessment.",
-        teaches: [
-          "Biology laboratory techniques",
-          "Chemistry experimental procedures",
-          "Physics simulation and experimentation",
-          "Scientific method and inquiry",
-          "Laboratory safety protocols",
-          "Data collection and analysis"
-        ],
         educationalUse: [
           "Professional development",
           "Self-study",
@@ -413,16 +412,6 @@ class MetadataInjector {
         ]
       },
       es: {
-        courseName: "Laboratorio Virtual WhimsyLabs - Educación STEM Interactiva",
-        courseDescription: "Aprende biología, química y física a través de simulaciones interactivas de laboratorio virtual. Experimentación práctica en un entorno virtual seguro y atractivo con tutoría impulsada por IA y evaluación automatizada.",
-        teaches: [
-          "Técnicas de laboratorio de biología",
-          "Procedimientos experimentales de química",
-          "Simulación y experimentación de física",
-          "Método científico e investigación",
-          "Protocolos de seguridad en el laboratorio",
-          "Recopilación y análisis de datos"
-        ],
         educationalUse: [
           "Desarrollo profesional",
           "Autoestudio",
@@ -431,16 +420,6 @@ class MetadataInjector {
         ]
       },
       fr: {
-        courseName: "Laboratoire Virtuel WhimsyLabs - Éducation STEM Interactive",
-        courseDescription: "Apprenez la biologie, la chimie et la physique grâce à des simulations interactives de laboratoire virtuel. Expérimentation pratique dans un environnement virtuel sûr et engageant avec tutorat alimenté par IA et évaluation automatisée.",
-        teaches: [
-          "Techniques de laboratoire de biologie",
-          "Procédures expérimentales de chimie",
-          "Simulation et expérimentation de physique",
-          "Méthode scientifique et recherche",
-          "Protocoles de sécurité en laboratoire",
-          "Collecte et analyse de données"
-        ],
         educationalUse: [
           "Développement professionnel",
           "Auto-apprentissage",
@@ -449,16 +428,6 @@ class MetadataInjector {
         ]
       },
       de: {
-        courseName: "WhimsyLabs Virtuelles Labor - Interaktive STEM-Bildung",
-        courseDescription: "Lernen Sie Biologie, Chemie und Physik durch interaktive virtuelle Laborsimulationen. Praktisches Experimentieren in einer sicheren, ansprechenden virtuellen Umgebung mit KI-gestütztem Tutoring und automatisierter Bewertung.",
-        teaches: [
-          "Biologische Labortechniken",
-          "Chemische experimentelle Verfahren",
-          "Physiksimulation und Experimente",
-          "Wissenschaftliche Methode und Forschung",
-          "Laborsicherheitsprotokolle",
-          "Datenerfassung und -analyse"
-        ],
         educationalUse: [
           "Berufliche Entwicklung",
           "Selbststudium",
@@ -467,16 +436,6 @@ class MetadataInjector {
         ]
       },
       ja: {
-        courseName: "WhimsyLabs バーチャル実験室 - インタラクティブSTEM教育",
-        courseDescription: "インタラクティブなバーチャル実験室シミュレーションを通じて、生物学、化学、物理学を学びます。AI搭載の個別指導と自動評価を備えた、安全で魅力的な仮想環境での実践的な実験。",
-        teaches: [
-          "生物学の実験技術",
-          "化学の実験手順",
-          "物理学のシミュレーションと実験",
-          "科学的方法と探究",
-          "実験室の安全プロトコル",
-          "データ収集と分析"
-        ],
         educationalUse: [
           "専門能力開発",
           "自己学習",
@@ -499,7 +458,7 @@ class MetadataInjector {
       "name": "WhimsyLabs",
       "url": `${this.baseUrl}/`,
       "logo": `${this.baseUrl}/logo.png`,
-      "description": "WhimsyLabs provides award-winning virtual laboratory software for science education, used in schools, colleges, and universities worldwide.",
+      "description": "WhimsyLabs develops virtual science laboratories for schools and universities and SafeLab simulation training for industrial process and laboratory staff.",
       "founder": {
         "@type": "Person",
         "name": "Dr Marisa French",
@@ -522,7 +481,6 @@ class MetadataInjector {
       ],
       "award": [
         "BETT 2025 Kids Judge Award Winner - Best Science Lab (Start Up)",
-        "TechLearning Best of BETT 2026",
         "Converge Challenge Finalist"
       ]
     };
@@ -543,6 +501,53 @@ class MetadataInjector {
 
     let schemas = [organizationSchema, webSiteSchema];
 
+    const siteLanguage = langCode === 'ja' ? 'jp' : langCode;
+    const learningRoute = canonicalRoute.replace(/^\/[a-z]{2}\//, '/').replace(/\/$/, '');
+    const learningPage = learningPageMetadata(siteLanguage)[learningRoute];
+    if (learningPage) {
+      const activity = learningRoute.startsWith('/students/');
+      const studio = {
+        '/students/titration': titration, '/students/microscopy': microscopy, '/students/circuits': circuits,
+      }[learningRoute]?.[siteLanguage];
+      schemas.push({
+        "@context": "https://schema.org",
+        "@type": activity ? "LearningResource" : "WebPage",
+        "@id": canonicalUrl + '#page',
+        "url": canonicalUrl,
+        "name": learningPage.heading || learningPage.title,
+        "image": this.resolveOgImage(route).url,
+        "description": learningPage.description,
+        "inLanguage": langCode,
+        "publisher": { "@id": this.baseUrl + '/#organization' },
+        "audience": { "@type": "EducationalAudience", "educationalRole": activity ? "student" : "teacher" },
+        ...(activity && { "isAccessibleForFree": true, "learningResourceType": "Interactive exercise" }),
+        ...(studio && {
+          "interactivityType": "active",
+          "teaches": learningPage.teaser,
+          "hasPart": ['full-lab', 'mini-lab'].map(id => ({
+            "@type": "WebPageElement", "url": canonicalUrl + '#' + id,
+            "name": id === 'mini-lab' ? studio.tag : titration[siteLanguage].full
+          }))
+        })
+      });
+    }
+
+    if (canonicalRoute === '/industrial/') {
+      schemas.push({
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "@id": canonicalUrl + '#safelab',
+        "name": "SafeLab by WhimsyLabs",
+        "image": this.resolveOgImage(route).url,
+        "url": canonicalUrl,
+        "applicationCategory": "TrainingApplication",
+        "operatingSystem": "PC and VR",
+        "description": "UK pilot for process operators and laboratory technicians practising safety and quality procedures in SafeLab.",
+        "publisher": { "@id": this.baseUrl + '/#organization' },
+        "audience": { "@type": "Audience", "audienceType": "Industrial process operators and laboratory technicians" }
+      });
+    }
+
     // Add route-specific schemas
     if (route === '/' || route.match(/^\/[a-z]{2}\/?$/)) {
       const productSchema = {
@@ -550,61 +555,15 @@ class MetadataInjector {
         "@type": "SoftwareApplication",
         "name": "WhimsyLabs Virtual Laboratory",
         "applicationCategory": "EducationalApplication",
-        "operatingSystem": "Web, Windows, MacOS, Android, VR",
-        "description": "A sandbox virtual laboratory simulation that gives you the freedom to explore, play and learn scientific concepts firsthand.",
+        "operatingSystem": "Desktop and VR",
+        "description": this.getDefaultMetadata(route).description,
         "award": [
-          "BETT 2025 Kids Judge Award Winner - Best Science Lab (Start Up)",
-          "TechLearning Best of BETT 2026"
+          "BETT 2025 Kids Judge Award Winner - Best Science Lab (Start Up)"
         ],
         "publisher": { "@id": `${this.baseUrl}/#organization` }
       };
       schemas.push(productSchema);
 
-      // Add Course schema for educational platform
-      const courseSchema = {
-        "@context": "https://schema.org",
-        "@type": "Course",
-        "name": t.courseName,
-        "description": t.courseDescription,
-        "provider": {
-          "@type": "Organization",
-          "name": "WhimsyLabs",
-          "url": `${this.baseUrl}/`
-        },
-        "educationalLevel": "Secondary Education, Higher Education",
-        "coursePrerequisites": "None - suitable for students ages 11+",
-        "teaches": t.teaches,
-        "availableLanguage": ["en", "es", "fr", "de", "ja"],
-        "inLanguage": langCode,
-        "isAccessibleForFree": false,
-        "hasCourseInstance": {
-          "@type": "CourseInstance",
-          "courseMode": "online",
-          "courseWorkload": "PT1H"
-        },
-        "audience": {
-          "@type": "EducationalAudience",
-          "educationalRole": "student"
-        },
-        "competencyRequired": "Basic scientific literacy",
-        "educationalCredentialAwarded": "Completion certificate available",
-        "timeRequired": "PT1H",
-        "about": [
-          {
-            "@type": "Thing",
-            "name": "STEM Education"
-          },
-          {
-            "@type": "Thing",
-            "name": "Virtual Laboratory"
-          },
-          {
-            "@type": "Thing",
-            "name": "Science Education"
-          }
-        ]
-      };
-      schemas.push(courseSchema);
     }
 
     // /bett/ is an evergreen awards page (we are not exhibiting at Bett 2027),
@@ -636,6 +595,8 @@ class MetadataInjector {
       
       // Acronyms and proper names the generic title-casing below would get wrong
       const breadcrumbLabels = {
+        'students': studentCopy[routeLang]?.students,
+        'industrial': 'SafeLab',
         'faq': 'FAQ',
         'bett': 'BETT',
         'send': 'SEND',
@@ -649,7 +610,7 @@ class MetadataInjector {
       };
       pathParts.forEach((part, index) => {
         currentUrl += `/${part}`;
-        const name = breadcrumbLabels[part] ||
+        const name = (learningPage && index === pathParts.length - 1 && (learningPage.heading || learningPage.title)) || breadcrumbLabels[part] ||
           part.split('-').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
         breadcrumbItems.push({
           "@type": "ListItem",
@@ -673,10 +634,9 @@ class MetadataInjector {
         "@context": "https://schema.org",
         "@type": "VideoObject",
         "name": "WhimsyLabs Virtual Laboratory Demo",
-        "description": "See how WhimsyLabs transforms STEM education with realistic physics simulations, AI-powered tutoring, and hands-on virtual experiments.",
+        "description": "Watch a demonstration of equipment and experiments in the WhimsyLabs virtual science lab.",
         "thumbnailUrl": "https://res.cloudinary.com/dgrrhld5t/video/upload/so_0,w_1280,h_720,c_fill/Whimsylabs_Short_1_ushm4f.jpg",
         "uploadDate": "2026-01-30",
-        "duration": "PT2M30S",
         "contentUrl": "https://res.cloudinary.com/dgrrhld5t/video/upload/q_auto/Whimsylabs_Short_1_ushm4f.webm",
         "embedUrl": `${this.baseUrl}/`,
         "publisher": {

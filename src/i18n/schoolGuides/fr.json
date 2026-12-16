@@ -1,0 +1,203 @@
+{
+  "back": "Pour les enseignants",
+  "trial": "Préparer un essai gratuit en classe",
+  "request": "Demander un essai gratuit",
+  "quote": "Demander un devis",
+  "mediaLabel": "Vidéo en préparation",
+  "related": "Pour aller plus loin",
+  "resources": "Défis gratuits avec fiches pédagogiques à imprimer",
+  "circuit": "Garder la deuxième lampe allumée",
+  "titration": "Repérer le virage de l’indicateur",
+  "displacement": "Mesurer une pierre mystérieuse",
+  "number": "Combien d’élèves utiliseront le laboratoire ?",
+  "sizeHint": "Un effectif approximatif suffit. Vous pouvez laisser ce champ vide et le préciser plus tard.",
+  "experiment-builder": {
+    "intro": "Choisissez un TP du programme, utilisez-le tel quel, adaptez-le ou rédigez le vôtre. Dans l’éditeur bêta vous choisissez le matériel et les consignes.",
+    "optional": "L’éditeur est en version bêta. L’aide facultative de l’IA peut proposer une ébauche en quelques secondes ou minutes. Vous choisissez le matériel, les consignes, le barème et le TP à distribuer.",
+    "imageAlt": "Le créateur de TP affiche une burette, une pipette, trois fioles et les réactifs pour un titrage.",
+    "caption": "Comment modifier un titrage et vérifier ce que verront les élèves. L’image montre le matériel dans l’éditeur.",
+    "title": "« Madame, il reste de l’eau dans mon erlenmeyer ! »",
+    "lead": "Une élève a rincé son erlenmeyer à l’eau distillée. Faut-il recommencer ? Voilà une petite enquête à mener avec toute la classe.",
+    "sections": [
+      [
+        "Partez de votre titrage habituel",
+        "Gardez le même volume d’acide prélevé, la même concentration de base et le même indicateur. Faites relever le volume de base versé jusqu’au changement de couleur."
+      ],
+      [
+        "Modifiez une consigne",
+        "« Recommencez avec un peu d’eau distillée dans l’erlenmeyer avant d’y verser le même volume d’acide prélevé. Prévoyez l’effet sur la mesure, puis vérifiez votre hypothèse. » Laissez les élèves décider comment s’y prendre."
+      ],
+      [
+        "Choisissez vos critères",
+        "Les élèves peuvent-ils justifier leur comparaison ? L’eau dilue l’acide sans modifier sa quantité de matière. Les volumes versés devraient être proches, aux incertitudes de mesure près. Revoyez la séance pour identifier le changement effectué par chaque élève."
+      ]
+    ],
+    "links": [
+      [
+        "Essayer le défi de titrage",
+        "/students/titration/"
+      ],
+      [
+        "Voir comment évaluer un TP",
+        "/practical-skills-assessment/"
+      ],
+      [
+        "Découvrir le laboratoire de chimie",
+        "/chemistry/"
+      ]
+    ]
+  },
+  "practical-skills-assessment": {
+    "session": {
+      "heading": "Le mobile a changé. Et le réglage ?",
+      "context": "WhimsyCat a relevé les corrections d’un élève pendant la mesure de viscosité. Ses propres relevés de pH ont ensuite servi à formuler une question.",
+      "feedback": "Retour sur la séance",
+      "body": "Tu maîtrises bien le viscosimètre. Après avoir installé le mobile RV2, tu as changé le réglage de RV1 à RV2 pour adapter la conversion au mobile utilisé. Les mesures se sont stabilisées à 302,32 cP avec un couple proche de 15 %. Lorsque tu as monté le RV1 alors que le réglage indiquait encore RV2, tu as choisi RV1 et les mesures sont revenues à environ 300,6 cP. C’était une correction précise. La prochaine fois, fais la tare avant de peser le bécher. La tare enregistrée était de 0 g, donc les 340 g incluent le récipient. Étalonne ensuite à pH 7, puis à pH 4, en attendant que la sonde se stabilise avant la lecture.",
+      "question": "Question pour l’élève",
+      "reflection": "À partir de tes mesures de pH, dans quel ordre ferais-tu l’étalonnage, la stabilisation et la mesure pour que la valeur relevée corresponde à l’échantillon plutôt qu’à l’état précédent de la sonde ?"
+    },
+    "intro": "WhimsyLabs enregistre les gestes de chaque élève pendant le TP virtuel. Revenez sur une décision, comparez-la à vos critères et examinez la note proposée par WhimsyCat. Vous avez le dernier mot.",
+    "imageAlt": "Le journal de titrage comporte 41 actions. À 00:42, l’élève fixe la burette sur son support.",
+    "caption": "Comment vérifier la note proposée à partir de la séance enregistrée. Le journal montre la fixation de la burette à 00:42.",
+    "title": "Deux élèves trouvent le même volume à l’équivalence",
+    "lead": "Leurs gestes se valent-ils ? Essayez cet exemple de grille en observant les dernières gouttes d’un titrage.",
+    "sections": [
+      [
+        "2 points · Geste maîtrisé",
+        "À l’approche du virage, l’élève ralentit, verse la base goutte à goutte et agite l’erlenmeyer pour vérifier la couleur avant de s’arrêter."
+      ],
+      [
+        "1 point · Geste irrégulier",
+        "L’élève ralentit mais verse plusieurs gouttes avant d’agiter. Qu’a-t-il pu manquer entre deux gouttes ?"
+      ],
+      [
+        "0 point · Virage à retravailler",
+        "Le robinet reste ouvert pendant le changement de couleur. Revoyez ensemble ce passage et demandez à l’élève à quel moment il ralentirait au prochain essai."
+      ]
+    ],
+    "note": "Cet exemple porte sur un seul geste. WhimsyCat accompagne chaque proposition de note d’un niveau de confiance. Vérifiez les observations au regard de vos propres critères avant de retenir une note.",
+    "links": [
+      [
+        "Comment WhimsyCat propose les notes",
+        "/ai-assessment/#how-it-works"
+      ],
+      [
+        "Définir vos critères",
+        "/experiment-builder/"
+      ],
+      [
+        "Essayer le défi de titrage",
+        "/students/titration/"
+      ]
+    ]
+  },
+  "gcse-required-practicals": {
+    "intro": "Avec WhimsyLabs, vos élèves peuvent répéter un geste délicat avant de manipuler du matériel réel. Ces exemples suivent les programmes de sciences du GCSE britannique pour les trois matières distinctes de l’AQA.",
+    "imageAlt": "Un bécher posé sur un trépied dans le laboratoire virtuel WhimsyLabs.",
+    "title": "Quels gestes travailler avant la séance ?",
+    "lead": "Choisissez le geste à observer au laboratoire. Posez une question pendant la répétition, puis reprenez-la au moment de passer à la paillasse.",
+    "sections": [
+      [
+        "Chimie 8462 · TP 2",
+        "Titrage, en chimie séparée uniquement. Demandez aux élèves de repérer le virage lors du titrage d’un acide fort par une base forte et de justifier un second essai. En classe, comparez les volumes mesurés.",
+        "Essayer le défi de titrage",
+        "/students/titration/"
+      ],
+      [
+        "Biologie 8461 · TP 1",
+        "Microscopie. Entraînez-vous à positionner une lame, à régler l’éclairage et à faire la mise au point. Au microscope optique, les élèves devront ensuite observer, dessiner et légender des cellules végétales et animales.",
+        "Découvrir la microscopie virtuelle",
+        "/biology/"
+      ],
+      [
+        "Physique 8463 · TP 5",
+        "Masse volumique. Exercez-vous à mesurer le volume d’une pierre irrégulière par déplacement d’eau. Quelles lectures faut-il faire ? Quelle autre mesure faut-il pour calculer la masse volumique ?",
+        "Essayer le déplacement d’eau",
+        "/students/water-displacement/"
+      ]
+    ],
+    "note": "L’AQA demande aux établissements de confirmer les mesures prises pour que chaque élève réalise les TP obligatoires et en garde une trace. Utilisez ces exemples pour l’entraînement et les révisions. Consultez les exigences complètes de votre matière.",
+    "links": [
+      [
+        "GCSE de chimie AQA 8462",
+        "chemistry"
+      ],
+      [
+        "GCSE de biologie AQA 8461",
+        "biology"
+      ],
+      [
+        "GCSE de physique AQA 8463",
+        "physics"
+      ]
+    ]
+  },
+  "school-pricing": {
+    "included": "Toutes les formules comprennent l’accès sur ordinateur et en réalité virtuelle.",
+    "intro": "Nous préparons un devis selon le nombre d’élèves et les TP que vous souhaitez réaliser. Une estimation de l’effectif suffit pour commencer.",
+    "title": "Que faire préciser sur le devis ?",
+    "lead": "Vous avez déjà un devis pour un laboratoire virtuel en 3D ? Indiquez-nous le nombre d’élèves, la durée d’accès et les fonctionnalités dont vous avez besoin. Nous préparerons une contre-proposition sur cette base. Vous pouvez garder le devis de l’autre fournisseur confidentiel.",
+    "sections": [
+      [
+        "Qui utilisera le laboratoire ?",
+        "Indiquez les niveaux et les matières concernés. Comptez une seule fois un élève inscrit dans trois matières scientifiques."
+      ],
+      [
+        "Quelles fonctions vous intéressent ?",
+        "Si les enseignants souhaitent modifier les TP, revoir les séances ou recevoir des propositions de notes, faites préciser les fonctions comprises dans la licence."
+      ],
+      [
+        "De quoi avez-vous besoin pour démarrer ?",
+        "Précisez vos appareils, vos besoins de formation et votre plateforme pédagogique. Demandez le détail des éventuels frais de mise en service ou d’assistance."
+      ]
+    ],
+    "links": [
+      [
+        "Préparer un essai gratuit",
+        "/school-trial/"
+      ],
+      [
+        "Découvrir les aides financières",
+        "/grants/"
+      ],
+      [
+        "Consulter les mesures de sécurité des données",
+        "/data-security/"
+      ]
+    ]
+  },
+  "school-trial": {
+    "intro": "Les enseignants peuvent demander un essai gratuit de WhimsyLabs pour leur établissement. Choisissez un TP à venir et indiquez-nous quel geste vous aimeriez revoir dans l’enregistrement.",
+    "imageAlt": "Montage de titrage dans WhimsyLabs",
+    "title": "Un essai à intégrer à votre prochain cours",
+    "lead": "Un élève vous a transmis ce lien ? Vous pouvez déjà proposer ces trois petits défis à votre classe. Chacun comprend une fiche pédagogique à imprimer.",
+    "sections": [
+      [
+        "Avant le cours",
+        "Indiquez sur le formulaire la matière, le niveau, l’effectif et les appareils disponibles. Nous discuterons du TP, confirmerons les accès et fixerons avec vous les dates de l’essai."
+      ],
+      [
+        "Proposez un problème à la classe",
+        "Pour travailler les circuits, demandez aux élèves de brancher deux lampes de manière que l’une reste allumée si l’on débranche l’autre. Donnez-leur le temps de tester une seconde idée."
+      ],
+      [
+        "Revoyez la séance entre collègues",
+        "Choisissez un passage où un élève a changé d’avis. Après l’avoir visionné, demandez à un collègue quelle notion il reprendrait. Pourriez-vous l’aborder dès le prochain cours ?"
+      ]
+    ],
+    "links": [
+      [
+        "Demander un devis",
+        "/school-pricing/"
+      ],
+      [
+        "Concevoir votre propre TP",
+        "/experiment-builder/"
+      ],
+      [
+        "Consulter un exemple de grille d’évaluation",
+        "/practical-skills-assessment/"
+      ]
+    ]
+  }
+}

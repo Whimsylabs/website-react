@@ -1,8 +1,8 @@
 // French - post8: Comment les laboratoires virtuels résolvent la crise de pénurie d'enseignants STEM : Une perspective britannique et mondiale
 import React from "react";
 
-export const title = "Labos Virtuels Résolvent la Pénurie d'Enseignants STEM";
-export const description = "Comment les labos virtuels IA de WhimsyLabs répondent à la pénurie d'enseignants STEM avec tutorat 24/7 et évaluation automatisée.";
+export const title = "Laboratoires virtuels et pénurie de professeurs";
+export const description = "Les enseignants ont besoin de temps pour observer les élèves. Comment la simulation et le replay peuvent-ils aider une équipe en sous-effectif ?";
 export const keywords = [
   "pénurie d'enseignants STEM",
   "laboratoires virtuels pour les écoles",
@@ -48,15 +48,7 @@ export const content = (
     </p>
 
     <p>
-      La pénurie provient de multiples facteurs interconnectés. Environ 50% des enseignants prévoyant de quitter la profession en 2024/25 ont cité des niveaux élevés de stress et d'épuisement comme raison principale. Les matières basées sur les laboratoires font face à des charges supplémentaires : gérer des produits chimiques dangereux, maintenir des équipements coûteux, superviser des travaux pratiques complexes et fournir des commentaires individualisés sur la technique, tout en gérant des ratios de classe qui dépassent souvent 30:1. La recherche indique que les enseignants STEM signalent un stress lié à la charge de travail significativement plus élevé par rapport aux autres matières, la préparation des laboratoires et la notation consommant en moyenne 3,5 heures supplémentaires par semaine (
-      <a
-        href="https://www.employment-studies.co.uk/news/why-recruitment-and-retainment-teachers-so-challenging"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        Institute for Employment Studies, 2024
-      </a>
-      ).
+      Les enseignants ont besoin de temps pour observer les élèves. Comment la simulation et le replay peuvent-ils aider une équipe en sous-effectif ?
     </p>
 
     <p>
@@ -84,15 +76,7 @@ export const content = (
     </p>
 
     <p>
-      Notre système réduit le temps de notation d'environ 3,5 heures par semaine par enseignant tout en fournissant simultanément des commentaires plus complets qu'il n'est humainement possible de fournir à grande échelle. La recherche sur l'évaluation assistée par l'IA démontre que les systèmes de tutorat intelligents peuvent égaler ou dépasser la précision de notation humaine tout en fournissant des commentaires immédiats qui améliorent les résultats d'apprentissage (
-      <a
-        href="https://slejournal.springeropen.com/articles/10.1186/s40561-025-00389-y"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        Zhang et al., 2025
-      </a>
-      ).
+      Revoyez comment deux élèves ont repéré la fin du titrage. Comparez leurs mesures et leurs gestes avant de choisir la technique à retravailler.
     </p>
 
     <p>

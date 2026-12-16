@@ -141,7 +141,7 @@ export const content = (
       <ul>
         <li>
           <a href="/jp/blog/oecd-ai-learning-paradox-virtual-labs/">
-            AIが成績を127%押し上げた。その後、生徒は考えられなくなった。
+            AIのヒントがなくても自力で解けるか
           </a>
         </li>
         <li>
@@ -156,7 +156,7 @@ export const content = (
         </li>
         <li>
           <a href="/blog/dfe-ai-safety-standards-tutor-checklist/">
-            WhimsyCatがチャット画面なしでDfEのAI安全基準を満たす方法
+            理科の授業で使うAIの確認項目
           </a>
         </li>
       </ul>

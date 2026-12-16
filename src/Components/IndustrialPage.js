@@ -1,6 +1,8 @@
+import PilotDiscussion from "./PilotDiscussion";
 import React from "react";
 import IndustrialHeader from "./IndustrialHeader";
-import Footer from "./Footer";
+import IndustrialEnquiry from "./IndustrialEnquiry";
+import IndustrialFooter from "./IndustrialFooter";
 import { Helmet } from "react-helmet-async";
 import "./IndustrialPage.css";
 
@@ -28,14 +30,14 @@ const IndustrialPage = () => {
   return (
     <main className="container-fluid text-center p-0">
       <Helmet>
-        <title>Virtual Process &amp; Safety Training for Industry | WhimsyLabs</title>
+        <title>SafeLab by WhimsyLabs | Industrial Safety Training</title>
         <meta
           name="description"
-          content="SafeLab by WhimsyLabs: simulation training where process and lab staff practise COSHH handling, spill response and quality procedures repeatedly, on standard PCs or VR. Ufi VocTech funded. Free pilot places open."
+          content="SafeLab is a UK pilot for process operators and lab technicians. Rehearse safety and quality procedures on desktop or in VR, then review the session with a supervisor."
         />
         <meta
           name="keywords"
-          content="industrial safety training simulation, COSHH training, spill response training, VR safety training, process operator training, lab technician training, competency assessment, ISO 9001 training records"
+          content="industrial safety training simulation, COSHH training, spill response training, VR safety training, process operator training, lab technician training, competency assessment"
         />
       </Helmet>
 
@@ -44,20 +46,16 @@ const IndustrialPage = () => {
       {/* Hero */}
       <section className="ind-hero" id="main-content">
         <div className="ind-wrap">
-          <span className="ind-eyebrow">Virtual process &amp; safety training</span>
+          <span className="ind-eyebrow">SafeLab by WhimsyLabs</span>
           <h1 className="ind-hero-title">
-            Practise the procedure.<br />Not the paperwork.
+            SafeLab for industrial process and safety training
           </h1>
           <p className="ind-hero-sub">
-            Your team has done the training. The question is whether they could
-            do it under pressure, twelve months later, on a Tuesday afternoon.
-            SafeLab lets process and laboratory staff rehearse COSHH handling,
-            spill response and quality procedures as often as they need, on the
-            computers you already own.
+            SafeLab helps process operators and laboratory technicians rehearse COSHH handling, spill response and quality procedures. Supervisors can review the steps each trainee took in the simulation.
           </p>
           <div className="ind-hero-actions">
-            <a className="ind-btn ind-btn-primary" href="/contact/">
-              Book a 20 minute call
+            <a className="ind-btn ind-btn-primary" href="/industrial/#pilot-enquiry">
+              Enquire about a pilot
             </a>
             <a className="ind-btn ind-btn-ghost" href="#pilot">
               About the pilot programme
@@ -65,54 +63,35 @@ const IndustrialPage = () => {
           </div>
           <p className="ind-funder">
             Funded by the{" "}
-            <a href="https://ufi.co.uk/" target="_blank" rel="noopener noreferrer">
+            <a href="https://ufi.co.uk/voctech-directory/safelab-virtual-process-training-for-chemical-and-manufacturing-industries/" target="_blank" rel="noopener noreferrer">
               Ufi VocTech Trust
             </a>
-            &nbsp;·&nbsp; Built on the platform ranked{" "}
+            &nbsp;·&nbsp; Built on the platform featured in{" "}
             <a
               href="https://www.techlearning.com/learning/classroom-tools/best-of-bett-2026-the-floor-of-bett-uk-reveals-the-future-of-education-tech"
               target="_blank"
               rel="noopener noreferrer"
             >
-              #1 Best of BETT 2026
+              Best of BETT 2026
             </a>{" "}
-            by Tech&amp;Learning
+            by Tech &amp; Learning
           </p>
         </div>
       </section>
 
-      {/* Problem */}
-      <section className="ind-band ind-band--paper">
+      <section className="ind-band ind-band--paper" id="quality-control">
         <div className="ind-wrap">
-          <span className="ind-eyebrow ind-eyebrow--dark">The problem</span>
-          <h2>Training that happens once is not training</h2>
+          <span className="ind-eyebrow ind-eyebrow--dark">Example pilot scenario</span>
+          <h2>Can we practise our own standard operating procedure?</h2>
           <div className="ind-two-col">
             <div>
-              <p>
-                Most industrial safety training is delivered once, signed off,
-                and filed. Emergency response is the clearest example: staff are
-                trained on what to do, then almost never get to practise it. The
-                first real rehearsal is the real incident.
-              </p>
-              <p>
-                Practising properly means taking people off the line, consuming
-                materials, and tying up a supervisor. For a small manufacturer
-                running lean, that is a genuine cost, so it does not happen as
-                often as anyone would like.
-              </p>
+              <p>Bring one procedure to the pilot discussion. We’ll agree which decisions matter to your team and check what we can model in SafeLab.</p>
+              <p>Take a routine viscosity check. A technician gets a reading outside the expected range. The supervisor wants to know what they checked before reporting it.</p>
             </div>
             <div>
-              <p>
-                Meanwhile a completion record only tells you who attended. It
-                does not tell you who can actually do the procedure, where the
-                weak points are across your team, or whether the person you hired
-                last month is ready to work unsupervised.
-              </p>
-              <p>
-                Auditors increasingly want evidence of competence rather than
-                attendance. Most training systems cannot provide it, because they
-                never measured anything beyond a signature.
-              </p>
+              <p>In the simulation the technician has fitted one spindle and selected another on the instrument. Do they notice? What do they record?</p>
+              <p>Review the replay together, compare the decision with your procedure and run it again. Your site retains responsibility for signing off competence.</p>
+              <p className="ind-note">Illustrative example based on a viscosity check. Your pilot would start with a procedure you choose.</p>
             </div>
           </div>
         </div>
@@ -124,11 +103,9 @@ const IndustrialPage = () => {
           <span className="ind-eyebrow ind-eyebrow--dark">What SafeLab is</span>
           <h2>A simulation your team can get things wrong in</h2>
           <p className="ind-lede">
-            SafeLab is built on a real physics and chemistry engine, not a
-            branching slideshow. Liquids pour and spill. Vessels break. Reactions
-            respond to temperature, concentration and contamination. If someone
-            skips a step, they see what actually happens, and they can try again
-            immediately at no cost.
+            In SafeLab, a change in temperature, concentration or contamination
+            can affect a result. Trainees can repeat the procedure and see
+            which decision made the difference.
           </p>
           <div className="ind-modules">
             <Module code="01" title="COSHH &amp; chemical handling">
@@ -152,9 +129,8 @@ const IndustrialPage = () => {
             </Module>
           </div>
           <p className="ind-note">
-            Scenarios are configured to your site: your procedures, your
-            substances, your layout. We build them with your health and safety
-            lead, not from a generic template.
+            Ask your training lead to identify a step worth practising. We can discuss
+            which equipment, conditions and decisions to include in a pilot.
           </p>
         </div>
       </section>
@@ -162,44 +138,35 @@ const IndustrialPage = () => {
       {/* Assessment */}
       <section className="ind-band ind-band--ink">
         <div className="ind-wrap">
-          <span className="ind-eyebrow">Evidence, not attendance</span>
+          <span className="ind-eyebrow">Supervisor review</span>
           <h2>It records what people actually did</h2>
           <p className="ind-lede">
-            SafeLab logs every meaningful action: whether the goggles went on
-            before the container was opened, how steadily a transfer was made,
-            whether the spill was contained or spread, and what the trainee did
-            when the scenario stopped behaving. That record becomes a competency
-            profile you can defend in an audit.
+            Use the record of a rehearsal to discuss when a trainee put on protective
+            equipment, how they handled a transfer or what they did when something
+            unexpected happened. Agree what to practise on the next run.
           </p>
           <div className="ind-stats">
-            <Stat value="40+" label="categories of action logged per session" />
-            <Stat value="5&times;/sec" label="movement sampling during a task" />
-            <Stat value="0" label="materials consumed per rehearsal" />
+            <Stat value="01" label="Choose one decision to review" />
+            <Stat value="02" label="Replay what the trainee did" />
+            <Stat value="03" label="Practise the difficult step again" />
           </div>
           <ul className="ind-checklist">
             <li>
-              <strong>Competency scoring by procedure</strong>, so you can see
-              which steps your team is weakest on rather than a single pass or
-              fail.
+              <strong>Check the setup.</strong>{" "}
+              Which spindle did the technician fit and which setting did they select?
             </li>
             <li>
-              <strong>Session replay</strong>, letting a supervisor watch exactly
-              where a procedure went wrong and use it as a coaching moment.
+              <strong>Replay the reading.</strong>{" "}
+              Did they spot the mismatch and correct it before recording the result?
             </li>
             <li>
-              <strong>Exportable records</strong> for your quality management
-              system, including ISO 9001 training evidence and near-miss driven
-              scenario updates.
-            </li>
-            <li>
-              <strong>Improvement over time</strong>, because the same person can
-              repeat a scenario next quarter and you can see whether it stuck.
+              <strong>Review the decision.</strong>{" "}
+              Ask what they would check if the next reading were still outside the expected range.
             </li>
           </ul>
           <p className="ind-note ind-note--light">
-            Competency data belongs to you and is there to support learning. We
-            see it only in aggregated, anonymised form for evaluation, and it is
-            not designed as a performance management tool.
+            Use the rehearsal to guide a supervisor discussion. Your site remains
+            responsible for workplace training and sign-off.
           </p>
         </div>
       </section>
@@ -207,47 +174,10 @@ const IndustrialPage = () => {
       {/* Pilot */}
       <section className="ind-band ind-band--paper" id="pilot">
         <div className="ind-wrap">
-          <span className="ind-eyebrow ind-eyebrow--dark">Pilot programme 2026 / 27</span>
-          <h2>We are looking for pilot partners</h2>
-          <p className="ind-lede">
-            WhimsyLabs has been awarded a grant by the Ufi VocTech Trust, a UK
-            charity supporting vocational skills, to develop SafeLab with real
-            employers. Pilot places are free, and we are deliberately looking for
-            a mix of settings: SME chemical manufacture, laboratories, larger
-            process environments and training providers.
-          </p>
-          <div className="ind-deal">
-            <div className="ind-deal-col">
-              <h3>What you get</h3>
-              <ul>
-                <li>Free access for your nominated staff throughout the pilot</li>
-                <li>Scenarios built around your own procedures and site</li>
-                <li>Onboarding, supervisor training and a named contact</li>
-                <li>A competency report you keep for your own records</li>
-                <li>Loan VR headsets where useful, though desktop needs no special hardware</li>
-                <li>Preferential early adopter pricing if you continue afterwards</li>
-              </ul>
-            </div>
-            <div className="ind-deal-col">
-              <h3>What we ask</h3>
-              <ul>
-                <li>A named contact, usually a health and safety or training lead</li>
-                <li>Roughly two hours per participant in total, worked around shifts</li>
-                <li>A short baseline and follow-up competency check</li>
-                <li>A 45 minute conversation at the end about what worked</li>
-                <li>Agreement in principle to a case study, which you approve and may keep anonymous</li>
-              </ul>
-            </div>
-          </div>
-          <div className="ind-terms">
-            <p>
-              <strong>No cost. No obligation to buy anything, during or after.</strong>{" "}
-              The paperwork is a single page memorandum of understanding, it is
-              not a contract, and you can withdraw at any time by email.
-            </p>
-          </div>
+          <span className="ind-eyebrow ind-eyebrow--dark">UK pilot enquiries</span>
+          <PilotDiscussion prefix="ind" />
           <div className="ind-hero-actions ind-hero-actions--center">
-            <a className="ind-btn ind-btn-primary" href="/contact/">
+            <a className="ind-btn ind-btn-primary" href="/industrial/#pilot-enquiry">
               Talk to us about a pilot place
             </a>
           </div>
@@ -262,44 +192,29 @@ const IndustrialPage = () => {
           <dl className="ind-faq">
             <dt>Do we need VR headsets?</dt>
             <dd>
-              No. SafeLab runs on standard Windows PCs and Macs through the
-              browser, with no installation. VR is supported and headset
-              agnostic if you want it, and we can lend headsets during the pilot,
-              but nothing depends on it.
+              No. You can rehearse on desktop or in VR. Tell us which computers
+              or headsets you have so we can check compatibility together.
             </dd>
-
-            <dt>How much of our people&rsquo;s time does this take?</dt>
+            <dt>How much time should we allow?</dt>
             <dd>
-              Around two hours per participant across the whole pilot, taken in
-              short self-paced sessions that fit around shift patterns rather
-              than one long block off the line.
+              It depends on the procedure and how many staff take part. We
+              can plan the rehearsal and supervisor review around your shifts.
             </dd>
-
             <dt>Who sees the results?</dt>
             <dd>
-              Your nominated contact sees individual results. WhimsyLabs sees
-              aggregated, anonymised data for evaluation and for reporting to our
-              funder. Personal data is processed under UK GDPR and a data
-              processing agreement is available.
+              Before a pilot, agree who can review individual sessions, how long
+              records are kept and what may be shared for evaluation.
             </dd>
-
-            <dt>Will it match our procedures, or is it generic?</dt>
+            <dt>What information should we send?</dt>
             <dd>
-              Yours. We build scenarios from your actual COSHH assessments and
-              site procedures, and every scenario is reviewed against them with
-              your health and safety lead before a trainee sees it. A scenario
-              that marked an unsafe action as correct would be worse than no
-              training at all.
+              A short description of the task is enough for an initial enquiry.
+              Please leave out confidential site documents and personal records.
             </dd>
-
-            <dt>Is this really a schools product in disguise?</dt>
+            <dt>How is SafeLab related to WhimsyLabs?</dt>
             <dd>
-              The simulation engine comes from our education platform, which is
-              why it is mature enough to trust, and it won the BETT 2025
-              Kids&rsquo; Judge Award and was ranked first in Tech&amp;Learning&rsquo;s Best
-              of BETT 2026. The industrial scenarios, assessment criteria and
-              reporting are being built specifically for workplace training, with
-              employers, under the Ufi grant.
+              SafeLab uses the simulation engine behind our education platform.
+              We are developing the workplace scenarios and review criteria
+              with employers through the Ufi project.
             </dd>
           </dl>
         </div>
@@ -343,27 +258,8 @@ const IndustrialPage = () => {
         </div>
       </section>
 
-      {/* CTA */}
-      <section className="ind-cta">
-        <div className="ind-wrap">
-          <h2>Worth twenty minutes of your time?</h2>
-          <p>
-            The quickest way to judge this is to see it running and tell us where
-            it would fall over on your site. We would genuinely rather hear that
-            now than later.
-          </p>
-          <div className="ind-hero-actions ind-hero-actions--center">
-            <a className="ind-btn ind-btn-primary" href="/contact/">
-              Get in touch
-            </a>
-            <a className="ind-btn ind-btn-ghost" href="/features/">
-              See the platform
-            </a>
-          </div>
-        </div>
-      </section>
-
-      <Footer language="en" />
+      <IndustrialEnquiry />
+      <IndustrialFooter />
     </main>
   );
 };

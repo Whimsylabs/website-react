@@ -33,7 +33,7 @@ export const content = (
       only enhances technical proficiency but also fosters deeper conceptual
       understanding. In traditional educational settings, students often
       struggle with abstract concepts because they lack the opportunity to see
-      them in action. With Whimsylabs, concepts like fluid dynamics, chemical
+      them in action. With WhimsyLabs, concepts like fluid dynamics, chemical
       reactions, and instrument handling become intuitive, as students engage
       directly with the materials in a controlled yet realistic environment.
       Research in embodied cognition theory supports this approach, showing that
@@ -47,7 +47,7 @@ export const content = (
       className="rounded shadow center limited-size"
     />
     <p className="caption">
-      Whimsylabs' immersive simulation technology allows for precise, 360-degree
+      WhimsyLabs' immersive simulation technology allows for precise, 360-degree
       interactions with lab equipment, as demonstrated by the realistic handling
       of this beaker. This innovative approach bridges the gap between virtual
       training and real-world laboratory familiarity, fostering muscle memory
@@ -74,7 +74,7 @@ export const content = (
       Traditional grading systems in virtual labs are often binary, either the
       student completes a procedure "correctly" or they fail. This simplistic
       approach does not reflect the nuanced way real-world laboratories
-      function. Whimsylabs introduces a groundbreaking grading system that
+      function. WhimsyLabs introduces a groundbreaking grading system that
       assesses performance across multiple parameters. Instead of a simple
       pass/fail model, our software evaluates a wide range of approaches and
       assigns scores accordingly, allowing students to explore different methods
@@ -105,7 +105,7 @@ export const content = (
       unmatched by any competitor in the market.
     </p>
     <p>
-      Beyond education, Whimsylabs prepares students for real-world laboratory
+      Beyond education, WhimsyLabs prepares students for real-world laboratory
       environments in ways that conventional simulations cannot. Many industries
       require precision, dexterity, and adherence to strict procedural
       protocols, skills that cannot be developed through guided walkthrough
@@ -121,7 +121,7 @@ export const content = (
     <p>
       Our technology does not just simulate science, it teaches students how to
       do science. This commitment to fostering real skills, rather than rote
-      memorization, is why Whimsylabs is leading the next generation of STEM
+      memorization, is why WhimsyLabs is leading the next generation of STEM
       education.
     </p>
   </div>

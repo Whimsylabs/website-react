@@ -172,12 +172,12 @@ export const content = (
       <ul>
         <li>
           <a href="/blog/uk-government-ai-education-funding-2026/">
-            UK investiert 49 Mio. £ in KI-Bildung: Was das für Schulen bedeutet
+            KI-Förderung an britischen Schulen und die 49 Mio. £
           </a>
         </li>
         <li>
           <a href="/de/blog/whimsylabs-wins-techlearning-best-of-bett-2026/">
-            WhimsyLabs gewinnt Tech&amp;Learning Best of BETT 2026 Award
+            WhimsyLabs in Tech &amp; Learnings Best of BETT 2026
           </a>
         </li>
         <li>

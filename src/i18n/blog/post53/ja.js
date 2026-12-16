@@ -142,7 +142,7 @@ export const content = (
         </li>
         <li>
           <a href="/jp/blog/why-traditional-virtual-labs-fail-physics-engine/">
-            他の仮想実験室が失敗する理由：物理エンジンによる解決策
+            仮想実験室で物理シミュレーションを使う意味
           </a>
         </li>
         <li>

@@ -160,7 +160,7 @@ export const content = (
     </p>
 
     <p>
-      This is precisely why we built WhimsyLabs to run in standard web browsers. Schools do not need to purchase VR headsets or build specialised facilities. Students can perform physics-accurate experiments on their existing Chromebooks, tablets, or computers. The process data is captured automatically, without requiring teachers to learn new assessment methods or students to adapt to unfamiliar hardware.
+      WhimsyLabs records the steps pupils take in a desktop browser, so a school can assess practical technique without buying headsets. Every package includes desktop and VR. Pupils can do homework on desktop now. Tablet support is planned for 2027. Homework on personal headsets and phones is still in development.
     </p>
 
     <p>

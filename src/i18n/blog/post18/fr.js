@@ -98,7 +98,7 @@ export const content = (
         <tr>
           <td style={{ padding: '0.75rem', borderBottom: '1px solid #ddd' }}>Accès pour les devoirs</td>
           <td style={{ padding: '0.75rem', borderBottom: '1px solid #ddd' }}>Impossible</td>
-          <td style={{ padding: '0.75rem', borderBottom: '1px solid #ddd' }}>N'importe quel appareil à la maison</td>
+          <td style={{ padding: '0.75rem', borderBottom: '1px solid #ddd' }}>Ordinateur fixe ou portable</td>
         </tr>
         <tr>
           <td style={{ padding: '0.75rem', borderBottom: '1px solid #ddd' }}>Risque d'obsolescence technologique</td>
@@ -122,7 +122,7 @@ export const content = (
     </p>
     <ul>
       <li><strong>Si la RV prospère :</strong> Notre plateforme la supporte déjà. Ajoutez des casques quand cela a du sens pour votre contexte.</li>
-      <li><strong>Si la RV stagne :</strong> Votre investissement dans WhimsyLabs continue de générer de la valeur via l'accès web et mobile</li>
+      <li><strong>Si la RV stagne :</strong> Les élèves peuvent continuer les travaux pratiques dans le navigateur de leur ordinateur.</li>
       <li><strong>Si quelque chose de nouveau émerge :</strong> Notre approche agnostique à la plateforme signifie que nous pouvons nous adapter à ce qui vient</li>
     </ul>
 
@@ -148,7 +148,7 @@ export const content = (
       WhimsyLabs fonctionne sur les appareils que votre école possède déjà, s'adapte à vos besoins et reste précieux quel que soit ce qui se passe sur le marché de la RV. Ce n'est pas un compromis ; c'est un approvisionnement intelligent en technologie éducative.
     </p>
     <p>
-      Prêt à voir des laboratoires virtuels basés sur la physique qui fonctionnent sur n'importe quel appareil ? <a href="/fr/contact/">Contactez-nous</a> pour planifier une démonstration.
+      Vous souhaitez essayer un laboratoire virtuel sur les ordinateurs de votre établissement ? <a href="/fr/contact/">Contactez-nous</a> pour planifier une démonstration.
     </p>
   </div>
 );

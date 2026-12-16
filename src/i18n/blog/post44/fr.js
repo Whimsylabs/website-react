@@ -145,7 +145,7 @@ export const content = (
         </li>
         <li>
           <a href="/fr/blog/why-traditional-virtual-labs-fail-physics-engine/">
-            Pourquoi les labos virtuels échouent sans moteur physique
+            Le rôle du moteur physique dans un laboratoire virtuel
           </a>
         </li>
         <li>

@@ -11,12 +11,12 @@ const SendSciencePage = ({ language }) => {
       <Header language={language} />
 
       <BubbleContainer>
-        <section className="send-hero">
+        <section id="main-content" className="send-hero">
           <h1>Accessible Science Practicals for SEND Students</h1>
           <p className="send-hero-sub">
-            Every pupil deserves a place at the bench. WhimsyLabs virtual labs
-            let SEND students carry out real practical science themselves &mdash;
-            self-paced, safe, and built accessible from the start.
+            Give pupils time to try one step, practise it again and show you
+            how they did it. Start with an adjustment that matters to a pupil
+            in your class.
           </p>
           <a href={getLocalizedPath("/contact/", language)} className="send-cta-button">
             Book a Demo for Your SEND Department
@@ -30,24 +30,14 @@ const SendSciencePage = ({ language }) => {
           <div className="send-text">
             <h2>Why Do SEND Students Miss Out on Science Practicals?</h2>
             <p>
-              Because the physical lab itself is the barrier. A standard school
-              laboratory is built around fixed-height benches, open flames,
-              glassware, scalpels, and reagents, all used under time pressure in
-              a noisy, crowded room. A pupil who uses a wheelchair, has a hand
-              tremor, feels anxious around fire, or is overwhelmed by sensory
-              load can be excluded from the very activity that defines the
-              subject. The most common &ldquo;adjustment&rdquo; is to let them
-              watch while a partner or the teacher does the experiment &mdash;
-              which quietly removes them from the learning.
+              A fixed-height bench can put the apparatus out of reach. Noise,
+              time pressure or difficulty handling glassware may leave one
+              pupil watching while a partner carries out the experiment.
             </p>
             <p>
-              This sits on top of a wider decline in hands-on science. The Royal
-              Society and EngineeringUK Science Education Tracker found that
-              regular practical work for GCSE pupils fell from 44% in 2016 to
-              26% in 2023, with video demonstrations increasingly standing in
-              for experiments pupils once did themselves. When demonstrations
-              replace doing, the pupils who lose the most are those already
-              least able to take part. Read more in{" "}
+              Ask the pupil which step they want to tackle independently.
+              Could they adjust a microscope, measure a volume or choose
+              the right instrument? Read{" "}
               <a href={getLocalizedPath("/blog/send-white-paper-2026-science-practicals/", language)}>
                 our analysis of the 2026 SEND White Paper and science practicals
               </a>.
@@ -67,21 +57,13 @@ const SendSciencePage = ({ language }) => {
           <div className="send-text">
             <h2>How Do Virtual Labs Remove Those Barriers?</h2>
             <p>
-              By taking the physical hazards and the fixed pace out of the
-              practical while keeping the science intact. In WhimsyLabs there is
-              no flame to fear, no glassware to drop, and no single speed the
-              whole class must keep. A pupil can repeat a titration as many
-              times as they need, slow a dissection down to follow each step, or
-              return to an experiment later without the sensory overload of a
-              busy laboratory.
+              A pupil who wants more time at the microscope can practise
+              adjusting the focus on screen. A classmate can slow down at
+              the end of a titration and try the last few drops again.
             </p>
             <p>
-              Crucially, the content is not simplified. The full dissection or
-              titration covers the same detail as a real lab session &mdash; it
-              is the delivery that adapts, not the curriculum. Pupils choose the
-              equipment, make the decisions, encounter unexpected results, and
-              learn from their own mistakes, instead of watching someone else do
-              it. Explore{" "}
+              Check whether the controls, text and pace work for the pupil.
+              Ask them what still gets in the way. Explore{" "}
               <a href={getLocalizedPath("/features/", language)}>
                 the full WhimsyLabs feature set
               </a>{" "}
@@ -99,113 +81,68 @@ const SendSciencePage = ({ language }) => {
 
         {/* Accessibility features */}
         <div className="send-features">
-          <h2>What Accessibility Features Does WhimsyLabs Include?</h2>
-          <p>
-            WhimsyLabs was designed for SEND learners from the start rather than
-            retrofitted afterwards. The core accessibility features are:
-          </p>
+          <h2>Which adjustments should we try with a pupil?</h2>
+          <p>Start with a short practical on the device the pupil normally uses.</p>
           <ul className="send-features-list">
             <li>
-              <strong>Full control remapping</strong> &mdash; every input can be
-              reassigned, so pupils using adapted keyboards, switches, or
-              one-handed setups can run the same practicals as everyone else.
+              <strong>Controls.</strong> Can the pupil pick up, move and release
+              apparatus comfortably using their usual input device?
             </li>
             <li>
-              <strong>Text-to-speech</strong> &mdash; instructions and feedback
-              can be read aloud, supporting pupils with dyslexia, visual
-              impairment, or reading difficulties.
+              <strong>Instructions.</strong> Check the text size and any audio
+              prompts together before starting the task.
             </li>
             <li>
-              <strong>Self-paced modes</strong> &mdash; no timer and no class
-              pace to keep up with; pupils can focus on one step at a time and
-              take breaks when they need them.
+              <strong>Pace.</strong> Allow time to repeat a step and ask which
+              parts still need a demonstration.
             </li>
             <li>
-              <strong>Unlimited repetition at no cost</strong> &mdash; repeating
-              a practical consumes no reagents or specimens, so practising a
-              technique five times costs the same as once.
-            </li>
-            <li>
-              <strong>No physical safety barriers</strong> &mdash; no open
-              flames, sharps, or hazardous chemicals, removing the risk
-              assessments that so often end with a pupil observing instead of
-              participating.
-            </li>
-            <li>
-              <strong>Low-bandwidth mode</strong> &mdash; keeps lessons running
-              smoothly on unstable school internet connections, so access does
-              not depend on infrastructure.
+              <strong>Transfer.</strong> Check the same skill at the physical
+              bench with the adjustments agreed by the school.
             </li>
           </ul>
           <p>
-            It runs in the browser on the Chromebooks schools already own, as
-            well as on VR headsets, Macs, and PCs.
+            Desktop and VR are included in every package. Desktop homework
+            is available now. Tablet support is planned for 2027.
           </p>
         </div>
 
         {/* Kidney dissection example */}
         <div className="send-row">
           <div className="send-text">
-            <h2>Does This Actually Work for SEND Learners? A Real Example</h2>
+            <h2>What could a pupil try in a kidney dissection?</h2>
             <p>
-              Our virtual kidney dissection has been demonstrated publicly,
-              including at Barclays Headquarters as part of a kidney health and
-              organ donation awareness campaign. Attendees from a wide range of
-              backgrounds physically manipulated a virtual scalpel, made
-              incisions in virtual tissue, followed blood through the renal
-              artery and nephrons, and examined structures under a simulated
-              microscope &mdash; the same anatomical detail as a real
-              dissection, delivered through an interface anyone could use.
+              In our public demonstration at Barclays, visitors used a virtual
+              scalpel and explored the kidney under a simulated microscope.
             </p>
             <p>
-              Teachers have reported that students with attention or processing
-              challenges benefit from being able to focus on one step at a
-              time, repeat complex actions, and receive feedback through
-              movement and audio cues. Combining physical movement with visual
-              and auditory input creates a scaffolded experience that adapts to
-              diverse learning profiles &mdash; read the full story in{" "}
+              For a class trial, choose a single goal. Can the pupil find the
+              renal artery and trace the path of blood into the kidney?
+              Ask which controls helped and what they would change. Read{" "}
               <a href={getLocalizedPath("/blog/virtual-kidney-dissection-send-engagement/", language)}>
-                our virtual kidney dissection and SEND engagement case study
+                about our virtual kidney dissection
               </a>.
             </p>
           </div>
         </div>
 
-        {/* White Paper */}
+        {/* Reviewing an adjustment */}
         <div className="send-whitepaper">
-          <h2>What Does the 2026 SEND White Paper Change?</h2>
+          <h2>What can a SENCO learn from a replay?</h2>
           <p>
-            In February 2026 the government published its schools White Paper,{" "}
-            <em>Every Child Achieving and Thriving</em>. According to the House
-            of Commons Library&rsquo;s summary, Education, Health and Care Plans
-            are to be reserved for children with the most complex needs, while
-            every other pupil with identified SEND receives a statutory digital
-            Individual Support Plan held by their mainstream school &mdash;
-            backed by a &pound;1.6 billion Inclusive Mainstream Fund and a
-            &pound;1.8 billion &ldquo;Experts at Hand&rdquo; service.
-          </p>
-          <p>
-            For science departments this means evidencing, pupil by pupil, how
-            each child took part in each practical, what adjustment made that
-            possible, and what progress followed. From September 2026, Ofsted
-            has confirmed that inclusion runs through every inspection rather
-            than sitting in a separate box. WhimsyLabs&rsquo; process-based
-            assessment logs every action a pupil takes &mdash; equipment
-            chosen, steps performed, technique over time &mdash; giving SENCOs
-            and science leads a documented evidence trail for Individual
-            Support Plans as a by-product of the lesson itself.
+            A replay can help a pupil and their teacher show a SENCO which
+            adjustment made a difference. Compare two attempts. Did more time
+            let the pupil focus the microscope independently? Record the
+            pupil’s own view alongside what you saw.
           </p>
         </div>
 
-        {/* Funding */}
         <div className="send-funding">
-          <h2>How Can SEND Leads Fund Virtual Labs?</h2>
+          <h2>How can we plan funding for a trial?</h2>
           <p>
-            Through budgets most schools already hold. Accessible practical
-            science is a legitimate use of Pupil Premium and SEN budgets, and
-            the White Paper&rsquo;s &pound;1.6 billion Inclusive Mainstream Fund
-            gives school leaders a further budget line that accessible,
-            evidence-generating tools can draw on. See{" "}
+            In England, discuss the barrier and proposed activity with your
+            SENCO and budget lead. Check the evidence for your approach and the
+            funding rules before including a software licence. See{" "}
             <a href={getLocalizedPath("/grants/uk-school-funding/", language)}>
               our guide to UK school funding routes
             </a>{" "}

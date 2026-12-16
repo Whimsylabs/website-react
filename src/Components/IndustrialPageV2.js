@@ -1,6 +1,7 @@
+import PilotDiscussion from "./PilotDiscussion";
 import React from "react";
 import IndustrialHeader from "./IndustrialHeader";
-import Footer from "./Footer";
+import IndustrialFooter from "./IndustrialFooter";
 import { Helmet } from "react-helmet-async";
 import "./IndustrialPageV2.css";
 
@@ -20,7 +21,7 @@ import "./IndustrialPageV2.css";
      slashed circle lapsed. Shape carries state alongside colour.
    - A new inspection-readiness section, built on the question an H&S lead is
      actually worried about. This is the sharpest argument we have and v1 only
-     gestured at it under "Evidence, not attendance".
+     gestured at it under "Supervisor review".
    - The scenario library is presented as open-ended rather than as a fixed
      set, because the platform is not limited to the first four.
    --------------------------------------------------------------------------- */
@@ -100,11 +101,11 @@ const IndustrialPageV2 = () => {
         <title>Virtual Process &amp; Safety Training for Industry | WhimsyLabs</title>
         <meta
           name="description"
-          content="SafeLab by WhimsyLabs: simulation training where process and lab staff practise COSHH handling, spill response and quality procedures repeatedly, on standard PCs or VR. Evidence of competence, not attendance. Ufi VocTech funded. Free pilot places open."
+          content="Explore the Ufi-supported SafeLab pilot for UK process and laboratory teams. Rehearse a procedure on desktop or in VR and review it with a supervisor."
         />
         <meta
           name="keywords"
-          content="industrial safety training simulation, COSHH training, spill response training, VR safety training, process operator training, competency evidence, HSE inspection records, ISO 9001 training records"
+          content="industrial safety training simulation, COSHH training, spill response training, VR safety training, process operator training, competency evidence"
         />
         {/* Concept page living alongside v1 for comparison. Keep it out of
             search until a decision is made, otherwise two near-identical pages
@@ -138,8 +139,8 @@ const IndustrialPageV2 = () => {
             computers you already own.
           </p>
           <div className="iv2-actions">
-            <a className="iv2-btn iv2-btn-primary" href="/contact/">
-              Book a 20 minute call
+            <a className="iv2-btn iv2-btn-primary" href="/industrial/#pilot-enquiry">
+              Enquire about a pilot
             </a>
             <a className="iv2-btn iv2-btn-ghost" href="#pilot">
               About the pilot programme
@@ -147,18 +148,18 @@ const IndustrialPageV2 = () => {
           </div>
           <p className="iv2-funder">
             Funded by the{" "}
-            <a href="https://ufi.co.uk/" target="_blank" rel="noopener noreferrer">
+            <a href="https://ufi.co.uk/voctech-directory/safelab-virtual-process-training-for-chemical-and-manufacturing-industries/" target="_blank" rel="noopener noreferrer">
               Ufi VocTech Trust
             </a>
-            &nbsp;&middot;&nbsp; Built on the platform ranked{" "}
+            &nbsp;&middot;&nbsp; Built on the platform featured in{" "}
             <a
               href="https://www.techlearning.com/learning/classroom-tools/best-of-bett-2026-the-floor-of-bett-uk-reveals-the-future-of-education-tech"
               target="_blank"
               rel="noopener noreferrer"
             >
-              #1 Best of BETT 2026
+              Best of BETT 2026
             </a>{" "}
-            by Tech&amp;Learning
+            by Tech &amp; Learning
           </p>
         </div>
       </section>
@@ -167,51 +168,39 @@ const IndustrialPageV2 = () => {
       <section className="iv2-band iv2-band--paper">
         <div className="iv2-wrap">
           <span className="iv2-eyebrow">The question behind the question</span>
-          <h2>Could you evidence competence to an inspector today?</h2>
+          <h2>What would you look for in a replay?</h2>
           <div className="iv2-inspector">
             <div>
               <p className="iv2-lede">
-                Not whether the training happened. Whether you can show, for a
-                named person on a named date, what they were able to do and how
-                you know.
+                A technician records an unexpected viscosity. Which part of the setup would you check first?
               </p>
-              <p>
-                A signature on an attendance sheet answers the first question
-                and none of the second. The gap between them is where a
-                conversation with an inspector gets uncomfortable, and it is
-                also where most safety training quietly stops being useful.
-              </p>
-              <p>
-                SafeLab closes it by recording what people actually did, action
-                by action, and turning that into a register you can hand over.
-              </p>
+              <p>Watch the choice of spindle, then compare it with the setting selected on the instrument.</p>
+              <p>Ask the technician to explain what changed before the reading settled.</p>
             </div>
-
             <div className="iv2-card">
-              <h3>Inspection readiness</h3>
+              <h3>Example review checklist</h3>
               <ul className="iv2-check">
                 <li>
                   <Current />
-                  <span>Named, dated records for every assessed person</span>
+                  <span>Correct spindle fitted</span>
                 </li>
                 <li>
                   <Current />
-                  <span>Per-procedure competency, not a single pass or fail</span>
+                  <span>Reading allowed to settle</span>
                 </li>
                 <li>
                   <Lapsed />
                   <span>
-                    Lapses shown, with retraining booked against each one
+                    Setting differs from the fitted spindle
                   </span>
                 </li>
                 <li>
                   <Action />
-                  <span>Traceable from your own SOP to the assessed behaviour</span>
+                  <span>Repeat with the correct setting</span>
                 </li>
               </ul>
               <p className="iv2-card-foot">
-                An honest register is more use than a clean one. Showing a gap
-                with a date against it is the answer an inspector wants.
+                Illustrative training example for a supervisor debrief.
               </p>
             </div>
           </div>
@@ -222,14 +211,11 @@ const IndustrialPageV2 = () => {
       <section className="iv2-band iv2-band--wash">
         <div className="iv2-wrap">
           <span className="iv2-eyebrow">The problem</span>
-          <h2>Training that happens once is not training</h2>
+          <h2>Where would more practice help?</h2>
           <div className="iv2-two">
             <div>
               <p>
-                Most industrial safety training is delivered once, signed off,
-                and filed. Emergency response is the clearest example: staff are
-                trained on what to do, then almost never get to practise it. The
-                first real rehearsal is the real incident.
+                Some procedures come up rarely on shift. How can a new starter practise them again before their first real incident?
               </p>
               <p>
                 Practising properly means taking people off the line, consuming
@@ -246,9 +232,7 @@ const IndustrialPageV2 = () => {
                 hired last month is ready to work unsupervised.
               </p>
               <p>
-                And when something does go wrong, the record of the quiet word
-                someone had on the shop floor six weeks earlier does not exist.
-                Verbal warnings evaporate. Evidence does not.
+                Use the replay to discuss one decision, then let the trainee try it again.
               </p>
             </div>
           </div>
@@ -265,7 +249,7 @@ const IndustrialPageV2 = () => {
             branching slideshow. Liquids pour and spill. Vessels break.
             Reactions respond to temperature, concentration and contamination.
             If someone skips a step, they see what actually happens, and they
-            can try again immediately at no cost.
+            can try again.
           </p>
           <div className="iv2-modules">
             <Module code="01" title="COSHH &amp; chemical handling">
@@ -288,15 +272,12 @@ const IndustrialPageV2 = () => {
               awareness that is difficult to teach from a slide deck.
             </Module>
             <Module code="05 +" title="Your procedures next" next>
-              The scenario library is open-ended. New environments are built on
-              the same engine and the same competency framework, so a scenario
-              added next year still rolls up into the same record.
+              Which step of your own procedure would you like to rehearse?
             </Module>
           </div>
           <p className="iv2-note">
-            Scenarios are configured to your site: your procedures, your
-            substances, your layout. We build them with your health and safety
-            lead, not from a generic template.
+            Ask your training lead to identify a step worth practising. We can discuss
+            which equipment, conditions and decisions to include in a pilot.
           </p>
         </div>
       </section>
@@ -305,46 +286,34 @@ const IndustrialPageV2 = () => {
       <section className="iv2-band iv2-band--ink">
         <div className="iv2-wrap">
           <span className="iv2-eyebrow iv2-eyebrow--light">
-            Evidence, not attendance
+            Supervisor review
           </span>
           <h2>It records what people actually did</h2>
           <p className="iv2-lede">
-            SafeLab logs every meaningful action: whether the respirator went on
-            before the sack was opened, whether the spill was contained before
-            it was absorbed, whether the balance was tared, and what the trainee
-            did when the scenario stopped behaving.
+            Review a simulated procedure with a supervisor. A quality control task gives you a starting point for discussion.
           </p>
           <div className="iv2-stats">
-            <Stat value="40+" label="categories of action logged per session" />
-            <Stat value="5&times;/sec" label="movement sampling during a task" />
-            <Stat value="0" label="materials consumed per rehearsal" />
+            <Stat value="01" label="Choose one decision to review" />
+            <Stat value="02" label="Replay what the trainee did" />
+            <Stat value="03" label="Practise the difficult step again" />
           </div>
           <ul className="iv2-list">
             <li>
-              <strong>Competency by procedure</strong>
-              See which steps your team is weakest on, rather than one score
-              that hides the answer.
+              <strong>Check the setup.</strong>{" "}
+              Which spindle did the technician fit and which setting did they select?
             </li>
             <li>
-              <strong>Session replay</strong>
-              A supervisor can watch exactly where it went wrong and use it as a
-              coaching moment.
+              <strong>Replay the reading.</strong>{" "}
+              Did they spot the mismatch and correct it before recording the result?
             </li>
             <li>
-              <strong>Exportable records</strong>
-              For your quality management system, including ISO 9001 training
-              evidence and near-miss driven scenario updates.
-            </li>
-            <li>
-              <strong>Improvement over time</strong>
-              The same person repeats a scenario next quarter, and you can see
-              whether it stuck.
+              <strong>Review the decision.</strong>{" "}
+              Ask what they would check if the next reading were still outside the expected range.
             </li>
           </ul>
-          <p className="iv2-note" style={{ borderLeftColor: "#3c4a51", color: "#8c979d" }}>
-            Competency data belongs to you and is there to support learning. We
-            see it only in aggregated, anonymised form for evaluation, and it is
-            not designed as a performance management tool.
+          <p className="iv2-note">
+            Use the rehearsal to guide a supervisor discussion. Your site remains
+            responsible for workplace training and sign-off.
           </p>
         </div>
       </section>
@@ -398,60 +367,31 @@ const IndustrialPageV2 = () => {
       <section className="iv2-band iv2-band--brand" id="pilot">
         <div className="iv2-wrap">
           <span className="iv2-eyebrow iv2-eyebrow--light">
-            Pilot programme 2026 / 27
+            UK pilot enquiries
           </span>
-          <h2>We are looking for pilot partners</h2>
-          <p className="iv2-lede" style={{ color: "#e4e2f1" }}>
-            WhimsyLabs has been awarded a grant by the Ufi VocTech Trust, a UK
-            charity supporting vocational skills, to develop SafeLab with real
-            employers. Pilot places are free, and we are deliberately looking
-            for a mix of settings: SME chemical manufacture, laboratories,
-            larger process environments and training providers.
-          </p>
-          <div className="iv2-deal">
-            <div className="iv2-deal-col">
-              <h3>What you get</h3>
-              <ul>
-                <li>Free access for your nominated staff throughout the pilot</li>
-                <li>Scenarios built around your own procedures and site</li>
-                <li>Onboarding, supervisor training and a named contact</li>
-                <li>A competency report you keep for your own records</li>
-              </ul>
-            </div>
-            <div className="iv2-deal-col">
-              <h3>What we ask</h3>
-              <ul>
-                <li>Access to a handful of staff for a few sessions each</li>
-                <li>A conversation with your health and safety lead</li>
-                <li>Honest feedback, including when something does not work</li>
-                <li>Permission to reference the work, if you are comfortable</li>
-              </ul>
-            </div>
-          </div>
+          <PilotDiscussion prefix="iv2" />
         </div>
       </section>
 
       {/* CTA */}
       <section className="iv2-cta">
         <div className="iv2-wrap">
-          <h2>Worth twenty minutes of your time?</h2>
+          <h2>Tell us about your team</h2>
           <p>
-            No demo environment to install and nothing to prepare. We will ask
-            what your team already trains on, and show you what the record looks
-            like at the other end.
+            Describe a procedure you would like to practise. Leave out personal records and confidential site documents.
           </p>
           <div className="iv2-actions">
-            <a className="iv2-btn iv2-btn-primary" href="/contact/">
-              Book a 20 minute call
+            <a className="iv2-btn iv2-btn-primary" href="/industrial/#pilot-enquiry">
+              Enquire about a pilot
             </a>
-            <a className="iv2-btn iv2-btn-ghost" href="/features/">
-              See the platform
+            <a className="iv2-btn iv2-btn-ghost" href="#pilot">
+              Explore the pilot
             </a>
           </div>
         </div>
       </section>
 
-      <Footer />
+      <IndustrialFooter />
     </main>
   );
 };

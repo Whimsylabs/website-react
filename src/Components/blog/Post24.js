@@ -34,7 +34,7 @@ export const content = (
       Lab access directly affects student outcomes. Research consistently shows that practical work improves conceptual understanding in science (<a href="https://doi.org/10.1002/tea.3660310904" target="_blank" rel="noopener noreferrer">Hofstein & Lunetta, 2004</a>). Students who regularly engage with hands-on experiments develop stronger problem-solving skills and retain information longer.
     </p>
     <p>
-      But physical labs have real constraints. Equipment breaks. Chemicals run out. Time slots fill up. Many schools simply don't have enough lab periods to give students adequate practice. A 2023 survey by the Wellcome Trust found that over 40% of UK secondary schools reported insufficient lab time for their science curriculum.
+      When practical slots are scarce, start by listing the steps pupils need to rehearse before they share the equipment.
     </p>
     <p>
       Virtual labs can fill this gap. But only if you choose one that actually works. A poor choice means wasted budget, frustrated teachers, and students who click through animations without learning anything meaningful.
@@ -44,10 +44,10 @@ export const content = (
 
     <h3>1. Physics Accuracy (Not Just Animations)</h3>
     <p>
-      This is the most important feature, and the one most vendors get wrong.
+      Ask a pupil to repeat a task and change just one step. Can the class see what changed in the result?
     </p>
     <p>
-      Many "virtual labs" are just pre-recorded videos with clickable hotspots. Students watch a titration happen the same way every time. They can't make mistakes. They can't explore. They're not learning to do science. They're learning to follow a script.
+      Watch a demonstration once, then ask for control of the burette. Can a pupil overshoot the endpoint and explain what happened?
     </p>
     <p>
       Look for software that uses real physics simulation. When a student adds too much acid, the pH should overshoot. When they heat a substance, the temperature curve should follow real thermodynamics. Research shows that physics-based simulations significantly improve conceptual understanding compared to simplified animations (<a href="https://doi.org/10.1103/PhysRevSTPER.6.020108" target="_blank" rel="noopener noreferrer">Finkelstein et al., 2010</a>).
@@ -113,10 +113,10 @@ export const content = (
       Key questions:
     </p>
     <ul>
-      <li><strong>Where is data stored?</strong> For UK schools, data should ideally stay within the UK or EU to comply with GDPR.</li>
+      <li>Where is data stored and processed? Ask which organisations have access and which safeguards apply.</li>
       <li><strong>Is data encrypted?</strong> Both in transit (HTTPS) and at rest (encrypted databases).</li>
       <li><strong>What data is collected?</strong> Does the platform need to know students' names, or can it work with anonymous IDs?</li>
-      <li><strong>Is student data used for AI training?</strong> Many companies use customer data to train their models. This raises significant privacy concerns.</li>
+      <li>Which data do optional features process? Ask for an example using the settings you intend to use.</li>
       <li><strong>What happens to data when you cancel?</strong> Can you request complete deletion?</li>
     </ul>
     <p>
@@ -183,13 +183,13 @@ export const content = (
 
     <h2>Why We Built WhimsyLabs the Way We Did</h2>
     <p>
-      We designed WhimsyLabs to meet every criterion in this guide. Our physics engine runs real simulations, not animations. Students can make mistakes, explore, and learn from failure. Our AI tutor, WhimsyCat, provides real-time feedback on technique, not just answers. Teachers can customise experiments or build their own.
+      In a WhimsyLabs trial, adapt a curriculum practical. Ask two pupils to use different equipment and compare their replays. WhimsyCat can guide pupils from their actions without an open chat box. Teachers review suggested marks against their own criteria.
     </p>
     <p>
-      We're transparent about data: student information stays isolated per school, never used for AI training, fully GDPR compliant. We offer flexible contracts because we know schools need to evaluate before committing.
+      Before using pupil data, ask for the relevant documentation. Have your school’s data protection lead review the proposed settings, retention periods and access arrangements.
     </p>
     <p>
-      WhimsyLabs isn't the cheapest option on the market. But it's designed to actually work. And for schools with limited budgets, we actively support grant applications. Many UK schools have funded their subscriptions through Royal Society Partnership Grants and similar programmes.
+      Request a quote for your cohort. If you plan to use project funding, check the permitted costs directly with the funder.
     </p>
     <p>
       If you're evaluating virtual lab software, we'd welcome the chance to show you how WhimsyLabs compares. <a href={getLocalizedPath("/contact", language)}>Get in touch</a> to arrange a demo with your science team.
@@ -223,10 +223,10 @@ export const content = (
 
     <h2>Further Reading</h2>
     <ul>
-      <li><a href={getLocalizedPath("/blog/why-traditional-virtual-labs-fail-physics-engine", language)}>Why Traditional Virtual Labs Fail (And What Makes Physics Engines Different)</a></li>
+      <li><a href={getLocalizedPath("/blog/why-traditional-virtual-labs-fail-physics-engine", language)}>What a Physics Engine Changes in a Virtual Lab</a></li>
       <li><a href={getLocalizedPath("/blog/edtech-vendor-security-questions-powerschool", language)}>10 Questions to Ask EdTech Vendors After the PowerSchool Breach</a></li>
       <li><a href={getLocalizedPath("/blog/teachers-are-experts-custom-experiment-designer", language)}>Teachers Are the Experts. We Just Build the Tools.</a></li>
-      <li><a href={getLocalizedPath("/blog/royal-society-partnership-grants-vr-science-labs", language)}>UK Schools: Get £3,000 for VR Science Labs</a></li>
+      <li><a href={getLocalizedPath("/blog/royal-society-partnership-grants-vr-science-labs", language)}>Royal Society Partnership Grants for schools in 2027</a></li>
     </ul>
   </>
 );

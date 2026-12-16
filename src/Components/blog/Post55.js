@@ -1,10 +1,10 @@
 import React from "react";
 
 export const title = "Student-Owned VR Headsets: Practicals at Home";
-export const date = "2026-07-31";
+export const date = "2026-08-04";
 export const slug = "student-owned-vr-headsets-school-licence";
 export const description =
-  "Plenty of students already own a VR headset. Letting a school licence extend to it turns idle consumer hardware into practical science capacity, at no cost.";
+  "WhimsyLabs supports desktop homework today. Here’s what schools should check before pupils can use their own VR headsets for practicals.";
 export const keywords = [
   "student owned VR headsets",
   "BYOD VR schools",
@@ -34,11 +34,11 @@ export const content = (
     <h2>What Does It Mean for a Licence to Extend to a Student's Own Device?</h2>
 
     <p>
-      At WhimsyLabs it means this: a licence is issued to a student, not to a machine. If that student has a VR headset at home, they can sign in on it and do their practical work there. Same account, same labs, same assessment, same teacher dashboard. The school buys access for a pupil; where the pupil chooses to use it is up to them.
+      Every package includes desktop and VR. Pupils can do homework on desktop now. Tablet support is planned for 2027. Homework on personal headsets and phones is still in development.
     </p>
 
     <p>
-      This is only workable because the platform is genuinely device-agnostic. The same labs run in a browser on a Chromebook and in VR on a headset, with the same physics, the same reagents and the same assessment of technique. If the VR build were a separate product with separate content, extending the licence would create two classes of student doing two different courses, which would be worse than not offering it. Because it is one simulation with two ways in, a student in a headset and a student on a laptop are doing the same practical and can be assessed against each other fairly.
+      Schools could let pupils use a headset they already own under the same school licence. Before setting a task, check which headsets will be supported and what the licence covers.
     </p>
 
     <h2>Isn't This Unfair to Students Without a Headset?</h2>
@@ -77,7 +77,7 @@ export const content = (
     </p>
 
     <p>
-      There is also a plainer reason. Students who own headsets tend to like using them. Homework that can be done in a headset gets done more often than homework that cannot, and for a school setting practicals as independent work, that is not a trivial consideration.
+      For a pupil who enjoys VR, choosing how to practise could be part of the appeal. Ask the class which tasks they would like to try in a headset.
     </p>
 
     <h2>What Does This Mean for Online and Distance Schools?</h2>
@@ -89,7 +89,7 @@ export const content = (
     </p>
 
     <p>
-      But its students are at home, on their own hardware, by definition. An online school that extends its licence to student-owned devices gets an immersive practical option for a portion of its cohort without owning a single piece of hardware. For a distributed school this is the only realistic route to VR practical work at all, and it costs the school nothing beyond the licence it was already buying.
+      An online school could offer VR to pupils who already own a compatible headset. The desktop version would let classmates complete the same task on a computer.
     </p>
 
     <h2>What Should Schools Check Before Enabling This?</h2>

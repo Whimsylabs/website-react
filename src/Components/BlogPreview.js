@@ -1,7 +1,7 @@
+import { formatPostDate } from '../i18n/blogDataGenerator';
 import React from 'react';
 // Removed React Router - using direct HTML links
 import './Blog.css';
-import { withLazyImages } from '../utils/lazyImages';
 
 // Function to extract the first image from content.
 // `eager` is true for the first (above-the-fold) card only, every other
@@ -70,81 +70,16 @@ const extractFirstImage = (content, eager) => {
   }
 };
 
-// Function to extract preview content from a blog post
-const extractPreview = (content) => {
-  try {
-    // Handle string content (from mock data)
-    if (typeof content === 'string') {
-      return (
-        <div className="post-preview-content">
-          <p className="post-description">{content.substring(0, 150)}...</p>
-          <div className="preview-fade"></div>
-        </div>
-      );
-    }
-    
-    // Check if content exists and is a valid React element
-    if (!content || !React.isValidElement(content)) {
-      return (
-        <div className="post-preview-content">
-          <p className="post-description">Read the full article...</p>
-          <div className="preview-fade"></div>
-        </div>
-      );
-    }
-    
-    // Check if it has props and children
-    if (!content.props || !content.props.children) {
-      return (
-        <div className="post-preview-content">
-          <p className="post-description">Read the full article...</p>
-          <div className="preview-fade"></div>
-        </div>
-      );
-    }
-    
-    // Get the children of the content div
-    const children = React.Children.toArray(content.props.children);
-    
-    // Get first few paragraphs for preview
-    const previewContent = children
-      .slice(0, 2)
-      .filter(child => React.isValidElement(child) && child.type === 'p');
-    
-    // Return the preview content (any inline images in it are lazy-loaded)
-    return (
-      <div className="post-preview-content">
-        {previewContent.length > 0 ? previewContent.map((child, index) =>
-          React.cloneElement(withLazyImages(child, { seen: 1 }), { key: `preview-${index}` })
-        ) : (
-          <p className="post-description">Read the full article...</p>
-        )}
-        <div className="preview-fade"></div>
-      </div>
-    );
-  } catch (error) {
-    // Fallback if there's an error processing the content
-    return (
-      <div className="post-preview-content">
-        <p className="post-description">Read the full article...</p>
-        <div className="preview-fade"></div>
-      </div>
-    );
-  }
+// Keep the card as one link. Paragraphs from an article can contain their own
+// links, which split the outer link when a browser parses the static HTML.
+const readMore = {
+  '': 'Continue reading', '/de': 'Weiterlesen', '/fr': 'Lire la suite',
+  '/es': 'Seguir leyendo', '/jp': '続きを読む'
 };
 
 const BlogPreview = ({ post, languagePrefix = '', index = 0 }) => {
-  // Format the date in a more readable format
-  const formatDate = (dateString) => {
-    const options = { year: 'numeric', month: 'long', day: 'numeric' };
-    return new Date(dateString).toLocaleDateString(undefined, options);
-  };
+  const formatDate = value => formatPostDate(value, languagePrefix.replace('/', ''));
   
-  // Create a short title for the read more link (first 50 chars)
-  const shortTitle = post.title.length > 50 
-    ? post.title.substring(0, 47) + '...' 
-    : post.title;
-
   return (
     <article className="blog-preview-article">
       <a href={`${languagePrefix}/blog/${post.id}/`} className="blog-preview-link">
@@ -162,11 +97,7 @@ const BlogPreview = ({ post, languagePrefix = '', index = 0 }) => {
             <p className="post-description-text">{post.description}</p>
           )}
           
-          {extractPreview(post.content)}
-          
-          <span className="read-more-link" aria-label={`Read full article: ${shortTitle}`}>
-            Continue reading "{shortTitle}" →
-          </span>
+          <span className="read-more-link">{readMore[languagePrefix] || readMore['']} →</span>
           
         </div>
       </a>

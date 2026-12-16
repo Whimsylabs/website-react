@@ -213,7 +213,7 @@ export const content = (
     <h2>Welche Belege unterstützen diesen Ansatz?</h2>
 
     <p>
-      Wir bitten niemanden, diese Behauptungen blind zu glauben. Bei BETT 2025 stimmten die Schüler selbst für WhimsyLabs bei den <strong>Kids' Choice Awards</strong> und würdigten die Plattform dafür, Wissenschaft fesselnd und zugänglich zu machen. Bei BETT 2026 wurden wir von <strong>Tech & Learning als Best of BETT</strong> ausgezeichnet. Dies sind keine Marketing-Auszeichnungen. Sie repräsentieren die Anerkennung von Pädagogen und Schülern, die das Produkt tatsächlich genutzt und als wertvoll empfunden haben.
+      2025 erhielten wir von Kindern den Kids Judge Bett Award. 2026 stellte Tech &amp; Learning unser virtuelles Labor im Messebericht vor.
     </p>
 
     <p>
@@ -246,7 +246,7 @@ export const content = (
     <ul>
       <li>
         <a href="/de/blog/oecd-ai-learning-paradox-virtual-labs/">
-          Das OECD-KI-Lernparadoxon: Warum GenAI bei Schülern versagt (und wie virtuelle Labore erfolgreich sind)
+          Was gelingt der Klasse ohne Hinweise der KI?
         </a>
       </li>
       <li>

@@ -14,18 +14,18 @@ const IndustrialHeader = () => (
         <a
           href="/industrial/"
           className="ind-lockup"
-          aria-label="WhimsyLabs Industrial, return to top"
+          aria-label="SafeLab by WhimsyLabs, return to top"
         >
           <img src="/images/logo.png" alt="WhimsyLabs" className="ind-lockup-mark" />
-          <span className="ind-lockup-word">Industrial</span>
+          <span className="ind-lockup-word">SafeLab</span>
         </a>
 
         <nav className="ind-nav" aria-label="Primary navigation">
-          <a href="/" className="ind-nav-alt">
-            Educational
+          <a href="/services/" className="ind-nav-alt">
+            For educators
           </a>
-          <a href="/contact/" className="ind-nav-cta">
-            Contact
+          <a href="/industrial/#pilot-enquiry" className="ind-nav-cta">
+            Pilot enquiries
           </a>
         </nav>
       </div>

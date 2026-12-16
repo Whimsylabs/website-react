@@ -1,0 +1,47 @@
+{
+  "en": {
+    "trialTitle": "Request a class trial",
+    "trialIntro": "Which practical would you like to try? Tell us your year group, devices and preferred dates.",
+    "trialExample": "We’d like to try a titration with Year 10 on Chromebooks next month.",
+    "quoteTitle": "Request a school quote",
+    "quoteIntro": "Check the pupil count and tell us which subjects or practicals you want to cover.",
+    "quoteExample": "We teach biology and chemistry and would like a quote for next school year.",
+    "quoteAction": "Request a quote"
+  },
+  "es": {
+    "trialTitle": "Solicita una prueba en clase",
+    "trialIntro": "¿Qué práctica te gustaría probar? Indica el curso, los dispositivos disponibles y las fechas que te convienen.",
+    "trialExample": "El mes que viene queremos probar una valoración con el alumnado de 3.º de ESO en Chromebooks.",
+    "quoteTitle": "Pide un presupuesto para tu centro",
+    "quoteIntro": "Revisa el número de alumnos e indica las asignaturas o prácticas que quieres cubrir.",
+    "quoteExample": "Impartimos biología y química y queremos un presupuesto para el próximo curso.",
+    "quoteAction": "Solicitar presupuesto"
+  },
+  "fr": {
+    "trialTitle": "Demander un essai en classe",
+    "trialIntro": "Quel TP souhaitez-vous essayer ? Précisez le niveau, les appareils disponibles et les dates qui vous conviennent.",
+    "trialExample": "Nous aimerions essayer un titrage sur Chromebook avec une classe de seconde le mois prochain.",
+    "quoteTitle": "Demander un devis pour votre établissement",
+    "quoteIntro": "Vérifiez l’effectif et indiquez les matières ou les TP qui vous intéressent.",
+    "quoteExample": "Nous enseignons la biologie et la chimie et souhaitons un devis pour la prochaine rentrée.",
+    "quoteAction": "Demander un devis"
+  },
+  "de": {
+    "trialTitle": "Test für Ihre Klasse anfragen",
+    "trialIntro": "Welchen Versuch möchten Sie testen? Nennen Sie uns die Klassenstufe, die Geräte und Ihren Wunschtermin.",
+    "trialExample": "Wir möchten nächsten Monat mit der 10. Klasse eine Titration auf Chromebooks testen.",
+    "quoteTitle": "Angebot für Ihre Schule anfordern",
+    "quoteIntro": "Prüfen Sie die Schülerzahl und nennen Sie uns die gewünschten Fächer oder Versuche.",
+    "quoteExample": "Wir unterrichten Biologie und Chemie und wünschen ein Angebot für das nächste Schuljahr.",
+    "quoteAction": "Angebot anfordern"
+  },
+  "jp": {
+    "trialTitle": "クラスでの体験を申し込む",
+    "trialIntro": "試したい実験、学年、使用する端末、ご希望の日程をお知らせください。",
+    "trialExample": "来月、高校1年生の授業でChromebookを使い、滴定を体験したいです。",
+    "quoteTitle": "学校向けの見積もりを依頼する",
+    "quoteIntro": "生徒数をご確認のうえ、ご希望の教科や実験をお知らせください。",
+    "quoteExample": "次年度の生物と化学の授業で利用するため、見積もりを希望します。",
+    "quoteAction": "見積もりを依頼する"
+  }
+}

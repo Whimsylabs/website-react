@@ -14,7 +14,7 @@ export const content = (
     <figure className="blog-image">
       <img
         src="/images/custom.jpg"
-        alt="Science teacher using WhimsyLabs custom experiment designer on tablet"
+        alt="Science teacher planning a virtual practical"
         style={{ width: '100%', maxWidth: '700px', margin: '0 auto 1.5rem', display: 'block', borderRadius: '8px' }}
       />
       <figcaption style={{ textAlign: 'center', fontStyle: 'italic', color: '#666', marginBottom: '1.5rem' }}>
@@ -201,7 +201,7 @@ export const content = (
       <li><a href={getLocalizedPath("/blog/sandbox-learning-revolution-stem-education", language)}>The Sandbox Learning Revolution: Why Freedom to Fail is Essential</a></li>
       <li><a href={getLocalizedPath("/blog/whimsycat-ai-tutor-transforming-science-education", language)}>Meet WhimsyCat: AI That Supports, Not Replaces</a></li>
       <li><a href={getLocalizedPath("/blog/edtech-vendor-security-questions-powerschool", language)}>10 Questions to Ask EdTech Vendors After the PowerSchool Breach</a></li>
-      <li><a href={getLocalizedPath("/blog/royal-society-partnership-grants-vr-science-labs", language)}>UK Schools: Get £3,000 for VR Science Labs</a></li>
+      <li><a href={getLocalizedPath("/blog/royal-society-partnership-grants-vr-science-labs", language)}>Royal Society Partnership Grants for schools in 2027</a></li>
     </ul>
   </>
 );

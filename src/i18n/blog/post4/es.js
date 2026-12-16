@@ -101,13 +101,7 @@ export const content = (
     </p>
 
     <p>
-      Este nivel de retroalimentación detallada y accionable transforma cómo
-      los estudiantes aprenden habilidades de laboratorio, proporcionando
-      perspectivas que típicamente requerirían instrucción uno-a-uno de un
-      profesor experto. Para educadores, nuestro sistema reduce el tiempo de
-      calificación en aproximadamente 3.5 horas por semana mientras proporciona
-      perspectivas más profundas sobre la comprensión y competencia procedimental
-      de cada estudiante.
+      Revisa cómo se acercaron dos estudiantes al punto final de una valoración. Compara sus lecturas con los pasos que siguieron y decide qué técnica practicar después.
     </p>
 
     <h3>Motor de Simulación Hiper-Realista: Física a Nivel Fundamental</h3>
@@ -161,18 +155,11 @@ export const content = (
     </p>
 
     <h3>
-      Democratizando el Acceso: Compatibilidad Universal y Capacidades Fuera de Línea
+      Acceso a las prácticas en el centro y en casa
     </h3>
 
     <p>
-      La desigualdad educativa se exacerba cuando las herramientas de aprendizaje
-      avanzadas requieren hardware costoso o conexiones de internet confiables.
-      WhimsyLabs aborda este desafío a través de compatibilidad multiplataforma
-      y arquitectura fuera de línea primero. Nuestra plataforma opera sin
-      problemas a través de cascos VR, computadoras de escritorio, tabletas
-      y dispositivos móviles, desde equipos de alta gama hasta Chromebooks
-      básicos, con 96.66% de compatibilidad de dispositivos a través de
-      configuraciones de hardware.
+      Todos los planes incluyen ordenador y realidad virtual. Ya se pueden hacer los deberes en el ordenador. La compatibilidad con tabletas está prevista para 2027. Los deberes con visores personales y teléfonos aún no están disponibles.
     </p>
 
     <p>

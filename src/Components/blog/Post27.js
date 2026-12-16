@@ -118,13 +118,13 @@ export const content = (
 
     <h3>Handle Truly Novel Situations</h3>
     <p>
-      AI tutors work well when student behaviour falls within expected patterns. They're trained on data from previous students, and they respond based on what's worked before.
+      A repeated mistake gives a tutor a reason to offer a hint. It leaves room for a teacher to ask why the pupil made that choice.
     </p>
     <p>
       But students are creative. They make errors no one anticipated. They ask questions that reveal misconceptions the system wasn't designed to address. They find ways to break things that the developers never imagined.
     </p>
     <p>
-      When a situation falls outside the training data, AI tutors can give responses that range from unhelpful to actively confusing. A human teacher can think on their feet. AI cannot.
+      A pupil may be testing an idea deliberately. The teacher can ask what they expected and decide whether to step in.
     </p>
 
     <h2>The WhimsyCat Approach</h2>

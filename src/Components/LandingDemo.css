@@ -14,7 +14,7 @@
   align-items: center;
   justify-content: center;
   background: linear-gradient(135deg, #1f1968 0%, #2d2a6e 50%, #1f1968 100%);
-  padding: 120px 20px 80px;
+  padding: 48px 20px;
   overflow: hidden;
 }
 
@@ -26,6 +26,24 @@
   bottom: 0;
   overflow: hidden;
 }
+
+.landing-demo .hero-video-toggle {
+  position: absolute;
+  inset-block-start: 1rem;
+  inset-inline-end: 1rem;
+  z-index: 3;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #dabeff;
+  border-radius: 50%;
+  color: white;
+  background: #1f1968;
+  cursor: pointer;
+}
+.landing-demo .hero-video-toggle:hover { background: #432681; }
+.landing-demo .hero-video-toggle:focus-visible { outline: 3px solid #ffe374; outline-offset: 3px; }
 
 .hero-video {
   position: absolute;
@@ -65,18 +83,18 @@
   z-index: 1;
 }
 
-.hero-content {
+.landing-demo .hero-content.container {
   position: relative;
   z-index: 2;
   text-align: center;
-  max-width: 900px;
+  max-width: 990px;
   width: 100%;
   box-sizing: border-box;
   background: rgba(31, 25, 104, 0.7);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
-  padding: 50px 60px 70px;
-  margin: 20px;
+  padding: clamp(1.2rem, 3vw, 2rem) clamp(1.25rem, 4vw, 3rem);
+  margin: 0 auto;
   border-radius: 24px;
   border: 1px solid rgba(218, 190, 255, 0.2);
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
@@ -84,11 +102,11 @@
 }
 
 .hero-logo {
-  margin-bottom: 30px;
+  margin-bottom: 8px;
 }
 
 .hero-logo-img {
-  width: 120px;
+  width: 96px;
   height: auto;
   object-fit: contain;
   filter: drop-shadow(0 0 30px rgba(218, 190, 255, 0.5));
@@ -160,8 +178,8 @@
 /* Sticker positioned next to platforms */
 .hero-splash-sticker.platforms-sticker {
   position: absolute;
-  top: 50%;
-  right: -120px;
+  top: -12px;
+  right: -74px;
   transform: translateY(-50%) rotate(12deg);
 }
 
@@ -276,8 +294,8 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 20px;
-  margin-bottom: 40px;
+  gap: 16px;
+  margin-bottom: 0;
   flex-wrap: wrap;
 }
 
@@ -307,7 +325,7 @@
 }
 
 .platform-icon {
-  width: 48px;
+  width: 35px;
   height: auto;
   filter: brightness(0) invert(1);
   opacity: 1;
@@ -317,8 +335,22 @@
   /* Now using cat_desktop.png */
 }
 
-.hero-cta {
-  margin-top: 20px;
+.hero-cta { margin: 1.2rem auto 1.6rem; }
+.landing-demo .home-paths { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 1.5rem; margin-top: .55rem; }
+.landing-demo .home-paths a { color: white; font-weight: 600; padding: .65rem 0; text-underline-offset: .2em; }
+.landing-demo .home-paths a:hover { color: #95cef6; }
+.landing-demo .hero-dual-focus, .landing-demo .hero-dual-focus strong { color: #f4eaff; }
+.landing-demo .hero-cta .home-audiences a:first-child { background: #95cef6; }
+.landing-demo .hero-title, .landing-demo .hero-tagline, .landing-demo .hero-description { text-wrap: balance; }
+@media (max-width: 768px) {
+  .landing-demo .hero-section { padding: 1.5rem .8rem 2.2rem; }
+  .landing-demo .hero-cta .home-audiences a { padding: .65rem .9rem; }
+  .landing-demo .hero-tagline { margin-bottom: 1rem; }
+  .landing-demo .hero-description { font-size: 1rem; line-height: 1.5; }
+  .landing-demo .hero-platforms-wrapper { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .landing-demo .hero-logo-img, .landing-demo .hero-splash-sticker { animation: none; }
 }
 
 /* ============================================
@@ -431,16 +463,13 @@
   margin: 0 auto;
 }
 
-/* Animation on scroll */
-.animate-on-scroll {
-  opacity: 0;
-  transform: translateY(30px);
-  transition: opacity 0.6s ease, transform 0.6s ease;
+/* The server-rendered text stays readable without JavaScript or scroll observers. */
+@media (prefers-reduced-motion: no-preference) {
+  .animate-on-scroll.in-view { animation: lab-arrival .45s ease-out; }
 }
-
-.animate-on-scroll.in-view {
-  opacity: 1;
-  transform: translateY(0);
+@keyframes lab-arrival {
+  from { opacity: .7; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 /* ============================================
@@ -1244,7 +1273,7 @@
   border-top: 1px solid #f1f5f9;
 }
 
-.lab-btn {
+.landing-demo .lab-btn {
   flex: 1;
   padding: 8px 16px;
   border-radius: 8px;
@@ -1254,24 +1283,24 @@
   transition: all 0.2s ease;
 }
 
-.lab-btn.primary {
+.landing-demo .lab-btn.primary {
   background: linear-gradient(135deg, #1f1968 0%, #2d2a6e 100%);
   color: #ffffff;
   border: none;
 }
 
-.lab-btn.primary:hover {
+.landing-demo .lab-btn.primary:hover {
   transform: translateY(-1px);
   box-shadow: 0 4px 12px rgba(31, 25, 104, 0.3);
 }
 
-.lab-btn.secondary {
+.landing-demo .lab-btn.secondary {
   background: #ffffff;
   color: #1f1968;
   border: 2px solid #e2e8f0;
 }
 
-.lab-btn.secondary:hover {
+.landing-demo .lab-btn.secondary:hover {
   border-color: #1f1968;
 }
 
@@ -2094,69 +2123,6 @@
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
 }
 
-/* ============================================
-   FLOATING DECORATIONS (Wide screens)
-   ============================================ */
-.floating-decorations {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  pointer-events: none;
-  z-index: 1;
-  overflow: hidden;
-}
-
-.floating-deco {
-  position: absolute;
-  opacity: 0.5;
-  animation: floatDrift 25s ease-in-out infinite;
-  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.15));
-}
-
-.floating-deco.left-1 {
-  left: 6%;
-  top: 25%;
-  width: 90px;
-  animation-delay: 0s;
-}
-
-.floating-deco.left-2 {
-  left: 8%;
-  top: 60%;
-  width: 70px;
-  animation-delay: -8s;
-}
-
-.floating-deco.right-1 {
-  right: 6%;
-  top: 35%;
-  width: 85px;
-  animation-delay: -4s;
-}
-
-@keyframes floatDrift {
-  0%, 100% {
-    transform: translateY(0) rotate(0deg);
-  }
-  25% {
-    transform: translateY(-20px) rotate(8deg);
-  }
-  50% {
-    transform: translateY(-8px) rotate(-5deg);
-  }
-  75% {
-    transform: translateY(-25px) rotate(5deg);
-  }
-}
-
-/* Only show floating decorations on wide screens */
-@media (max-width: 1400px) {
-  .floating-decorations {
-    display: none;
-  }
-}
 
 /* ============================================
    PIONEER SECTION

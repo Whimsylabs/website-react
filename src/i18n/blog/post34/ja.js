@@ -155,7 +155,7 @@ export const content = (
       <ul>
         <li>
           <a href="/jp/blog/oecd-ai-learning-paradox-virtual-labs/">
-            OECDのAI学習パラドックス：なぜ生成AIは学生に失敗するのか（そしてバーチャルラボがどう成功するのか）
+            AIのヒントがなくても自力で解けるか
           </a>
         </li>
         <li>

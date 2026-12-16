@@ -210,7 +210,7 @@ export const content = (
     <h2>What Evidence Supports This Approach?</h2>
 
     <p>
-      We do not ask anyone to accept these claims on faith. At BETT 2025, students themselves voted for WhimsyLabs in the <strong>Kids' Choice Awards</strong>, recognising the platform for making science engaging and accessible. At BETT 2026, <strong>Tech & Learning named us Best of BETT</strong>. These are not marketing awards. They represent recognition from educators and students who actually used the product and found it valuable.
+      Pupils chose WhimsyLabs for a Kids Judge Bett award in 2025. In 2026, Tech &amp; Learning featured our virtual science lab in its coverage of the show.
     </p>
 
     <p>
@@ -243,7 +243,7 @@ export const content = (
     <ul>
       <li>
         <a href="/blog/oecd-ai-learning-paradox-virtual-labs/">
-          The OECD AI Learning Paradox: Why GenAI Fails Students (And How Virtual Labs Succeed)
+          What Can Pupils Do After the AI Hints Stop?
         </a>
       </li>
       <li>

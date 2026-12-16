@@ -212,7 +212,7 @@ export const content = (
     <h2>Quelles preuves soutiennent cette approche ?</h2>
 
     <p>
-      Nous ne demandons à personne d'accepter ces affirmations sur parole. À BETT 2025, les élèves eux-mêmes ont voté pour WhimsyLabs aux <strong>Kids' Choice Awards</strong>, reconnaissant la plateforme pour rendre la science engageante et accessible. À BETT 2026, <strong>Tech & Learning nous a décerné le prix Best of BETT</strong>. Ce ne sont pas des prix marketing. Ils représentent la reconnaissance d'éducateurs et d'élèves qui ont réellement utilisé le produit et l'ont trouvé précieux.
+      Les élèves nous ont décerné un prix Kids Judge Bett en 2025. En 2026, Tech &amp; Learning a présenté notre laboratoire virtuel dans son reportage sur le salon.
     </p>
 
     <p>
@@ -245,7 +245,7 @@ export const content = (
     <ul>
       <li>
         <a href="/fr/blog/oecd-ai-learning-paradox-virtual-labs/">
-          Le paradoxe de l'IA et de l'apprentissage selon l'OCDE : Pourquoi l'IA générative échoue avec les élèves (et comment les laboratoires virtuels réussissent)
+          Que font les élèves sans les indices de l’IA ?
         </a>
       </li>
       <li>

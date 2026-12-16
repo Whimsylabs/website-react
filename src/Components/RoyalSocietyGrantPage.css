@@ -868,3 +868,27 @@
     padding: 1.5rem;
   }
 }
+
+.rsg-cta-button, .rsg-cta-buttons .btn, .rsg-form-group input,
+.rsg-form-group select, .rsg-form-group textarea, .rsg-timeline-item {
+  box-sizing: border-box;
+  max-width: 100%;
+}
+@media (max-width: 768px) {
+  .rsg-info-card {
+    box-sizing: border-box;
+    min-width: 0;
+    padding: 1.25rem;
+    overflow-wrap: anywhere;
+  }
+  .rsg-hero-section .rsg-hero-subtitle { line-height: 1.5; }
+  .rsg-hero-section .container, .rsg-hero-content, .rsg-hero-ctas,
+  .rsg-cta-button, .rsg-hero-section .rsg-hero-title {
+    box-sizing: border-box;
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    word-break: normal;
+  }
+  .rsg-cta-button { white-space: normal; }
+}

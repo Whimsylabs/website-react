@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import CampaignEnquiryForm from "./CampaignEnquiryForm";
 import "./BettPage.css";
 import Header from "./Header";
 import Footer from "./Footer";
@@ -80,7 +81,7 @@ const BettPage = ({ t, language }) => {
     <main className="container-fluid text-center p-0">
       <Header language={language} />
 
-      <section className="bett-hero-section">
+      <section id="main-content" className="bett-hero-section">
         <div
           className="bett-map-section-bg"
           style={{ backgroundImage: "url(/images/tiled.png)" }}
@@ -100,7 +101,7 @@ const BettPage = ({ t, language }) => {
                 🏆 BETT 2025 Kids Judge Award Winner
               </div>
               <div className="bett-award-badge techlearning">
-                🥇 Tech&Learning Best of BETT 2026 Winner
+                {t('home.demo.mockups.techLearningAward')}
               </div>
             </div>
           </div>
@@ -242,7 +243,7 @@ const BettPage = ({ t, language }) => {
             {t("bett.contactDescription")}
           </p>
 
-          <form className="bett-contact-form" onSubmit={handleSubmit}>
+          <CampaignEnquiryForm className="bett-contact-form" onSubmit={handleSubmit}>
             <div className="bett-form-row">
               <div className="bett-form-group">
                 <label htmlFor="name">{t("bett.formName")} *</label>
@@ -325,7 +326,7 @@ const BettPage = ({ t, language }) => {
             {formStatus === "error" && (
               <div className="bett-form-error">{t("bett.formError")}</div>
             )}
-          </form>
+          </CampaignEnquiryForm>
         </div>
       </section>
 

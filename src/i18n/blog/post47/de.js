@@ -141,7 +141,7 @@ export const content = (
       <ul>
         <li>
           <a href="/de/blog/oecd-ai-learning-paradox-virtual-labs/">
-            KI steigerte die Noten um 127 %. Dann konnten die Lernenden nicht mehr denken.
+            Was gelingt der Klasse ohne Hinweise der KI?
           </a>
         </li>
         <li>
@@ -156,7 +156,7 @@ export const content = (
         </li>
         <li>
           <a href="/blog/dfe-ai-safety-standards-tutor-checklist/">
-            Wie WhimsyCat die DfE-KI-Sicherheitsstandards ohne Chatfenster erfüllt
+            Checkliste für KI im naturwissenschaftlichen Unterricht
           </a>
         </li>
       </ul>

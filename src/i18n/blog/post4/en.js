@@ -88,12 +88,7 @@ export const content = (
     </p>
 
     <p>
-      This level of detailed, actionable feedback transforms how students learn
-      laboratory skills, providing insights that would typically require
-      one-on-one instruction from an expert teacher. For educators, our system
-      reduces grading time by an estimated 3.5 hours per week while providing
-      deeper insights into each student's understanding and procedural
-      competency.
+      A replay gives a teacher a place to start. Compare how two pupils approached the end point of a titration, check their readings against the steps they took and decide which technique to practise next.
     </p>
 
     <h3>Hyper-Realistic Simulation Engine: Physics at the Fundamental Level</h3>
@@ -136,7 +131,7 @@ export const content = (
         async
       ></script>
       <bsky-embed
-        search="Not only am I a scientist thanks to Whimsylabs, I'm also a professional beaker inspector!"
+        search="Not only am I a scientist thanks to WhimsyLabs, I'm also a professional beaker inspector!"
         limit="1"
         link-target="_blank"
         custom-styles=".border-slate-300 { border-color: #e1e8ed; border-radius: 12px; max-width: 600px; margin: 0 auto; }"
@@ -148,17 +143,11 @@ export const content = (
     </p>
 
     <h3>
-      Democratizing Access: Universal Compatibility and Offline Capabilities
+      Access to practical work at school and at home
     </h3>
 
     <p>
-      Educational inequality is exacerbated when advanced learning tools require
-      expensive hardware or reliable internet connections. WhimsyLabs addresses
-      this challenge through multi-platform compatibility and offline-first
-      architecture. Our platform operates seamlessly across VR headsets, desktop
-      computers, tablets, and mobile devices, from high-end equipment to basic
-      Chromebooks, with 96.66% device compatibility across hardware
-      configurations.
+      Every package includes desktop and VR. Pupils can do homework on desktop now. Tablet support is planned for 2027. Homework on personal headsets and phones is still in development.
     </p>
 
     <p>

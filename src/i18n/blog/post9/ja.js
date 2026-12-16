@@ -278,7 +278,7 @@ export const content = (
       </li>
       <li>
         <a href="/jp/blog/virtual-labs-solve-stem-teacher-shortage-crisis/">
-          シミュレーション教材でSTEM教師不足危機に対処する
+          理科教員の不足とバーチャル実験室の活用
         </a>
       </li>
       <li>

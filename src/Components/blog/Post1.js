@@ -8,7 +8,7 @@ export const title =
 export const date = "2025-01-27";
 export const slug = "whimsylabs-education-revolution";
 export const description =
-  "How Whimsylabs, founded by Marisa French, is addressing STEM challenges with fully simulated labs, impactful partnerships, and award-winning innovation.";
+  "How WhimsyLabs, founded by Marisa French, is addressing STEM challenges with fully simulated labs, impactful partnerships, and award-winning innovation.";
 export const keywords = [
   "virtual laboratory history",
   "BETT 2025 winner",
@@ -35,10 +35,10 @@ export const content = (
       >
         Grewenig et al., 2021
       </a>
-      ). This perfect storm of declining STEM performance and infrastructure loss catalyzed the creation of Whimsylabs in 2020, founded by Marisa French during her Physics PhD. For Marisa, this crisis felt deeply personal; she had been inspired to pursue science through the hands-on practicals she experienced in secondary school, opportunities that were now disappearing for a new generation.
+      ). This perfect storm of declining STEM performance and infrastructure loss catalyzed the creation of WhimsyLabs in 2020, founded by Marisa French during her Physics PhD. For Marisa, this crisis felt deeply personal; she had been inspired to pursue science through the hands-on practicals she experienced in secondary school, opportunities that were now disappearing for a new generation.
     </p>
 
-    <h2>How Did Whimsylabs Begin?</h2>
+    <h2>How Did WhimsyLabs Begin?</h2>
     <p>
       Driven by a desire to create meaningful change, Marisa leveraged her
       simulation and gaming skills to develop a fully simulated sandbox virtual
@@ -66,7 +66,7 @@ export const content = (
     />
     <p className="caption">
       The first lab mockup: A simple prototype to conceptualize the vision for
-      Whimsylabs.
+      WhimsyLabs.
     </p>
     <p>
       The journey began modestly with a rudimentary lab mockup that served to
@@ -105,7 +105,7 @@ export const content = (
     </p>
     <h2>What Breakthrough Led to University Recognition?</h2>
     <p>
-      Around this time Whimsylabs caught the attention of the University of
+      Around this time WhimsyLabs caught the attention of the University of
       Edinburgh due to our breakthrough work in simulations and ambitious impact
       driven goals, securing places in their prestigious incubator programs and
       going on to win the Summer Accelerator. From these victories and
@@ -181,7 +181,7 @@ export const content = (
       >
         Deci & Ryan, 2000
       </a>
-      ). It was around this time where we settled on our Whimsycat as our logo
+      ). It was around this time where we settled on our WhimsyCat as our logo
       and mascot, an icon unlike any other in the virtual lab space,
       encapsulating the curiosity and wonder that we wanted to inspire in our
       students.
@@ -202,20 +202,20 @@ export const content = (
       Through our victory at Converge, we secured the funds to attend BETT UK
       and take our innovations to a global stage. The feedback from students and
       educators alike was overwhelmingly positive, with many highlighting how
-      the platform transforms STEM education. Additionally, Whimsylabs'
+      the platform transforms STEM education. Additionally, WhimsyLabs'
       innovative approach had not gone unnoticed. The platform was recognized by
       the Epping Forest Schools Partnership Trust as part of the Kids Judge
-      Bett, where pupils nominated Whimsylabs for their use of virtual labs to
+      Bett, where pupils nominated WhimsyLabs for their use of virtual labs to
       teach students about laboratory environments, while also providing a
       powerful tool for sustainability. This acknowledgment highlights the power
       in our mission to inspire the next generation of STEM leaders.
     </p>
     <p>
-      While Whimsylabs has been quietly developing its technology for the past
+      While WhimsyLabs has been quietly developing its technology for the past
       few years, only whispered amongst a few piloting schools, we are now ready
       to make noise and be loud about our groundbreaking solution. With a strong
       foundation, a growing team, and a proven track record of innovation,
-      Whimsylabs is poised to transform science education and inspire the next
+      WhimsyLabs is poised to transform science education and inspire the next
       generation of STEM leaders while staying true to our core values. To
       provide a sandbox laboratory that captures the physicality of performing
       labs, to capture the fun and wonder of science, and to democratize access 

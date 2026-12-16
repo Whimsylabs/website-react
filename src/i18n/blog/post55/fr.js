@@ -1,7 +1,7 @@
 import React from "react";
 export const title = "Casques VR des élèves : faire ses TP de sciences chez soi";
 export const description =
-  "De nombreux élèves possèdent déjà un casque VR. Étendre la licence de l'établissement à ce matériel transforme un équipement grand public inutilisé en véritable capacité de travaux pratiques, sans aucun coût.";
+  "Les devoirs sur WhimsyLabs sont déjà disponibles sur ordinateur. Que vérifier avant que les élèves puissent utiliser leur casque de réalité virtuelle personnel ?";
 export const keywords = [
   "casque VR élève",
   "AVEC matériel personnel école",
@@ -30,11 +30,11 @@ export const content = (
     <h2>Que signifie étendre une licence à l'appareil personnel d'un élève ?</h2>
 
     <p>
-      Chez WhimsyLabs, cela signifie ceci : la licence est attribuée à un élève, pas à une machine. Si cet élève dispose d'un casque VR à la maison, il peut s'y connecter et y réaliser ses travaux pratiques. Même compte, mêmes laboratoires, même évaluation, même tableau de bord enseignant. L'établissement achète un accès pour un élève ; l'endroit où celui-ci choisit de l'utiliser lui appartient.
+      Chaque offre inclut l’ordinateur et la réalité virtuelle. Les devoirs sont déjà disponibles sur ordinateur. La prise en charge des tablettes est prévue pour 2027. Les devoirs sur casque personnel et téléphone ne sont pas encore disponibles.
     </p>
 
     <p>
-      Cela ne fonctionne que parce que la plateforme est réellement indépendante du matériel. Les mêmes laboratoires tournent dans un navigateur sur un Chromebook et en VR sur un casque, avec la même physique, les mêmes réactifs et la même évaluation du geste technique. Si la version VR était un produit distinct doté de contenus distincts, étendre la licence créerait deux catégories d'élèves suivant deux programmes différents, ce qui serait pire que de ne rien proposer. Comme il s'agit d'une seule simulation avec deux portes d'entrée, un élève sous casque et un élève sur ordinateur portable réalisent le même TP et peuvent être évalués équitablement l'un par rapport à l'autre.
+      Une licence scolaire pourrait permettre aux élèves d’utiliser leur propre casque. Avant de donner un devoir, il faudra vérifier les modèles compatibles et les conditions de la licence.
     </p>
 
     <h2>N'est-ce pas injuste pour les élèves sans casque ?</h2>
@@ -73,7 +73,7 @@ export const content = (
     </p>
 
     <p>
-      Il existe aussi une raison plus prosaïque. Les élèves qui possèdent un casque aiment généralement s'en servir. Un devoir réalisable sous casque est fait plus souvent qu'un devoir qui ne l'est pas, et pour un établissement qui confie les TP en travail autonome, ce n'est pas un détail.
+      Pour les élèves qui aiment la réalité virtuelle, pouvoir choisir comment s’exercer peut être motivant. Demandez à la classe quelles manipulations elle aimerait essayer avec un casque.
     </p>
 
     <h2>Qu'est-ce que cela change pour les établissements en ligne et à distance ?</h2>
@@ -85,7 +85,7 @@ export const content = (
     </p>
 
     <p>
-      Mais ses élèves sont chez eux, sur leur propre matériel, par définition. Une école en ligne qui étend sa licence aux appareils personnels des élèves obtient une option de TP immersifs pour une partie de sa cohorte sans posséder le moindre équipement. Pour un établissement dispersé, c'est la seule voie réaliste vers des travaux pratiques en VR, et cela ne lui coûte rien de plus que la licence qu'il achetait déjà.
+      Un établissement à distance pourrait proposer cette option aux élèves qui possèdent déjà un casque compatible. Le reste de la classe pourrait réaliser le même exercice sur ordinateur.
     </p>
 
     <h2>Que doivent vérifier les établissements avant d'activer cette possibilité ?</h2>

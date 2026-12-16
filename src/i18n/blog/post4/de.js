@@ -94,11 +94,7 @@ export const content = (
     </p>
 
     <p>
-      Dieses Niveau detaillierter, umsetzbarer Rückmeldung transformiert, wie Studenten 
-      Laborfähigkeiten lernen, und bietet Einblicke, die typischerweise eine Eins-zu-eins-Anweisung 
-      von einem Expertenlehrer erfordern würden. Für Pädagogen reduziert unser System 
-      die Bewertungszeit um geschätzte 3,5 Stunden pro Woche und bietet gleichzeitig 
-      tiefere Einblicke in das Verständnis und die Verfahrenskompetenz jedes Studenten.
+      Vergleichen Sie, wie zwei Lernende den Endpunkt einer Titration bestimmt haben. Prüfen Sie ihre Messwerte und entscheiden Sie, was die Klasse weiter üben soll.
     </p>
 
     <h3>Hyperrealistische Simulations-Engine: Physik auf fundamentaler Ebene</h3>
@@ -151,16 +147,11 @@ export const content = (
     </p>
 
     <h3>
-      Demokratisierung des Zugangs: Universelle Kompatibilität und Offline-Fähigkeiten
+      Zugang zu Experimenten in der Schule und zu Hause
     </h3>
 
     <p>
-      Bildungsungleichheit wird verschärft, wenn fortschrittliche Lernwerkzeuge teure 
-      Hardware oder zuverlässige Internetverbindungen erfordern. WhimsyLabs geht diese 
-      Herausforderung durch Multi-Plattform-Kompatibilität und Offline-First-Architektur an. 
-      Unsere Plattform funktioniert nahtlos auf VR-Headsets, Desktop-Computern, Tablets 
-      und mobilen Geräten, von High-End-Ausrüstung bis zu grundlegenden Chromebooks, 
-      mit 96,66% Gerätekompatibilität über Hardware-Konfigurationen hinweg.
+      Alle Pakete umfassen Desktop und VR. Hausaufgaben sind schon jetzt am Computer möglich. Die Unterstützung für Tablets ist für 2027 geplant. Hausaufgaben mit privaten VR-Brillen oder Smartphones sind noch nicht verfügbar.
     </p>
 
     <p>

@@ -212,7 +212,7 @@ export const content = (
     <h2>このアプローチを支持する証拠は？</h2>
 
     <p>
-      私たちはこれらの主張を信仰に基づいて受け入れるよう求めてはいません。BETT 2025では、生徒自身が<strong>Kids' Choice Awards</strong>でWhimsyLabsに投票し、理科を魅力的でアクセスしやすいものにしたプラットフォームとして認められました。BETT 2026では、<strong>Tech & LearningがBest of BETTとして私たちを選出</strong>しました。これらはマーケティング賞ではありません。実際に製品を使用し、価値を見出した教育者と生徒からの評価を代表しています。
+      2025年に子どもたちが選ぶKids Judge Bett賞を受賞しました。2026年にはTech &amp; Learningの展示会レポートで紹介されました。
     </p>
 
     <p>
@@ -245,7 +245,7 @@ export const content = (
     <ul>
       <li>
         <a href="/jp/blog/oecd-ai-learning-paradox-virtual-labs/">
-          OECDのAI学習パラドックス：なぜ生成AIは生徒を失敗させるのか（そして仮想実験室はなぜ成功するのか）
+          AIのヒントがなくても自力で解けるか
         </a>
       </li>
       <li>

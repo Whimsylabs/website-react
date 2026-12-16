@@ -155,7 +155,7 @@ export const content = (
       <ul>
         <li>
           <a href="/es/blog/oecd-ai-learning-paradox-virtual-labs/">
-            La paradoja del aprendizaje con IA de la OCDE: por qué la IA generativa falla a los estudiantes (y cómo los laboratorios virtuales triunfan)
+            ¿Qué hace el alumnado cuando la IA deja de dar pistas?
           </a>
         </li>
         <li>

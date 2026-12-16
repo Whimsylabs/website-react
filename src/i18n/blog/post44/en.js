@@ -145,7 +145,7 @@ export const content = (
         </li>
         <li>
           <a href="/blog/why-traditional-virtual-labs-fail-physics-engine/">
-            Why Traditional Virtual Labs Fail Without a Physics Engine
+            What a Physics Engine Changes in a Virtual Lab
           </a>
         </li>
         <li>

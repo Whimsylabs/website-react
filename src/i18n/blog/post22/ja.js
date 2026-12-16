@@ -102,8 +102,8 @@ export const content = (
       AI搭載のEdTechが一般的になる中、ベンダーがAIと生徒データをどのように扱うかを理解することが重要です。Future of Privacy ForumのAIガバナンスに関する研究は、これらのポリシーを評価するための有用なフレームワークを提供しています（<a href="https://fpf.org/issue/ai-ml/" target="_blank" rel="noopener noreferrer">FPF, 2024</a>）。以下について尋ねてください：
     </p>
     <ul>
-      <li><strong>AIモデルのトレーニングに生徒データを使用していますか？</strong>使用している場合、オプトインですか、オプトアウトですか？</li>
-      <li><strong>学校は参加するかどうかを選択できますか？</strong></li>
+      <li><strong>各AI機能は生徒のどのデータを何のために処理しますか。</strong></li>
+      <li><strong>教員がクラスごとに有効または無効にできる機能を確認します。</strong></li>
       <li><strong>AI処理は自社インフラで行われますか、それとも第三者に送られますか？</strong></li>
       <li><strong>処理後、生徒の作品はどうなりますか？</strong></li>
     </ul>
@@ -113,7 +113,7 @@ export const content = (
 
     <h2>7. データ保持ポリシーは何ですか？</h2>
     <p>
-      存在しないデータは侵害されることができません。GDPRのデータ最小化原則は、組織が個人データを必要な期間のみ保持することを要求しています（<a href="https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/" target="_blank" rel="noopener noreferrer">ICO, 2024</a>）。尋ねてください：
+      業者に保存期間を尋ね、<a href="https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/" target="_blank" rel="noopener noreferrer">ICO, 2024</a>の指針と照合します。
     </p>
     <ul>
       <li>生徒がプラットフォームを離れた後、データはどのくらい保持されますか？</li>
@@ -127,7 +127,7 @@ export const content = (
 
     <h2>8. 侵害が発生した場合はどうなりますか？</h2>
     <p>
-      すべてのベンダーはインシデント対応計画を持つべきです。GDPRは72時間以内の通知を要求しています（<a href="https://ico.org.uk/for-organisations/report-a-breach/personal-data-breach/" target="_blank" rel="noopener noreferrer">ICO, 2024</a>）。尋ねてください：
+      事故後は誰がいつ学校に通知しますか。個人情報保護担当者と<a href="https://ico.org.uk/for-organisations/report-a-breach/personal-data-breach/" target="_blank" rel="noopener noreferrer">ICO, 2024</a>を確認しましょう。
     </p>
     <ul>
       <li>侵害についてどのくらい早く通知しますか？</li>
@@ -170,13 +170,13 @@ export const content = (
 
     <h2>学校の新しい現実</h2>
     <p>
-      PowerSchoolの侵害は規制環境を変えました。プライバシーコミッショナーは、学校が単にベンダーを信頼することはできず、検証しなければならないことを明確にしています。これは、これら10の質問が単なるベストプラクティスではないことを意味します。法的要件になりつつあります。
+      これらの質問を基に、学校と利用予定のサービスにどのような義務があるかを個人情報保護担当者に確認しましょう。
     </p>
     <p>
       受け取った回答を文書化してください。契約にセキュリティ要件を含めてください。そして、明確な回答を提供できないベンダーから離れることを恐れないでください。
     </p>
     <p>
-      WhimsyLabsでは、透明性が信頼を築くと信じています。私たちのバーチャル理科実験室を検討しているすべての学校に、これら10の質問すべてに喜んでお答えします。<a href="/jp/contact/">お問い合わせください</a>。完全なセキュリティ文書をお送りします。
+      WhimsyLabsの試用をご検討の際は、学校のセキュリティ関連の質問と試したい機能を添えて<a href="/jp/contact/">お問い合わせください</a>。
     </p>
 
     <div className="references-section">
@@ -257,7 +257,7 @@ export const content = (
 
     <h2>関連記事</h2>
     <ul>
-      <li><a href="/blog/royal-society-partnership-grants-vr-science-labs/">英国の学校：VR理科実験室に3,000ポンドの助成金を取得</a></li>
+      <li><a href="/blog/royal-society-partnership-grants-vr-science-labs/">英国王立協会の学校向け共同研究助成 2027年</a></li>
       <li><a href="/jp/blog/teachers-are-experts-custom-experiment-designer/">教師は専門家です。私たちはツールを作るだけです。</a></li>
       <li><a href="/jp/blog/ai-assessment-crisis-solution/">AI検出は機能しません。プロセスベースの評価は機能します。</a></li>
     </ul>

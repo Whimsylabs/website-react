@@ -1,7 +1,7 @@
 import React from "react";
 export const title = "Eigene VR-Brillen der Schüler: Praktika zu Hause machen";
 export const description =
-  "Viele Jugendliche besitzen längst eine VR-Brille. Wenn die Schullizenz auch dort gilt, wird ungenutzte Consumer-Hardware ohne zusätzliche Kosten zu echter Kapazität für naturwissenschaftliche Praktika.";
+  "Hausaufgaben mit WhimsyLabs sind am Computer möglich. Was sollten Schulen vor dem geplanten Einsatz privater VR-Brillen zu Hause prüfen?";
 export const keywords = [
   "VR-Brille Schüler",
   "BYOD VR Schule",
@@ -30,11 +30,11 @@ export const content = (
     <h2>Was heißt es, eine Lizenz auf das eigene Gerät eines Schülers auszuweiten?</h2>
 
     <p>
-      Bei WhimsyLabs heißt es Folgendes: Eine Lizenz wird an eine Person vergeben, nicht an ein Gerät. Wer zu Hause eine VR-Brille hat, meldet sich dort an und erledigt seine praktische Arbeit genau dort. Gleiches Konto, gleiche Labore, gleiche Bewertung, gleiches Dashboard für die Lehrkraft. Die Schule kauft den Zugang für eine Schülerin oder einen Schüler; wo dieser Zugang genutzt wird, bleibt der Familie überlassen.
+      Alle Pakete umfassen Desktop und VR. Hausaufgaben sind schon jetzt am Computer möglich. Die Unterstützung für Tablets ist für 2027 geplant. Hausaufgaben mit privaten VR-Brillen oder Smartphones sind noch nicht verfügbar.
     </p>
 
     <p>
-      Das funktioniert nur, weil die Plattform tatsächlich geräteunabhängig ist. Dieselben Labore laufen im Browser auf einem Chromebook und in VR auf einer Brille, mit derselben Physik, denselben Reagenzien und derselben Bewertung der Arbeitstechnik. Wäre die VR-Fassung ein eigenes Produkt mit eigenen Inhalten, würde die Ausweitung der Lizenz zwei Klassen von Lernenden schaffen, die zwei verschiedene Kurse absolvieren, und das wäre schlechter, als das Angebot ganz zu lassen. Weil es sich um eine einzige Simulation mit zwei Zugängen handelt, führen eine Person mit Brille und eine Person am Laptop dasselbe Praktikum durch und lassen sich fair miteinander vergleichen.
+      Eine Schullizenz könnte die Nutzung einer eigenen VR-Brille ermöglichen. Vor der Aufgabenvergabe sollte die Schule klären, welche Modelle unterstützt werden und was die Lizenz abdeckt.
     </p>
 
     <h2>Ist das nicht unfair gegenüber Lernenden ohne Brille?</h2>
@@ -73,7 +73,7 @@ export const content = (
     </p>
 
     <p>
-      Es gibt noch einen schlichteren Grund. Wer eine Brille besitzt, benutzt sie in der Regel gern. Hausaufgaben, die sich mit der Brille erledigen lassen, werden häufiger gemacht als solche, bei denen das nicht geht, und für eine Schule, die Praktika als selbstständige Arbeit aufgibt, ist das kein nebensächlicher Punkt.
+      Wer gerne eine VR-Brille nutzt, freut sich vielleicht über die Wahlmöglichkeit. Fragen Sie die Klasse, welche Versuche sie mit einer Brille ausprobieren möchte.
     </p>
 
     <h2>Was bedeutet das für Online- und Fernschulen?</h2>
@@ -85,7 +85,7 @@ export const content = (
     </p>
 
     <p>
-      Ihre Lernenden sitzen aber per Definition zu Hause an eigener Hardware. Eine Onlineschule, die ihre Lizenz auf private Geräte ausweitet, erhält für einen Teil ihrer Jahrgänge eine immersive Praktikumsoption, ohne ein einziges Gerät zu besitzen. Für eine verteilte Schule ist das überhaupt der einzige realistische Weg zu praktischer Arbeit in VR, und er kostet über die ohnehin gekaufte Lizenz hinaus nichts.
+      Eine Onlineschule könnte diese Option Lernenden mit einer kompatiblen VR-Brille anbieten. Die übrige Klasse könnte denselben Versuch am Computer durchführen.
     </p>
 
     <h2>Was sollten Schulen vorab prüfen?</h2>

@@ -102,8 +102,8 @@ export const content = (
       Avec l'EdTech alimenté par l'IA devenant courant, comprendre comment les fournisseurs gèrent l'IA et les données des élèves est crucial. Les recherches du Future of Privacy Forum sur la gouvernance de l'IA fournissent des cadres utiles pour évaluer ces politiques (<a href="https://fpf.org/issue/ai-ml/" target="_blank" rel="noopener noreferrer">FPF, 2024</a>). Renseignez-vous sur :
     </p>
     <ul>
-      <li><strong>Utilisez-vous les données des élèves pour entraîner des modèles d'IA ?</strong> Si oui, est-ce opt-in ou opt-out ?</li>
-      <li><strong>Les écoles peuvent-elles choisir de participer ?</strong></li>
+      <li><strong>Quelles données des élèves chaque fonction d’IA traite-t-elle et dans quel but ?</strong></li>
+      <li><strong>Demandez ce que l’enseignant peut activer ou désactiver pour sa classe.</strong></li>
       <li><strong>Le traitement IA est-il effectué sur votre infrastructure ou envoyé à des tiers ?</strong></li>
       <li><strong>Qu'advient-il des travaux des élèves après leur traitement ?</strong></li>
     </ul>
@@ -113,7 +113,7 @@ export const content = (
 
     <h2>7. Quelle est votre politique de conservation des données ?</h2>
     <p>
-      Les données qui n'existent pas ne peuvent pas être volées. Le principe de minimisation des données du RGPD exige que les organisations ne conservent les données personnelles que le temps nécessaire (<a href="https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/" target="_blank" rel="noopener noreferrer">ICO, 2024</a>). Demandez :
+      Demandez au fournisseur ses durées de conservation et comparez-les aux recommandations de <a href="https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/" target="_blank" rel="noopener noreferrer">ICO, 2024</a>.
     </p>
     <ul>
       <li>Combien de temps les données des élèves sont-elles conservées après qu'ils quittent la plateforme ?</li>
@@ -127,7 +127,7 @@ export const content = (
 
     <h2>8. Que se passe-t-il en cas de violation ?</h2>
     <p>
-      Tout fournisseur devrait avoir un plan de réponse aux incidents. Le RGPD exige une notification dans les 72 heures (<a href="https://ico.org.uk/for-organisations/report-a-breach/personal-data-breach/" target="_blank" rel="noopener noreferrer">ICO, 2024</a>). Demandez :
+      Qui prévient votre établissement en cas d’incident et sous quel délai ? Consultez <a href="https://ico.org.uk/for-organisations/report-a-breach/personal-data-breach/" target="_blank" rel="noopener noreferrer">ICO, 2024</a> avec votre délégué à la protection des données.
     </p>
     <ul>
       <li>Avec quelle rapidité nous informerez-vous d'une violation ?</li>
@@ -170,13 +170,13 @@ export const content = (
 
     <h2>La nouvelle réalité pour les écoles</h2>
     <p>
-      La violation de PowerSchool a changé le paysage réglementaire. Les commissaires à la vie privée ont clairement indiqué que les écoles ne peuvent pas simplement faire confiance aux fournisseurs ; elles doivent vérifier. Cela signifie que ces dix questions ne sont pas seulement de bonnes pratiques. Elles deviennent une exigence légale.
+      Servez-vous de ces questions pour préparer votre examen. Vérifiez les obligations applicables avec votre délégué à la protection des données.
     </p>
     <p>
       Documentez les réponses que vous recevez. Incluez les exigences de sécurité dans vos contrats. Et n'ayez pas peur de vous éloigner des fournisseurs qui ne peuvent pas fournir de réponses claires.
     </p>
     <p>
-      Chez WhimsyLabs, nous croyons que la transparence crée la confiance. Nous sommes heureux de répondre à ces dix questions pour toute école qui envisage nos laboratoires de sciences virtuels. <a href="/fr/contact/">Contactez-nous</a> et nous vous enverrons notre documentation de sécurité complète.
+      Vous envisagez un essai de WhimsyLabs ? <a href="/fr/contact/">Contactez-nous</a> en précisant vos questions de sécurité et les fonctions à tester.
     </p>
 
     <div className="references-section">
@@ -257,7 +257,7 @@ export const content = (
 
     <h2>Lectures complémentaires</h2>
     <ul>
-      <li><a href="/blog/royal-society-partnership-grants-vr-science-labs/">Écoles britanniques : Obtenez 3 000 £ pour des laboratoires de sciences en VR</a></li>
+      <li><a href="/blog/royal-society-partnership-grants-vr-science-labs/">Aides de la Royal Society pour les écoles en 2027</a></li>
       <li><a href="/fr/blog/teachers-are-experts-custom-experiment-designer/">Les enseignants sont les experts. Nous construisons simplement les outils.</a></li>
       <li><a href="/fr/blog/ai-assessment-crisis-solution/">Détection IA inefficace : L'évaluation par processus fonctionne</a></li>
     </ul>

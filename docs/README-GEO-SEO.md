@@ -1,5 +1,7 @@
 # WhimsyLabs GEO/SEO Documentation Index
 
+For current measurements, start with the [repository GEO skill](../skills/whimsylabs-geo/SKILL.md) and [school launch plan](homepage-redesign/launch-plan.md). Run `npm.cmd run seo:geo -- report --days 28` to compare Google AI visibility, then `npm.cmd run seo:geo -- prompts` for independent answer reviews.
+
 This directory contains comprehensive documentation for optimizing WhimsyLabs blog content for both traditional search engines (SEO) and AI-powered search systems (GEO - Generative Engine Optimization).
 
 ---

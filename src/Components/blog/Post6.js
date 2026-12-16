@@ -70,12 +70,12 @@ export const content = (
       learning from failure. Our virtual environment removes these constraints,
       allowing students to experiment freely, make mistakes safely, and develop
       genuine scientific thinking skills. This opens up the possibility for
-      students and teachers alike; one of my favourite experiments in Whimsylabs
+      students and teachers alike; one of my favourite experiments in WhimsyLabs
       at the moment is giving experienced students a practical they've done
       before with incomplete information. If they blindly follow the practical,
       or assume they know best, the experiment is rigged to blow. Watching the
       shock, then the gears begin to turn as they try to figure it out.
-      Whimsycat also helps support students so they find their footing, and then{" "}
+      WhimsyCat also helps support students so they find their footing, and then{" "}
       <i>the student solves the rest of the practical themselves.</i> That to me
       is when you stop being a student, and start being a scientist, and we've
       managed to capture that experience in our software."
@@ -187,7 +187,7 @@ export const content = (
       others take an intuitive approach, while others find new ways to work as a
       team to undestand the problem. This diversity of approach is illustrative
       of the dynamism in learning that we think makes science addictive and that
-      we've designed Whimsylabs to support.'"
+      we've designed WhimsyLabs to support.'"
     </p>
 
     <p>

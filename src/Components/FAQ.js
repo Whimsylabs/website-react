@@ -1,16 +1,25 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import "./FAQ.css";
 import { faqCategories } from "../data/faqData";
 import { generateFAQCategories } from "../i18n/faqDataGenerator";
 import withTranslation from './withTranslation';
 import { getLocalizedPath } from '../i18n';
-import SpeakerButton from './SpeakerButton';
+
+const schoolPracticals = "Planning a school practical";
+const originalCategories = Object.entries(faqCategories);
+const questionIndices = new Map(Object.values(faqCategories).flat()
+  .map((item, index) => [item.question, index]));
 
 const FAQ = ({ t, currentLang }) => {
 
   
   // Initialize with no indices active (all collapsed)
   const [activeIndices, setActiveIndices] = useState([]);
+  const [interactive, setInteractive] = useState(false);
+
+  useEffect(() => {
+    setInteractive(true);
+  }, []);
 
   const toggleFAQ = (index) => {
     if (activeIndices.includes(index)) {
@@ -33,25 +42,30 @@ const FAQ = ({ t, currentLang }) => {
     localizedFAQCategories = faqCategories;
   }
 
+  const sections = Object.entries(localizedFAQCategories).map(([category, items], i) => ({
+    category,
+    items,
+    originalName: originalCategories[i][0],
+    originals: originalCategories[i][1],
+  }));
+  const practicals = sections.find(section => section.originalName === schoolPracticals);
+  const displaySections = practicals
+    ? [practicals, ...sections.filter(section => section !== practicals)]
+    : sections;
+
   return (
     <section className="faq-section" aria-labelledby="faq-heading">
       <h2 id="faq-heading" className="faq-heading">
         {t('faq.heading') || 'Virtual Science Lab: Frequently Asked Questions'}
       </h2>
       <div className="faq-container">
-        {Object.entries(localizedFAQCategories).map(
-          ([category, items], categoryIndex) => (
-            <div key={categoryIndex} className="faq-category">
+        {displaySections.map(
+          ({ category, items, originalName, originals }) => (
+            <div key={originalName} className="faq-category" id={originalName === schoolPracticals ? "school-practicals" : undefined}>
               <h3 className="faq-category-heading">{category}</h3>
               {items.map((item, index) => {
-                // Calculate a unique index for each FAQ item across all categories
-                const globalIndex =
-                  Object.entries(faqCategories)
-                    .slice(0, categoryIndex)
-                    .reduce(
-                      (acc, [_, categoryItems]) => acc + categoryItems.length,
-                      0
-                    ) + index;
+                const question = originals[index].question;
+                const globalIndex = questionIndices.get(question);
 
                 return (
                   <div
@@ -65,7 +79,7 @@ const FAQ = ({ t, currentLang }) => {
                     <button
                       className="faq-question"
                       onClick={() => toggleFAQ(globalIndex)}
-                      aria-expanded={activeIndices.includes(globalIndex)}
+                      aria-expanded={!interactive || activeIndices.includes(globalIndex)}
                       aria-controls={`faq-answer-${globalIndex}`}
                     >
                       <span itemProp="name">{item.question}</span>
@@ -76,6 +90,7 @@ const FAQ = ({ t, currentLang }) => {
                     <div
                       id={`faq-answer-${globalIndex}`}
                       className="faq-answer"
+                      inert={!interactive || activeIndices.includes(globalIndex) ? undefined : ""}
                       itemScope
                       itemType="https://schema.org/Answer"
                       itemProp="acceptedAnswer"
@@ -85,20 +100,11 @@ const FAQ = ({ t, currentLang }) => {
                           : "0",
                       }}
                     >
-                      <p
+                      <div
+                        className="faq-answer-text"
                         itemProp="text"
                         dangerouslySetInnerHTML={{ __html: item.answer }}
-                      ></p>
-                      {activeIndices.includes(globalIndex) && (
-                        <div className="faq-answer-footer">
-                          <SpeakerButton
-                            audioSrc={`/audio/faq/${currentLang === 'ja' ? 'jp' : currentLang}/q${globalIndex}.mp3`}
-                            label={t('faq.listenToAnswer') || 'Listen to answer'}
-                            size="small"
-                            className="whimsy-theme"
-                          />
-                        </div>
-                      )}
+                      />
                     </div>
                   </div>
                 );
@@ -387,7 +393,7 @@ const FAQ = ({ t, currentLang }) => {
             }}
           >
             <p style={{ margin: 0, fontSize: "0.85rem" }}>
-              <strong>Note:</strong> Whimsylabs is committed to evidence-based
+              <strong>Note:</strong> WhimsyLabs is committed to evidence-based
               education. All performance metrics, research findings, and
               educational outcomes mentioned are based on peer-reviewed studies,
               independent assessments, and real-world implementation data. We

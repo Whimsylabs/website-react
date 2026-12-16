@@ -4,6 +4,8 @@ import Header from "./Header";
 import Footer from "./Footer";
 import withTranslation from "./withTranslation";
 import { getLocalizedPath } from "../i18n";
+import modes from "../i18n/assessmentModes.json";
+import journeys from "../i18n/journeys.json";
 import Glassware from "./labGlassware";
 import Wave from "./labWave";
 import initSubjectLab from "./subjectLab";
@@ -15,8 +17,8 @@ import initFeatureLab from "./featureLab";
  * WhimsyLabs 2026 flyer (docs/WhimsyFlyer_2026-compressed-1.pdf); the grading
  * panel numbers in the assessment mockup are the flyer's own screenshots.
  *
- * English-only on purpose, like the page it replaces, the showcase and flyer
- * copy render identically for every language until a translation pass is due.
+ * The original flyer copy remains in English. Tutor and builder details
+ * below use the same languages and destinations as the school guides.
  */
 
 /* Liquid gradients for the hero shelf and bench, one per house hue */
@@ -86,8 +88,6 @@ const SHOWCASE = [
     soft: "rgba(20, 183, 255, 0.14)",
     videoId: "9D2e2e2gzvk",
     badge: "Video demo",
-    description:
-      "WhimsyCat watches how students work, technique, safety, and procedure, and offers guidance based on their actions. There is no student chat window: pupils never type prompts and never receive generated text.",
     blogLink: "/blog/whimsycat-ai-tutor-transforming-science-education/",
   },
   {
@@ -149,7 +149,7 @@ const SHOWCASE = [
     shot: "/images/Challenges.jpg",
     badge: "In-app capture",
     description:
-      "Runs on VR headsets, desktops, Chromebooks, with a low-bandwidth mode that keeps lessons running on unstable school internet connections.",
+      "Every package includes desktop and VR. Try a practical on your school computers or headsets. Tablet support is planned for 2027.",
     blogLink: "/blog/vr-headsets-vs-chromebooks-cost-per-student/",
   },
 ];
@@ -162,19 +162,6 @@ const GRADING = [
   ["Scientific Communication", 82],
 ];
 
-const STATS = [
-  { n: "3.5", l: "hours of marking saved weekly" },
-  { n: "∞", l: "experiments, no consumables" },
-  { n: "4", l: "sciences in one simulation" },
-  { n: "24/7", l: "on any school device" },
-];
-
-const PIONEER = [
-  { name: "Summer Term beta", note: "Full access to Beta AI Grading and Early Modules", hz: "#7ee0ff", soft: "rgba(126, 224, 255, 0.12)" },
-  { name: "BETT-rate licence", note: "The 2026/27 Academic Year licence at our introductory rate", hz: "#ff8fd0", soft: "rgba(255, 143, 208, 0.12)" },
-  { name: "Direct dev access", note: "Request specific apparatus for the September launch", hz: "#ffd77a", soft: "rgba(255, 215, 122, 0.12)" },
-];
-
 const AWARDS = [
   {
     img: "/images/kids_judge_bett.png",
@@ -184,9 +171,9 @@ const AWARDS = [
   },
   {
     img: null,
-    mono: "#1",
-    title: "TechLearning's #1 Best of BETT 2026",
-    note: "The top pick from TechLearning's coverage of the BETT 2026 show floor.",
+    mono: "T&L",
+    title: "Tech & Learning’s Best of BETT 2026",
+    note: "Featured in the editor’s selection from the BETT 2026 show floor.",
     href: "/blog/whimsylabs-wins-techlearning-best-of-bett-2026/",
   },
   {
@@ -197,7 +184,48 @@ const AWARDS = [
   },
 ];
 
-const FeaturesPage = ({ language }) => {
+const classroomCopy = {
+  en: {
+    tutor: "WhimsyCat uses the steps pupils take in the lab to offer hints. After the practical, each pupil gets personalised feedback and a reflection question based on their own work.",
+    assessment: "Two pupils get the same result. Did they both slow down near the colour change? Replay the final drops, check the suggested marks and decide what each pupil has demonstrated.",
+    builder: "What if someone left a little distilled water in the flask? Let pupils predict the effect on the titre, then try it.",
+    question: "Can pupils chat with WhimsyCat?",
+    answer: "WhimsyCat has no open-ended pupil chat. Feedback draws on a pupil’s own actions and measurements. A question about their results gives them a chance to explain their approach."
+  },
+  es: {
+    tutor: "WhimsyCat ofrece pistas a partir de lo que hace cada estudiante en el laboratorio. Al terminar la práctica, recibe comentarios personalizados y una pregunta para reflexionar sobre su trabajo.",
+    assessment: "Dos estudiantes llegan al mismo resultado. ¿Ambos redujeron el ritmo al acercarse al cambio de color? Revisa las últimas gotas y las notas propuestas para decidir qué ha demostrado cada uno.",
+    builder: "¿Y si alguien deja agua destilada en el matraz? Pide que predigan el efecto en la valoración y lo comprueben.",
+    question: "¿Puede el alumnado chatear con WhimsyCat?",
+    answer: "WhimsyCat no ofrece un chat abierto al alumnado. Los comentarios se basan en las acciones y mediciones de cada estudiante. Una pregunta sobre sus resultados le invita a explicar el método que ha seguido."
+  },
+  fr: {
+    tutor: "WhimsyCat donne des indices selon les gestes de l’élève au laboratoire. Après le TP, chaque élève reçoit un retour personnalisé et une question qui l’invite à réfléchir à sa démarche.",
+    assessment: "Deux élèves obtiennent le même résultat. Ont-ils tous les deux ralenti à l’approche du changement de couleur ? Revoyez les dernières gouttes et vérifiez les notes proposées pour juger des acquis de chacun.",
+    builder: "Et s’il restait de l’eau distillée dans la fiole ? Demandez aux élèves de prévoir l’effet sur le titrage puis de vérifier.",
+    question: "Les élèves peuvent-ils discuter avec WhimsyCat ?",
+    answer: "WhimsyCat ne propose pas de conversation libre. Les gestes et les mesures de l’élève servent de base à son retour personnalisé. Une question sur ses résultats l’invite à expliquer sa démarche."
+  },
+  de: {
+    tutor: "WhimsyCat gibt passende Hinweise zu den Arbeitsschritten im Labor. Nach dem Versuch erhalten alle eine persönliche Rückmeldung und eine Reflexionsfrage zum eigenen Vorgehen.",
+    assessment: "Zwei Lernende kommen zum gleichen Ergebnis. Haben beide kurz vor dem Farbumschlag langsamer dosiert? Schauen Sie sich die letzten Tropfen noch einmal an und prüfen Sie, ob die Bewertungsvorschläge zur gezeigten Leistung passen.",
+    builder: "Was passiert, wenn etwas destilliertes Wasser im Kolben bleibt? Lassen Sie die Klasse erst eine Vermutung äußern und dann nachmessen.",
+    question: "Können Schülerinnen und Schüler mit WhimsyCat chatten?",
+    answer: "WhimsyCat bietet keinen offenen Chat. Die persönliche Rückmeldung beruht auf den eigenen Arbeitsschritten und Messwerten. Eine Frage zum Ergebnis regt dazu an, das eigene Vorgehen zu erklären."
+  },
+  jp: {
+    tutor: "WhimsyCatは、生徒の操作に応じてヒントを出します。実験後には、一人ひとりの取り組みに合わせたフィードバックと、実験の進め方を振り返るための質問が届きます。",
+    assessment: "同じ結果を得た2人の生徒。色が変わる直前に、どちらも滴下のペースを落としたでしょうか。最後の数滴をリプレイで確認し、採点案を参考にそれぞれの技能を評価できます。",
+    builder: "フラスコに蒸留水が少し残っていたら？滴定量への影響を予想してから確かめます。",
+    question: "生徒はWhimsyCatと自由にチャットできますか？",
+    answer: "WhimsyCatには自由に対話するチャット機能はありません。生徒自身の操作や測定値をもとにフィードバックを返します。結果についての質問を通して、生徒は自分が選んだ方法を説明できます。"
+  }
+};
+
+const FeaturesPage = ({ language = "en" }) => {
+  const locale = language === "ja" ? "jp" : language;
+  const copy = classroomCopy[locale] || classroomCopy.en;
+  const guide = journeys[locale] || journeys.en;
   const pageRef = useRef(null);
 
   // The page's own reduced-motion switch, the same control students get in
@@ -242,32 +270,29 @@ const FeaturesPage = ({ language }) => {
       </svg>
 
       {/* ================= Hero ================= */}
-      <section className="lab-hero lab-hero--liquid lab-band--tex">
+      <section id="main-content" className="lab-hero lab-hero--liquid lab-band--tex">
         <div className="container">
           <div className="lab-hero-grid">
             <div>
               {/* Keeps the exact "Virtual Lab" phrase validate-page-content
                   expects, as the old hero title did. */}
               <span className="lab-eyebrow">WhimsyLabs Virtual Lab · The Full Tour</span>
-              <h1 className="lab-hero-title">AI Science Tutor &amp; Virtual Lab Features</h1>
+              <h1 className="lab-hero-title">Virtual Lab Features for Science Teachers</h1>
               <p className="lab-hero-sub">
-                Stop clicking, start doing. WhimsyLabs isn&rsquo;t just a simulator
-               , it&rsquo;s a playground of particles: the only virtual lab that
-                builds true muscle memory while saving teachers hours of marking
-                time.
+                {modes[locale].variation}
               </p>
               {/* The elevator pitch, scannable in five seconds */}
               <ul className="feat-ticks">
-                <li>Real physics, not animations</li>
-                <li>Grades the doing, not the typing</li>
-                <li>No student chat window, by design</li>
+                <li>{guide.builder}</li>
+                <li>{guide.assessment}</li>
+                <li>{guide.gcse}</li>
               </ul>
               <div className="lab-hero-cta">
-                <a href={getLocalizedPath("/contact/", language)} className="lab-btn">
-                  Become a Pioneer School
+                <a href={getLocalizedPath("/school-trial/", language) + '?from=features'} className="lab-btn">
+                {guide.trial}
                 </a>
-                <a href={getLocalizedPath("/bett/", language)} className="lab-btn-ghost">
-                  Book a demo at BETT 2026
+                <a href={getLocalizedPath("/school-pricing/", language)} className="lab-btn-ghost">
+                {guide.pricing}
                 </a>
               </div>
               <p className="feat-hero-hint" aria-hidden="true">
@@ -348,7 +373,7 @@ const FeaturesPage = ({ language }) => {
                     <div className="mockup-content">
                       <div className="lab-panel-grid">
                         <div>
-                          <p className="section-text">{f.description}</p>
+                          <p className="section-text">{f.id === "ai-tutoring" ? copy.tutor : f.description}</p>
                           <a className="lab-link" href={getLocalizedPath(f.blogLink, language)}>
                             Learn more about {f.title.toLowerCase()}
                           </a>
@@ -501,7 +526,7 @@ const FeaturesPage = ({ language }) => {
               <div className="section-visual animate-on-scroll">
                 <div className="mockup-container">
                   <div className="mockup-header">
-                    <span className="mockup-title">Titration · AI grading breakdown</span>
+                    <span className="mockup-title">Titration · Example marks</span>
                     <span className="mockup-badge">From actions, not answers</span>
                   </div>
                   <div className="mockup-content">
@@ -523,23 +548,20 @@ const FeaturesPage = ({ language }) => {
               </div>
               <div className="section-content animate-on-scroll">
                 <span className="lab-eyebrow">Assessment beyond text</span>
-                <h2 className="section-title">How Does WhimsyLabs Make Assessment AI-Proof?</h2>
+                <h2 className="section-title">{modes[locale].title}</h2>
                 <p className="section-text">
-                  WhimsyLabs grades the process, not just the result. We track
-                  physical inputs inside the lab, equipment handling, technique,
-                  and reaction times, which generative AI cannot simulate.
-                  Follow-up questions are tied to each student&rsquo;s unique
-                  experimental data (&ldquo;At what pH did <em>your</em> indicator
-                  change colour?&rdquo;), so generic AI answers are no help.
+                  {copy.assessment}{" "}
+                  <a href={getLocalizedPath("/practical-skills-assessment/", locale)}>
+                    {guide.assessment}
+                  </a>
                 </p>
                 <p className="section-text">
-                  WhimsyCat has no student chat window, it infers everything
-                  from actions in the lab, which is how WhimsyLabs meets{" "}
+                  Read about{" "}
                   <a href={getLocalizedPath("/blog/dfe-ai-safety-standards-tutor-checklist/", language)}>
-                    the DfE&rsquo;s AI safety expectations by design
-                  </a>. For the full story, see{" "}
+                    the DfE&rsquo;s AI safety standards
+                  </a>{" "}and{" "}
                   <a href={getLocalizedPath("/ai-assessment/", language)}>
-                    how our AI-proof assessment works
+                    how WhimsyCat suggests marks
                   </a>.
                 </p>
               </div>
@@ -585,11 +607,9 @@ const FeaturesPage = ({ language }) => {
                 </div>
               </div>
               <p className="feat-watch-note">
-                No chat window, no typing, scored from actions alone, exactly
-                like the real thing. In the real lab, WhimsyCat even{" "}
-                <a href={getLocalizedPath("/blog/emotional-intelligence-ai-tutors-whimsycat-frustration-detection/", language)}>
-                  notices frustration
-                </a>. Nothing here is recorded or sent anywhere.
+                This example gives you a score for exploring the page. In the lab,
+                WhimsyCat responds to pupils’ actions during practice. Exam mode
+                switches off coaching.
               </p>
             </div>
           </div>
@@ -598,42 +618,20 @@ const FeaturesPage = ({ language }) => {
         {/* ---- Teachers: the numbers, then the dashboard ---- */}
         <section className="lab-band lab-band--tint" data-lab-band="light" data-lab-section>
           <div className="container">
-            <div className="animate-on-scroll" style={{ paddingTop: "72px" }}>
-              <div className="lab-statband">
-                {STATS.map((s) => (
-                  <div key={s.l}>
-                    <span className="lab-stat-n">{s.n}</span>
-                    <span className="lab-stat-l">{s.l}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
             <div className="section-grid">
               <div className="section-content animate-on-scroll">
                 <span className="lab-eyebrow">For teachers</span>
-                <h2 className="section-title">Data That Drives Intervention</h2>
+                <h2 className="section-title">Who needs another go?</h2>
                 <p className="section-text">
-                  Stop ticking boxes and start teaching. WhimsyLabs assesses
-                  skill mastery and safety in real time, providing automatic
-                  grading of students&rsquo; practical capabilities for you to
-                  review, with a quick or detailed breakdown per student.
+                  {modes[locale].method}
                 </p>
                 <p className="section-text">
-                  The teacher dashboard is a real-time view of performance, not
-                  just grades: instantly identify struggling students for timely
-                  intervention, then export reports or integrate with your LMS to
-                  track progress from individual students to entire regions. See
-                  how the numbers stack up in{" "}
-                  <a href={getLocalizedPath("/blog/ai-assessment-crisis-solution/", language)}>
-                    the assessment crisis, and what solves it
-                  </a>.
+                  Pick the moment the colour changed and replay the last few drops.
+                  Which pupil needs more practice controlling the tap? Which one
+                  could show the rest of the class how they did it?
                 </p>
                 <p className="section-text">
-                  And because the tutor never clocks off, students can practise
-                  around the clock,{" "}
-                  <a href={getLocalizedPath("/blog/24-7-ai-tutoring-personalized-daily-recommendations/", language)}>
-                    24/7 AI tutoring with personalised daily recommendations
-                  </a>.
+                  {modes[locale].access}
                 </p>
                 {/* Verbatim from the testimonial carousel, a real teacher on
                     exactly this feature */}
@@ -671,13 +669,11 @@ const FeaturesPage = ({ language }) => {
             </div>
             <div className="feat-cards animate-on-scroll">
               <div className="feat-card" style={{ "--card-hue": "#6d4ae0" }}>
-                <img src="/images/custom.jpg" alt="The AI Experiment Builder listing equipment and reagents for a titration practical" loading="lazy" />
+                <img src="/images/custom.jpg" alt="Equipment and reagents for a titration practical" loading="lazy" />
                 <h3>Your Lab, Your Rules</h3>
                 <p>
-                  Don&rsquo;t be limited by pre-set scenarios. Students mix any
-                  reagent with any equipment to test their own hypotheses, and
-                  the AI Experiment Builder lets teachers generate bespoke lab
-                  scenarios in minutes to fit any lesson plan.
+                  {copy.builder}{" "}
+                  <a href={getLocalizedPath("/experiment-builder/", locale)}>{guide.builder}</a>
                 </p>
                 <a className="lab-link" href={getLocalizedPath("/blog/teachers-are-experts-custom-experiment-designer/", language)}>
                   Teachers are the experts
@@ -837,20 +833,10 @@ const FeaturesPage = ({ language }) => {
               <div className="lab-faq">
                 <details className="lab-faq-item" open>
                   <summary>
-                    <h3 className="lab-faq-q">Is there a student chat window?</h3>
+                    <h3 className="lab-faq-q">{copy.question}</h3>
                   </summary>
                   <p className="lab-faq-a">
-                    No, and that is deliberate. WhimsyCat infers everything from a
-                    student&rsquo;s actions in the lab: pupils never type prompts and
-                    never receive generated text. There is no conversation to
-                    monitor, so safeguarding is built into the architecture rather
-                    than bolted on as a filter, which is how WhimsyLabs meets the
-                    DfE&rsquo;s AI safety expectations by design. A distinction that
-                    matters more every term, as{" "}
-                    <a href={getLocalizedPath("/blog/ai-chatbot-lawsuits-2026-schools/", language)}>
-                      the 2026 chatbot lawsuits
-                    </a>{" "}
-                    keep demonstrating.
+                    {copy.answer}
                   </p>
                 </details>
                 <details className="lab-faq-item">
@@ -858,9 +844,8 @@ const FeaturesPage = ({ language }) => {
                     <h3 className="lab-faq-q">What does it run on?</h3>
                   </summary>
                   <p className="lab-faq-a">
-                    VR headsets and desktop, Chromebook, Mac, and PC, with a low-bandwidth mode built for unstable school
-                    internet connections. One licence, every device. Weighing up
-                    hardware? See{" "}
+                    Every package includes desktop and VR. Pupils can complete homework on desktop now.
+                    Tablet support is planned for 2027. Weighing up hardware? See{" "}
                     <a href={getLocalizedPath("/blog/vr-headsets-vs-chromebooks-cost-per-student/", language)}>
                       VR headsets vs Chromebooks: cost per student
                     </a>.
@@ -871,10 +856,7 @@ const FeaturesPage = ({ language }) => {
                     <h3 className="lab-faq-q">When can my school start?</h3>
                   </summary>
                   <p className="lab-faq-a">
-                    Now. Pioneer Schools get Summer Term access to the beta AI
-                    grading and early modules ahead of the global launch in
-                    September 2026, and lock in the introductory BETT rate for the
-                    2026/27 academic year.
+                    {guide.trialIntro}
                   </p>
                 </details>
               </div>
@@ -883,7 +865,7 @@ const FeaturesPage = ({ language }) => {
         </section>
       </div>
 
-      {/* ================= Pioneer Program CTA ================= */}
+      {/* ================= School trial ================= */}
       <section
         className="lab-band lab-band--dark lab-band--tiled lab-band--tex lab-submerged"
         data-lab-band="dark"
@@ -896,25 +878,15 @@ const FeaturesPage = ({ language }) => {
         <div className="container">
           <div className="animate-on-scroll">
             <span className="lab-eyebrow">Get started</span>
-            <h2 className="section-title">WhimsyLabs Pioneer Program</h2>
-            <p className="section-text">
-              WhimsyLabs launches globally in September 2026, and Pioneer
-              Schools get early access now. Sign up to receive:
-            </p>
-            <div className="lab-hazards">
-              {PIONEER.map((p) => (
-                <div className="lab-hazard lab-hazard--hue" key={p.name} style={{ "--hz": p.hz, "--hz-soft": p.soft }}>
-                  <b>{p.name}</b>
-                  <span>{p.note}</span>
-                </div>
-              ))}
-            </div>
+            <h2 className="section-title">{guide.trialHeading}</h2>
+            <p className="section-text">{guide.trialIntro}</p>
+            <p className="section-text">{modes[locale].access}</p>
             <div className="lab-hero-cta" style={{ marginTop: "28px" }}>
-              <a href={getLocalizedPath("/contact/", language)} className="lab-btn">
-                Become a Pioneer School
+              <a href={getLocalizedPath("/school-trial/", language) + '?from=features'} className="lab-btn">
+                {guide.trial}
               </a>
-              <a href={getLocalizedPath("/bett/", language)} className="lab-btn-ghost">
-                Book a demo at BETT 2026
+              <a href={getLocalizedPath("/school-pricing/", language)} className="lab-btn-ghost">
+                {guide.pricing}
               </a>
             </div>
             <p className="section-text" style={{ marginTop: "26px" }}>

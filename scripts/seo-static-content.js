@@ -1,0 +1,95 @@
+const { execFileSync } = require('node:child_process');
+const path = require('node:path');
+const { parse } = require('parse5');
+
+const omitTags = new Set(['script', 'style', 'noscript', 'template', 'form', 'footer', 'svg']);
+const omitClasses = new Set(['skip-link', 'site-header', 'ind-header', 'page-reader', 'breadcrumb', 'post-share']);
+const blocks = new Set(['article', 'section', 'div', 'p', 'h1', 'h2', 'h3', 'h4', 'h5', 'li', 'br',
+  'dt', 'dd', 'td', 'th', 'blockquote', 'figure', 'figcaption', 'summary', 'details']);
+
+function hasClass(node, test) {
+  const classes = node.attrs?.find(attr => attr.name === 'class')?.value;
+  return classes?.split(/\s+/).some(test);
+}
+
+function find(node, test) {
+  if (test(node)) return node;
+  for (const child of node.childNodes || []) {
+    const result = find(child, test);
+    if (result) return result;
+  }
+}
+
+function visibleText(node) {
+  if (node.nodeName === '#text') return node.value;
+  if (omitTags.has(node.tagName) || hasClass(node, name => omitClasses.has(name))) return '';
+  if (node.attrs?.some(attr => attr.name === 'hidden' || (attr.name === 'aria-hidden' && attr.value === 'true'))) return '';
+  const text = (node.childNodes || []).map(visibleText).join('');
+  return blocks.has(node.tagName) ? ' ' + text + ' ' : text;
+}
+
+// Parse nested React markup so a closing div in an article cannot truncate it.
+// WhimsyLabs also uses articles for individual cards on non-blog pages.
+function extractPageText(html, route) {
+  const doc = parse(html);
+  const main = find(doc, node => node.tagName === 'main');
+  if (!main) throw new Error('Missing main content on ' + route);
+  const content = route.startsWith('/blog/')
+    ? find(main, node => hasClass(node, name => name === 'post-content')) || find(main, node => node.tagName === 'article')
+    : main;
+  const text = content && visibleText(content).replace(/\s+/g, ' ').trim();
+  if (!text) throw new Error('Missing readable content on ' + route);
+  return text;
+}
+
+function git(args) {
+  return execFileSync('git', args, {
+    cwd: path.resolve(__dirname, '..'), encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'],
+    maxBuffer: 32 * 1024 * 1024
+  }).trim();
+}
+
+// Read the history once per build. A shallow checkout makes untouched files
+// appear to have changed in the oldest checkout commit, so omit uncertain dates.
+function readSourceDates(run = git) {
+  const changes = new Map();
+  try {
+    if (run(['rev-parse', '--is-shallow-repository']) !== 'false') return changes;
+    const log = run(['log', '--format=%cs', '--name-only', '--no-renames', '--',
+      'src/Components', 'src/i18n', 'src/data']);
+    let date;
+    for (const line of log.split(/\r?\n/)) {
+      if (/^\d{4}-\d{2}-\d{2}$/.test(line)) date = line;
+      else if (date && line.startsWith('src/') && !changes.has(line)) changes.set(line, date);
+    }
+  } catch {
+    console.warn('Sitemap dates omitted because the repository history is unavailable.');
+  }
+  return changes;
+}
+
+function lastmodTag(changes, files) {
+  const date = files.map(file => changes.get(file)).filter(Boolean).sort().pop();
+  return date ? '\n        <lastmod>' + date + '</lastmod>' : '';
+}
+
+function pageFiles(route, language, component, schoolRoutes) {
+  const locale = language === 'jp' ? 'ja' : language;
+  if (route === '/students' || route.startsWith('/students/')) {
+    return ['src/Components/StudentsPage.js', 'src/i18n/students.json'];
+  }
+  if (schoolRoutes[route]) {
+    return ['src/Components/SchoolGuidePage.js', 'src/i18n/schoolGuides/metadata.json',
+      'src/i18n/schoolGuides/' + language + '.json'];
+  }
+  if (!component) return [];
+  const files = ['src/Components/' + (component === 'Features' ? 'FeaturesPage' : component) + '.js'];
+  if (route === '/') files.push('src/i18n/home/' + locale + '.js');
+  if (route === '/services') files.push('src/i18n/educators.json');
+  if (route === '/faq' || route === '/contact') files.push('src/i18n' + route + '/' + locale + '.js');
+  if (route.startsWith('/grants')) files.push('src/data/grantMetadata.js');
+  if (route === '/blog') files.push('src/i18n/blogPostSlugs.json');
+  return files;
+}
+
+module.exports = { extractPageText, readSourceDates, lastmodTag, pageFiles };

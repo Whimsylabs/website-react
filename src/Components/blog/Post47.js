@@ -145,7 +145,7 @@ export const content = (
       <ul>
         <li>
           <a href="/blog/oecd-ai-learning-paradox-virtual-labs/">
-            AI Boosted Scores 127%. Then Students Couldn't Think.
+            What Can Pupils Do After the AI Hints Stop?
           </a>
         </li>
         <li>
@@ -160,7 +160,7 @@ export const content = (
         </li>
         <li>
           <a href="/blog/dfe-ai-safety-standards-tutor-checklist/">
-            How WhimsyCat Meets the DfE AI Safety Standards Without a Chat Box
+            A teacher’s checklist for AI in the science classroom
           </a>
         </li>
       </ul>

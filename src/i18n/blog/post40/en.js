@@ -1,33 +1,25 @@
 import React from "react";
-export const title = "94% of Students Use AI for Assessed Work, Not the Problem";
-export const description = "The HEPI 2026 survey shows near-universal AI use among UK students. The real crisis is not AI use itself, but that we are still assessing outputs that AI can easily produce. Process-based assessment offers a solution.";
+export const title = "Assessing Practical Science When Students Use AI";
+export const description = "The HEPI 2026 survey asked UK undergraduates about AI use. See how a replay and a follow-up question can help teachers assess practical technique.";
 export const keywords = [
   "AI in education",
   "student AI use",
   "assessment crisis",
   "process-based assessment",
-  "AI-proof assessment",
+  "practical skills assessment",
   "virtual lab assessment",
   "HEPI AI survey 2026",
   "AI detection failures"
 ];
 export const content = (
   <>
-    <p>
-      The Higher Education Policy Institute's 2026 Student Generative AI Survey landed last week with a statistic that made headlines: 94% of UK undergraduates now use generative AI to help with assessed work (
-      <a
+    <p>In HEPI’s 2026 survey, 94% of UK undergraduates surveyed reported using generative AI to help with assessed work (<a
         href="https://www.hepi.ac.uk/reports/student-generative-ai-survey-2026/"
         target="_blank"
         rel="noopener noreferrer"
       >
         HEPI, 2026
-      </a>
-      ). The reaction was predictable. Some commentators wrung their hands about academic integrity. Others called for stricter detection tools. A few suggested we simply accept defeat and let AI write everything.
-    </p>
-
-    <p>
-      All of these responses miss the point. The 94% figure is not evidence that students are cheating en masse. It is evidence that traditional assessment is broken, and has been for some time. We have been grading outputs that AI can now produce effortlessly, then acting surprised when students use AI to produce them. The problem is not the students. The problem is that we have been assessing the wrong things.
-    </p>
+      </a>). The figure covers many different ways of using AI.</p>
 
     <h2>What Does the HEPI Survey Actually Show?</h2>
 
@@ -83,46 +75,22 @@ export const content = (
       This is not a new problem. Students have always found ways to shortcut assessments: copying from previous years, dividing work among study groups, purchasing essays online. AI has simply democratised the shortcut, making it accessible to everyone rather than just those with resources or connections. The scale has changed, but the underlying issue, that we assess outputs detached from process, has existed for decades.
     </p>
 
-    <h2>What Does AI-Proof Assessment Look Like?</h2>
+    <h2>What counts as evidence of technique?</h2>
 
-    <p>
-      The OECD Digital Education Outlook 2026 answered this question explicitly: "Instead of grading the final paper, teachers should evaluate how a student interacted with AI, how they critiqued its output, and how they refined their ideas over time" (
-      <a
+    <p>A report can describe a perfect titration. To see how a student judged the endpoint, examine what happened in the final few drops. Discuss how to assess the work behind an answer (<a
         href="https://www.oecd.org/en/publications/oecd-digital-education-outlook-2026_062a7394-en.html"
         target="_blank"
         rel="noopener noreferrer"
       >
         OECD, 2026
-      </a>
-      ). This is process-oriented assessment: evaluating not what students produce, but how they engage with learning to produce it.
-    </p>
-
-    <p>
-      In practice, this means capturing the process itself. When a student works through a problem, what decisions do they make? When they encounter difficulty, how do they respond? When their first approach fails, do they adapt or give up? These questions get at what education actually aims to develop: thinking skills, problem-solving capacity, and the ability to learn from mistakes.
-    </p>
-
-    <p>
-      Laboratory science offers a particularly clear example. You cannot AI your way through pipetting technique. You cannot prompt ChatGPT to develop your fine motor control, your ability to observe subtle colour changes, or your instinct for when an experiment feels wrong. These skills exist in the body and develop through practice. A student who watches AI generate a perfect lab report has learned nothing about working in a lab.
-    </p>
-
+      </a>).</p>
     <h2>How Virtual Labs Make Process Assessment Possible</h2>
 
-    <p>
-      At WhimsyLabs, process-oriented assessment is not a retrofit in response to AI. It is how we designed our platform from the beginning. Our virtual labs capture every action a student takes: which equipment they select, in what order they perform steps, how they respond to unexpected results, and how their technique improves over time. This interaction logging creates a detailed record of scientific thinking in action.
-    </p>
+    <p>In WhimsyLabs a lecturer can replay the practical, check equipment choices and compare the sequence of actions with the marking criteria.</p>
 
-    <p>
-      <strong>Action logging</strong> is the foundation. When a student pipettes a solution, we track their technique: the angle they hold the pipette, the speed at which they dispense, whether they pre-wet the tip. When they measure temperature, we record not just the final reading but when they took it, how many readings they made, and whether they waited for equilibrium. These granular details reveal whether a student is developing proper laboratory habits or simply going through the motions.
-    </p>
+    <p>Two students report the same titre. One swirled after each drop. The other closed the tap before mixing. Ask each student what they observed and which action they would repeat.</p>
 
-    <p>
-      <strong>Technique grading</strong> builds on action logging to assess procedural competence. A student who reaches the correct endpoint in a titration through sloppy technique receives different feedback than one whose technique was precise but who miscalculated the molarity. Both need improvement, but in different ways. Traditional assessment, focused only on the final answer, cannot distinguish between them.
-    </p>
-
-    <p>
-      <strong>Expert pathway comparison</strong> places student behaviour in context. We have mapped how expert scientists approach common experiments, identifying the decision trees and problem-solving patterns that characterise skilled scientific thinking. When a student's approach diverges significantly from expert pathways, it signals an opportunity for targeted guidance. When their approach aligns with expert reasoning even if they reach an incorrect conclusion, it suggests their scientific thinking is developing appropriately.
-    </p>
-
+    <p>One reflection question draws on the student’s own actions. Review the suggested mark alongside their explanation. The lecturer makes the final judgement.</p>
     <h2>The Assessment Crisis Is Also an Opportunity</h2>
 
     <p>
@@ -139,20 +107,14 @@ export const content = (
 
     <h2>What This Means for Science Education</h2>
 
-    <p>
-      Science education faces a particular challenge because laboratory skills are central to the discipline. A student who has never held a pipette, adjusted a microscope, or observed a chemical reaction cannot claim to understand science in any meaningful sense. Yet traditional lab assessment, focused on written reports, has always been vulnerable to shortcuts. AI has simply made the vulnerability impossible to ignore.
-    </p>
-
-    <p>
-      The solution is not to ban AI from science education. It is to assess what AI cannot do: the physical skills, the procedural competence, the ability to respond to real-time experimental challenges. Virtual labs that capture process data make this possible at scale. A student's interaction log provides richer evidence of their scientific development than any written report could, and it cannot be faked by any AI.
-    </p>
+    <p>A replay shows activity in the simulation. It cannot prove authorship or exclude outside help. Where physical technique is the objective, observe the student at the bench too.</p>
 
     <p>
       The HEPI authors conclude that "institutions have a crucial role in ensuring AI enhances learning rather than diminishing it." They recommend structured AI induction, curriculum changes to teach AI skills explicitly, and clear assessment-specific guidance. These are all important. But the most fundamental change required is rethinking what we assess in the first place.
     </p>
 
     <p>
-      Ninety-four percent of students using AI is not a crisis. It is a signal that assessment must evolve. The tools exist. The research supports it. The only question is whether education will adapt, or continue to fight a detection war it has already lost.
+      After the next class, compare a few reports with the practical records. Which decisions would you have missed if you had read the reports alone?
     </p>
 
     <>
