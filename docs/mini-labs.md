@@ -1,5 +1,7 @@
 # Free 3D practice
 
+To create a new exercise, follow [Build a WhimsyLabs Three.js mini-lab](building-threejs-mini-labs.md). It walks through titration and microscopy from Unity capture to browser testing.
+
 The [circuits](https://whimsylabs.ai/students/circuits/), [microscopy](https://whimsylabs.ai/students/microscopy/) and [titration](https://whimsylabs.ai/students/titration/) pages share `LabStudio`. Each opens with a look at the full school product, including automated grading and the teacher’s ability to audit marks through a 3D replay. The free exercises do not submit marks or record pupil replays. Each has a printable classroom question, a trial link for staff and an editable message for pupils.
 
 ## Circuits
