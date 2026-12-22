@@ -8,7 +8,7 @@ const live = Boolean(api && siteKey);
 const inbox = "inquiries@whimsylabs.ai";
 
 async function request(data) {
-  const options = data ? { method: "POST", body: JSON.stringify(data) } : {};
+  const options = data ? { method: "POST", body: JSON.stringify(data) } : { cache: "no-store" };
   const response = await fetch(api, {
     ...options, credentials: "omit", referrerPolicy: "no-referrer", signal: AbortSignal.timeout(25000)
   });
@@ -50,7 +50,43 @@ function Challenge({ onToken, onError }) {
   return <div ref={host} />;
 }
 
-function Times({ kind, t }) {
+function Availability({ slots, date, time, chooseDate, chooseTime, kind, t, language }) {
+  const dates = [...new Set(slots.map(slot => slot.date))];
+  const format = new Intl.DateTimeFormat(language === "jp" ? "ja-JP" : language === "en" ? "en-GB" : language,
+    { weekday: "short", day: "numeric", month: "short", timeZone: "Europe/London" });
+  const label = day => format.format(new Date(day + "T12:00Z"));
+  return (
+    <div className="sm72-calendar">
+      {kind === "stand" ?
+        <fieldset>
+          <legend>{t.date}</legend>
+          <div className="sm72-days">
+            {dates.map(day => <label key={day}>
+              <input type="radio" name="day" value={day} checked={date === day} onChange={() => chooseDate(day)} />
+              <span>{label(day)}</span>
+            </label>)}
+          </div>
+        </fieldset> :
+        <label>{t.date}
+          <select value={date} onChange={e => chooseDate(e.target.value)}>
+            {dates.map(day => <option key={day} value={day}>{label(day)}</option>)}
+          </select>
+        </label>}
+      <fieldset>
+        <legend>{t.available} · {t.uk}</legend>
+        <div className="sm72-times">
+          {slots.filter(s => s.date === date).map(slot => <label key={slot.start}>
+            <input type="radio" name="time" value={slot.time} checked={slot.time === time}
+              required onChange={() => chooseTime(slot.time)} />
+            <span>{slot.time}</span>
+          </label>)}
+        </div>
+      </fieldset>
+    </div>
+  );
+}
+
+function Times({ kind, t, language }) {
   const [slots, setSlots] = useState(null);
   const [date, setDate] = useState("");
   const [time, setTime] = useState("");
@@ -61,25 +97,48 @@ function Times({ kind, t }) {
   const [message, setMessage] = useState("");
   const [attempt, setAttempt] = useState(0);
   const fail = React.useCallback(() => setPhase("manual"), []);
+  const refresh = live && !busy && !ticket && ["loading", "ready", "empty"].includes(phase);
   useEffect(() => {
-    if (!live) return;
+    if (!refresh) return;
     let active = true;
-    request().then(result => {
-      if (!active) return;
-      const available = result.slots.filter(slot => slot.kind === kind);
-      setSlots(available);
-      setDate(available[0]?.date || "");
-      setPhase(available.length ? "ready" : "empty");
-    }).catch(() => { if (active) fail(); });
-    return () => { active = false; };
-  }, [kind, fail, attempt]);
+    let fetching = false;
+    const update = async () => {
+      if (fetching || document.hidden) return;
+      fetching = true;
+      try {
+        const result = await request();
+        if (!active) return;
+        const available = result.slots.filter(slot => slot.kind === kind && slot.remaining !== 0);
+        setSlots(available);
+        setPhase(available.length ? "ready" : "empty");
+      } catch {
+        if (active) fail();
+      } finally { fetching = false; }
+    };
+    update();
+    const timer = window.setInterval(update, 30000);
+    document.addEventListener("visibilitychange", update);
+    return () => {
+      active = false;
+      window.clearInterval(timer);
+      document.removeEventListener("visibilitychange", update);
+    };
+  }, [refresh, kind, fail, attempt]);
+
+  useEffect(() => {
+    if (!slots || !refresh) return;
+    if (!slots.some(s => s.date === date && (!time || s.time === time))) {
+      if (time) setMessage(t.taken);
+      setTime("");
+      if (!slots.some(s => s.date === date)) setDate(slots[0]?.date || "");
+    }
+  }, [slots, date, time, refresh, t.taken]);
 
   const manual = phase === "manual";
   const online = kind === "online";
   const today = new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/London" });
   const start = online ? "2027-01-25" : "2027-01-20";
   const last = online ? "15:30" : "15:45";
-  const dates = [...new Set((slots || []).map(slot => slot.date))];
   const selected = slots?.find(s => s.date === date && s.time === time);
   const subject = online ? "WhimsyLabs online demo" : "Bett 2027 stand SM72";
   const fallback = "mailto:" + inbox + "?subject=" + encodeURIComponent(subject);
@@ -103,6 +162,7 @@ function Times({ kind, t }) {
       );
       return;
     }
+    if (!ticket && (!selected || !token)) return;
     setBusy(true);
     setMessage("");
     try {
@@ -126,32 +186,26 @@ function Times({ kind, t }) {
   if (manual && !online && today > "2027-01-22") return <p>{t.empty}</p>;
   return (
     <form onSubmit={submit}>
-      <p>{manual ? t.manual : t.uk}</p>
+      {manual && <p>{t.manual}</p>}
       {ticket ? <>
         <p role="status">{t.check} · {date} · {time} ({t.uk})</p>
         <label>{t.code}<input name="code" required inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]{6}" /></label>
-      </> : <>
+      </> : <fieldset disabled={busy} className="sm72-data">
+        {!manual && <Availability slots={slots} date={date} time={time} t={t} kind={kind} language={language}
+          chooseDate={day => { setDate(day); setTime(""); setMessage(""); }}
+          chooseTime={value => { setTime(value); setMessage(""); }} />}
         <div className="sm72-fields">
-          <label>{t.date}
-            {manual ? <input type="date" required min={today > start ? today : start}
-              max={online ? undefined : "2027-01-22"} value={date} onChange={e => setDate(e.target.value)} /> :
-              <select required value={date} onChange={e => { setDate(e.target.value); setTime(""); }}>
-                {dates.map(day => <option key={day}>{day}</option>)}
-              </select>}
-          </label>
-          <label>{t.uk}
-            {manual ? <input type="time" required min="10:00" max={last} step={online ? 1800 : 900}
-              value={time} onChange={e => setTime(e.target.value)} /> :
-              <select required value={time} onChange={e => setTime(e.target.value)}>
-                <option value="">—</option>
-                {slots.filter(s => s.date === date).map(s => <option key={s.start}>{s.time}</option>)}
-              </select>}
-          </label>
+          {manual && <>
+            <label>{t.date}<input type="date" required min={today > start ? today : start}
+              max={online ? undefined : "2027-01-22"} value={date} onChange={e => setDate(e.target.value)} /></label>
+            <label>{t.uk}<input type="time" required min="10:00" max={last} step={online ? 1800 : 900}
+              value={time} onChange={e => setTime(e.target.value)} /></label>
+          </>}
           <label>{t.name}<input name="name" required autoComplete="name" maxLength={80} /></label>
           <label>{t.email}<input name="email" type="email" required autoComplete="email" maxLength={254} /></label>
         </div>
         {!manual && <Challenge onToken={setToken} onError={fail} />}
-      </>}
+      </fieldset>}
       <p role="status">{message}</p>
       <button className="sm72-link" disabled={busy || (!manual && !ticket && (!token || !selected))}>
         {busy ? t.loading : manual ? t.draft : ticket ? t.confirm : t.verify}
@@ -161,7 +215,7 @@ function Times({ kind, t }) {
   );
 }
 
-export default function BettMeetings({ t }) {
+export default function BettMeetings({ t, language = "en" }) {
   const [kind, setKind] = useState("");
   return (
     <section className="sm72-meet" id="meet">
@@ -173,7 +227,7 @@ export default function BettMeetings({ t }) {
           </button>
         ))}
       </div>
-      {kind && <Times key={kind} kind={kind} t={t} />}
+      {kind && <Times language={language} key={kind} kind={kind} t={t} />}
     </section>
   );
 }

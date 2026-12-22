@@ -4,7 +4,9 @@ const MIN = 60000
 const HOUR = 60 * MIN
 const DAY = 24 * HOUR
 const WINDOW = 56
-const SLOTS = 'sm72:availability'
+const SLOTS = 'sm72:availability:v2'
+const RECENT = 'SM72_RECENT_COUNTS'
+const GRACE = 2 * MIN
 
 function output_(data) {
   return ContentService.createTextOutput(JSON.stringify(data)).setMimeType(ContentService.MimeType.JSON)
@@ -39,7 +41,7 @@ function candidates_(now) {
   }
   return result
 }
-function available_(id, slots) {
+function onlineFree_(id, slots) {
   if (!slots.length) return []
   const response = Calendar.Freebusy.query({
     timeMin: new Date(slots[0].start).toISOString(),
@@ -51,14 +53,72 @@ function available_(id, slots) {
   return slots.filter(slot => !calendar.busy.some(event =>
     Date.parse(event.start) < slot.end && Date.parse(event.end) > slot.start))
 }
+// Free/busy merges overlapping intervals. For Bett only, count our tagged
+// appointments and treat any other opaque event as a full block.
+function boothEvents_(id, slots) {
+  if (!slots.length) return []
+  const options = {
+    timeMin: new Date(slots[0].start).toISOString(),
+    timeMax: new Date(slots[slots.length - 1].end).toISOString(),
+    singleEvents: true, showDeleted: false, timeZone: ZONE,
+    fields: 'nextPageToken,items(id,start,end,status,transparency,extendedProperties/private)'
+  }
+  const events = new Map()
+  do {
+    const page = Calendar.Events.list(id, options)
+    for (const e of page.items || []) {
+      if (e.status === 'cancelled' || e.transparency === 'transparent') continue
+      // All-day event dates have an exclusive end. Bett is in January (GMT).
+      const start = Date.parse(e.start.dateTime || e.start.date)
+      const end = Date.parse(e.end.dateTime || e.end.date)
+      if (!e.id || !(end > start)) throw Error('Calendar interval')
+      events.set(e.id, {start, end, booth: e.extendedProperties?.private?.sm72 === 'stand-2027'})
+    }
+    options.pageToken = page.nextPageToken
+  } while (options.pageToken)
+  return Array.from(events.values())
+}
+
+// A write may take time to appear in Calendar reads. Keep a short count
+// floor across executions, including when the availability cache is evicted.
+function recent_() {
+  const props = PropertiesService.getScriptProperties()
+  const counts = JSON.parse(props.getProperty(RECENT) || '{}')
+  for (const start of Object.keys(counts)) {
+    if (counts[start].until <= Date.now()) delete counts[start]
+  }
+  return counts
+}
+function available_(id, slots) {
+  const events = boothEvents_(id, slots.filter(s => s.kind === 'stand'))
+  const online = new Set(onlineFree_(id, slots.filter(s => s.kind === 'online')))
+  const recent = recent_()
+  const open = []
+  for (const slot of slots) {
+    const capacity = slot.kind === 'stand' ? 2 : 1
+    let used = 0
+    if (slot.kind === 'online') {
+      if (!online.has(slot)) continue
+    } else {
+      for (const e of events) {
+        if (e.start >= slot.end || e.end <= slot.start) continue
+        if (!e.booth || e.start !== slot.start || e.end !== slot.end) { used = capacity; break }
+        used++
+      }
+    }
+    used = Math.max(used, recent[slot.start]?.count || 0)
+    if (used < capacity) open.push({...slot, remaining: capacity - used})
+  }
+  return open
+}
 function doGet() {
   try {
     const cfg = config_()
     const cache = CacheService.getScriptCache()
     const cached = cache.get(SLOTS)
-    if (cached) return output_({slots: JSON.parse(cached)})
+    if (cached) return output_({slots: JSON.parse(cached).filter(s => s.start > Date.now() + 10 * MIN)})
     const slots = available_(cfg.id, candidates_(Date.now()))
-    cache.put(SLOTS, JSON.stringify(slots), 60)
+    cache.put(SLOTS, JSON.stringify(slots), 20)
     return output_({slots})
   } catch { return output_({status: 'unavailable'}) }
 }
@@ -118,9 +178,9 @@ function confirm_(cfg, data) {
     // Bind every booking detail to the verified request. Never trust a client-supplied end time.
     cache.remove(data.ticket)
     const slot = lookup_(pending)
-    const key = 'held:' + pending.start
-    if (!slot || cache.get(key) || cache.get('booked:' + pending.email) ||
-        !available_(cfg.id, [slot]).length) return {status:'taken'}
+    if (!slot || cache.get('booked:' + pending.email)) return {status:'taken'}
+    const available = available_(cfg.id, [slot])[0]
+    if (!available) return {status:'taken'}
     const online = slot.kind === 'online'
     const event = {
       summary: online ? 'WhimsyLabs online demo' : 'WhimsyLabs at Bett UK, stand SM72',
@@ -133,7 +193,10 @@ function confirm_(cfg, data) {
     if (online) event.conferenceData = {createRequest: {
       requestId: Utilities.getUuid(), conferenceSolutionKey: {type: 'hangoutsMeet'}
     }}
-    cache.put(key, '1', 120)
+    else event.extendedProperties = {private: {sm72: 'stand-2027'}}
+    const counts = recent_()
+    counts[slot.start] = {count: (online ? 1 : 2) - available.remaining + 1, until: Date.now() + GRACE}
+    PropertiesService.getScriptProperties().setProperty(RECENT, JSON.stringify(counts))
     cache.remove(SLOTS)
     const saved = Calendar.Events.insert(event, cfg.id, {sendUpdates: 'all', conferenceDataVersion: 1})
     if (!saved.id || saved.status === 'cancelled') return {status:'unavailable'}

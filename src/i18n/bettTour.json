@@ -59,7 +59,8 @@
       "empty": "No times available.",
       "retry": "Choose again",
       "taken": "That time is unavailable.",
-      "error": "We couldn’t confirm. Check your inbox before trying again."
+      "error": "We couldn’t confirm. Check your inbox before trying again.",
+      "available": "Available times"
     }
   },
   "es": {
@@ -122,7 +123,8 @@
       "empty": "No hay horas disponibles.",
       "retry": "Volver a elegir",
       "taken": "Hora no disponible.",
-      "error": "No pudimos confirmar. Comprueba tu correo antes de repetir."
+      "error": "No pudimos confirmar. Comprueba tu correo antes de repetir.",
+      "available": "Horas disponibles"
     }
   },
   "fr": {
@@ -185,7 +187,8 @@
       "empty": "Aucun créneau disponible.",
       "retry": "Choisir à nouveau",
       "taken": "Créneau indisponible.",
-      "error": "Confirmation impossible. Vérifiez vos e-mails avant de réessayer."
+      "error": "Confirmation impossible. Vérifiez vos e-mails avant de réessayer.",
+      "available": "Créneaux disponibles"
     }
   },
   "de": {
@@ -248,7 +251,8 @@
       "empty": "Keine Termine verfügbar.",
       "retry": "Neu wählen",
       "taken": "Termin nicht verfügbar.",
-      "error": "Keine Bestätigung. Vor dem nächsten Versuch das Postfach prüfen."
+      "error": "Keine Bestätigung. Vor dem nächsten Versuch das Postfach prüfen.",
+      "available": "Verfügbare Zeiten"
     }
   },
   "jp": {
@@ -311,7 +315,8 @@
       "empty": "空きがありません。",
       "retry": "選び直す",
       "taken": "この時間は空いていません。",
-      "error": "確認できませんでした。再試行の前にメールをご確認ください。"
+      "error": "確認できませんでした。再試行の前にメールをご確認ください。",
+      "available": "予約可能な時間"
     }
   }
 }

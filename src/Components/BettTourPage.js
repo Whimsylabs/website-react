@@ -60,7 +60,7 @@ export default function BettTourPage({ language = "en" }) {
             <img src="/bett-stand/stand.webp" width="760" height="486" alt={t.alt} />
           </button>
         </div>
-        <BettMeetings t={t.meet} />
+        <BettMeetings t={t.meet} language={language} />
         <div className="sm72-outreach">
           <section id="schools">
             <h2>{t.school}</h2>
