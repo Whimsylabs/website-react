@@ -22,49 +22,8 @@ const BUILD_DIR = path.join(__dirname, '..', 'build');
 // Structure: blogPostsMetadata[slug][lang] = { title, contentSnippet }
 let blogPostsMetadata = {};
 
-// Map slugs to post IDs
-const slugToPostId = {
-  'whimsylabs-education-revolution': 'post1',
-  'physicality-in-virtual-labs': 'post2',
-  'virtual-kidney-dissection-send-engagement': 'post3',
-  'ai-powered-virtual-labs-solving-education-crisis': 'post4',
-  'whimsycat-ai-tutor-transforming-science-education': 'post5',
-  'sandbox-learning-revolution-stem-education': 'post6',
-  'green-labs-sustainability-virtual-stem-education': 'post7',
-  'virtual-labs-solve-stem-teacher-shortage-crisis': 'post8',
-  '24-7-ai-tutoring-personalized-daily-recommendations': 'post9',
-  'emotional-intelligence-ai-tutors-whimsycat-frustration-detection': 'post10',
-  'virtual-labs-vs-physical-labs-cost-benefit-analysis': 'post11',
-  'virtual-reality-prepares-students-real-world-stem-careers': 'post12',
-  'science-real-time-physics-simulations-virtual-labs': 'post13',
-  'gamification-science-education-points-rewards-engagement': 'post14',
-  'whimsylabs-bett-2026-exhibition-announcement': 'post15',
-  'why-traditional-virtual-labs-fail-physics-engine': 'post16',
-  'whimsylabs-wins-techlearning-best-of-bett-2026': 'post17',
-  'vr-winter-web-first-virtual-labs': 'post18',
-  'oecd-ai-learning-paradox-virtual-labs': 'post19',
-  'ai-assessment-crisis-solution': 'post20',
-  'royal-society-partnership-grants-vr-science-labs': 'post21',
-  'edtech-vendor-security-questions-powerschool': 'post22',
-  'teachers-are-experts-custom-experiment-designer': 'post23',
-  'how-to-choose-virtual-lab-software-school': 'post24',
-  'virtual-chemistry-lab-teachers-guide': 'post25',
-  'virtual-lab-software-guide-2026': 'post26',
-  'ai-science-tutor-classroom-what-works': 'post27',
-  'virtual-biology-lab-dissections-microscopy': 'post28',
-  'virtual-physics-lab-simulations-teach': 'post29',
-  'premium-science-education-accessible-grants': 'post30',
-  'uk-government-ai-education-funding-2026': 'post31',
-  'pearson-webinar-vr-assessment-ai-age': 'post32',
-  'edtech-critics-right-passive-learning-vs-active-labs': 'post33',
-  'vr-stem-education-research-pedagogical-scaffolding': 'post34',
-  'purpose-built-ai-education-difference': 'post35',
-  'ai-text-grading-fails-process-assessment-works': 'post36',
-  'process-based-lab-assessment-future': 'post37',
-  'uk-edtech-testbeds-bett-2026-ai-policy': 'post38',
-  'oecd-process-oriented-assessment-validation': 'post39',
-  'student-ai-use-assessment-crisis-solution': 'post40',
-};
+// Use the same post IDs as the build, including newly translated posts.
+const postSlugs = require('../src/i18n/blogPostSlugs.json');
 
 // Languages to check (jp maps to ja in translation files)
 const LANGUAGES = { 'en': 'en', 'de': 'de', 'es': 'es', 'fr': 'fr', 'jp': 'ja' };
@@ -121,9 +80,9 @@ try {
   const i18nBlogDir = path.join(__dirname, '..', 'src', 'i18n', 'blog');
   
   for (const [lang, langCode] of Object.entries(LANGUAGES)) {
-    if (lang === 'en') continue; // Already loaded
-    
-    for (const [slug, postId] of Object.entries(slugToPostId)) {
+    for (const [postId, slug] of Object.entries(postSlugs)) {
+      // Newer Post modules re-export their English content from i18n.
+      if (lang === 'en' && blogPostsMetadata[slug]?.en?.contentSnippet) continue;
       try {
         const transPath = path.join(i18nBlogDir, postId, `${langCode}.js`);
         if (fs.existsSync(transPath)) {

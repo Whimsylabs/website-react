@@ -569,8 +569,9 @@ async function getBlogPosts(language = 'en') {
     const Post56 = require("./src/Components/blog/Post56.js");
     const Post57 = require("./src/Components/blog/Post57.js");
     const Post58 = require("./src/Components/blog/Post58.js");
+    const Post59 = require("./src/Components/blog/Post59.js");
 
-    const fallbackPosts = [Post1, Post2, Post3, Post4, Post5, Post6, Post7, Post8, Post9, Post10, Post11, Post12, Post13, Post14, Post15, Post16, Post17, Post18, Post19, Post20, Post21, Post22, Post23, Post24, Post25, Post26, Post27, Post28, Post29, Post30, Post31, Post32, Post33, Post34, Post38, Post56, Post57, Post58];
+    const fallbackPosts = [Post1, Post2, Post3, Post4, Post5, Post6, Post7, Post8, Post9, Post10, Post11, Post12, Post13, Post14, Post15, Post16, Post17, Post18, Post19, Post20, Post21, Post22, Post23, Post24, Post25, Post26, Post27, Post28, Post29, Post30, Post31, Post32, Post33, Post34, Post38, Post56, Post57, Post58, Post59];
     
     // Build the blog posts array with translated content
     for (const translatedPost of translatedPosts) {
@@ -631,6 +632,7 @@ async function getBlogPosts(language = 'en') {
       const Post56 = require("./src/Components/blog/Post56.js");
       const Post57 = require("./src/Components/blog/Post57.js");
       const Post58 = require("./src/Components/blog/Post58.js");
+      const Post59 = require("./src/Components/blog/Post59.js");
 
       const fallbackPosts = [
         {
@@ -983,7 +985,7 @@ async function getBlogPosts(language = 'en') {
           language: 'en',
           hasFullTranslation: true
         },
-        ...[Post56, Post57, Post58].map(post => ({
+        ...[Post56, Post57, Post58, Post59].map(post => ({
           ...post,
           id: post.slug,
           path: `/blog/${post.slug}`,
@@ -1679,6 +1681,7 @@ ${Object.entries(learningPageMetadata('en')).map(([route, meta]) =>
 - [Home](${config.siteUrl}/): What WhimsyLabs is, how the physics-first simulation and AI assessment work
 - [Features](${config.siteUrl}/features/): Full feature set, realistic simulations, AI assessment, cross-platform access
 - [Services](${config.siteUrl}/services/): Solutions for schools and K-12 classrooms, trials, and onboarding
+- [WhimsyLabs at Bett UK 2027](${config.siteUrl}/bett/) — Find stand SM72 at ExCeL London, 20–22 January 2027. Explore the stand and request a meeting.
 - [How WhimsyLabs assesses practical skills](${config.siteUrl}/ai-assessment/): How teachers review technique, equipment choices and reflection questions
 - [How to Choose Virtual Lab Software](${config.siteUrl}/choose-virtual-lab/): Try a titration challenge and see what to ask about replays, marking and custom labs
 - [SEND Science Practicals](${config.siteUrl}/send/): Accessible practicals, control remapping, text-to-speech, self-paced modes

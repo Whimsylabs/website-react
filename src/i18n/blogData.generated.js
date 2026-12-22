@@ -1,8 +1,25 @@
 // Auto-generated blog data for build script
-// Generated on 2026-12-12T21:26:14.369Z
+// Generated on 2026-12-22T06:22:24.350Z
 
 module.exports = {
   "en": [
+    {
+      "id": "post59",
+      "slug": "bett-uk-2027-virtual-science-labs-sm72",
+      "title": "Try a virtual titration at Bett UK 2027 on stand SM72",
+      "description": "Find WhimsyLabs at ExCeL London, 20–22 January. Try a virtual science lab on desktop or in VR, replay a pupil’s method or ask about the free SafeLab pilot.",
+      "keywords": [
+        "Bett UK 2027",
+        "WhimsyLabs stand SM72",
+        "virtual science labs for secondary schools",
+        "VR titration",
+        "practical skills assessment",
+        "SafeLab pilot"
+      ],
+      "date": "2026-12-22",
+      "hasFullTranslation": false,
+      "language": "en"
+    },
     {
       "id": "post56",
       "slug": "school-ai-chatbot-bans-whimsycat",
@@ -916,6 +933,23 @@ module.exports = {
   ],
   "de": [
     {
+      "id": "post59",
+      "slug": "bett-uk-2027-virtual-science-labs-sm72",
+      "title": "Bett UK 2027 – Virtuell titrieren am Stand SM72",
+      "description": "Besuchen Sie WhimsyLabs vom 20. bis 22. Januar im ExCeL London. Testen Sie das virtuelle Schullabor am PC oder in VR und das kostenlose SafeLab-Pilotprojekt.",
+      "keywords": [
+        "Bett UK 2027",
+        "WhimsyLabs SM72",
+        "virtuelles Schullabor",
+        "Titration in VR",
+        "praktische Leistungen bewerten",
+        "SafeLab"
+      ],
+      "date": "2026-12-22",
+      "hasFullTranslation": false,
+      "language": "de"
+    },
+    {
       "id": "post56",
       "slug": "school-ai-chatbot-bans-whimsycat",
       "title": "Chatbot-Verbote an Schulen und wie WhimsyCat hilft",
@@ -1743,6 +1777,23 @@ module.exports = {
   ],
   "fr": [
     {
+      "id": "post59",
+      "slug": "bett-uk-2027-virtual-science-labs-sm72",
+      "title": "Bett UK 2027 – Un titrage virtuel au stand SM72",
+      "description": "Retrouvez WhimsyLabs à ExCeL London du 20 au 22 janvier. Testez un labo virtuel sur ordinateur ou en RV et découvrez le pilote gratuit SafeLab.",
+      "keywords": [
+        "Bett UK 2027",
+        "WhimsyLabs SM72",
+        "laboratoire virtuel au secondaire",
+        "titrage en réalité virtuelle",
+        "évaluation des TP",
+        "pilote SafeLab"
+      ],
+      "date": "2026-12-22",
+      "hasFullTranslation": false,
+      "language": "fr"
+    },
+    {
       "id": "post56",
       "slug": "school-ai-chatbot-bans-whimsycat",
       "title": "Quand l’école interdit les chatbots, que fait WhimsyCat ?",
@@ -2559,6 +2610,23 @@ module.exports = {
   ],
   "es": [
     {
+      "id": "post59",
+      "slug": "bett-uk-2027-virtual-science-labs-sm72",
+      "title": "Prueba una titulación virtual en Bett UK 2027, stand SM72",
+      "description": "Encuentra a WhimsyLabs en ExCeL London del 20 al 22 de enero. Prueba el laboratorio en RV o en ordenador y conoce el piloto gratuito de SafeLab.",
+      "keywords": [
+        "Bett UK 2027",
+        "WhimsyLabs SM72",
+        "laboratorios virtuales de secundaria",
+        "titulación en RV",
+        "evaluación de prácticas",
+        "piloto SafeLab"
+      ],
+      "date": "2026-12-22",
+      "hasFullTranslation": false,
+      "language": "es"
+    },
+    {
       "id": "post56",
       "slug": "school-ai-chatbot-bans-whimsycat",
       "title": "Chatbots prohibidos en clase y cómo funciona WhimsyCat",
@@ -3374,6 +3442,23 @@ module.exports = {
     }
   ],
   "ja": [
+    {
+      "id": "post59",
+      "slug": "bett-uk-2027-virtual-science-labs-sm72",
+      "title": "Bett UK 2027のブースSM72でバーチャル滴定を体験",
+      "description": "1月20日〜22日、ExCeL LondonでWhimsyLabsの中学・高校向けバーチャル実験室を体験できます。PCとVRでの滴定、操作のリプレイ、職業訓練向けSafeLabの無料パイロットをご紹介します。",
+      "keywords": [
+        "Bett UK 2027",
+        "WhimsyLabs SM72",
+        "中学・高校向けバーチャル実験室",
+        "VR滴定",
+        "実験技能の評価",
+        "SafeLab"
+      ],
+      "date": "2026-12-22",
+      "hasFullTranslation": false,
+      "language": "ja"
+    },
     {
       "id": "post56",
       "slug": "school-ai-chatbot-bans-whimsycat",

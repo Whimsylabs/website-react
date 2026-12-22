@@ -16,7 +16,7 @@ const blogPosts = [
   'post21', 'post22', 'post23', 'post24', 'post25', 'post26', 'post27', 'post28', 'post29', 'post30',
   'post31', 'post32', 'post33', 'post34', 'post35', 'post36', 'post37', 'post38', 'post39', 'post40',
   'post41', 'post42', 'post43', 'post44', 'post45', 'post46', 'post47', 'post48', 'post49', 'post50',
-  'post51', 'post52', 'post53', 'post54', 'post55', 'post56', 'post57', 'post58'
+  'post51', 'post52', 'post53', 'post54', 'post55', 'post56', 'post57', 'post58', 'post59'
 ];
 const supportedLanguages = ['en', 'de', 'fr', 'es', 'ja'];
 
@@ -84,6 +84,7 @@ const postDates = {
   post56: "2026-12-12",
   post57: "2026-12-12",
   post58: "2026-12-12",
+  post59: "2026-12-22",
 };
 
 async function generateBlogData() {

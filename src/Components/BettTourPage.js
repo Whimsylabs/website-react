@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from "react";
 import BettMeetings from "./BettMeetings";
 import Header from "./Header";
 import Footer from "./Footer";
+import blogPostSlugs from "../i18n/blogPostSlugs.json";
 import copy from "../i18n/bettTour.json";
 import { getLocalizedPath } from "../i18n";
 import "./BettTourPage.css";
@@ -89,6 +90,7 @@ export default function BettTourPage({ language = "en" }) {
         </div>
         <div className="sm72-end">
           <a href={email}>{t.email}</a>
+          <a href={local("/blog/" + blogPostSlugs.post59 + "/")}>{t.visitGuide} →</a>
           <a href={local("/bett-2026/")}>{t.archive} →</a>
         </div>
         {mode && <Booth mode={mode} t={{title: t.meta.title, close: t.close}} onExit={() => open(null)} />}

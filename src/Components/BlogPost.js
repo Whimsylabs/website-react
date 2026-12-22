@@ -10,6 +10,7 @@ import restrictions from '../i18n/blogPostLanguageRestrictions.json';
 import { getBlogPostTranslation, fallbackPosts, formatPostDate } from '../i18n/blogDataGenerator';
 import { getLocalizedPath } from '../i18n';
 import { withLazyImages, lazyImageHtml } from '../utils/lazyImages';
+import bettTour from "../i18n/bettTour.json";
 import blogPostSlugs from '../i18n/blogPostSlugs.json';
 
 // Mapping from old slugs to new post IDs
@@ -119,6 +120,9 @@ const articleLinks = {
 function renderBlogPost(post, nextPost, prevPost, formatDate, language) {
   const lang = language === 'ja' ? 'jp' : language;
   const [older, all, newer] = articleLinks[lang] || articleLinks.en;
+  const bett = bettTour[lang] || bettTour.en;
+  const visitorGuide = post.slug === blogPostSlugs.post59;
+  const earlierBett = [blogPostSlugs.post1, blogPostSlugs.post15, blogPostSlugs.post17].includes(post.slug);
   const guide = PRACTICAL_GUIDES[post.slug];
   const next = journeys[language === 'ja' ? 'jp' : language];
   const cta = POST_CTA_TEXT[language] || POST_CTA_TEXT.en;
@@ -156,14 +160,22 @@ function renderBlogPost(post, nextPost, prevPost, formatDate, language) {
                 : <div className="post-content">{withLazyImages(post.content)}</div>}
 
               <div className="post-cta">
-                <p className="post-cta-lead">{cta.lead}</p>
+                <p className="post-cta-lead">{visitorGuide ? bett.when + " · ExCeL London" : cta.lead}</p>
                 <div className="post-cta-links">
-                  {guide ? (
+                  {visitorGuide ? (
+                    <a href={getLocalizedPath("/bett/", language)} className="post-nav-button">{bett.guide} · SM72</a>
+                  ) : earlierBett ? (
+                    <a href={getLocalizedPath("/blog/" + blogPostSlugs.post59 + "/", language)} className="post-nav-button">{bett.visitGuide}</a>
+                  ) : guide ? (
                     <a href={getLocalizedPath('/' + guide[0] + '/', language)} className="post-nav-button">{next[guide[1]]}</a>
                   ) : (
                     <a href={getLocalizedPath("/features/", language)} className="post-nav-button">{cta.features}</a>
                   )}
-                  <a href={getLocalizedPath("/school-trial/", language) + '?from=blog'} className="post-nav-button">{next.trial}</a>
+                  {visitorGuide ? (
+                    <a href={getLocalizedPath("/bett/", language) + "#meet"} className="post-nav-button">{bett.meet.title}</a>
+                  ) : (
+                    <a href={getLocalizedPath("/school-trial/", language) + '?from=blog'} className="post-nav-button">{next.trial}</a>
+                  )}
                 </div>
               </div>
 
