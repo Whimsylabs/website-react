@@ -2,6 +2,7 @@ import React, { useRef, useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import Header from './Header';
 import Footer from './Footer';
+import MeasuringCylinder from './MeasuringCylinder';
 import DisplacementLab from './DisplacementLab';
 import StudentSticker from './StudentSticker';
 import LabStudio from './miniLabs/LabStudio';
@@ -29,13 +30,7 @@ function ChallengeList({ copy, language, current }) {
           <a className={'student-link student-link-' + id} href={getLocalizedPath('/students/' + id + '/', language)} key={id}>
             <div className="student-preview" aria-hidden="true">
               {labs[id] === LabStudio && <img src={'/labs/' + id + '/preview.webp'} loading="lazy" width="960" height="720" alt="" role="presentation" />}
-              {id === 'water-displacement' && (
-                <div className="stone-cylinder">
-                  <div className="stone-liquid" style={{ height: '56%' }} />
-                  <div className="stone-sample" />
-                  {[20, 40, 60, 80].map(level => <span className="stone-mark" key={level} style={{ bottom: level + '%' }} />)}
-                </div>
-              )}
+              {id === 'water-displacement' && <MeasuringCylinder />}
             </div>
             <div className="student-link-copy">
               <h2>{lab.heading}</h2>

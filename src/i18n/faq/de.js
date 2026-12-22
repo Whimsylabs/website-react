@@ -34,7 +34,7 @@ export default {
     },
     "is-whimsylabs-free": {
       "question": "Ist WhimsyLabs kostenlos?",
-      "answer": "Lehrkräfte können einen <a href='/de/school-trial/'>kostenlosen Test für ihre Schule</a> anfragen. Für den weiteren Einsatz im Unterricht braucht die Schule eine <a href='/de/school-pricing/'>kostenpflichtige Lizenz</a>. Drei <a href='/de/students/'>kostenlose Experimente</a> können Schülerinnen und Schüler direkt im Browser ausprobieren."
+      "answer": "Die <a href='/de/free-virtual-labs/'>kostenlosen virtuellen Labore</a> starten zur Bett UK am 20. Januar 2027. Lehrkräfte können einen <a href='/de/school-trial/'>Klassentest</a> anfragen. Der dauerhafte Einsatz erfordert eine Lizenz."
     },
     "do-i-need-vr-headsets-to-use-whimsylabs": {
       "question": "Benötige ich VR-Headsets, um WhimsyLabs zu nutzen?",
@@ -42,7 +42,7 @@ export default {
     },
     "how-much-does-whimsylabs-cost-per-student": {
       "question": "Wie viel kostet WhimsyLabs pro Schüler?",
-      "answer": "Der Preis richtet sich nach der Zahl der Lernenden und den Anforderungen Ihrer Fachschaft. <a href='/de/school-pricing/'>Fordern Sie ein Angebot an</a> und nennen Sie uns die ungefähre Schülerzahl und Ihre Fächer."
+      "answer": "Der <a href='/de/school-pricing/#early-bird'>Frühzugang</a> startet im Februar 2027 mit sechs Versuchen und Aktionspreisen für 30 oder 300 Lernende. Für September sind 36 Versuche geplant. Andere Gruppengrößen auf Anfrage."
     },
     "how-do-i-get-started-with-whimsylabs": {
       "question": "Wie beginne ich mit WhimsyLabs?",

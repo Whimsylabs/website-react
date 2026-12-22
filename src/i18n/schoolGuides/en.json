@@ -12,7 +12,7 @@
   "number": "How many pupils need access?",
   "sizeHint": "An estimate is fine. You can leave this blank and confirm it later.",
   "experiment-builder": {
-    "intro": "Start with a curriculum practical. Teach it as supplied, make a change or write your own. In the beta builder you decide what goes on the bench and what pupils see.",
+    "intro": "Use the beta experiment builder to create a custom virtual lab. Choose a room, set out equipment and reagents, then build a procedure with blocks. Test what a pupil has to do before the next instruction appears.",
     "optional": "The experiment builder is in beta. Optional AI assistance can draft a practical in seconds to minutes. You choose the apparatus, instructions and marking criteria, and decide what to assign.",
     "imageAlt": "The experiment builder lists a burette, a pipette, three flasks and the reagents for a titration.",
     "caption": "A teacher edits a titration and checks the pupil’s view. The image shows the equipment list in the builder.",
@@ -75,7 +75,7 @@
         "They keep the tap open through the colour change. Replay that moment together and ask where they would slow down on a second run."
       ]
     ],
-    "note": "This example covers one skill. WhimsyCat’s proposed grades include a confidence level. Review the evidence against your own criteria before recording a mark.",
+    "note": "This example covers one skill. Review the evidence against your own criteria. If you cannot see when a pupil stopped adding alkali, ask what they observed before recording a mark.",
     "links": [
       [
         "How WhimsyCat suggests marks",
@@ -134,7 +134,7 @@
   },
   "school-pricing": {
     "included": "Desktop and VR access are included in every package.",
-    "intro": "We quote for your school based on how many pupils need access and what you want to teach. A rough headcount is enough to start.",
+    "intro": "Early bird access starts in February 2027 with six practicals. Choose the promotional rate for your class or department, or ask for a quote for a different pupil count.",
     "title": "What should go in a department quote?",
     "lead": "Already have a quote for a 3D virtual lab? Tell us how many pupils need access, for how long and which features matter to your department. We’ll prepare a counterproposal for the same requirements. You can keep the other supplier’s quote private.",
     "sections": [

@@ -75,7 +75,7 @@
         "Le robinet reste ouvert pendant le changement de couleur. Revoyez ensemble ce passage et demandez à l’élève à quel moment il ralentirait au prochain essai."
       ]
     ],
-    "note": "Cet exemple porte sur un seul geste. WhimsyCat accompagne chaque proposition de note d’un niveau de confiance. Vérifiez les observations au regard de vos propres critères avant de retenir une note.",
+    "note": "Cet exemple porte sur un seul geste. Comparez les observations à vos critères. Si vous ne voyez pas quand l’élève a cessé d’ajouter la base, demandez-lui ce qu’il a observé avant de le noter.",
     "links": [
       [
         "Comment WhimsyCat propose les notes",
@@ -134,7 +134,7 @@
   },
   "school-pricing": {
     "included": "Toutes les formules comprennent l’accès sur ordinateur et en réalité virtuelle.",
-    "intro": "Nous préparons un devis selon le nombre d’élèves et les TP que vous souhaitez réaliser. Une estimation de l’effectif suffit pour commencer.",
+    "intro": "L’accès anticipé commence en février 2027 avec six TP. Choisissez le tarif promotionnel pour votre classe ou votre département, ou demandez un devis pour un autre effectif.",
     "title": "Que faire préciser sur le devis ?",
     "lead": "Vous avez déjà un devis pour un laboratoire virtuel en 3D ? Indiquez-nous le nombre d’élèves, la durée d’accès et les fonctionnalités dont vous avez besoin. Nous préparerons une contre-proposition sur cette base. Vous pouvez garder le devis de l’autre fournisseur confidentiel.",
     "sections": [

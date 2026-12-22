@@ -9,6 +9,9 @@ import es from '../i18n/schoolGuides/es.json';
 import fr from '../i18n/schoolGuides/fr.json';
 import de from '../i18n/schoolGuides/de.json';
 import jp from '../i18n/schoolGuides/jp.json';
+import { EarlyBird } from './LaunchPages';
+import BuilderDemo from './BuilderDemo';
+import launch from '../i18n/launch.json';
 import Header from './Header';
 import Footer from './Footer';
 import BubbleContainer from './BubbleContainer';
@@ -16,6 +19,8 @@ import './SchoolGuidePage.css';
 import assessmentModes from '../i18n/assessmentModes.json';
 import ReagentPreview from './ReagentPreview';
 import { FlaskExample, MarkExample } from './LessonExample';
+
+export { FreeLabsPage, GradingPage } from './LaunchPages';
 
 const languages = { en, es, fr, de, jp };
 const photos = {
@@ -81,6 +86,7 @@ export default function SchoolGuidePage({ language = 'en', slug }) {
   const article = copy[slug];
   const meta = metadata[slug][language];
   const path = route => getLocalizedPath(route, language);
+  const builder = slug === 'experiment-builder';
   const trial = slug === 'school-trial';
   const pricing = slug === 'school-pricing';
   const [source, setSource] = useState(slug);
@@ -105,11 +111,14 @@ export default function SchoolGuidePage({ language = 'en', slug }) {
         <BubbleContainer>
           <div className="school-spread school-hero">
             <div>
-              <a className="school-back" href={path('/services/')}>← {copy.back}</a>
+              <a className="school-back" href={path('/educators/')}>← {copy.back}</a>
               <h1>{meta.heading}</h1>
               <p>{article.intro}</p>
               {pricing && <p className="school-included"><strong>{article.included}</strong></p>}
-              {!pricing && <a className="school-action" href={destination}>{action} →</a>}
+              {pricing && <a className="school-action" href="#early-bird">{launch[language].early} ↓</a>}
+              {builder && <a className="school-action" href="#build-a-step">{launch[language].preview} ↓</a>}
+              {article.session && <a className="school-action" href="#compare-attempts">{article.title} ↓</a>}
+              {!builder && !article.session && !pricing && <a className="school-action" href={destination}>{action} →</a>}
             </div>
             {pricing ? <SchoolQuote copy={copy} language={language} /> : (
               <figure className="school-shot">
@@ -123,7 +132,8 @@ export default function SchoolGuidePage({ language = 'en', slug }) {
             )}
           </div>
         </BubbleContainer>
-        {article.session && <SessionFeedback session={article.session} />}
+        {pricing && <EarlyBird language={language} full />}
+        {builder && <BuilderDemo language={language} />}
         <section className="school-spread school-lesson" id={article.session ? 'compare-attempts' : undefined}>
           <div className="school-question">
             {!article.session && <img src={pricing ? '/images/cat_brain.png' : '/images/cat_beaker.png'} alt="" width="80" height="80" />}
@@ -144,9 +154,10 @@ export default function SchoolGuidePage({ language = 'en', slug }) {
             ))}
             {article.optional && <p className="school-note">{article.optional}</p>}
             {article.note && <p className="school-note">{article.note}</p>}
-            {article.session && <a className="school-action" href={destination}>{action} →</a>}
+            {article.session && <a className="school-action" href={path('/ai-grading/')}>{launch[language].audit} →</a>}
           </div>
         </section>
+        {article.session && <SessionFeedback session={article.session} />}
         {(article.session || trial) && (
           <section id="assignment-modes" className="school-spread school-modes">
             <div>

@@ -1,6 +1,7 @@
 import React from 'react';
 import './Footer.css';
 import journeys from '../i18n/journeys.json';
+import launch from '../i18n/launch.json';
 import audienceCopy from '../i18n/students.json';
 import practicalEmails from '../i18n/practicalEmails.json';
 import withTranslation from './withTranslation';
@@ -19,9 +20,12 @@ const Footer = ({ t, currentLang }) => {
                 <li><a href={getLocalizedPath("/physics", currentLang)} className="nav-link" aria-label={t('footer.physicsLabel')}>{t('footer.physics')}</a></li>
                 <li><a href={getLocalizedPath("/choose-virtual-lab", currentLang)} className="nav-link" aria-label={t('footer.chooseVirtualLabLabel')}>{t('footer.chooseVirtualLab')}</a></li>
                 <li><a href={getLocalizedPath("/send", currentLang)} className="nav-link" aria-label={t('footer.sendLabel')}>{t('footer.send')}</a></li>
-                <li><a href={getLocalizedPath("/services", currentLang)} className="nav-link" aria-label={audienceCopy[currentLang].educators}>{audienceCopy[currentLang].educators}</a></li>
+                <li><a href={getLocalizedPath("/educators", currentLang)} className="nav-link" aria-label={audienceCopy[currentLang].educators}>{audienceCopy[currentLang].educators}</a></li>
                 <li><a href={getLocalizedPath("/school-pricing/", currentLang)} className="nav-link">{journeys[currentLang].pricing}</a></li>
                 <li><a href={getLocalizedPath("/school-trial/", currentLang)} className="nav-link">{journeys[currentLang].trial}</a></li>
+                <li><a href={getLocalizedPath("/free-virtual-labs/", currentLang)} className="nav-link">{launch[currentLang].free}</a></li>
+                <li><a href={getLocalizedPath("/ai-grading/", currentLang)} className="nav-link">{launch[currentLang].audit}</a></li>
+                <li><a href={getLocalizedPath("/school-pricing/", currentLang) + "#early-bird"} className="nav-link">{launch[currentLang].early}</a></li>
                 <li><a href={getLocalizedPath("/students", currentLang)} className="nav-link">{audienceCopy[currentLang].students}</a></li>
                 <li><a href="/industrial/" className="nav-link">{audienceCopy[currentLang].industry} · SafeLab</a></li>
                 <li><a href={getLocalizedPath("/bett/", currentLang)} className="nav-link">Bett 2027</a></li>

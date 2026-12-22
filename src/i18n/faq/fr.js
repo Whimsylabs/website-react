@@ -221,7 +221,7 @@ export default {
     },
     "is-whimsylabs-free": {
       "question": "WhimsyLabs est-il gratuit ?",
-      "answer": "Les enseignants peuvent demander un <a href='/fr/school-trial/'>essai gratuit pour leur établissement</a>. Pour continuer à utiliser le laboratoire en classe, une <a href='/fr/school-pricing/'>licence payante</a> est nécessaire. Les élèves peuvent aussi relever trois <a href='/fr/students/'>défis scientifiques gratuits</a> dans leur navigateur."
+      "answer": "Les <a href='/fr/free-virtual-labs/'>labos virtuels gratuits</a> ouvrent le 20 janvier 2027 pour Bett UK. Les enseignants peuvent demander un <a href='/fr/school-trial/'>essai en classe</a>. Une licence est nécessaire pour un usage régulier."
     },
     "do-i-need-vr-headsets-to-use-whimsylabs": {
       "question": "Ai-je besoin de casques VR pour utiliser WhimsyLabs ?",
@@ -229,7 +229,7 @@ export default {
     },
     "how-much-does-whimsylabs-cost-per-student": {
       "question": "Combien coûte WhimsyLabs par élève ?",
-      "answer": "Le tarif dépend de l’effectif et des besoins de votre équipe. <a href='/fr/school-pricing/'>Demandez un devis</a> en indiquant le nombre approximatif d’élèves et vos matières."
+      "answer": "L’<a href='/fr/school-pricing/#early-bird'>accès anticipé</a> commence en février 2027 avec six TP et des tarifs réduits pour 30 ou 300 élèves. Nous prévoyons 36 TP pour septembre. Demandez un devis pour les autres effectifs."
     },
     "how-do-i-get-started-with-whimsylabs": {
       "question": "Comment démarrer avec WhimsyLabs ?",

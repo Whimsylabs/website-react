@@ -25,6 +25,9 @@ export const content = (
            alt="Visitez la maquette du stand SM72. À gauche, la réalité virtuelle. À droite, les ordinateurs du secondaire et de SafeLab." />
     </a>
 
+    <h2><a href="/fr/free-virtual-labs/">Labos virtuels gratuits dès le 20 janvier 2027</a></h2>
+    <p>Essayez les circuits, le titrage ou la dissection du rein. L’accès anticipé commence en février avec six TP. <a href="/fr/school-pricing/#early-bird">Accès anticipé pour les écoles →</a></p>
+
     <h2>Et si j’ajoutais encore une goutte ?</h2>
     <p>
       Ce que j’aimais dans les TP au lycée, c’était de pouvoir découvrir par moi-même ce qui se passerait si je changeais un petit détail. Alors, si vous venez à Bett, j’aimerais vous demander de rater un titrage.

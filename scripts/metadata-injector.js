@@ -59,7 +59,7 @@ class MetadataInjector {
     // Get translations for this language, fallback to English
     const t = translations[lang] || translations.en;
     
-    // Normalize route by stripping language prefix (e.g., /jp/blog/ → /blog/, /es/services/ → /services/)
+    // Normalize route by stripping language prefix (e.g., /jp/blog/ → /blog/, /es/educators/ → /educators/)
     const normalizedRoute = route.replace(/^\/[a-z]{2}(?=\/|$)/, '').replace(/\/$/, '') || '/';
 
     // Use translated metadata where available, with English fallbacks
@@ -76,7 +76,7 @@ class MetadataInjector {
         keywords: 'virtual laboratory technology, STEM education resources, AI in science education, VR STEM learning, gamified science learning, science teaching tools, EdTech blog, science education',
       },
       '/students': { title: studentCopy[lang].title, description: studentCopy[lang].description, keywords: 'student virtual science lab, classroom trial, water displacement' },
-      '/services': {
+      '/educators': {
         title: t.services?.title || 'Virtual Lab for Schools | WhimsyLabs Education Services',
         description: t.services?.description || 'Discover WhimsyLabs\' customizable virtual lab solutions for enhancing science education through AI-driven simulations, remote learning, and interactive experiments.',
         keywords: 'virtual lab for schools, classroom lab software, K-12 virtual lab, virtual lab for teachers, school science software, STEM teacher shortage solution, lab equipment cost reduction, custom virtual lab',
@@ -594,6 +594,7 @@ class MetadataInjector {
       // Acronyms and proper names the generic title-casing below would get wrong
       const breadcrumbLabels = {
         'students': studentCopy[routeLang]?.students,
+        'educators': studentCopy[routeLang]?.educators,
         'industrial': 'SafeLab',
         'faq': 'FAQ',
         'bett': 'Bett 2027',

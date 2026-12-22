@@ -4,6 +4,7 @@
  */
 
 // Dynamic blog post discovery - import all available posts
+import published from './blogDates.json';
 import * as Post1 from '../Components/blog/Post1';
 import * as Post2 from '../Components/blog/Post2';
 import * as Post3 from '../Components/blog/Post3';
@@ -78,8 +79,9 @@ const ALL_POSTS = [
 ];
 
 // The listing and adjacent-article links use the same full catalogue as the translation loader.
-export const fallbackPosts = ALL_POSTS.filter(post => post?.slug && post.date)
-  .map(({ slug, title, date, description, content }) => ({ id: slug, slug, title, date, description, content }))
+export const fallbackPosts = ALL_POSTS.map((post, i) => ({ ...post, date: published[`post${i + 1}`] }))
+  .filter(post => post?.slug && post.date)
+  .map(({ slug, title, date, updatedDate, description, content }) => ({ id: slug, slug, title, date, dateModified: updatedDate, description, content }))
   .sort((a, b) => new Date(b.date) - new Date(a.date));
 
 export function formatPostDate(value, language = 'en') {
@@ -135,7 +137,7 @@ export async function getBlogPostTranslation(language = 'en', postNumber) {
           content: originalPost.content, // Use the Component file content
           keywords: postModule.keywords || originalPost.keywords,
           slug: originalPost?.slug,
-          date: originalPost?.date,
+          date: published[postNumber],
           hasFullTranslation: true,
           language: language
         };
@@ -148,7 +150,7 @@ export async function getBlogPostTranslation(language = 'en', postNumber) {
           content: englishModule.content || originalPost.content, // Fall back to Component if English also null
           keywords: postModule.keywords || englishModule.keywords || originalPost.keywords,
           slug: originalPost?.slug,
-          date: originalPost?.date,
+          date: published[postNumber],
           hasFullTranslation: false,
           language: language,
           fallbackLanguage: 'en'
@@ -162,7 +164,8 @@ export async function getBlogPostTranslation(language = 'en', postNumber) {
       content: postModule.content,
       keywords: postModule.keywords,
       slug: originalPost?.slug,
-      date: originalPost?.date,
+      date: published[postNumber],
+      dateModified: postModule.updatedDate,
       hasFullTranslation: !!postModule.content,
       language: language
     };
@@ -180,7 +183,7 @@ export async function getBlogPostTranslation(language = 'en', postNumber) {
         description: originalPost.description,
         content: originalPost.content,
         slug: originalPost?.slug,
-        date: originalPost?.date,
+        date: published[postNumber],
         hasFullTranslation: true,
         language: 'en',
         fallbackLanguage: 'en'
@@ -222,7 +225,7 @@ export async function getAllBlogPosts(language = 'en') {
         id: originalPost.slug, // Use slug as id for URLs
         postId: postNumber, // Keep the post number for reference
         slug: originalPost.slug,
-        date: originalPost.date,
+        date: published[postNumber],
         ...post
       });
     } catch (error) {

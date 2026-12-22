@@ -3,8 +3,8 @@ export default {
   // Landing Demo page
   demo: {
     heroTitle: "Laboratorios virtuales de ciencias para <em>centros educativos</em>",
-    heroTagline: "WhimsyLabs simula lo que ocurre cuando haces ciencia a tu manera.",
-    heroDescription: "Elige una práctica del currículo, deja que cada alumno pruebe su método y vuelve a ver el momento decisivo.",
+    heroTagline: "¿Qué hicieron tus alumnos en los últimos cinco segundos de la valoración?",
+    heroDescription: "Con WhimsyLabs puedes crear prácticas de biología, química y física, revisar las decisiones del alumnado y comprobar las notas propuestas por la IA.",
     splashSticker: "¡Sin VR requerido!",
     heroDualFocus: "Todos los planes incluyen",
     heroDualFocusText: "acceso en ordenador y RV.",

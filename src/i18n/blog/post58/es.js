@@ -52,6 +52,9 @@ export const content = (
       Retome la idea de la distancia. Dibuje de nuevo el circuito en paralelo con B lejos de la pila en el papel y A cerca. Mantenga las mismas conexiones. Invite al alumno a trazar otra vez el recorrido. ¿Qué ha cambiado al mover el símbolo?
     </p>
 
+    <h2><a href="/es/physics/">¿Por qué sigue encendida la lámpara B?</a></h2>
+    <p>En paralelo, B mantiene un camino cerrado a través de la fuente al quitar A. En serie, se interrumpe el único circuito.</p>
+
     <h2>Una última pregunta</h2>
     <blockquote>Las dos bombillas están conectadas en paralelo. Puedes colocar un único interruptor en X o en Y. ¿Dónde lo pondrías para apagar las dos? Demuestra por qué falla la otra opción.</blockquote>
     <p>

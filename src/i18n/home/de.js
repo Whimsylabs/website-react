@@ -3,8 +3,8 @@ export default {
   // Landing Demo page
   demo: {
     heroTitle: "Virtuelle Labore für den <em>Schulunterricht</em>",
-    heroTagline: "WhimsyLabs simuliert, was passiert, wenn du auf deine eigene Art forschst.",
-    heroDescription: "Wählen Sie einen Lehrplanversuch, lassen Sie eigene Lösungswege zu und spielen Sie den entscheidenden Moment noch einmal ab.",
+    heroTagline: "Was geschah in den letzten fünf Sekunden der Titration?",
+    heroDescription: "Mit WhimsyLabs gestalten Sie Versuche in Biologie, Chemie und Physik, verfolgen die Entscheidungen der Klasse und prüfen die KI-Bewertung.",
     splashSticker: "Kein VR erforderlich!",
     heroDualFocus: "Jedes Paket enthält",
     heroDualFocusText: "Desktop- und VR-Zugang.",

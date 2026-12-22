@@ -2,7 +2,7 @@
   "experiment-builder": {
     "en": {
       "title": "Virtual Experiment Builder for Science Teachers | WhimsyLabs",
-      "description": "Build a virtual practical from your own method. See how a teacher can edit the equipment, challenge pupils with a new question and review their choices in replay.",
+      "description": "Build a custom virtual science lab. Try adding equipment, placing a procedure block and testing a completion rule in a titration for your class.",
       "heading": "Build a virtual lab from your own practical"
     },
     "es": {
@@ -29,7 +29,7 @@
   "practical-skills-assessment": {
     "en": {
       "title": "Science Practical Skills Assessment and Replay | WhimsyLabs",
-      "description": "Assess how pupils handle equipment and collect data in a virtual science lab. See a titration replay log and a sample marking rubric for teacher review.",
+      "description": "Compare two titration attempts with the same final reading. See how to assess practical science skills, check the evidence and decide a mark for technique.",
       "heading": "How did they get that result?"
     },
     "es": {
@@ -82,9 +82,9 @@
   },
   "school-pricing": {
     "en": {
-      "title": "Virtual Lab Pricing for Schools | WhimsyLabs",
-      "description": "Request a WhimsyLabs school quote for your pupil numbers, subjects and support needs. Every package includes desktop and VR access for virtual science labs.",
-      "heading": "How much will a virtual lab cost our school?"
+      "title": "School Pricing & Early Bird Virtual Labs | WhimsyLabs",
+      "description": "Early bird school access starts in February 2027 with six practicals. See reduced prices of £600 for 30 students or £1,500 for 300 ahead of September launch.",
+      "heading": "Virtual lab pricing for schools"
     },
     "es": {
       "title": "Precios del laboratorio virtual para centros | WhimsyLabs",
@@ -132,6 +132,60 @@
       "title": "学校向けバーチャル理科実験室の無料体験 | WhimsyLabs",
       "description": "学校でWhimsyLabsの無料体験を申し込み、ひとクラスで試せます。授業に使う実験の選び方、今すぐ使える無料課題、生徒のリプレイで確認するポイントを紹介します。",
       "heading": "まずはひとクラスで無料体験"
+    }
+  },
+  "free-virtual-labs": {
+    "en": {
+      "title": "Free Virtual Labs for Science Classes | WhimsyLabs",
+      "description": "Try free virtual labs for biology, chemistry and physics. Explore a kidney, wire circuits and practise titration. Includes teacher notes and needs no sign-in.",
+      "heading": "Free virtual labs"
+    },
+    "es": {
+      "title": "Laboratorios virtuales gratuitos de ciencias | WhimsyLabs",
+      "description": "Explora laboratorios virtuales gratuitos de biología, química y física. Disecciona un riñón, monta circuitos y practica la titulación sin registrarte.",
+      "heading": "Laboratorios virtuales gratuitos"
+    },
+    "fr": {
+      "title": "Labos virtuels gratuits pour les sciences | WhimsyLabs",
+      "description": "Testez les labos virtuels gratuits de biologie, chimie et physique. Explorez un rein, montez un circuit et réalisez un titrage sans inscription.",
+      "heading": "Labos virtuels gratuits"
+    },
+    "de": {
+      "title": "Kostenlose virtuelle Labore für Schulen | WhimsyLabs",
+      "description": "Testen Sie kostenlose virtuelle Labore für Biologie, Chemie und Physik. Erkunden Sie eine Niere, bauen Sie Stromkreise und titrieren Sie ohne Anmeldung.",
+      "heading": "Kostenlose virtuelle Labore"
+    },
+    "jp": {
+      "title": "無料の理科バーチャル実験室 | WhimsyLabs",
+      "description": "生物・化学・物理を無料のバーチャル実験室で体験。登録不要で腎臓の解剖、回路の組み立て、滴定、顕微鏡の練習ができます。授業用ノートもご用意しています。",
+      "heading": "無料のバーチャル実験室"
+    }
+  },
+  "ai-grading": {
+    "en": {
+      "title": "AI Grading in Science Labs | Teacher Audit | WhimsyLabs",
+      "description": "How do teachers audit AI grading? Follow an action log, compare suggested marks against a rubric, override a score and approve feedback in WhimsyLabs.",
+      "heading": "How teachers audit AI grading"
+    },
+    "es": {
+      "title": "Calificación por IA y revisión docente | WhimsyLabs",
+      "description": "¿Cómo se revisa una nota por IA? Sigue las acciones, contrasta la nota con la rúbrica, cambia la puntuación y aprueba el resultado en WhimsyLabs.",
+      "heading": "Cómo revisar la calificación por IA"
+    },
+    "fr": {
+      "title": "Notation par IA et vérification des notes | WhimsyLabs",
+      "description": "Comment vérifier une note proposée par l’IA ? Suivez les gestes, comparez les points au barème puis modifiez ou validez le résultat dans WhimsyLabs.",
+      "heading": "Vérifier une note proposée par l’IA"
+    },
+    "de": {
+      "title": "KI-Benotung im Labor mit Kontrolle durch Lehrkräfte | WhimsyLabs",
+      "description": "Wie prüfen Lehrkräfte KI-Noten? Verfolgen Sie Handlungen, vergleichen Sie Vorschläge mit den Kriterien und geben Sie die Bewertung in WhimsyLabs frei.",
+      "heading": "KI-Bewertungen überprüfen"
+    },
+    "jp": {
+      "title": "理科実験のAI採点と教師による検証 | WhimsyLabs",
+      "description": "実験のAI採点を教師が確認する方法。WhimsyLabsで操作ログから評価の根拠をたどり、採点基準と比べて点数を修正し、成績を承認する流れを紹介します。",
+      "heading": "AI採点を教師が確認する方法"
     }
   }
 }

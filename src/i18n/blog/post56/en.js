@@ -1,6 +1,6 @@
 import React from "react";
 
-export const title = "School AI chatbot bans and how WhimsyCat works";
+export const title = "School AI chatbot bans and virtual lab feedback";
 export const description =
   "Can pupils chat with WhimsyCat? See how it responds to lab actions, what teachers can replay and what to check when a school restricts AI chatbots.";
 export const keywords = [
@@ -47,6 +47,9 @@ export const content = (
     <p>
       That last part is worth showing a parent. The pupil gets a question about their own work. Answering a reflection question is part of the assignment. It doesn’t open a messaging thread.
     </p>
+
+    <h2><a href="/ai-grading/">How can I audit an AI mark?</a></h2>
+    <p>Check the relevant step, compare the score with your rubric and record a correction before approval.</p>
 
     <h2>A five-minute check for your next supplier demo</h2>
     <p>

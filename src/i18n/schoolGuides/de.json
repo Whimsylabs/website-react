@@ -75,7 +75,7 @@
         "Der Hahn bleibt während des Farbumschlags offen. Sehen Sie sich die Stelle gemeinsam an und fragen Sie, wann die Person beim nächsten Versuch langsamer werden würde."
       ]
     ],
-    "note": "Dieses Beispiel bewertet eine einzelne Fertigkeit. WhimsyCat gibt zu jedem Bewertungsvorschlag an, wie sicher die Einschätzung ist. Prüfen Sie die Beobachtungen anhand Ihrer Kriterien, bevor Sie die Note eintragen.",
+    "note": "Dieses Beispiel bewertet eine einzelne Fertigkeit. Vergleichen Sie die Beobachtungen mit Ihren Kriterien. Ist unklar, wann die Zugabe der Lauge beendet wurde, fragen Sie vor der Bewertung nach der Beobachtung.",
     "links": [
       [
         "So schlägt WhimsyCat Bewertungen vor",
@@ -134,7 +134,7 @@
   },
   "school-pricing": {
     "included": "Jedes Paket enthält den Zugang am Computer und in VR.",
-    "intro": "Wir erstellen ein Angebot für Ihre Schule anhand der Zahl der Lernenden und der geplanten Versuche. Eine ungefähre Zahl reicht zunächst aus.",
+    "intro": "Der Frühzugang beginnt im Februar 2027 mit sechs Versuchen. Wählen Sie den Aktionspreis für Ihre Klasse oder Fachschaft oder fordern Sie ein Angebot für eine andere Gruppengröße an.",
     "title": "Was gehört ins Angebot für Ihre Fachschaft?",
     "lead": "Liegt Ihnen bereits ein Angebot für ein virtuelles 3D-Labor vor? Nennen Sie uns die Zahl der Lernenden, die Nutzungsdauer und die gewünschten Funktionen. Wir erstellen ein Gegenangebot für dieselben Anforderungen. Das Angebot des anderen Anbieters können Sie vertraulich behandeln.",
     "sections": [

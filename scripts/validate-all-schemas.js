@@ -71,7 +71,7 @@ function getPageType(relativePath) {
   }
   
   // Other known pages
-  const knownPages = ['features', 'services', 'contact', 'bett', 'demo', 'privacy'];
+  const knownPages = ['features', 'educators', 'contact', 'bett', 'demo', 'privacy'];
   for (const page of knownPages) {
     if (withoutLang === page || withoutLang.startsWith(page + '/')) {
       return page;

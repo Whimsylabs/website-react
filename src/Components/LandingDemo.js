@@ -11,6 +11,11 @@ import Partners from './Partners';
 import { useTranslation } from '../i18n/translations';
 import { getLocalizedPath } from '../i18n';
 import './LandingDemo.css';
+import DropReplay from './DropReplay';
+import { EarlyBird } from './LaunchPages';
+import BuilderDemo from './BuilderDemo';
+import launch from '../i18n/launch.json';
+import kidney from '../i18n/kidney.json';
 import { FlaskExample } from './LessonExample';
 import HomeModel from './miniLabs/HomeModel';
 import './miniLabs/HomeModels.css';
@@ -191,52 +196,33 @@ const LandingDemo = ({ language = 'en' }) => {
         <HeroVideo guide={guide} />
         <div className="hero-pattern"></div>
         <div className="hero-content container">
-          <div className="hero-logo">
-            <img
-              src="/logo.png"
-              alt="WhimsyLabs"
-              className="hero-logo-img"
-              fetchpriority="high"
-            />
+          <div className="hero-prompt">
+            <h1 className="hero-title" dangerouslySetInnerHTML={{ __html: t('home.demo.heroTitle') }} />
+            <p className="hero-tagline">
+              {t('home.demo.heroTagline')}
+            </p>
           </div>
-          <h1 className="hero-title" dangerouslySetInnerHTML={{ __html: t('home.demo.heroTitle') }} />
-          <p className="hero-tagline">
-            {t('home.demo.heroTagline')}
-          </p>
-          <p className="hero-description">
-            {t('home.demo.heroDescription')}
-          </p>
-          <div className="hero-cta">
-            <div className="home-audiences">
-              <a href={getLocalizedPath('/practical-skills-assessment/', language) + '#compare-attempts'}>{guide.compare} →</a>
-              <a href={getLocalizedPath('/school-trial/', language) + '?from=home'}>{guide.trial} →</a>
+          <div className="hero-offer">
+            <p className="hero-description">
+              {t('home.demo.heroDescription')}
+            </p>
+            <div className="hero-cta">
+              <div className="home-audiences">
+                <a href={getLocalizedPath('/free-virtual-labs/', language)}>{launch[language].free} →</a>
+                <a href="#early-bird">{launch[language].early} ↓</a>
+              </div>
+              <nav className="home-paths" aria-label="WhimsyLabs">
+                <a href={getLocalizedPath('/educators/', language)}>{studentCopy[language].educators} →</a>
+                <a href={getLocalizedPath('/students/', language)}>{studentCopy[language].students} →</a>
+                <a href="/industrial/">{studentCopy[language].industry} · SafeLab →</a>
+              </nav>
             </div>
-            <nav className="home-paths" aria-label="WhimsyLabs">
-              <a href={getLocalizedPath('/services/', language)}>{studentCopy[language].educators} →</a>
-              <a href={getLocalizedPath('/students/', language)}>{studentCopy[language].students} →</a>
-              <a href="/industrial/">{studentCopy[language].industry} · SafeLab →</a>
-            </nav>
+            <p className="hero-subtext hero-dual-focus">
+              <strong>{t('home.demo.heroDualFocus')}</strong>{' '}
+              <span dangerouslySetInnerHTML={{ __html: t('home.demo.heroDualFocusText') }} />
+            </p>
           </div>
-          <p className="hero-subtext hero-dual-focus">
-            <strong>{t('home.demo.heroDualFocus')}</strong>{' '}
-            <span dangerouslySetInnerHTML={{ __html: t('home.demo.heroDualFocusText') }} />
-          </p>
-          <div className="hero-platforms-wrapper">
-            <span className="hero-splash-sticker platforms-sticker">
-              {t('home.demo.splashSticker') || 'No VR required!'}
-            </span>
-            <div className="hero-platforms">
-              <span className="platform-badge vr-badge">
-                <img src="/images/cat_vr.png" alt="" className="platform-icon" />
-                {t('home.demo.vrHeadsets')}
-              </span>
-              <span className="platform-plus">+</span>
-              <span className="platform-badge desktop-badge">
-                <img src="/images/cat_desktop.png" alt="" className="platform-icon desktop-icon" />
-                {t('home.demo.desktop')}
-              </span>
-            </div>
-          </div>
+          <DropReplay language={language} />
         </div>
       </section>
 
@@ -251,6 +237,10 @@ const LandingDemo = ({ language = 'en' }) => {
               {t('home.demo.whatIsText')}
             </p>
             <div className="home-labs">
+              <a href={getLocalizedPath('/biology/', language) + '#kidney'}>
+                <span className="bench-object"><img src="/labs/kidney/open.webp" alt="" width="96" height="85" loading="lazy" /></span>
+                <span>{kidney[language].title}</span><b aria-hidden="true">→</b>
+              </a>
               <a href={getLocalizedPath('/students/titration/', language)}>
                 <HomeModel kind="flask"><img src="/images/bubble beaker.webp" alt="" role="presentation" loading="lazy" /></HomeModel>
                 <span>{guide.titrate}</span><b aria-hidden="true">→</b>
@@ -270,10 +260,15 @@ const LandingDemo = ({ language = 'en' }) => {
                 <span>{studentCopy[language].challenges.circuits.heading}</span><b aria-hidden="true">→</b>
               </a>
             </div>
+            <a className="section-inline-link" href={getLocalizedPath('/students/water-displacement/', language)}>
+              {studentCopy[language].challenges['water-displacement'].heading} →
+            </a>
           </div>
         </div>
       </section>
 
+      <EarlyBird language={language} />
+      <BuilderDemo language={language} compact />
       <ReagentPreview language={language} source="home" />
       <BubbleContainer>
         <section className="muscle-memory-section container">
@@ -329,8 +324,11 @@ const LandingDemo = ({ language = 'en' }) => {
                 </blockquote>
               </div>
               <p className="section-text">{t('home.demo.aiSafetyNote')}</p>
-              <a href={getLocalizedPath('/practical-skills-assessment/', language)} className="section-inline-link">
-                {guide.assessment} →
+              <a href={getLocalizedPath('/practical-skills-assessment/', language) + '#compare-attempts'} className="section-inline-link">
+                {guide.compare} →
+              </a><br />
+              <a href={getLocalizedPath('/ai-grading/', language)} className="section-inline-link">
+                {launch[language].audit} →
               </a>
             </div>
           </div>

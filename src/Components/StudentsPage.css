@@ -80,8 +80,8 @@
 .student-page .student-link-water-displacement { --ink: #cdb5ff; }
 .student-page .student-link-titration { --ink: #ffb3d7; }
 .student-page .student-link-circuits { --ink: #f8db79; }
+.student-preview .cylinder-art { max-height: 100%; position: absolute; inset: 0; margin: auto; }
 .student-preview { height: 206px; position: relative; }
-.student-preview .stone-cylinder { transform: translateY(13px) scale(.86) rotate(-5deg); }
 .student-link-circuits .student-preview > img { object-position: center 57%; }
 .student-link-microscopy .student-preview > img { object-position: left 43%; }
 .student-preview > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
@@ -113,48 +113,24 @@
 .student-primary, .student-primary:hover { color: #fff; background: #352779; }
 .student-primary:hover, .stone-action:hover { text-decoration: underline; }
 .student-page :focus-visible { outline: 3px solid #ed9113; outline-offset: 3px; }
-.stone-bench {
-  background-color: #24204f;
-  background-image: linear-gradient(#ffffff0c 1px, transparent 1px), linear-gradient(90deg,#ffffff0c 1px,transparent 1px);
-  background-size: 18px 18px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: clamp(1.5rem, 4vw, 3.3rem);
-  padding: 3.8rem .8rem 1.8rem;
-  border: 1px solid #514870;
-  border-radius: .85rem;
-  margin-bottom: 1rem;
+.cylinder-art { display: block; width: 100%; height: auto; }
+.displacement .cylinder-art {
+  background: radial-gradient(#9692d941 1px, transparent 1.3px) 0 0 / 16px 16px, #26204e;
+  border-radius: 1rem; margin-block: .9rem; max-height: 340px;
 }
-.stone-cylinder {
-  position: relative; width: 78px; height: 154px;
-  border: 2px solid #cdd9ff; border-top: 3px solid #eff3ff;
-  border-radius: 3px 3px 9px 9px;
-  background: linear-gradient(90deg,#ecfbff35,transparent 17%,transparent 80%,#ecfbff29);
+.stone-options, .stone-depth { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem; }
+.stone-options button {
+  min-height: 44px; min-width: 44px; background: transparent; color: white;
+  border: 1px solid #aaa3d7; border-radius: .8rem; padding: .5rem .65rem;
 }
-.stone-cylinder::after {
-  content: ''; position: absolute; bottom: -7px; left: -8%; width: 116%; height: 5px;
-  border-radius: 5px; background: #ccd9ff;
-}
-.stone-liquid {
-  position: absolute; inset: auto 0 0; background: linear-gradient(#55cdddba,#2f96b9e0);
-  border-top: 2px solid #aefffa; border-radius: 0 0 6px 6px; transition: height .65s ease;
-}
-.stone-mark {
-  position: absolute; right: 0; height: 0; display: flex; align-items: center;
-  gap: 4px; color: #fff; font: 11px/1 monospace; text-shadow: 0 1px 2px #1b2543;
-}
-.stone-mark::after { content: ''; width: 11px; height: 1px; background: currentColor; }
-.stone-sample {
-  position: absolute; left: 9px; top: -38px; width: 34px; height: 27px;
-  background: linear-gradient(145deg,#ffde99 0%,#d79c62 45%,#896451 75%);
-  clip-path: polygon(6% 31%,36% 0,73% 8%,100% 58%,77% 92%,33% 100%,0 74%);
-  transition: transform .65s ease-in;
-}
-.stone-sample.is-lowered { transform: translateY(157px) rotate(19deg); }
-.stone-reading { display: grid; gap: .35rem; font-size: .88rem; }
-.stone-reading strong { font: 700 clamp(1.6rem,3vw,2.5rem)/1.3 monospace; color: #a0f4ed; }
-.stone-reading small { color: #e0daef; }
+.stone-options button:last-child { margin-left: auto; }
+.stone-options button[aria-pressed=true] { color: #201747; background: #a7fbf0; }
+.stone-depth { margin: .5rem 0 1rem; }
+.stone-depth input { flex: 1 1 8rem; min-height: 44px; accent-color: #88f4ed; cursor: ew-resize; }
+.stone-feedback { color: #a6fff4; }
+.stone-results { margin: 1rem 0 0; padding: .75rem 0 0 1.3rem; border-top: 1px solid #766db0; }
+.stone-results li { font-variant-numeric: tabular-nums; }
+.stone-results li::marker { color: #a7fbf0; font-weight: 800; }
 .stone-action { background: #cfc0ff; color: #201747; }
 .stone-answers { margin: 0; padding: 0; border: 0; }
 .stone-answers legend { float: none; color: white; font-size: 1rem; }
@@ -186,10 +162,6 @@
   .student-preview { position: relative; flex: 0 0 34%; height: auto; min-height: 142px; overflow: hidden; }
   .student-link-copy { padding: 1rem; }
   .student-link-circuits .student-preview > img { object-position: left 57%; }
-  .student-preview .stone-cylinder { transform: translateY(7px) scale(.62); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .stone-sample, .stone-liquid { transition: none; }
 }
 @media print {
   body:has(.student-notes) :is(.site-header, .footer-container, .student-hero, .student-message, .student-share aside, .student-more, .student-print) { display: none !important; }

@@ -25,6 +25,9 @@ export const content = (
            alt="Explora la maqueta del stand SM72. A la izquierda está la zona de RV y a la derecha los portátiles de secundaria y SafeLab." />
     </a>
 
+    <h2><a href="/es/free-virtual-labs/">Laboratorios virtuales gratuitos desde el 20 de enero de 2027</a></h2>
+    <p>Prueba circuitos, valoraciones o la disección de un riñón. El acceso anticipado para centros comienza en febrero con seis prácticas. <a href="/es/school-pricing/#early-bird">Acceso anticipado para centros →</a></p>
+
     <h2>¿Qué pasa si añado una gota más?</h2>
     <p>
       Lo que más me gustaba de las prácticas en secundaria era poder averiguar por mí misma qué pasaría si cambiaba algo. Así que, si vienes a Bett, te voy a pedir que te equivoques a propósito en una titulación.

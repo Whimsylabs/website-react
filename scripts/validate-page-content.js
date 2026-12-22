@@ -207,8 +207,8 @@ const PAGE_EXPECTATIONS = {
     forbiddenText: ['undefined'],
     minLength: 2000,
   },
-  '/services': {
-    requiredText: ['service', 'WhimsyLabs'],
+  '/educators': {
+    requiredText: ['WhimsyLabs', 'experiment-builder'],
     requiredElements: ['nav', 'footer'],
     forbiddenText: ['undefined'],
     minLength: 2000,
@@ -409,11 +409,15 @@ function validateFile(filePath, relativePath) {
     errors.push('The keyboard skip link has no main-content target.');
   }
 
-  // School quotes are private. Check visible copy and metadata, including FAQ schema.
+  // Standard school quotes stay private. Only the early bird rates are public.
   const route = relativePath.replace(/\\/g, '/').replace(/^(?:es|fr|de|jp)\//, '');
-  const money = /(?:[£$€¥]|&pound;|GBP)\s*\d|\d\s*(?:£|GBP\b|ポンド)/i;
-  if (route === 'school-pricing/index.html' && money.test(html.replace(/<script(?![^>]*ld\+json)[^>]*>[\s\S]*?<\/script>/gi, ''))) {
-    errors.push('School pricing must be quote-only. Check amounts in page copy, metadata and schema.');
+  if (route === 'school-pricing/index.html') {
+    const publicRates = ['£600', '£1,500', '£20', '£5'];
+    const visible = html.replace(/<script(?![^>]*ld\+json)[^>]*>[\s\S]*?<\/script>/gi, '');
+    const amounts = visible.match(/(?:[£$€¥]|&pound;|GBP)\s*\d+(?:[,.]\d+)*|\d+\s*(?:£|GBP\b|ポンド)/gi) || [];
+    if (!publicRates.every(rate => rootContent.includes(rate)) || amounts.some(rate => !publicRates.includes(rate))) {
+      errors.push('School pricing must show the approved early bird rates only.');
+    }
   }
   if (route === 'faq/index.html' && /(?:£|&pound;|GBP)\s*\d[^<>]{0,40}(?:pupil|student|alumn|élève|Schüler|生徒)|\d\s*(?:£|GBP\b|ポンド)[^<>]{0,35}(?:élève|生徒|Schüler)/i.test(html)) {
     errors.push('Check the FAQ and schema for a per-pupil rate.');

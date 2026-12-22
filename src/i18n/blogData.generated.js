@@ -1,12 +1,12 @@
 // Auto-generated blog data for build script
-// Generated on 2026-12-22T06:22:24.350Z
+// Generated on 2026-12-22T07:06:18.687Z
 
 module.exports = {
   "en": [
     {
       "id": "post59",
       "slug": "bett-uk-2027-virtual-science-labs-sm72",
-      "title": "Try a virtual titration at Bett UK 2027 on stand SM72",
+      "title": "Bett UK 2027 | Try WhimsyLabs virtual labs at SM72",
       "description": "Find WhimsyLabs at ExCeL London, 20–22 January. Try a virtual science lab on desktop or in VR, replay a pupil’s method or ask about the free SafeLab pilot.",
       "keywords": [
         "Bett UK 2027",
@@ -23,7 +23,7 @@ module.exports = {
     {
       "id": "post56",
       "slug": "school-ai-chatbot-bans-whimsycat",
-      "title": "School AI chatbot bans and how WhimsyCat works",
+      "title": "School AI chatbot bans and virtual lab feedback",
       "description": "Can pupils chat with WhimsyCat? See how it responds to lab actions, what teachers can replay and what to check when a school restricts AI chatbots.",
       "keywords": [
         "school AI chatbot bans",
@@ -57,8 +57,8 @@ module.exports = {
     {
       "id": "post58",
       "slug": "pisa-2025-science-series-parallel-circuits",
-      "title": "Teaching PISA 2025 science skills with two lamps",
-      "description": "Turn PISA 2025 science results into a classroom task. Use a free virtual circuit to test a prediction, explain a surprise and spot a gap in the evidence.",
+      "title": "Series and parallel circuits for PISA 2025 science",
+      "description": "Which lamp stays on in series and parallel circuits? Use a free virtual circuit to practise the prediction and reasoning skills in PISA 2025 science.",
       "keywords": [
         "PISA 2025 science results",
         "UNESCO STEM education",
@@ -883,11 +883,16 @@ module.exports = {
     {
       "id": "post4",
       "slug": "ai-powered-virtual-labs-solving-education-crisis",
-      "title": "How AI Virtual Labs Tackle the STEM Education Crisis",
-      "description": "Teacher shortages and lab costs are squeezing science education. See how AI-assessed virtual labs give every student realistic, hands-on practice.",
-      "keywords": null,
+      "title": "How AI virtual labs help when bench time is scarce",
+      "description": "Give pupils a second attempt at a practical when lab time is tight. Compare two titrations, audit AI feedback and plan what to revisit at the bench.",
+      "keywords": [
+        "AI virtual labs",
+        "practical science",
+        "teacher assessment"
+      ],
       "date": "2025-04-15",
-      "hasFullTranslation": true,
+      "dateModified": "2026-12-22",
+      "hasFullTranslation": false,
       "language": "en"
     },
     {
@@ -1709,17 +1714,16 @@ module.exports = {
     {
       "id": "post4",
       "slug": "ai-powered-virtual-labs-solving-education-crisis",
-      "title": "WhimsyLabs' KI-Virtuelle Labore lösen Bildungskrise",
-      "description": "WhimsyLabs kombiniert KI-Bewertung, Physiksimulationen und Sandbox-Lernen, um wissenschaftliche Bildung global zu demokratisieren.",
+      "title": "Wie KI-Labore bei knapper Unterrichtszeit helfen",
+      "description": "Zwei Titrationen, ein Messwert. So üben Lernende im virtuellen Labor, prüfen Lehrkräfte KI-Vorschläge und planen den nächsten Versuch im Chemieraum.",
       "keywords": [
-        "KI-gestützte virtuelle Labore",
-        "STEM-Bildungskrise",
-        "Bildungstechnologie",
-        "virtuelles Labor",
-        "naturwissenschaftliche Bildung"
+        "virtuelles Labor mit KI",
+        "Chemieunterricht",
+        "Bewertung"
       ],
       "date": "2025-04-15",
-      "hasFullTranslation": true,
+      "dateModified": "2026-12-22",
+      "hasFullTranslation": false,
       "language": "de"
     },
     {
@@ -2542,17 +2546,16 @@ module.exports = {
     {
       "id": "post4",
       "slug": "ai-powered-virtual-labs-solving-education-crisis",
-      "title": "Labos Virtuels IA Résolvent la Crise Éducative STEM",
-      "description": "WhimsyLabs combine évaluation IA, simulations physiques réalistes et apprentissage sandbox pour démocratiser l'éducation scientifique.",
+      "title": "Quand le temps manque, refaire un TP avec l’IA",
+      "description": "Proposez une deuxième tentative en laboratoire virtuel. Comparez deux titrages, vérifiez la note suggérée par l’IA et préparez le prochain TP.",
       "keywords": [
-        "laboratoires virtuels alimentés par IA",
-        "crise de l'éducation STEM",
-        "technologie éducative",
-        "laboratoire virtuel",
-        "éducation scientifique"
+        "laboratoire virtuel avec IA",
+        "travaux pratiques",
+        "évaluation"
       ],
       "date": "2025-04-15",
-      "hasFullTranslation": true,
+      "dateModified": "2026-12-22",
+      "hasFullTranslation": false,
       "language": "fr"
     },
     {
@@ -3375,17 +3378,16 @@ module.exports = {
     {
       "id": "post4",
       "slug": "ai-powered-virtual-labs-solving-education-crisis",
-      "title": "Laboratorios Virtuales IA Resuelven Crisis Educativa",
-      "description": "WhimsyLabs combina evaluación IA, simulaciones de física realistas y aprendizaje sandbox para democratizar la educación científica global.",
+      "title": "Laboratorios virtuales con IA para repetir prácticas",
+      "description": "¿Falta tiempo en el laboratorio? Compara dos valoraciones, revisa la propuesta de la IA y decide qué técnica conviene practicar de nuevo en clase.",
       "keywords": [
-        "laboratorios virtuales impulsados por IA",
-        "crisis de educación STEM",
-        "tecnología educativa",
-        "laboratorio virtual",
-        "educación científica"
+        "laboratorios virtuales con IA",
+        "prácticas de ciencias",
+        "evaluación docente"
       ],
       "date": "2025-04-15",
-      "hasFullTranslation": true,
+      "dateModified": "2026-12-22",
+      "hasFullTranslation": false,
       "language": "es"
     },
     {
@@ -4219,16 +4221,15 @@ module.exports = {
     {
       "id": "post4",
       "slug": "ai-powered-virtual-labs-solving-education-crisis",
-      "title": "WhimsyLabsのAI仮想実験室が教育危機を解決",
-      "description": "WhimsyLabsの革新的な仮想実験室プラットフォームは、高度なAI自動評価システム、リアルタイム物理シミュレーション、サンドボックス型探究学習を統合。世界中の生徒に質の高いSTEM教育へのアクセスを提供し、グローバルな教育格差の解消に貢献します。",
+      "title": "授業時間が足りないときのAIバーチャル実験室",
+      "description": "実験時間が足りないときに滴定をもう一度練習する方法。二つの試行を比べ、AIの評価を教師が検証し、次の授業で確かめたい操作を考えます。",
       "keywords": [
-        "AI搭載仮想実験室",
-        "STEM教育危機",
-        "教育技術",
-        "仮想実験室",
-        "理科教育"
+        "AIバーチャル実験室",
+        "理科実験",
+        "教師による評価"
       ],
       "date": "2025-04-15",
+      "dateModified": "2026-12-22",
       "hasFullTranslation": false,
       "language": "ja"
     },

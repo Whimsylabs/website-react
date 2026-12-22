@@ -1,4 +1,4 @@
-.student-grid-paper, .student-preview, .stone-bench {
+.student-grid-paper, .student-preview {
   background-color: #24204f;
   background-image: linear-gradient(#ffffff0e 1px, transparent 1px), linear-gradient(90deg,#ffffff0e 1px,transparent 1px);
   background-size: 18px 18px;

@@ -12,6 +12,9 @@ const routes = {
   '/experiment-builder': 'editor',
   '/practical-skills-assessment': 'replay',
   '/ai-assessment': 'replay',
+  '/ai-grading': 'replay',
+  '/educators': 'editor',
+  '/free-virtual-labs': 'challenges',
   '/gcse-required-practicals': 'sandbox',
   '/school-pricing': 'sandbox',
   '/school-trial': 'titration',
@@ -36,9 +39,15 @@ function socialImage(baseUrl, route) {
     const alt = require('../src/i18n/bettTour.json')[locale].alt;
     return { url: baseUrl + '/bett-stand/sm72.png', width: 1400, height: 896, alt };
   }
-  if (page === '/students/circuits') {
+  if (page === '/students/circuits' || page === '/physics') {
     const alt = require('../src/i18n/circuitsStudio.json')[locale].preview;
     return { url: baseUrl + '/labs/circuits/preview.webp', width: 960, height: 720, alt };
+  }
+  if (page === '/biology') {
+    return { url: baseUrl + '/labs/kidney/open.webp', width: 640, height: 564, alt: require('../src/i18n/kidney.json')[locale].title };
+  }
+  if (page === '/chemistry') {
+    return { url: baseUrl + '/labs/titration/preview.webp', width: 960, height: 720, alt: require('../src/i18n/students.json')[locale].challenges.titration.heading };
   }
   if (page === '/students/microscopy') {
     const alt = require('../src/i18n/microscopyStudio.json')[locale].preview;

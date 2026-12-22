@@ -5,6 +5,7 @@ import labCopy from "../i18n/subjectLabs/chemistry.json";
 import assessmentModes from "../i18n/assessmentModes.json";
 import journeys from "../i18n/journeys.json";
 import studentCopy from "../i18n/students.json";
+import { FlaskExample } from "./LessonExample";
 import Header from "./Header";
 import Footer from "./Footer";
 import withTranslation from "./withTranslation";
@@ -28,7 +29,7 @@ const EXTRA = {
     faqs: [
       {
         q: "Can students practise GCSE required practicals virtually?",
-        a: "Yes, the experiment library covers the major exam-board required practicals, including acid–base titrations, electrolysis, and energy changes. Virtual runs are ideal for building technique before assessed physical practicals; check your exam board's guidance on what may be assessed virtually.",
+        a: "Start with the skill and check the specification for your course. You can rehearse endpoint control in a virtual titration, then use supervised bench time to practise handling the glassware. Confirm the available experiments for your term with us.",
       },
       {
         q: "Is it safe to simulate dangerous reactions?",
@@ -283,7 +284,7 @@ const ChemistryPage = ({ t, language }) => {
   // reagents: `grad` fills its vessel icon, `hue` (an AA-safe dark variant of
   // the same reagent) colours the selected tab and the panel's skill fills.
   const featured = [
-    { key: "titration", vessel: "testTube", shot: "/images/Sandbox.jpg", grad: "labTubeA", hue: "#6d4ae0", soft: "rgba(109, 74, 224, 0.13)" },
+    { key: "titration", vessel: "testTube", shot: "/labs/titration/preview.webp", grad: "labTubeA", hue: "#6d4ae0", soft: "rgba(109, 74, 224, 0.13)" },
     { key: "reactions", vessel: "erlenmeyer", shot: "/images/Challenges.jpg", grad: "labTubeB", hue: "#0e8fc7", soft: "rgba(20, 183, 255, 0.14)" },
     { key: "combustion", vessel: "beaker", shot: "/images/finalLab.png", grad: "labTubeD", hue: "#b45309", soft: "rgba(245, 158, 11, 0.16)" },
     { key: "electrolysis", vessel: "wideBeaker", shot: "/images/custom.jpg", grad: "labTubeC", hue: "#c2107a", soft: "rgba(224, 27, 132, 0.12)" },
@@ -458,6 +459,7 @@ const ChemistryPage = ({ t, language }) => {
                 <h2 className="section-title">{t("chemistry.intro.title")}</h2>
                 <p className="section-text">{t("chemistry.intro.text1")}</p>
                 <p className="section-text">{assessmentModes[locale].variation}</p>
+                <FlaskExample language={locale} />
               </div>
               <div className="section-visual animate-on-scroll">
                 <div className="mockup-container">
@@ -566,8 +568,8 @@ const ChemistryPage = ({ t, language }) => {
                           </div>
                         </div>
                         <figure className="lab-shot">
-                          <img src={f.shot} alt={extra.capture} loading="lazy" />
-                          <figcaption>WhimsyLabs · {extra.capture}</figcaption>
+                          <img src={f.shot} alt={f.key === "titration" ? guide.titrate : extra.capture} loading="lazy" />
+                          <figcaption>{f.key === "titration" ? <a style={{color: "white"}} href={getLocalizedPath("/students/titration/", language)}>{guide.titrate} →</a> : extra.capture}</figcaption>
                         </figure>
                       </div>
                     </div>

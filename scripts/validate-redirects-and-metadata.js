@@ -33,6 +33,20 @@ function validateRedirectsAndMetadata() {
   ];
   console.log(`📋 Found ${metadataRoutes.length} metadata routes`);
   
+  // The old educator pages are redirect documents, with a canonical on the new route.
+  const { isRedirectStub } = require('./is-redirect-stub');
+  const languages = (process.env.BUILD_LANGUAGES || 'en,es,fr,de,jp').split(',');
+  for (const lang of languages) {
+    const prefix = lang === 'en' ? '' : '/' + lang;
+    const oldPath = path.join(buildDir, prefix, 'services/index.html');
+    const newPath = path.join(buildDir, prefix, 'educators/index.html');
+    const target = prefix + '/educators/';
+    const stub = fs.existsSync(oldPath) ? fs.readFileSync(oldPath, 'utf8') : '';
+    if (!isRedirectStub(stub) || !stub.includes('0; url=' + target + '"') ||
+        !stub.includes('rel="canonical" href="https://whimsylabs.ai' + target + '"') || !fs.existsSync(newPath)) {
+      errors.push('Broken educator redirect to ' + target);
+    }
+  }
   // 4. Validate each HTML page
   htmlPages.forEach(pagePath => {
     const route = convertToRoute(pagePath);
@@ -49,6 +63,7 @@ function validateRedirectsAndMetadata() {
       errors.push(`❌ Missing redirect rule for page: ${route}`);
     }
     
+    if (route === '/services/') return; // validated with its target above
     // Check for missing metadata
     const hasMetadata = metadataRoutes.includes(route) || metadataRoutes.includes(route.replace(/\/$/, ''));
     

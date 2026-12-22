@@ -174,7 +174,7 @@ export default {
     },
     "is-whimsylabs-free": {
       "question": "WhimsyLabsは無料ですか？",
-      "answer": "先生は<a href='/jp/school-trial/'>学校向けの無料体験</a>をお申し込みいただけます。授業で継続利用するには<a href='/jp/school-pricing/'>有料の学校ライセンス</a>が必要です。生徒はブラウザで<a href='/jp/students/'>無料の理科チャレンジ3題</a>にも挑戦できます。"
+      "answer": "Bett UKに合わせ2027年1月20日に<a href='/jp/free-virtual-labs/'>無料のバーチャル実験室</a>を公開します。教師は<a href='/jp/school-trial/'>授業用体験</a>を申し込めます。継続利用には学校向けライセンスが必要です。"
     },
     "do-i-need-vr-headsets-to-use-whimsylabs": {
       "question": "WhimsyLabsを使用するにはVRヘッドセットが必要ですか？",
@@ -182,7 +182,7 @@ export default {
     },
     "how-much-does-whimsylabs-cost-per-student": {
       "question": "WhimsyLabsの生徒一人当たりの費用はいくらですか？",
-      "answer": "ご利用人数と授業のご要望に応じて料金をご案内します。おおよその生徒数と教科を添えて<a href='/jp/school-pricing/'>学校向けの見積もりをご依頼ください</a>。"
+      "answer": "2027年2月に6つの実験で<a href='/jp/school-pricing/#early-bird'>早期アクセス</a>を開始し、30人・300人向けの割引料金をご用意します。9月には36の実験を予定しています。その他の人数はお問い合わせください。"
     },
     "how-do-i-get-started-with-whimsylabs": {
       "question": "WhimsyLabsを始めるにはどうすればよいですか？",

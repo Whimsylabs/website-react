@@ -1,3 +1,4 @@
+import launch from '../i18n/launch.json';
 import journeys from '../i18n/journeys.json';
 import React, { useEffect, useState } from 'react';
 // Removed React Router - using direct HTML links
@@ -89,6 +90,7 @@ const BlogPost = (props = {}) => {
 // Contextual links from every post to the product pages (internal linking:
 // high-ranking posts were previously dead ends with no route to features/contact)
 const PRACTICAL_GUIDES = {
+  [blogPostSlugs.post4]: ['experiment-builder', 'builder'],
   [blogPostSlugs.post56]: ['practical-skills-assessment', 'assessment'],
   [blogPostSlugs.post57]: ['students/titration', 'titrate'],
   [blogPostSlugs.post58]: ['students/circuits', 'circuits'],
@@ -139,6 +141,7 @@ function renderBlogPost(post, nextPost, prevPost, formatDate, language) {
         <meta property="og:url" content={`https://whimsylabs.ai${getLocalizedPath(`/blog/${post.slug || post.id}/`, language)}`} />
         <meta property="og:type" content="article" />
         <meta property="article:published_time" content={post.date} />
+        {post.dateModified && <meta property="article:modified_time" content={post.dateModified} />}
       </Helmet>
       <Header currentLang={language} />
       <BubbleContainer speed={50} restrictOverflow={true} bubbleCount={3}>
@@ -148,7 +151,10 @@ function renderBlogPost(post, nextPost, prevPost, formatDate, language) {
               <h1 className="post-title">{post.title}</h1>
               <div className="post-meta">
                 <div className="post-meta-left">
-                  <span className="post-date">{formatDate(post.date)}</span>
+                  <time className="post-date" dateTime={post.date}>{formatDate(post.date)}</time>
+                  {post.dateModified && <time className="post-date" dateTime={post.dateModified}>
+                    {launch[lang].updated} {formatDate(post.dateModified)}
+                  </time>}
                   <span className="post-author">
                     By <a href="https://www.linkedin.com/in/drmarisafrench/" target="_blank" rel="noopener noreferrer">Dr Marisa French</a>
                   </span>

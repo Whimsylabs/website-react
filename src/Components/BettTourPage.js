@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import BettMeetings from "./BettMeetings";
+import launch from '../i18n/launch.json';
 import Header from "./Header";
 import Footer from "./Footer";
 import blogPostSlugs from "../i18n/blogPostSlugs.json";
@@ -54,6 +55,7 @@ export default function BettTourPage({ language = "en" }) {
             <div className="sm72-actions">
               <button className="sm72-link" onClick={() => open("tour")}>{t.tour} →</button>
               <a href="#meet">{t.meet.title}</a>
+              <a href={local("/free-virtual-labs/")}>{launch[language].free} →</a>
               <a href="#demos">{t.guide} ↓</a>
             </div>
           </div>
@@ -66,6 +68,7 @@ export default function BettTourPage({ language = "en" }) {
           <section id="schools">
             <h2>{t.school}</h2>
             <p>{t.paid}</p>
+            <p><a href={local("/school-pricing/") + "#early-bird"}>{launch[language].early} · {launch[language].start} →</a></p>
             <a className="sm72-link" href={email + "?subject=Bett%20SM72%20Founding%20Schools"}
                onClick={e => enquire(e, "schools")}>{t.schoolCTA} →</a>
           </section>

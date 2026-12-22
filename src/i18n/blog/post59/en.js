@@ -1,6 +1,6 @@
 import React from "react";
 
-export const title = "Try a virtual titration at Bett UK 2027 on stand SM72";
+export const title = "Bett UK 2027 | Try WhimsyLabs virtual labs at SM72";
 export const description =
   "Find WhimsyLabs at ExCeL London, 20–22 January. Try a virtual science lab on desktop or in VR, replay a pupil’s method or ask about the free SafeLab pilot.";
 export const keywords = [
@@ -24,6 +24,9 @@ export const content = (
       <img src="/bett-stand/stand.webp" width="760" height="486" style={{ height: "auto" }}
            alt="Tour our model of stand SM72. The VR bench is on the left. The school laptop and yellow SafeLab station are on the right." />
     </a>
+
+    <h2><a href="/free-virtual-labs/">Free virtual labs launch on 20 January 2027</a></h2>
+    <p>Try a circuit, titration or virtual kidney dissection from school. For the full platform, our February promotion starts with six practicals. <a href="/school-pricing/#early-bird">Early bird access for schools →</a></p>
 
     <h2>What happens if I add one more drop?</h2>
     <p>

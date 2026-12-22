@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import grading from '../i18n/grading.json';
 import copy from '../i18n/lessonExamples.json';
 import { trackAudienceEvent } from '../utils/audienceEvents';
 import './LessonExample.css';
@@ -59,48 +60,58 @@ export function FlaskExample({ language }) {
 
 export function MarkExample({ language }) {
   const t = copy[language];
+  const g = grading[language];
   const [pupil, setPupil] = useState(0);
+  const [marks, setMarks] = useState([null, null]);
+  const [checked, setChecked] = useState([false, false]);
+  const active = t.attempts[pupil];
+
+  function review() {
+    setChecked(checked.map((value, i) => i === pupil ? !value : value));
+    if (!checked[pupil]) trackAudienceEvent('lesson_teacher_reveal', pupil ? 'run_b' : 'run_a');
+  }
+
   return (
-    <section className="lesson-example lesson-attempts" aria-labelledby="attempts-title">
+    <section className="lesson-example lesson-attempts" aria-label={t.compare}>
       <strong className="lesson-sample">{t.example}</strong>
-      <h3 id="attempts-title">{t.compare}</h3>
+      <h3>{t.compare}</h3>
       <p>{t.prompt}</p>
-      <Choice label={t.compare} options={t.attempts.map(run => run.pupil)} selected={pupil} onChange={index => {
-        if (index === pupil) return;
-        setPupil(index);
-        trackAudienceEvent('lesson_run_selected', index ? 'run_b' : 'run_a');
-      }} />
-      <details className="lesson-teacher" onToggle={event => {
-        if (event.currentTarget.open) trackAudienceEvent('lesson_teacher_reveal', pupil ? 'run_b' : 'run_a');
-      }}>
-        <summary>{t.teacher}</summary>
-        <div aria-live="polite">
-          {t.attempts.map((run, index) => (
-            <div className="lesson-run" key={run.pupil} data-selected={pupil === index}>
-              <strong>{run.pupil} · {t.mark} · {run.score}/2</strong>
-              <p>{run.feedback}</p>
-              <strong>{t.reflect}</strong>
-              <p>{run.question}</p>
-            </div>
-          ))}
-        </div>
-      </details>
-      <div aria-live="polite">
-        {t.attempts.map((run, index) => (
-          <div className="lesson-run" key={run.pupil} data-selected={pupil === index}>
-            <div className="lesson-reading">
-              <Flask fill={index === 0 ? '#ffd8e6' : '#d7358e'} />
-              <div>
-                <strong>{run.pupil} · {t.reading}</strong>
-                <p>{run.observation}</p>
-              </div>
-            </div>
-            <ol>
-              <li>{run.equipment}</li>
-              <li>{run.action}</li>
-            </ol>
-          </div>
+      <div className="endpoint-compare">
+        {t.attempts.map((run, i) => (
+          <button type="button" key={run.pupil} aria-pressed={pupil === i} onClick={() => {
+            setPupil(i);
+            trackAudienceEvent('lesson_run_selected', i ? 'run_b' : 'run_a');
+          }}>
+            <strong>{run.pupil}</strong>
+            <span className="endpoint-bench">
+              <i /><i /><i />
+              <Flask fill={i === 0 ? '#ffd8e6' : '#d7358e'} />
+            </span>
+            <b>{t.reading}</b>
+            <span>{run.observation}</span>
+          </button>
         ))}
+      </div>
+      <div aria-live="polite">
+        <strong>{active.pupil} · {t.mark}</strong>
+        <ol><li>{active.equipment}</li><li>{active.action}</li></ol>
+      </div>
+      <strong>{g.score} · {active.pupil}</strong>
+      <Choice label={g.score} selected={marks[pupil]} options={['0 / 2', '1 / 2', '2 / 2']} onChange={score => {
+        setMarks(marks.map((old, i) => pupil === i ? score : old));
+        setChecked(checked.map((old, i) => pupil === i ? false : old));
+      }} />
+      <button type="button" className="mark-check" disabled={marks[pupil] === null}
+        onClick={review}>{checked[pupil] ? g.reset : g.save} ↗</button>
+      <div aria-live="polite">
+        {checked[pupil] && (
+          <div className="mark-decision">
+            <b>{g.result} · {active.score}/2</b>
+            <p>{active.feedback}</p>
+            <strong>{g.decision} · {marks[pupil]}/2</strong>
+            <p>{t.reflect} · {active.question}</p>
+          </div>
+        )}
       </div>
     </section>
   );

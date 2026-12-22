@@ -52,6 +52,9 @@ export const content = (
       Revenez à l’idée de distance. Redessinez le montage en dérivation en éloignant B de la pile sur la feuille et en rapprochant A. Gardez les mêmes connexions. Demandez à l’élève de retracer la boucle. Qu’est-ce qui a changé quand vous avez déplacé le symbole ?
     </p>
 
+    <h2><a href="/fr/physics/">Pourquoi la lampe B reste-t-elle allumée ?</a></h2>
+    <p>En parallèle, B conserve un circuit fermé avec le générateur quand on enlève A. En série, la seule boucle est ouverte.</p>
+
     <h2>Une dernière question</h2>
     <blockquote>Les deux lampes sont branchées en dérivation. Tu peux placer un seul interrupteur en X ou en Y. Où le placerais-tu pour éteindre les deux lampes ? Montre pourquoi l’autre emplacement ne convient pas.</blockquote>
     <p>

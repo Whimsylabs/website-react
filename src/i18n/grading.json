@@ -1,0 +1,142 @@
+{
+  "en": {
+    "intro": "WhimsyCat suggests marks and feedback using the recorded actions and answers from a science practical. Teachers can inspect the evidence, change a score and approve the grade before it goes back to the pupil.",
+    "steps": [
+      [
+        "Choose a completed submission",
+        "Check the pupil, task and attempt. Request AI grading for a supported submission. A queued request has no mark to review yet."
+      ],
+      [
+        "Trace a suggestion to the bench",
+        "Read the category breakdown and the pupil’s answers. Inspect the sequence of actions and any feedback attached to the relevant step. A final reading alone cannot show how the tap was handled."
+      ],
+      [
+        "Check the rubric and record a decision",
+        "Keep a supported score or enter your own score and note for a category or answer. If the record is incomplete, ask the pupil to explain the gap. Missing evidence is a reason to check."
+      ],
+      [
+        "Approve the grade",
+        "Review the score in force and the feedback. Saving a change and approving the work are separate decisions. Approval releases the grade to the pupil."
+      ]
+    ],
+    "custom": "What changes in a custom lab?",
+    "note": "In the custom lab beta, teachers select a saved attempt and check the recorded values. An unavailable reading stays unrecorded. Teachers mark only the questions the pupil reached. Automated practice feedback can appear before marking, and a teacher can correct it. A simulation log alone cannot certify a physical exam performance.",
+    "score": "Your mark",
+    "save": "Check against the rubric",
+    "reset": "Try again",
+    "result": "Suggested mark",
+    "decision": "Teacher decision"
+  },
+  "es": {
+    "intro": "WhimsyCat propone notas y comentarios a partir de las acciones y respuestas de la práctica. El docente comprueba las evidencias, puede cambiar la nota y aprueba el resultado antes de entregarlo.",
+    "steps": [
+      [
+        "Elige una entrega terminada",
+        "Comprueba estudiante, tarea e intento. Solicita la corrección por IA si está disponible y espera el resultado."
+      ],
+      [
+        "Rastrea la sugerencia",
+        "Lee las categorías y respuestas. Revisa la secuencia de acciones y los comentarios de cada paso. La lectura final no explica cómo se manejó la llave."
+      ],
+      [
+        "Aplica la rúbrica",
+        "Conserva la nota o escribe tu puntuación y una observación por categoría o respuesta. Si faltan datos, pide al estudiante que lo explique."
+      ],
+      [
+        "Aprueba la nota",
+        "Revisa la puntuación vigente y los comentarios. Primero guarda los cambios. Al aprobar se entrega la nota al estudiante."
+      ]
+    ],
+    "custom": "¿Y en una práctica personalizada?",
+    "note": "En la beta el docente elige un intento guardado y revisa las mediciones. Las ausentes quedan sin registrar. Solo se puntúan las preguntas alcanzadas. El docente puede corregir comentarios automáticos de práctica ya mostrados. El registro no acredita por sí solo una prueba presencial.",
+    "score": "Tu nota",
+    "save": "Comparar con la rúbrica",
+    "reset": "Repetir",
+    "result": "Nota sugerida",
+    "decision": "Decisión docente"
+  },
+  "fr": {
+    "intro": "WhimsyCat propose des notes et des commentaires à partir des gestes enregistrés et des réponses. Le professeur examine les éléments, peut modifier les points et valide la note avant sa remise.",
+    "steps": [
+      [
+        "Sélectionnez un travail terminé",
+        "Vérifiez l’élève, la tâche et la tentative. Demandez la correction par IA si elle est disponible et attendez le résultat."
+      ],
+      [
+        "Remontez à la manipulation",
+        "Examinez les catégories et les réponses. Relisez les gestes et les commentaires associés. Le volume final ne dit rien du maniement du robinet."
+      ],
+      [
+        "Appliquez le barème",
+        "Gardez la note ou saisissez vos points et un commentaire par catégorie ou réponse. Si une donnée manque, demandez une explication à l’élève."
+      ],
+      [
+        "Validez la note",
+        "Relisez les points retenus et les commentaires. Enregistrez les modifications puis validez pour transmettre la note à l’élève."
+      ]
+    ],
+    "custom": "Et pour un TP personnalisé ?",
+    "note": "En bêta, le professeur choisit une tentative et vérifie les mesures. Une mesure manquante reste sans valeur. Seules les questions atteintes sont notées. Les conseils automatiques déjà affichés en entraînement peuvent être corrigés. Le journal seul ne certifie pas un examen en laboratoire.",
+    "score": "Votre note",
+    "save": "Comparer au barème",
+    "reset": "Recommencer",
+    "result": "Note proposée",
+    "decision": "Décision du professeur"
+  },
+  "de": {
+    "intro": "WhimsyCat schlägt anhand der aufgezeichneten Handlungen und Antworten Punkte und Rückmeldungen vor. Lehrkräfte können die Belege prüfen, Punkte ändern und die Note vor der Rückgabe freigeben.",
+    "steps": [
+      [
+        "Abgeschlossene Abgabe wählen",
+        "Prüfen Sie Person, Aufgabe und Versuch. Fordern Sie bei unterstützten Aufgaben die KI-Bewertung an und warten Sie auf das Ergebnis."
+      ],
+      [
+        "Vorschlag nachvollziehen",
+        "Lesen Sie die Kategorien und Antworten. Prüfen Sie die Schritte samt Rückmeldungen. Der Endwert verrät wenig über die Bedienung des Hahns."
+      ],
+      [
+        "Kriterien anwenden",
+        "Übernehmen Sie Punkte oder geben Sie eigene Punkte und eine Notiz je Kategorie oder Antwort ein. Fragen Sie bei Lücken nach."
+      ],
+      [
+        "Note freigeben",
+        "Prüfen Sie die gültigen Punkte und die Rückmeldung. Speichern Sie Ihre Änderungen. Mit der Freigabe erhält die Klasse die jeweiligen Ergebnisse."
+      ]
+    ],
+    "custom": "Was gilt für eigene Versuche?",
+    "note": "In der Beta wählen Lehrkräfte einen gespeicherten Versuch und prüfen die Werte. Fehlende Messwerte bleiben offen. Bewertet werden nur erreichte Fragen. Automatische Übungshinweise können schon vor der Bewertung erscheinen und korrigiert werden. Das Protokoll allein belegt keine praktische Prüfungsleistung im realen Labor.",
+    "score": "Ihre Punkte",
+    "save": "Mit Kriterien vergleichen",
+    "reset": "Erneut versuchen",
+    "result": "Vorschlag",
+    "decision": "Entscheidung der Lehrkraft"
+  },
+  "jp": {
+    "intro": "WhimsyCatは実験中の操作記録と回答から採点とフィードバックを提案します。教師は根拠を確認し、必要に応じて点数を変更して、生徒への返却前に承認します。",
+    "steps": [
+      [
+        "提出済みの実験を選ぶ",
+        "生徒、課題、試行を確認します。対応する課題のAI採点を依頼し、処理が終わるまで待ちます。"
+      ],
+      [
+        "根拠をたどる",
+        "項目別の評価と回答を読みます。操作の順序や各段階のコメントを確認します。最終値だけではコックの扱い方は判断できません。"
+      ],
+      [
+        "評価基準に照らす",
+        "提案を採用するか、項目や回答ごとに教師の点数とコメントを入力します。記録が不十分なら生徒に説明を求めます。"
+      ],
+      [
+        "成績を承認する",
+        "適用される点数とコメントを確認します。変更を保存した後、承認すると生徒に成績が返されます。"
+      ]
+    ],
+    "custom": "独自の実験の場合は？",
+    "note": "ベータ版では教師が保存された試行を選び、測定値を確認します。欠測は未記録のままです。生徒が到達した設問のみを採点します。自動の練習コメントは採点前に表示される場合があり、教師が訂正できます。実験記録だけで実技試験の成績を証明することはできません。",
+    "score": "教師の点数",
+    "save": "基準と比べる",
+    "reset": "もう一度",
+    "result": "採点案",
+    "decision": "教師の判断"
+  }
+}

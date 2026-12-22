@@ -3,9 +3,9 @@ const physics = {
     subject: "WhimsyLabs Virtual Lab · Physics",
     unit: "m of chain",
     chainHint: "Pull one of the gold links",
-    subtitle: "Let pupils wire the circuit their way. When a bulb stays dark, replay the wiring together and find out why.",
+    subtitle: "Build series and parallel circuits in a free 3D physics simulation. Remove one lamp and trace the path that keeps the other one lit.",
     introTitle: "Which lamp stays on?",
-    introText: "Give pupils two lamps and a battery. Ask what will happen to lamp B when they remove lamp A. Let them try a series circuit, then change the wiring so each lamp has its own branch.",
+    introText: "Start with two identical lamps and a 3 V supply. Disconnect A and try both circuits. A gap in series interrupts the only path. In parallel, lamp B still has a complete circuit across the supply.",
     action: "Try the free circuits challenge",
     readingsTitle: "Two identical lamps",
     readings: [

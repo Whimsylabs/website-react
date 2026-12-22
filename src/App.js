@@ -6,7 +6,7 @@ import { observeSchoolActions } from "./utils/audienceEvents";
 import Blog from "./Components/Blog";
 import StudentsPage, { WaterDisplacementPage, CircuitsChallengePage, TitrationChallengePage, MicroscopyChallengePage } from "./Components/StudentsPage";
 import {
-  ExperimentBuilderPage, PracticalSkillsAssessmentPage, GCSERequiredPracticalsPage, SchoolPricingPage, SchoolTrialPage
+  ExperimentBuilderPage, PracticalSkillsAssessmentPage, GCSERequiredPracticalsPage, SchoolPricingPage, SchoolTrialPage, FreeLabsPage, GradingPage
 } from "./Components/SchoolGuidePage";
 import Services from "./Components/Services";
 import Features from "./Components/FeaturesPage";
@@ -50,6 +50,8 @@ const learningPages = {
   "/gcse-required-practicals": GCSERequiredPracticalsPage,
   "/school-pricing": SchoolPricingPage,
   "/school-trial": SchoolTrialPage,
+  "/free-virtual-labs": FreeLabsPage,
+  "/ai-grading": GradingPage,
   "/students/water-displacement": WaterDisplacementPage,
   "/students/circuits": CircuitsChallengePage,
   "/students/titration": TitrationChallengePage,
@@ -76,7 +78,7 @@ function App(props = {}) {
     if (basePath === "/") return <LandingDemo language={language} />;
     if (basePath === "/blog/" || basePath === "/blog") return <Blog language={language} />;
     if (basePath === "/students/" || basePath === "/students") return <StudentsPage language={language} />;
-    if (basePath === "/services/" || basePath === "/services")
+    if (/^\/(educators|services)\/?$/.test(basePath))
       return <Services language={language} />;
     if (basePath === "/features/" || basePath === "/features")
       return <Features language={language} />;

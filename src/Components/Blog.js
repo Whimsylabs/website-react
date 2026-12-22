@@ -131,6 +131,7 @@ const Blog = (props = {}) => {
               title: post.title,
               content: post.content,
               date: fallbackPost?.date || post.date,
+              dateModified: post.dateModified,
               description: post.description
             };
           }).sort((a, b) => new Date(b.date) - new Date(a.date));
@@ -229,6 +230,7 @@ const Blog = (props = {}) => {
       "headline": post.title,
       "description": post.description || post.title,
       "datePublished": post.date,
+      "dateModified": post.dateModified || post.date,
       "url": `https://whimsylabs.ai${languagePrefix}/blog/${post.id}/`,
       "author": {
         "@type": "Organization",

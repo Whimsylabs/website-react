@@ -4,8 +4,8 @@ export default {
   // Landing Demo page
   demo: {
     heroTitle: "<em>学校</em>のためのバーチャル理科実験室",
-    heroTagline: "自分なりの方法で実験したらどうなるか。WhimsyLabsで確かめられます。",
-    heroDescription: "カリキュラムに合う実験を選び、生徒が自分の方法で試した決め手の瞬間をリプレイしましょう。",
+    heroTagline: "滴定の最後の5秒間、生徒は何をしたのでしょうか？",
+    heroDescription: "WhimsyLabsで生物・化学・物理の実験を作成し、生徒の操作を再生してAIの採点案の根拠を確認できます。",
     splashSticker: "VR不要！",
     heroDualFocus: "すべてのプランで",
     heroDualFocusText: "パソコンとVRの両方が使えます。",

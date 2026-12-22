@@ -75,7 +75,7 @@
         "Mantiene la llave abierta durante el cambio de color. Volved a ver ese momento y pregúntale cuándo iría más despacio en el siguiente intento."
       ]
     ],
-    "note": "Este ejemplo se centra en una destreza. Las notas que propone WhimsyCat incluyen un nivel de confianza. Contrasta las evidencias con tus propios criterios antes de registrar la nota.",
+    "note": "Este ejemplo evalúa una sola destreza. Contrasta las evidencias con tus criterios. Si no se ve cuándo dejaron de añadir la base, pregunta qué observaron antes de anotar la calificación.",
     "links": [
       [
         "Cómo propone notas WhimsyCat",
@@ -134,7 +134,7 @@
   },
   "school-pricing": {
     "included": "Todos los planes incluyen acceso desde ordenador y en realidad virtual.",
-    "intro": "Preparamos un presupuesto según el número de alumnos y lo que quieras enseñar. Para empezar basta con una cifra aproximada.",
+    "intro": "El acceso anticipado empieza en febrero de 2027 con seis prácticas. Elige la tarifa promocional para tu clase o departamento o solicita un presupuesto para otro número de estudiantes.",
     "title": "¿Qué debe incluir el presupuesto del departamento?",
     "lead": "¿Ya tienes un presupuesto para un laboratorio virtual 3D? Indícanos cuántos alumnos necesitan acceso, durante cuánto tiempo y qué funciones necesitas. Prepararemos una contrapropuesta para los mismos requisitos. Puedes mantener en privado el presupuesto del otro proveedor.",
     "sections": [

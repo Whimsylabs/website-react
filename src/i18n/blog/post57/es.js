@@ -57,6 +57,9 @@ export const content = (
       Para este ejercicio, dé un punto por explicar que se siguió añadiendo base después del primer cambio de color persistente y por eso el volumen anotado es demasiado alto. Dé otro por una mejora que corrija ese error, como añadir la base gota a gota cerca del punto final y agitar tras cada gota para comprobar el color. «Ser más preciso» deja al siguiente grupo sin saber qué hacer.
     </p>
 
+    <h2><a href="/es/practical-skills-assessment/#compare-attempts">¿Qué intento merece puntos?</a></h2>
+    <p>Dos estudiantes anotan 24,8 mL. Evalúa las últimas gotas y pide una explicación de cuándo cerrar la llave.</p>
+
     <h2>De vuelta al laboratorio</h2>
     <p>
       Reserve tiempo para la práctica presencial. Manejar una llave real, agitar el matraz y apreciar un tono tenue requiere práctica. El modelo sirve para ensayar cuándo ir más despacio.

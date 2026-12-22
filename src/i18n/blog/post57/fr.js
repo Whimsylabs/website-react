@@ -57,6 +57,9 @@ export const content = (
       Pour cet exercice, accordez un point si l’élève explique que l’ajout de base après le premier virage persistant conduit à surestimer le volume. Accordez un second point pour une amélioration adaptée, par exemple verser goutte à goutte près du virage et agiter après chaque goutte pour vérifier la couleur. « Être plus précis » ne dit pas au binôme suivant comment s’y prendre.
     </p>
 
+    <h2><a href="/fr/practical-skills-assessment/#compare-attempts">Quel essai mérite les points ?</a></h2>
+    <p>Deux élèves notent 24,8 mL. Évaluez le geste final et demandez à chacun de justifier la fermeture du robinet.</p>
+
     <h2>Retour à la paillasse</h2>
     <p>
       Gardez la séance de manipulation. Il faut de l’entraînement pour manier un vrai robinet, agiter un erlenmeyer et distinguer une nuance pâle. Le modèle permet de s’exercer à choisir le moment où ralentir.

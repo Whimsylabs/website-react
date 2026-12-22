@@ -43,7 +43,7 @@ const GLYPHS = {
 
 /* Links either side of the Labs group */
 const LEAD_LINKS = [
-  { route: "/services", audience: "educators" },
+  { route: "/educators", audience: "educators" },
   { route: "/students", audience: "students" },
 ];
 

@@ -48,9 +48,9 @@
       "water-displacement": {
         "title": "Water Displacement Lab | Measure Volume with WhimsyLabs",
         "description": "Measure an irregular stone in a free water displacement experiment. Read a virtual measuring cylinder, compare levels and use the change to find the stone’s volume.",
-        "heading": "Measure a mystery stone",
+        "heading": "Water displacement lab",
         "teaser": "No straight edges. No ruler. How big is this rock?",
-        "instruction": "Read the cylinder, lower the stone into the water and compare the two readings.",
+        "instruction": "Lower each mystery stone with the slider. Compare the readings and calculate its volume. Try adding 5 mL of water and see what changes.",
         "concept": "A fully submerged stone pushes aside its own volume of water. Subtract the initial reading from the final reading. A change of 1 mL represents 1 cm³.",
         "task": "Record the starting level and the final level for three different stones. Rank the stones by volume. Explain how you know which is largest.",
         "extension": "Would the same stone give a different result if you started with 5 mL more water?",

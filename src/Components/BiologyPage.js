@@ -3,6 +3,8 @@ import "./SubjectLab.css";
 import "./BiologyPage.css";
 import journeys from "../i18n/journeys.json";
 import studentCopy from "../i18n/students.json";
+import Kidney from "./miniLabs/Kidney";
+import kidney from "../i18n/kidney.json";
 import Header from "./Header";
 import Footer from "./Footer";
 import withTranslation from "./withTranslation";
@@ -75,8 +77,8 @@ const BiologyPage = ({ t, currentLang }) => {
                   <a href={getLocalizedPath("/school-trial/", language) + "?from=biology"} className="lab-btn">
                     {(journeys[language] || journeys.en).trial}
                   </a>
-                  <a href={getLocalizedPath("/blog/virtual-kidney-dissection-send-engagement/", language)} className="lab-btn-ghost">
-                    {extra.action}
+                  <a href="#kidney" className="lab-btn-ghost">
+                    {kidney[language].open} ↓
                   </a>
                 </div>
               </div>
@@ -88,6 +90,8 @@ const BiologyPage = ({ t, currentLang }) => {
             </div>
           </div>
         </section>
+
+        <Kidney language={language} />
 
         {/* ---- Overview ---- */}
         <section className="lab-band lab-band--light" data-lab-band="light" data-lab-section>

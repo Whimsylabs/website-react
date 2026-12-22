@@ -6,7 +6,7 @@ export default function IndustrialFooter() {
     <footer className="ind-footer">
       <a href="/industrial/">SafeLab by WhimsyLabs</a>
       <a href="/industrial/#pilot-enquiry">Pilot enquiries</a>
-      <a href="/services/">For educators</a>
+      <a href="/educators/">For educators</a>
       <a href="/privacy/">Privacy policy</a>
     </footer>
   );

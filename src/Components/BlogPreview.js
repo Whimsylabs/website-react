@@ -1,4 +1,5 @@
 import { formatPostDate } from '../i18n/blogDataGenerator';
+import launch from '../i18n/launch.json';
 import React from 'react';
 // Removed React Router - using direct HTML links
 import './Blog.css';
@@ -90,7 +91,10 @@ const BlogPreview = ({ post, languagePrefix = '', index = 0 }) => {
           <h3 className="post-heading">
             <span className="post-title">{post.title}</span>
           </h3>
-          <time className="post-date" dateTime={post.date}>{formatDate(post.date)}</time>
+          <time className="post-date" dateTime={post.dateModified || post.date}>
+            {post.dateModified && launch[languagePrefix.slice(1) || 'en'].updated + ' '}
+            {formatDate(post.dateModified || post.date)}
+          </time>
           
           {/* Description for SEO - shows meta description if available */}
           {post.description && (

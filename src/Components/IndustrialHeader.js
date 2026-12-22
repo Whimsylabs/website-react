@@ -21,7 +21,7 @@ const IndustrialHeader = () => (
         </a>
 
         <nav className="ind-nav" aria-label="Primary navigation">
-          <a href="/services/" className="ind-nav-alt">
+          <a href="/educators/" className="ind-nav-alt">
             For educators
           </a>
           <a href="/industrial/#pilot-enquiry" className="ind-nav-cta">

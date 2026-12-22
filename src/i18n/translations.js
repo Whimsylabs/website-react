@@ -61,8 +61,8 @@ const translations = {
 
     // Services
     services: {
-      title: "Virtual Labs for Schools & K-12 Classrooms | WhimsyLabs",
-      description: "Run a school trial with a biology, chemistry or physics class. Explore curriculum practicals, replay pupil decisions and request a quote for your department.",
+      title: "Virtual Labs for Educators | Build a Science Lesson",
+      description: "Build a custom lab, assign a practical and check the evidence behind an AI mark. Explore biology, chemistry and physics lessons for your school.",
       // Mid-page CTAs
       cta1Title: "See the AI Experiment Builder in Action",
       cta1Text: "Watch how teachers create custom labs in minutes, no coding required.",
@@ -472,7 +472,7 @@ const translations = {
     // Chemistry Page
     aiAssessment: {
       title: "AI Assessment of Practical Science Skills | WhimsyLabs",
-      description: "Review how WhimsyLabs assesses pupils’ technique and equipment choices. Replay a practical and see how a question can follow from the pupil’s own actions.",
+      description: "How does AI assessment work in a science lab? See which actions inform feedback, compare titration attempts and follow the teacher review before approval.",
     },
     chooseVirtualLab: {
       title: "How to Choose Virtual Lab Software: A Buyer's Guide",
@@ -483,21 +483,21 @@ const translations = {
       description: "Virtual labs built for SEND: control remapping, text-to-speech, self-paced practicals, and evidence for the 2026 SEND White Paper.",
     },
     chemistry: {
-      title: "Virtual Chemistry Lab | Interactive Chemistry Simulations | WhimsyLabs",
-      description: "Explore interactive virtual chemistry experiments with realistic simulations. Safe, unlimited practice for titrations, reactions, and molecular chemistry.",
+      title: "Virtual Chemistry Lab | Titration Simulator | WhimsyLabs",
+      description: "Try a free titration simulator. Control the burette, swirl the flask and judge the endpoint. See how teachers build and assess a virtual chemistry practical.",
       hero: {
         title: "Virtual Chemistry Lab for Schools",
-        subtitle: "Safe, engaging chemistry experiments with realistic physics simulations. From titrations to combustion reactions, all without the hazards.",
+        subtitle: "Practise the last few drops of a titration in a free 3D chemistry simulation. Control the burette, swirl the flask and decide when to stop.",
         cta: "Book a Demo",
         ctaSecondary: "See Features",
       },
       intro: {
-        title: "Transform Chemistry Education",
-        text1: "Chemistry is hands-on by nature. But traditional labs face challenges: limited equipment, safety concerns, time constraints, and the impossibility of repeating expensive experiments.",
+        title: "Will a wet flask change the titre?",
+        text1: "Try adding 10 mL of distilled water to the conical flask. Predict what will happen to the volume of alkali needed. What else must stay the same for a fair comparison?",
         text2: "WhimsyLabs virtual chemistry lab solves these problems with physics-accurate simulations that let students practice titrations, observe reactions, and explore molecular structures, safely and as many times as needed.",
       },
       experiments: {
-        title: "Chemistry Experiments Available",
+        title: "Virtual chemistry experiments for the classroom",
         subtitle: "Our growing library covers key curriculum topics across GCSE, A-Level, IB, and beyond",
         titration: {
           title: "Acid-Base Titrations",
@@ -527,8 +527,8 @@ const translations = {
       benefits: {
         title: "Why Virtual Chemistry Labs?",
         safety: {
-          title: "Complete Safety",
-          desc: "No risk from corrosive acids, toxic gases, or open flames. Students can experiment freely without danger.",
+          title: "Rehearse a procedure",
+          desc: "Let pupils identify hazards in a virtual setup before they handle chemicals in a supervised lab.",
         },
         unlimited: {
           title: "Unlimited Repetition",
@@ -545,7 +545,7 @@ const translations = {
       },
       curriculum: {
         title: "Aligned to Your Curriculum",
-        text: "Our chemistry simulations map directly to examination specifications, ensuring every experiment reinforces required practical skills.",
+        text: "Choose an apparatus skill from your specification. Ask us which simulations are ready for your class and where pupils will still need supervised bench work.",
       },
       cta: {
         title: "Ready to Upgrade Your Chemistry Lab?",
@@ -556,8 +556,8 @@ const translations = {
 
     // Biology Page
     biology: {
-      title: "Virtual Biology Lab | Interactive Biology Simulations | WhimsyLabs",
-      description: "Explore interactive virtual biology experiments with realistic simulations. Dissections, microscopy, and cellular biology without ethical concerns.",
+      title: "Virtual Biology Lab | 3D Kidney Dissection | WhimsyLabs",
+      description: "Try a virtual kidney dissection in 3D. Trace the path to the ureter, focus a microscope and plan a biology practical with WhimsyLabs.",
       hero: {
         title: "Virtual Biology Lab for Schools",
         subtitle: "Explore life sciences with ethical, engaging experiments. From cell biology to organ dissections, all without harming animals.",
@@ -629,8 +629,8 @@ const translations = {
 
     // Physics Page
     physics: {
-      title: "Virtual Physics Lab | Interactive Physics Simulations | WhimsyLabs",
-      description: "Explore interactive virtual physics experiments with realistic simulations. Mechanics, electricity, waves, and more with real-time data collection.",
+      title: "Virtual Physics Lab | Circuits & Measurement | WhimsyLabs",
+      description: "Wire series and parallel circuits in 3D, test a lamp and measure volume by water displacement. Explore virtual physics experiments for your class.",
       hero: {
         title: "Virtual Physics Lab for Schools",
         subtitle: "Master physics concepts with interactive simulations. From circuits to mechanics, precise measurements without equipment limitations.",
@@ -702,8 +702,8 @@ const translations = {
 
     // Landing Demo (Homepage)
     landingDemo: {
-      title: "WhimsyLabs | Award-Winning Virtual Lab Software for Schools",
-      description: "Teach from a curriculum library or build your own virtual science lab. Let pupils experiment, replay their work and assess practical skills on desktop or in VR.",
+      title: "Virtual Labs for Schools | Biology, Chemistry & Physics",
+      description: "Try free virtual labs, build a practical and review the evidence behind AI grading. WhimsyLabs early bird access for schools begins in February 2027.",
     },
 
     // Common

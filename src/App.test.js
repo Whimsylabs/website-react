@@ -11,13 +11,16 @@ afterEach(() => {
   delete window.dataLayer;
 });
 
-test.each(['en', 'es', 'fr', 'de', 'jp'])('private school quote journey in %s', language => {
+test.each(['en', 'es', 'fr', 'de', 'jp'])('early bird prices and private quote journey in %s', language => {
   const prefix = language === 'en' ? '' : '/' + language;
   window.history.replaceState({}, '', prefix + '/school-pricing/');
   render(<App language={language} />);
   const content = screen.getByRole('main');
   expect(content).toHaveTextContent(guides['school-pricing'][language].heading);
-  expect(content).not.toHaveTextContent(/[£$€¥]\s*\d|\d\s*(?:£|GBP|ポンド)/i);
+  const offer = content.querySelector('#early-bird');
+  expect(offer).toHaveTextContent('£600');
+  expect(offer).toHaveTextContent('£1,500');
+  expect(content.textContent.replace(offer.textContent, '')).not.toMatch(/[£$€¥]\s*\d|\d\s*(?:£|GBP|ポンド)/i);
   const field = screen.getByRole('spinbutton');
   const form = field.form;
   expect(form.getAttribute('action')).toBe(prefix + '/contact/');

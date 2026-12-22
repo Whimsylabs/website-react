@@ -1,8 +1,8 @@
 import React from "react";
 
-export const title = "Teaching PISA 2025 science skills with two lamps";
+export const title = "Series and parallel circuits for PISA 2025 science";
 export const description =
-  "Turn PISA 2025 science results into a classroom task. Use a free virtual circuit to test a prediction, explain a surprise and spot a gap in the evidence.";
+  "Which lamp stays on in series and parallel circuits? Use a free virtual circuit to practise the prediction and reasoning skills in PISA 2025 science.";
 export const keywords = [
   "PISA 2025 science results",
   "UNESCO STEM education",
@@ -52,6 +52,9 @@ export const content = (
     <p>
       Go back to the claim about distance. Redraw the parallel circuit with B far away on the page and A close to the cell. Keep the connections the same. Ask the pupil to trace the loop again. What changed when you moved the symbol?
     </p>
+
+    <h2><a href="/physics/">Why does lamp B stay on?</a></h2>
+    <p>In a parallel circuit, B still has a closed path through the supply when A is removed. Trace that path. In series, the same gap breaks the only loop.</p>
 
     <h2>One question to take away</h2>
     <blockquote>With both lamps connected in the parallel circuit, you can put a single switch at X or Y. Where would you put it to turn both lamps off? Show why the other position fails.</blockquote>

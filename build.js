@@ -72,7 +72,7 @@ const getPageMetadata = (lang = 'en') => ({
     keywords: "virtual laboratory technology, STEM education resources, science teaching tools, online lab teaching",
   },
   "/students": { title: studentCopy[lang].title, description: studentCopy[lang].description },
-  "/services": {
+  "/educators": {
     title: translations[lang]?.services?.title || "WhimsyLabs Services - Custom Virtual Lab Solutions for Education",
     description: translations[lang]?.services?.description || "Discover WhimsyLabs' customizable virtual lab solutions for enhancing science education through AI-driven simulations, remote learning, and interactive experiments.",
     keywords: "custom virtual labs, educational simulations, STEM lab development, virtual lab consulting",
@@ -174,11 +174,13 @@ const routeComponentMap = {
   "/gcse-required-practicals": "GCSERequiredPracticalsPage",
   "/school-pricing": "SchoolPricingPage",
   "/school-trial": "SchoolTrialPage",
+  "/free-virtual-labs": "FreeLabsPage",
+  "/ai-grading": "GradingPage",
   "/students/water-displacement": "WaterDisplacementPage",
   "/students/circuits": "CircuitsChallengePage",
   "/students/titration": "TitrationChallengePage",
   "/students/microscopy": "MicroscopyChallengePage",
-  "/services": "Services",
+  "/educators": "Services",
   "/features": "Features",
   "/faq": "FAQPage",
   "/contact": "ContactPage",
@@ -418,7 +420,7 @@ async function setupDist() {
     // Only clean generated files, not the entire public directory
     const filesToClean = [
       `${config.distDir}/blog`,
-      `${config.distDir}/services`,
+      `${config.distDir}/educators`,
       `${config.distDir}/features`,
       `${config.distDir}/faq`,
       `${config.distDir}/contact`,
@@ -579,6 +581,7 @@ async function getBlogPosts(language = 'en') {
         id: translatedPost.slug, // Use the slug as ID for URL generation
         title: translatedPost.title,
         date: translatedPost.date,
+        dateModified: translatedPost.dateModified,
         description: translatedPost.description,
         keywords: translatedPost.keywords,
         content: null, // Content will be loaded by the BlogPost component
@@ -1242,6 +1245,7 @@ async function generatePageHTML(route, data = {}) {
           id: post.id,
           title: post.title,
           date: post.date,
+          dateModified: post.dateModified,
           description: post.description,
           content: null // Content loaded on individual post pages
         })).sort((a, b) => new Date(b.date) - new Date(a.date));
@@ -1259,6 +1263,7 @@ async function generatePageHTML(route, data = {}) {
       props.title = data.title;
       props.description = data.description;
       props.date = data.date;
+      props.dateModified = data.dateModified;
       
       // SSR: Render blog content to HTML string
       try {
@@ -1399,7 +1404,7 @@ async function generatePageHTML(route, data = {}) {
             <p style="font-size: 1.5rem; font-weight: bold;">WhimsyLabs - Virtual Laboratory Software</p>
             <p>Please enable JavaScript to use this website.</p>
             <nav style="margin-top: 20px;">
-                <a href="${currentLang === 'en' ? '' : '/' + currentLang}/services/" style="margin: 0 10px;">${studentCopy[currentLang].educators}</a>
+                <a href="${currentLang === 'en' ? '' : '/' + currentLang}/educators/" style="margin: 0 10px;">${studentCopy[currentLang].educators}</a>
                 <a href="${currentLang === 'en' ? '' : '/' + currentLang}/students/" style="margin: 0 10px;">${studentCopy[currentLang].students}</a>
                 <a href="/industrial/" style="margin: 0 10px;">${studentCopy[currentLang].industry}</a>
             </nav>
@@ -1525,7 +1530,7 @@ async function generateSitemap() {
       { path: '/students/', priority: '0.8', changefreq: 'monthly' },
       { path: '/', priority: '1.0', changefreq: 'daily' },
       { path: '/blog/', priority: '0.9', changefreq: 'daily' },
-      { path: '/services/', priority: '0.6', changefreq: 'weekly' },
+      { path: '/educators/', priority: '0.6', changefreq: 'weekly' },
       { path: '/features/', priority: '0.8', changefreq: 'weekly' },
       { path: '/bett/', priority: '0.5', changefreq: 'monthly' },
       { path: '/bett-2026/', priority: '0.3', changefreq: 'yearly' },
@@ -1680,7 +1685,7 @@ ${Object.entries(learningPageMetadata('en')).map(([route, meta]) =>
 
 - [Home](${config.siteUrl}/): What WhimsyLabs is, how the physics-first simulation and AI assessment work
 - [Features](${config.siteUrl}/features/): Full feature set, realistic simulations, AI assessment, cross-platform access
-- [Services](${config.siteUrl}/services/): Solutions for schools and K-12 classrooms, trials, and onboarding
+- [For educators](${config.siteUrl}/educators/): Solutions for schools and K-12 classrooms, trials, and onboarding
 - [WhimsyLabs at Bett UK 2027](${config.siteUrl}/bett/) — Find stand SM72 at ExCeL London, 20–22 January 2027. Explore the stand and request a meeting.
 - [How WhimsyLabs assesses practical skills](${config.siteUrl}/ai-assessment/): How teachers review technique, equipment choices and reflection questions
 - [How to Choose Virtual Lab Software](${config.siteUrl}/choose-virtual-lab/): Try a titration challenge and see what to ask about replays, marking and custom labs
@@ -1729,7 +1734,7 @@ async function generateLlmsFullTxt(sortedPosts) {
     { path: '/students/', title: 'Virtual labs for students' },
     { path: '/', title: 'Home' },
     { path: '/features/', title: 'Features' },
-    { path: '/services/', title: 'Services' },
+    { path: '/educators/', title: 'For educators' },
     { path: '/ai-assessment/', title: 'Assessing technique and practical skills' },
     { path: '/choose-virtual-lab/', title: 'How to Choose Virtual Lab Software' },
     { path: '/send/', title: 'SEND Science Practicals' },
@@ -1898,6 +1903,21 @@ async function build() {
     await convertBlogPosts();
     await generatePages();
     await generateRestrictedRedirects();
+    // Keep bookmarks, campaign parameters and fragments from the old educator URLs.
+    for (const lang of config.supportedLanguages) {
+      const prefix = lang === config.defaultLanguage ? '' : '/' + lang;
+      const target = prefix + '/educators/';
+      const dir = config.distDir + prefix + '/services';
+      await fs.ensureDir(dir);
+      await fs.writeFile(dir + '/index.html', `<!doctype html>
+<html lang="${lang === 'jp' ? 'ja' : lang}"><head><meta charset="utf-8">
+<title>${studentCopy[lang].educators} | WhimsyLabs</title>
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="${config.siteUrl}${target}">
+<script>location.replace("${target}" + location.search + location.hash)</script>
+<meta http-equiv="refresh" content="0; url=${target}"></head>
+<body><a href="${target}">${studentCopy[lang].educators}</a></body></html>`);
+    }
     await generateSitemap();
     await generateRobotsTxt();
     if (config.supportedLanguages.includes('en')) await generateLlmsTxt();

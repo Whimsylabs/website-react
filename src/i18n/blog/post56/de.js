@@ -48,6 +48,9 @@ export const content = (
       Zeigen Sie Eltern diese letzte Ansicht. Das Kind bekommt eine Frage zu seiner Arbeit. Die Antwort ist Teil der Aufgabe und eröffnet keinen Chat.
     </p>
 
+    <h2><a href="/de/ai-grading/">Wie prüfe ich eine KI-Note?</a></h2>
+    <p>Prüfen Sie den Schritt, vergleichen Sie die Punkte mit den Kriterien und korrigieren Sie die Note vor der Freigabe.</p>
+
     <h2>Fünf Minuten für die nächste Produktvorführung</h2>
     <p>
       Wenn Sie <a href="/de/features/">die Funktionen von WhimsyLabs</a> kennenlernen oder Anbieter vergleichen, bitten Sie um eine Vorführung aus Sicht eines Schulkindes. Schlagen Sie einen kleinen Fehler vor und beobachten Sie, was dann passiert.

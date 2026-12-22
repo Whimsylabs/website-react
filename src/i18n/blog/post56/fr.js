@@ -47,6 +47,9 @@ export const content = (
       Montrez ce dernier écran aux familles. L’élève réfléchit à son propre travail. Sa réponse fait partie du devoir et n’ouvre aucun fil de discussion.
     </p>
 
+    <h2><a href="/fr/ai-grading/">Comment vérifier une note proposée par l’IA ?</a></h2>
+    <p>Vérifiez le geste, comparez la note au barème et corrigez-la avant validation.</p>
+
     <h2>Cinq minutes à prévoir lors d’une démonstration</h2>
     <p>
       Pour découvrir <a href="/fr/features/">les fonctionnalités de WhimsyLabs</a> ou comparer des logiciels, demandez une démonstration avec un compte élève. Proposez une petite erreur à commettre et observez la suite.

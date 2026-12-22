@@ -52,6 +52,9 @@ export const content = (
       Greifen Sie die Vermutung zum Abstand auf. Zeichnen Sie die Parallelschaltung neu, diesmal mit B weit von der Batterie entfernt und A ganz nah. Behalten Sie die Verbindungen bei. Lassen Sie den Schüler den Weg erneut nachzeichnen. Was hat sich durch das Verschieben des Symbols geändert?
     </p>
 
+    <h2><a href="/de/physics/">Warum leuchtet Lampe B weiter?</a></h2>
+    <p>Bei Parallelschaltung bleibt der Stromkreis über B und die Quelle geschlossen. In Reihe unterbricht die Lücke den einzigen Stromkreis.</p>
+
     <h2>Eine Frage zum Abschluss</h2>
     <blockquote>Beide Lampen sind parallel angeschlossen. Du darfst einen einzigen Schalter bei X oder bei Y einsetzen. Wohin setzt du ihn, um beide Lampen auszuschalten? Zeige, warum die andere Stelle ungeeignet ist.</blockquote>
     <p>

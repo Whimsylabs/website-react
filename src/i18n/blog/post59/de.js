@@ -25,6 +25,9 @@ export const content = (
            alt="Modell von Stand SM72 erkunden. Links ist die VR-Station, rechts stehen die Laptops für Schule und SafeLab." />
     </a>
 
+    <h2><a href="/de/free-virtual-labs/">Kostenlose virtuelle Labore ab 20. Januar 2027</a></h2>
+    <p>Testen Sie Stromkreise, Titration oder Nierenpräparation. Der Frühzugang beginnt im Februar mit sechs Versuchen. <a href="/de/school-pricing/#early-bird">Frühzugang für Schulen →</a></p>
+
     <h2>Was passiert, wenn ich noch einen Tropfen dazugebe?</h2>
     <p>
       Am Experimentieren in der Schule gefiel mir besonders, dass ich selbst herausfinden konnte, was passiert, wenn ich eine Kleinigkeit anders mache. Deshalb möchte ich Sie auf der Bett bitten, eine Titration absichtlich zu vermasseln.

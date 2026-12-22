@@ -164,7 +164,7 @@ class ComponentRenderer {
     const titles = {
       '/': 'WhimsyLabs - Virtual Lab Software',
       '/blog': 'WhimsyLabs Blog',
-      '/services': 'WhimsyLabs Services',
+      '/educators': 'WhimsyLabs Services',
       '/features': 'WhimsyLabs Features',
       '/faq': 'WhimsyLabs FAQ',
       '/contact': 'Contact WhimsyLabs'

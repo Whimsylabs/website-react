@@ -57,6 +57,9 @@ export const content = (
       Geben Sie für diese Übung einen Punkt für die Erklärung, dass nach dem ersten bleibenden Farbumschlag noch Lauge hinzukam und das notierte Volumen deshalb zu hoch ist. Einen weiteren Punkt gibt es für eine passende Verbesserung, etwa nahe am Endpunkt einzeln zu tropfen und nach jedem Tropfen zu schwenken, um die Farbe zu prüfen. „Genauer arbeiten“ hilft der nächsten Gruppe kaum weiter.
     </p>
 
+    <h2><a href="/de/practical-skills-assessment/#compare-attempts">Welcher Versuch verdient Punkte?</a></h2>
+    <p>Beide notieren 24,8 ml. Bewerten Sie die letzten Tropfen und lassen Sie den Zeitpunkt des Schließens erklären.</p>
+
     <h2>Zurück an den Labortisch</h2>
     <p>
       Planen Sie den realen Versuch fest ein. Einen Bürettenhahn zu bedienen, den Kolben zu schwenken und eine schwache Färbung zu erkennen, braucht Übung. Am Modell lässt sich die Entscheidung vorbereiten, wann man langsamer wird.

@@ -1,11 +1,13 @@
 import React from 'react';
+import { EarlyBird } from './LaunchPages';
+import launch from '../i18n/launch.json';
+import BuilderDemo from './BuilderDemo';
 import Header from './Header';
 import Footer from './Footer';
 import { getLocalizedPath } from '../i18n';
 import { useTranslation } from '../i18n/translations';
 import educators from '../i18n/educators.json';
 import journeys from '../i18n/journeys.json';
-import audience from '../i18n/students.json';
 import './Services.css';
 
 const subjects = [
@@ -17,7 +19,6 @@ const subjects = [
 export default function Services({ language = 'en' }) {
   const copy = educators[language];
   const guide = journeys[language];
-  const labels = audience[language];
   const { t } = useTranslation(language);
   const path = route => getLocalizedPath(route, language);
 
@@ -31,10 +32,12 @@ export default function Services({ language = 'en' }) {
             <p>{copy.intro}</p>
             <div className="edu-actions">
               <a href={path('/school-trial/') + '?from=services'}>{guide.trial} →</a>
-              <a href={path('/students/')}>{labels.students} →</a>
+              <a href="#build-a-step">{guide.builder} ↓</a>
+              <a href={path('/free-virtual-labs/')}>{launch[language].free} →</a>
             </div>
           </div>
         </section>
+        <BuilderDemo language={language} compact />
         <div className="edu-inner edu-body">
           <h2>{copy.subjects}</h2>
           <div className="edu-subjects">
@@ -51,10 +54,12 @@ export default function Services({ language = 'en' }) {
             <section><h2>{copy.setup}</h2><p>{copy.setupText}</p><a href={path('/grants/')}>{t('nav.grants')} →</a></section>
           </div>
           <div className="edu-actions">
+            <a href={path('/ai-grading/')}>{launch[language].audit} →</a>
             <a href={path('/school-pricing/')}>{guide.pricing} →</a>
             <a href={path('/gcse-required-practicals/')}>{guide.gcse} →</a>
           </div>
         </div>
+        <EarlyBird language={language} />
       </main>
       <Footer language={language} />
     </>

@@ -58,6 +58,9 @@ export const content = (
       For this classroom question, give one point for explaining that extra alkali went in after the first lasting colour change, making the recorded volume too high. Give a second for a practical improvement linked to that error, such as adding single drops near the expected endpoint and swirling to check the colour after each one. “Be more accurate” leaves the next pupil guessing what to do.
     </p>
 
+    <h2><a href="/practical-skills-assessment/#compare-attempts">Which attempt earns credit?</a></h2>
+    <p>Mark two pupils who both recorded 24.8 mL. Check who controlled the last drops, then ask each pupil to explain when to close the tap.</p>
+
     <h2>Take the question back to the bench</h2>
     <p>
       Keep the physical practical in the plan. Turning a real tap, swirling a flask and judging a faint colour take practice. Use the model to rehearse the decision about when to slow down.

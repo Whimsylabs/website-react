@@ -2,7 +2,7 @@ const biology = {
   en: {
     subject: "WhimsyLabs Virtual Lab · Biology",
     unit: "turns",
-    subtitle: "Let pupils explore a virtual kidney, practise focusing a microscope and explain what they saw. Replay an attempt together to see where the observation changed.",
+    subtitle: "Try a free virtual kidney dissection. Rotate the 3D model, open it and follow the path from the cortex to the ureter. Then take a closer look in the microscopy challenge.",
     introTitle: "Could you recognise a kidney from the inside?",
     introText: "Ask pupils to sketch what they expect to see in a cross-section. Let them explore a virtual kidney, then compare the sketch with the structures they can actually identify.",
     action: "See how a class explored a virtual kidney",

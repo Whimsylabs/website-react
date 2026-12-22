@@ -1,0 +1,38 @@
+.renal {
+  background: radial-gradient(ellipse at 25% 60%, #40367d, #171337 76%);
+  color: white;
+  scroll-margin-top: 5rem;
+  position: relative;
+}
+.renal-inner {
+  max-width: 1140px;
+  padding: clamp(1rem, 4vw, 3.6rem);
+  margin: auto;
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  align-items: center;
+  gap: clamp(1.25rem, 4vw, 4rem);
+}
+.renal-stage {
+  position: relative;
+  aspect-ratio: 640 / 564;
+  background: radial-gradient(#dad4ff33 1px, transparent 1.3px) 0 0 / 18px 18px;
+}
+.renal-stage :is(canvas,img) { width: 100%; height: 100%; position: absolute; inset: 0; }
+.renal-stage i { position: absolute; border: 4px solid cyan; width: 7%; aspect-ratio: 1; transform: translate(-50%,-50%); border-radius: 50%; }
+.renal-stage canvas { cursor: grab; touch-action: pan-y; }
+.renal-stage canvas:active { cursor: grabbing; }
+.renal .renal-info { text-align: start; }
+.renal .renal-info h2 { color: white; text-align: start; font-weight: 800; font-size: clamp(1.8rem, 3vw, 2.75rem); }
+.renal .renal-info p { color: #e4e1ff; text-align: start; line-height: 1.6; margin-block: 1rem; }
+.renal-tools { display: flex; align-items: center; flex-wrap: wrap; gap: .6rem; margin-block: 1rem; }
+.renal-tools label { display: flex; align-items: center; gap: .7rem; margin: 0; }
+.renal-tools input { accent-color: #96fff4; max-width: 8rem; }
+.renal-tools button { font-size: 1rem; color: white; background: #33295d; min-height: 44px; border: 1px solid #aca6d5; border-radius: 2rem; padding: .55rem 1rem; }
+.renal-tools button:is([aria-pressed=true],[aria-expanded]) { background: #96fff4; color: #201748; font-weight: 700; }
+.renal-tools button:hover { text-decoration: underline; }
+.renal-tools :focus-visible { outline: 3px solid #ffdc7b; outline-offset: 3px; }
+@media (max-width: 740px) {
+  .renal-inner { grid-template-columns: minmax(0,1fr); padding-block: 2rem; }
+  .renal-stage { width: min(100%, 370px); margin: auto; }
+}

@@ -7,7 +7,7 @@ const AI_START = '2026-05-18';
 const ROW_LIMIT = 25000;
 const focusPages = {
   subjects: ['/physics/', '/chemistry/', '/biology/'],
-  educators: ['/services/', '/experiment-builder/', '/practical-skills-assessment/',
+  educators: ['/services/', '/educators/', '/ai-grading/', '/free-virtual-labs/', '/experiment-builder/', '/practical-skills-assessment/',
     '/ai-assessment/', '/gcse-required-practicals/', '/school-pricing/', '/school-trial/',
     '/choose-virtual-lab/'],
   industry: ['/industrial/'],

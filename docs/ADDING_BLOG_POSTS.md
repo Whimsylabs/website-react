@@ -124,15 +124,9 @@ const postIdToSlug = {
 - Include main keywords
 - Examples: `ai-tutoring-guide`, `virtual-lab-benefits`, `stem-education-future`
 
-#### 3. Add publication date (around line 23):
+#### 3. Add the publication date
 
-```javascript
-const postDates = {
-  'post1': '2025-01-27',
-  // ... existing posts ...
-  'post15': '2025-12-15'  // Format: YYYY-MM-DD
-};
-```
+Add the post ID and its original ISO publication date to `src/i18n/blogDates.json`. Keep the component’s date in sync. For a substantive revision, export `updatedDate` in the revised translation file and re-export it from the English component. The build uses this for the visible update date, article metadata and structured data.
 
 ### Step 4: Add Images (if needed)
 
@@ -420,7 +414,7 @@ export const content = (
 ### 3. Update Configuration Files
 
 1. Map `post{N}` to the article slug in `src/i18n/blogPostSlugs.json`.
-2. In `scripts/generate-blog-data.js`, update `blogPosts` and `postDates`. Keep the date identical to the date in the article component.
+2. In `scripts/generate-blog-data.js`, update `blogPosts`. Add the date to `src/i18n/blogDates.json`. Keep the date identical to the date in the article component.
 3. In `src/i18n/blogDataGenerator.js`, import `Post{N}` and add it to `ALL_POSTS` in numerical order. Both blog components read the resulting shared catalogue. For a specific classroom link, add a `PRACTICAL_GUIDES` entry in `src/Components/BlogPost.js`.
 4. In `build.js`, follow the example of `Post58` for the two fallback paths. Require the component and include it in both fallback arrays.
 

@@ -26,7 +26,7 @@ export default {
     },
     "is-whimsylabs-free": {
       "question": "Is WhimsyLabs free?",
-      "answer": "Teachers can request a <a href='/school-trial/'>free school trial</a>. Ongoing classroom access uses a <a href='/school-pricing/'>paid school licence</a>. Pupils can also try three <a href='/students/'>free science challenges</a> in a browser."
+      "answer": "Try the <a href='/free-virtual-labs/'>free virtual labs</a> for Bett UK from 20 January 2027. Teachers can also request a <a href='/school-trial/'>class trial</a> of the full platform. Ongoing classroom access requires a school licence."
     },
     "do-i-need-vr-headsets-to-use-whimsylabs": {
       "question": "Do I need VR headsets to use WhimsyLabs?",
@@ -34,7 +34,7 @@ export default {
     },
     "how-much-does-whimsylabs-cost-per-student": {
       "question": "How much does WhimsyLabs cost per student?",
-      "answer": "WhimsyLabs provides school quotes based on the number of pupils and what the department needs. <a href='/school-pricing/'>Request a quote</a> with your approximate pupil count and the subjects you teach."
+      "answer": "Our <a href='/school-pricing/#early-bird'>early bird promotion for schools</a> starts in February 2027 with six practicals. See reduced prices for 30 or 300 students. We plan to release 36 practicals by September 2027. Ask for a quote for other class sizes."
     },
     "how-do-i-get-started-with-whimsylabs": {
       "question": "How do I get started with WhimsyLabs?",

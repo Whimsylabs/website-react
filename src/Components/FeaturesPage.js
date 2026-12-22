@@ -893,7 +893,7 @@ const FeaturesPage = ({ language = "en" }) => {
               Have questions? Visit the{" "}
               <a href={getLocalizedPath("/faq/", language)}>FAQ</a> for answers,
               or explore our{" "}
-              <a href={getLocalizedPath("/services/", language)}>Services</a> to
+              <a href={getLocalizedPath("/educators/", language)}>Services</a> to
               see how WhimsyLabs fits your school.
             </p>
           </div>

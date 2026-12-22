@@ -7,6 +7,7 @@ import Header from "./Header";
 import Footer from "./Footer";
 import withTranslation from "./withTranslation";
 import { getLocalizedPath } from "../i18n";
+import LampPreview from "./miniLabs/LampPreview";
 import Wave from "./labWave";
 import initSubjectLab from "./subjectLab";
 import classroom from "../i18n/subjectLabs/classroom";
@@ -98,7 +99,7 @@ const PhysicsPage = ({ t, currentLang }) => {
               </div>
               <div className="lab-hero-art" aria-hidden="true">
                 <figure className="lab-shot">
-                  <img src="/images/handGrabbingSmall.png" alt="" loading="eager" />
+                  <img src="/labs/circuits/preview.webp" alt="" loading="eager" />
                 </figure>
               </div>
             </div>
@@ -113,23 +114,13 @@ const PhysicsPage = ({ t, currentLang }) => {
                 <span className="lab-eyebrow">{labels.overview}</span>
                 <h2 className="section-title">{extra.introTitle}</h2>
                 <p className="section-text">{extra.introText}</p>
+                <a className="lab-link" href={getLocalizedPath("/students/water-displacement/", language)}>
+                  {studentCopy[language].challenges['water-displacement'].heading} →
+                </a><br />
                 <a className="lab-link" href={getLocalizedPath("/experiment-builder/", language)}>{labels.builderLink}</a>
               </div>
               <div className="section-visual animate-on-scroll">
-                <div className="mockup-container">
-                  <div className="mockup-header">
-                    <span className="mockup-title">{extra.readingsTitle}</span>
-                    <span className="mockup-badge">{labels.example}</span>
-                  </div>
-                  <div className="mockup-content">
-                    {extra.readings.map(([label, value]) => (
-                      <div className="actual-row" key={label}>
-                        <span className="actual-property">{label}</span>
-                        <span className="actual-value">{value}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
+                <LampPreview language={language} />
               </div>
             </div>
           </div>

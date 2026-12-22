@@ -47,6 +47,9 @@ export const content = (
       Conviene enseñar a las familias esa última pantalla. La pregunta invita al estudiante a reflexionar sobre su trabajo. Responder forma parte de la tarea y no abre un hilo de mensajes.
     </p>
 
+    <h2><a href="/es/ai-grading/">¿Cómo revisar una nota sugerida por IA?</a></h2>
+    <p>Comprueba el paso, compara con la rúbrica y corrige la nota antes de aprobarla.</p>
+
     <h2>Cinco minutos para comprobarlo en una demostración</h2>
     <p>
       Cuando revise <a href="/es/features/">las funciones de WhimsyLabs</a> o compare proveedores, pida a quien haga la demostración que entre como estudiante y cometa un pequeño error.
