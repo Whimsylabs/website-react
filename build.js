@@ -87,7 +87,8 @@ const getPageMetadata = (lang = 'en') => ({
     description: translations[lang]?.faq?.description || "Get answers to common questions about WhimsyLabs virtual lab software, online lab simulations, and how our STEM virtual labs help students and educators.",
     keywords: "virtual lab FAQ, lab software questions, STEM education help",
   },
-  "/bett": {
+  "/bett": require("./src/i18n/bettTour.json")[lang].meta,
+  "/bett-2026": {
     title: translations[lang]?.bett?.title || "WhimsyLabs at BETT | Virtual Science Labs",
     description: translations[lang]?.bett?.description || "WhimsyLabs was featured in Tech & Learning’s Best of BETT 2026 and won the 2025 Kids Judge Bett award for Best Science Lab (Start Up).",
     keywords: "Tech & Learning Best of BETT 2026, Kids Judge Bett, virtual science lab, science education technology",
@@ -185,7 +186,8 @@ const routeComponentMap = {
   "/data-security": "DataSecurityPage",
   "/industrial": "IndustrialPage",
   "/industrial-v2": "IndustrialPageV2",
-  "/bett": "BettPage",
+  "/bett": "BettTourPage",
+  "/bett-2026": "BettPage",
   "/grants": "GrantsPage",
   "/grants/royal-society": "RoyalSocietyGrantPage",
   "/grants/science-community": "ScienceCommunityGrantPage",
@@ -351,6 +353,7 @@ async function loadReactComponents() {
       require("./src/Components/IndustrialPageV2.js").default;
     console.log("✅ Loaded IndustrialPageV2");
 
+    ReactComponents.BettTourPage = require("./src/Components/BettTourPage.js").default;
     ReactComponents.BettPage = require("./src/Components/BettPage.js").default;
     console.log("✅ Loaded BettPage");
 
@@ -1522,7 +1525,8 @@ async function generateSitemap() {
       { path: '/blog/', priority: '0.9', changefreq: 'daily' },
       { path: '/services/', priority: '0.6', changefreq: 'weekly' },
       { path: '/features/', priority: '0.8', changefreq: 'weekly' },
-      { path: '/bett/', priority: '0.5', changefreq: 'monthly' }, // Evergreen awards page (no 2027 exhibition)
+      { path: '/bett/', priority: '0.5', changefreq: 'monthly' },
+      { path: '/bett-2026/', priority: '0.3', changefreq: 'yearly' },
       { path: '/grants/', priority: '0.7', changefreq: 'weekly' }, // Grants index
       { path: '/grants/royal-society/', priority: '0.8', changefreq: 'weekly' }, // Royal Society Partnership Grants
       { path: '/grants/science-community/', priority: '0.7', changefreq: 'weekly' }, // Royal Society Science Community Grant

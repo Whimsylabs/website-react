@@ -14,6 +14,7 @@ import FAQPage from "./Components/FAQPage";
 import ContactPage from "./Components/ContactPage";
 import PrivacyPage from "./Components/PrivacyPage";
 import DataSecurityPage from "./Components/DataSecurityPage";
+import BettTourPage from "./Components/BettTourPage";
 import BettPage from "./Components/BettPage";
 import GrantsPage from "./Components/GrantsPage";
 import RoyalSocietyGrantPage from "./Components/RoyalSocietyGrantPage";
@@ -87,6 +88,8 @@ function App(props = {}) {
     if (basePath === "/data-security/" || basePath === "/data-security")
       return <DataSecurityPage language={language} />;
     if (basePath === "/bett/" || basePath === "/bett")
+      return <BettTourPage language={language} />;
+    if (basePath === "/bett-2026/" || basePath === "/bett-2026")
       return <BettPage language={language} />;
     if (basePath === "/grants/" || basePath === "/grants")
       return <GrantsPage language={language} />;

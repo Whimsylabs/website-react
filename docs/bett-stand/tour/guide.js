@@ -54,3 +54,22 @@ load.onclick=async()=>{
 }
 $('#guide').onclick=()=>tour.close()
 document.body.classList.add('enhanced')
+
+// Only the main site's explicit tour button should start a 3D download.
+// Standalone and offline visitors still get the lightweight guide first.
+if(window.frameElement){
+  const back=()=>parent.postMessage('bett-guide',location.origin)
+  const mode=location.search.slice(1)
+  for(const a of document.querySelectorAll('a[href^="https:"]'))a.target='_top'
+  if(mode==='tour'){
+    $('#guide').onclick=back
+    load.click()
+  }else if(['map','safe','schools'].includes(mode)){
+    const dialog=mode==='map'?map:$('#apply')
+    dialog.addEventListener('close',back)
+    $(mode==='map'?'#find':'[data-apply="'+mode+'"]').click()
+  }
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Escape'&&!$('dialog[open]'))back()
+  })
+}

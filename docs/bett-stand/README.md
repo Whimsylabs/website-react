@@ -2,7 +2,9 @@
 
 ![Aisle view of the 3.5 m by 2 m stand](stand.png)
 
-This is a separate Three.js study of the booked shell. The marketing site and the first booth do not import it.
+The [visitor tour](tour/README.md) uses this stand on the website at `/bett/`. The layout editor below also includes the original design.
+
+The split layout uses `posters.js` for the school and SafeLab side walls, `zones.js` for the poster above the laptops and monitor, and `tour/graphics.js` for the central tour signs. The VR, marking and builder stills come from WhimsyFlyer_2026-compressed-1.pdf. The SafeLab wall uses the supplied viscometer screenshot and the laptop shows the spill response exercise. These web images need full-resolution originals for print.
 
 From this folder, run `npm ci`, `npm test` and `npm run build`. Open `preview/index.html` in a WebGL 2 browser. The generated file embeds the assets and can be shared offline. No server, deployment or live headset is needed. Rebuild after editing the source.
 

@@ -22,7 +22,7 @@ export async function createTour(guide,unavailable){
   function move(id){
     const section=document.getElementById(id)
     if(!sections.includes(section))return
-    if(location.hash!=='#'+id)history.pushState(null,'','#'+id)
+    if(parent===window&&location.hash!=='#'+id)history.pushState(null,'','#'+id)
     // Set the chapter immediately. Only the 3D camera should travel.
     direct=Boolean(render)&&!paused
     window.scrollTo({top:section.offsetTop,behavior:'instant'})

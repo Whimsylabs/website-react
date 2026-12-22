@@ -272,7 +272,19 @@ const PAGE_EXPECTATIONS = {
     forbiddenText: ['undefined'],
     minLength: 1500,
   },
+  '/bett-stand/visit.html': {
+    requiredText: ['SM72', 'WhimsyLabs', 'Free SafeLab pilot', 'Become a founding school', 'Load 3D booth'],
+    requiredElements: ['nav', 'footer', 'dialog', 'form'],
+    forbiddenText: ['undefined', '{{fallback}}', '{{ufi}}'],
+    minLength: 5000,
+  },
   '/bett': {
+    requiredText: ['SM72', 'WhimsyLabs', 'SafeLab', '2027'],
+    requiredElements: ['nav', 'footer'],
+    forbiddenText: ['undefined'],
+    minLength: 1500,
+  },
+  '/bett-2026': {
     requiredText: ['BETT', 'WhimsyLabs'],
     requiredElements: ['nav', 'footer'],
     forbiddenText: ['undefined'],
@@ -421,14 +433,15 @@ function validateFile(filePath, relativePath) {
   const errors = [];
   const warnings = [];
 
-  const html = fs.readFileSync(filePath, 'utf8');
-
-  // Determine page type from path
   const pageType = getPageType(relativePath);
+  // The embedded tour is a standalone document with a bundled module, outside React.
+  const embedded = pageType === '/bett-stand/visit.html';
+  const source = fs.readFileSync(filePath, 'utf8');
+  const html = embedded ? source.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '') : source;
   const expectations = PAGE_EXPECTATIONS[pageType] || PAGE_EXPECTATIONS['/'];
 
   // Extract root content (what React rendered)
-  const rootContent = extractRootContent(html);
+  const rootContent = embedded ? html.match(/<body>([\s\S]*)<\/body>/)?.[1] || '' : extractRootContent(html);
 
   // Block raw translation keys in visible text even when a page renders enough HTML to pass.
   const rawKey = rootContent.match(/>\s*((?:dataSecurity|faq|home|contact|services|students|common|footer|header|physics|chemistry|biology)(?:\.[\w-]+)+)\s*</);

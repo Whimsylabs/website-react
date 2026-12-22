@@ -96,7 +96,8 @@ class MetadataInjector {
         description: t.contact?.description || 'Get in touch with WhimsyLabs to request a trial for your school or ask questions about our virtual lab software for STEM education.',
         keywords: 'contact WhimsyLabs, virtual lab trial, virtual lab demo request, school science software inquiry',
       },
-      '/bett': {
+      '/bett': require('../src/i18n/bettTour.json')[lang].meta,
+      '/bett-2026': {
         title: t.bett?.title || 'WhimsyLabs at BETT | Virtual Science Labs',
         description: t.bett?.description || 'WhimsyLabs was featured in Tech & Learning’s Best of BETT 2026 and won the 2025 Kids Judge Bett award for Best Science Lab (Start Up).',
         keywords: 'Tech & Learning Best of BETT 2026, Kids Judge Bett, virtual science lab, science education technology',
@@ -566,9 +567,6 @@ class MetadataInjector {
 
     }
 
-    // /bett/ is an evergreen awards page (we are not exhibiting at Bett 2027),
-    // so it carries no Event schema. Re-add one with real dates if that changes.
-
     // Generate Breadcrumb schema for non-home pages (except blog posts which have their own)
     const normalizedRoute = route.replace(/\/$/, ''); // Remove trailing slash
     const isBlogPost = route.includes('/blog/') && route !== '/blog' && !route.endsWith('/blog/') && !route.endsWith('/blog');
@@ -598,7 +596,8 @@ class MetadataInjector {
         'students': studentCopy[routeLang]?.students,
         'industrial': 'SafeLab',
         'faq': 'FAQ',
-        'bett': 'BETT',
+        'bett': 'Bett 2027',
+        'bett-2026': 'Bett 2026',
         'send': 'SEND',
         'ai-assessment': 'AI Assessment',
         'royal-society': 'Royal Society',

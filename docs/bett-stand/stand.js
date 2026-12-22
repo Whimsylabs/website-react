@@ -1,3 +1,4 @@
+import {schoolWall,pilotWall} from './posters.js'
 import * as T from 'three'
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js'
 import {shell,benches,cast,zone,poster,defaultAngle} from './layout.js'
@@ -245,7 +246,7 @@ function headset(top) {
 export function makeStand(scene,photos,tour=null) {
   const skins=[]
   const images={
-    tour,back:tour?.back || art.mural(),centre:tour?.centre || art.centre(true),school:art.side(false,null,true),
+    tour,back:tour?.back || art.mural(),centre:tour?.centre || art.centre(true),school:schoolWall(photos),
     left:art.counter(false),front:art.front(),invitation:art.invitation()
   }
   images.splitCounter=tour?.wrap || zones.laptopCounter()
@@ -258,7 +259,7 @@ export function makeStand(scene,photos,tour=null) {
   function prepare(name) {
     images.originalSide=art.side(true,name)
     images.originalCounter=art.counter(true,name)
-    images.splitSide=zones.trainingWall(photos,name)
+    images.splitSide=pilotWall(photos,name)
     images.laptop=zones.laptopPoster(photos,name)
     selectArtwork()
   }
@@ -274,7 +275,7 @@ export function makeStand(scene,photos,tour=null) {
     split=isSplit
     invite.visible=split
     images.centre=tour?.centre || art.centre(split)
-    images.school=art.side(false,null,split)
+    images.school=split?schoolWall(photos):art.side(false,null)
     shellParts.selectPanels(split)
     selectArtwork()
     replace(right.wrap,images.right)
@@ -295,7 +296,7 @@ export function makeStand(scene,photos,tour=null) {
   const replay=monitor(pivot,cast.screen,mirror)
   const screens=zones.laptopScreens(photos)
   const desktop=laptop(right.top,-.31,screens.education)
-  const safe=laptop(right.top,.31,tour?.dashboard || screens.safe)
+  const safe=laptop(right.top,.31,screens.safe)
   return {...shellParts,images,turn,useLogo,useDesign,displays:{vr,replay,desktop,safe},
     counters:{left,right,small},invite,goggles}
 }

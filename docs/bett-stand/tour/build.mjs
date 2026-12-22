@@ -9,6 +9,10 @@ const read=file=>readFile(file,'utf8')
 const file='preview/bett/tour'
 const site='preview/site/bett/tour'
 await Promise.all([file,site].map(dir=>mkdir(dir,{recursive:true})))
+// Export a self-contained web runtime for the site. CI has no Unity checkout.
+const publish=process.argv.includes('--site')
+const target='../../public/bett-stand'
+if(publish)await mkdir(target,{recursive:true})
 const key=(await read('../../src/Components/BettPage.js')).match(/access_key:\s*["']([^"']+)["']/)?.[1]
 if(!key)throw new Error('Configure the Bett form before building the tour')
 const encode=async(src,quality,width)=>{
@@ -36,7 +40,7 @@ const assets={
 }
 const options={bundle:true,minify:true,write:false,target:'es2022',
   define:{STAND_ASSETS:JSON.stringify(assets)},
-  loader:{'.png':'dataurl','.jpg':'dataurl'},legalComments:'inline',
+  loader:{'.png':'dataurl','.jpg':'dataurl','.webp':'dataurl'},legalComments:'inline',
   plugins:[{name:'web-screen-textures',setup(builder){
     builder.onLoad({filter:/(testLab\.png|Sandbox\.jpg)$/},async({path})=>({
       contents:'export default '+JSON.stringify(uri('image/webp',await encode(path,82))),loader:'js'
@@ -46,7 +50,9 @@ const css=await read('tour/style.css')+await read('tour/focus.css')+await read('
 const template=(await read('tour/page.html')).replace('/*css*/',()=>css)
 const license='/*! Three.js\n'+await read('node_modules/three/LICENSE')+'*/\n'
 for(const [name,type,bytes] of Object.values(resources)){
-  if(!type.startsWith('video/'))await writeFile(site+'/'+name,bytes)
+  if(type.startsWith('video/'))continue
+  await writeFile(site+'/'+name,bytes)
+  if(publish)await writeFile(target+'/'+name,bytes)
 }
 // Same Cloudinary account and clip as LandingDemo. Replace the public ID
 // when the Bett recording is available. Both VR screens share one decoder.
@@ -60,6 +66,7 @@ const hosted={
 const scene=await build({...options,entryPoints:['tour/client.js'],format:'esm'})
 const chunk=license+scene.outputFiles[0].text
 await writeFile(site+'/tour.js',chunk)
+if(publish)await writeFile(target+'/tour.js',chunk)
 for(const offline of [true,false]){
   // The online guide must not pull in any of the 3D code, textures or model data.
   // The single-file copy keeps the same click gate but needs no module server.
@@ -72,12 +79,13 @@ for(const offline of [true,false]){
   const {hall,lab,titration,detail}=vars
   const payload=JSON.stringify({key,hall,detail,...(offline?{lab,titration}:hosted)}).replaceAll('<','\\u003c')
   const html=template.replace(/{{(\w+)}}/g,(_,key)=>vars[key])
-    .replace('<!--robots-->',offline?'<meta name="robots" content="noindex">':'')
+    .replace('<!--robots-->',offline||publish?'<meta name="robots" content="noindex">':'')
     .replace('<!--scripts-->',()=>'<script type="application/json" id="data">'+payload+'</script>'+
       '<script'+(offline?'':' type="module"')+'>'+code+'</script>')
   await writeFile((offline?file:site)+'/index.html',html)
   if(offline)console.log('Single file',Buffer.byteLength(html),'bytes')
   else {
+    if(publish)await writeFile(target+'/visit.html',html)
     const images=resources.fallback[2].length+resources.ufi[2].length+resources.logo[2].length
     console.log('Guide with images (gzip)',images+gzipSync(html).length,'bytes')
     console.log('3D on demand (gzip)',gzipSync(chunk).length,'bytes')

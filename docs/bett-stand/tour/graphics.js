@@ -86,19 +86,5 @@ export function tourArt(photos,drawing,qr) {
   c.lineWidth=8
   c.stroke()
   c.stroke(new Path2D('M916 691 V723'))
-  const dashboard=paint(960,540,'#eef2fa',(c,w)=>{
-    c.fillStyle='#ffcf44'
-    c.fillRect(0,0,w,91)
-    type(c,'SafeLab',39,70,62)
-    type(c,'Pilot preview',715,56,30)
-    type(c,'Choose a task',45,177,52)
-    ;['Check equipment','Calibrate a probe','Record a reading'].forEach((label,i)=>{
-      c.fillStyle='white'
-      c.fillRect(43,213+i*100,523,83)
-      type(c,label,67,266+i*100,36)
-    })
-    type(c,'0%',738,358,68,navy,165,'center')
-    type(c,'Practice',737,418,31,navy,175,'center')
-  })
-  return {sign,centre,back,sides,wrap,dashboard}
+  return {sign,centre,back,sides,wrap}
 }

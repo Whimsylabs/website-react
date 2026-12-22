@@ -1,0 +1,317 @@
+{
+  "en": {
+    "meta": {
+      "title": "WhimsyLabs at Bett 2027 | Virtual science labs at SM72",
+      "description": "Tour stand SM72 at Bett UK 2027. Try secondary science in VR and on desktop, replay a pupil’s method and explore the free SafeLab pilot for colleges."
+    },
+    "when": "20–22 January 2027",
+    "map": "Find stand SM72",
+    "intro": "What happens if you add one drop too many? Step into a secondary school science lab, try a titration and see how a teacher can replay your method.",
+    "tour": "Load 3D booth",
+    "alt": "WhimsyLabs stand SM72 with a VR station on the left and separate school and SafeLab laptops on the right.",
+    "guide": "Explore the demos",
+    "close": "Close",
+    "stops": [
+      [
+        "Try a titration in VR",
+        "Turn the tap and watch the flask. Stop when you think you’ve reached the endpoint. Everyone else can follow the headset view on the second monitor.",
+        "Try the desktop challenge"
+      ],
+      [
+        "Change the sample",
+        "Start with a curriculum practical in the desktop editor. Give each pupil a different unknown concentration, then let them choose their equipment. Whimsycat can offer hints based on what they do.",
+        "Explore the lab builder"
+      ],
+      [
+        "Replay the method",
+        "Did they rinse the burette? Replay the attempt and see how technique and equipment choice affect the mark. One reflection question follows from the pupil’s own actions.",
+        "See how marking works"
+      ]
+    ],
+    "school": "Founding Schools",
+    "paid": "Paid early access for secondary science departments starts in February 2027. Tell us how many pupils you have in mind and we’ll send the available practicals and a quote.",
+    "schoolCTA": "Register school interest",
+    "pilot": "Free SafeLab pilot",
+    "free": "Teach apprentices or adult learners? Help us test virtual process training for colleges and training providers. Tell us which procedure your learners need to practise.",
+    "pilotCTA": "Apply for the free pilot",
+    "archive": "Bett 2026 highlights",
+    "email": "Email the team",
+    "meet": {
+      "title": "Meet the team",
+      "stand": "In person at Bett · SM72",
+      "standWhen": "20–22 January 2027 · 15 min · 10am–4pm UK",
+      "online": "Online demo · Google Meet",
+      "onlineWhen": "Weekdays from 25 January 2027 · 30 min · 10am–4pm UK",
+      "weekday": "Please choose a weekday.",
+      "date": "Date",
+      "uk": "UK time",
+      "name": "Your name",
+      "email": "Email",
+      "manual": "Choose a preferred time. Send the email draft and we’ll confirm availability by email. No slot is reserved yet.",
+      "draft": "Open email draft",
+      "loading": "Please wait…",
+      "check": "Check your email for a code. We’ll recheck the time when you confirm.",
+      "code": "Six-digit code",
+      "wrong": "Check the code and try again.",
+      "confirm": "Confirm meeting",
+      "verify": "Send verification code",
+      "booked": "Booked. Check your calendar invitation.",
+      "empty": "No times available.",
+      "retry": "Choose again",
+      "taken": "That time is unavailable.",
+      "error": "We couldn’t confirm. Check your inbox before trying again."
+    }
+  },
+  "es": {
+    "meta": {
+      "title": "WhimsyLabs en Bett 2027 | Laboratorios virtuales en SM72",
+      "description": "Visita el stand SM72 de Bett UK 2027. Prueba ciencias de secundaria en RV y ordenador, revisa cada paso y conoce el piloto gratuito de SafeLab."
+    },
+    "when": "20–22 de enero de 2027",
+    "map": "Localiza el stand SM72",
+    "intro": "¿Qué pasa si añades una gota de más? Entra en un laboratorio de secundaria, prueba una valoración y descubre cómo el docente puede revisar tu método.",
+    "tour": "Ver el stand 3D en inglés",
+    "alt": "Stand SM72 con realidad virtual a la izquierda y dos portátiles para secundaria y SafeLab a la derecha.",
+    "guide": "Ver demostraciones",
+    "close": "Cerrar",
+    "stops": [
+      [
+        "Una valoración en RV",
+        "Abre la llave y observa el matraz. Detente al llegar al punto final. La clase puede seguir la vista del visor en la segunda pantalla.",
+        "Probar en el ordenador"
+      ],
+      [
+        "Cambia la muestra",
+        "Adapta una práctica del currículo. Asigna una concentración desconocida distinta a cada estudiante y deja que elija el material. Whimsycat puede darle pistas según lo que haga.",
+        "Explorar el editor"
+      ],
+      [
+        "Revisa el método",
+        "¿Enjuagó la bureta? Revisa cómo influyen la técnica y el material en la nota. Una pregunta de reflexión se basa en las acciones del estudiante.",
+        "Ver la evaluación"
+      ]
+    ],
+    "school": "Centros fundadores",
+    "paid": "El acceso anticipado de pago para secundaria empieza en febrero de 2027. Indica el número de estudiantes y te enviaremos las prácticas disponibles y un presupuesto.",
+    "schoolCTA": "Registrar interés",
+    "pilot": "Piloto gratuito de SafeLab",
+    "free": "¿Formas a aprendices o adultos? Prueba la formación virtual en procesos para centros de formación profesional. Cuéntanos qué procedimiento queréis practicar.",
+    "pilotCTA": "Solicitar el piloto",
+    "archive": "Lo mejor de Bett 2026",
+    "email": "Contactar por correo",
+    "meet": {
+      "title": "Conoce al equipo",
+      "stand": "En persona en Bett · SM72",
+      "standWhen": "20–22 de enero de 2027 · 15 min · 10–16 h del Reino Unido",
+      "online": "Demo en línea · Google Meet",
+      "onlineWhen": "Desde el 25 de enero de 2027, de lunes a viernes · 30 min · 10–16 h del Reino Unido",
+      "weekday": "Elige un día laborable.",
+      "date": "Fecha",
+      "uk": "Hora del Reino Unido",
+      "name": "Nombre",
+      "email": "Correo electrónico",
+      "manual": "Elige una hora y envía el borrador. Confirmaremos la disponibilidad por correo. Aún no hay reserva.",
+      "draft": "Abrir borrador",
+      "loading": "Espera…",
+      "check": "Busca el código en tu correo. Volveremos a comprobar la hora al confirmar.",
+      "code": "Código de seis dígitos",
+      "wrong": "Revisa el código.",
+      "confirm": "Confirmar reunión",
+      "verify": "Enviar código",
+      "booked": "Reserva confirmada. Consulta la invitación.",
+      "empty": "No hay horas disponibles.",
+      "retry": "Volver a elegir",
+      "taken": "Hora no disponible.",
+      "error": "No pudimos confirmar. Comprueba tu correo antes de repetir."
+    }
+  },
+  "fr": {
+    "meta": {
+      "title": "WhimsyLabs au Bett 2027 | Labos virtuels au stand SM72",
+      "description": "Visitez le stand SM72 du Bett UK 2027. Testez les sciences du secondaire en RV ou sur ordinateur, revoyez les gestes et découvrez le pilote gratuit SafeLab."
+    },
+    "when": "20–22 janvier 2027",
+    "map": "Trouver le stand SM72",
+    "intro": "Et si vous ajoutiez une goutte de trop ? Entrez dans un laboratoire du secondaire, essayez un titrage et voyez comment un enseignant peut revoir votre démarche.",
+    "tour": "Stand 3D en anglais",
+    "alt": "Stand SM72 avec la réalité virtuelle à gauche et les ordinateurs du secondaire et de SafeLab à droite.",
+    "guide": "Voir les démos",
+    "close": "Fermer",
+    "stops": [
+      [
+        "Un titrage en RV",
+        "Ouvrez le robinet et observez la solution. Arrêtez au point de virage. La classe peut suivre ce que vous voyez dans le casque sur le second écran.",
+        "Essayer sur ordinateur"
+      ],
+      [
+        "Modifiez l’échantillon",
+        "Adaptez un TP du programme. Donnez à chaque élève une concentration inconnue différente et laissez-le choisir son matériel. Whimsycat peut réagir à ses gestes avec un indice.",
+        "Explorer l’éditeur"
+      ],
+      [
+        "Revoyez la démarche",
+        "L’élève a-t-il rincé la burette ? Revoyez les gestes et le choix du matériel qui comptent dans la note. Une question porte sur ce que l’élève a fait.",
+        "Voir l’évaluation"
+      ]
+    ],
+    "school": "Écoles fondatrices",
+    "paid": "L’accès anticipé payant pour le secondaire commence en février 2027. Indiquez le nombre d’élèves pour recevoir la liste des TP disponibles et un devis.",
+    "schoolCTA": "Signaler mon intérêt",
+    "pilot": "Pilote gratuit SafeLab",
+    "free": "Vous formez des apprentis ou des adultes ? Testez nos simulations de procédures en formation professionnelle. Quelle procédure aimeriez-vous leur faire répéter ?",
+    "pilotCTA": "Participer au pilote",
+    "archive": "Temps forts du Bett 2026",
+    "email": "Contacter l’équipe",
+    "meet": {
+      "title": "Rencontrer l’équipe",
+      "stand": "Sur place au Bett · SM72",
+      "standWhen": "20–22 janvier 2027 · 15 min · 10–16 h à Londres",
+      "online": "Démo en ligne · Google Meet",
+      "onlineWhen": "En semaine dès le 25 janvier 2027 · 30 min · 10–16 h à Londres",
+      "weekday": "Choisissez un jour de semaine.",
+      "date": "Date",
+      "uk": "Heure de Londres",
+      "name": "Votre nom",
+      "email": "E-mail",
+      "manual": "Choisissez un horaire et envoyez le brouillon. Nous confirmerons par e-mail. Aucun créneau réservé pour l’instant.",
+      "draft": "Ouvrir le brouillon",
+      "loading": "Patientez…",
+      "check": "Consultez vos e-mails. Nous revérifierons la disponibilité à la confirmation.",
+      "code": "Code à six chiffres",
+      "wrong": "Vérifiez le code.",
+      "confirm": "Confirmer le rendez-vous",
+      "verify": "Envoyer le code",
+      "booked": "Réservation confirmée. Consultez votre invitation.",
+      "empty": "Aucun créneau disponible.",
+      "retry": "Choisir à nouveau",
+      "taken": "Créneau indisponible.",
+      "error": "Confirmation impossible. Vérifiez vos e-mails avant de réessayer."
+    }
+  },
+  "de": {
+    "meta": {
+      "title": "WhimsyLabs auf der Bett 2027 | Virtuelle Labore an SM72",
+      "description": "Besuchen Sie Stand SM72 auf der Bett UK 2027. Testen Sie Schulversuche am PC und in VR, prüfen Sie Arbeitsschritte und entdecken Sie das kostenlose SafeLab-Pilotprojekt."
+    },
+    "when": "20.–22. Januar 2027",
+    "map": "Stand SM72 finden",
+    "intro": "Was passiert bei einem Tropfen zu viel? Testen Sie eine Titration im Schullabor der Sekundarstufe und sehen Sie, wie Lehrkräfte den Ablauf nachverfolgen.",
+    "tour": "3D-Rundgang auf Englisch",
+    "alt": "Stand SM72 mit VR links und zwei Laptops für Schule und SafeLab rechts.",
+    "guide": "Demos entdecken",
+    "close": "Schließen",
+    "stops": [
+      [
+        "Titration in VR",
+        "Öffnen Sie den Hahn und beobachten Sie den Kolben. Stoppen Sie am Endpunkt. Die Klasse kann die Sicht aus der Brille am zweiten Bildschirm verfolgen.",
+        "Am PC ausprobieren"
+      ],
+      [
+        "Die Probe ändern",
+        "Passen Sie einen Lehrplanversuch an. Geben Sie jedem Kind eine andere unbekannte Konzentration und lassen Sie die Geräte frei wählen. Whimsycat kann passende Hinweise geben.",
+        "Zum Laboreditor"
+      ],
+      [
+        "Den Ablauf ansehen",
+        "Wurde die Bürette gespült? Sehen Sie, wie Technik und Gerätewahl in die Note einfließen. Eine Reflexionsfrage bezieht sich auf den eigenen Versuch.",
+        "Zur Bewertung"
+      ]
+    ],
+    "school": "Gründungsschulen",
+    "paid": "Der kostenpflichtige Vorabzugang für die Sekundarstufe beginnt im Februar 2027. Nennen Sie uns die Gruppengröße für eine Versuchsliste und ein Angebot.",
+    "schoolCTA": "Interesse anmelden",
+    "pilot": "Kostenloser SafeLab-Pilot",
+    "free": "Bilden Sie Erwachsene oder Lehrlinge aus? Testen Sie virtuelle Arbeitsabläufe für die berufliche Bildung. Welchen Ablauf möchten Sie üben lassen?",
+    "pilotCTA": "Für den Piloten bewerben",
+    "archive": "Highlights der Bett 2026",
+    "email": "E-Mail ans Team",
+    "meet": {
+      "title": "Team treffen",
+      "stand": "Vor Ort auf der Bett · SM72",
+      "standWhen": "20.–22. Januar 2027 · 15 Min. · 10–16 Uhr London",
+      "online": "Online-Demo · Google Meet",
+      "onlineWhen": "Mo–Fr ab 25. Januar 2027 · 30 Min. · 10–16 Uhr London",
+      "weekday": "Bitte einen Wochentag wählen.",
+      "date": "Datum",
+      "uk": "Londoner Zeit",
+      "name": "Name",
+      "email": "E-Mail",
+      "manual": "Wunschzeit wählen und E-Mail senden. Wir bestätigen die Verfügbarkeit per E-Mail. Es ist noch kein Termin reserviert.",
+      "draft": "E-Mail-Entwurf öffnen",
+      "loading": "Bitte warten…",
+      "check": "Code im Postfach nachsehen. Wir prüfen die Verfügbarkeit erneut bei Bestätigung.",
+      "code": "Sechsstelliger Code",
+      "wrong": "Code prüfen.",
+      "confirm": "Termin bestätigen",
+      "verify": "Code senden",
+      "booked": "Gebucht. Bitte Einladung prüfen.",
+      "empty": "Keine Termine verfügbar.",
+      "retry": "Neu wählen",
+      "taken": "Termin nicht verfügbar.",
+      "error": "Keine Bestätigung. Vor dem nächsten Versuch das Postfach prüfen."
+    }
+  },
+  "jp": {
+    "meta": {
+      "title": "Bett 2027 の WhimsyLabs | SM72 でバーチャル理科実験",
+      "description": "Bett UK 2027 の SM72 ブースを見学。中高生向けに VR やパソコンで実験し、操作を再生して評価する方法を紹介します。職業訓練向けの SafeLab 無料パイロットにもお申し込みいただけます。"
+    },
+    "when": "2027年1月20日〜22日",
+    "map": "SM72 の場所を見る",
+    "intro": "一滴多く加えるとどうなるでしょうか。中高生向けの実験室で滴定を体験し、先生が実験の手順を再生する様子を見てみましょう。",
+    "tour": "3D ブースを開く（英語）",
+    "alt": "SM72 ブースの左に VR 体験、右に学校用と SafeLab 用のパソコンがあります。",
+    "guide": "デモを見る",
+    "close": "閉じる",
+    "stops": [
+      [
+        "VR で滴定",
+        "コックを開いてフラスコを観察し、終点で止めてみましょう。別の画面でクラス全員が同じ映像を見られます。",
+        "パソコンで挑戦"
+      ],
+      [
+        "試料を変える",
+        "授業用の実験を編集し、生徒ごとに未知試料の濃度を変えます。器具は生徒が選び、操作に応じて Whimsycat がヒントを出せます。",
+        "実験エディターを見る"
+      ],
+      [
+        "手順を再生",
+        "ビュレットを洗いましたか。操作や器具の選択が評価にどう影響するかを確認できます。振り返りの設問の一つは本人の操作に基づきます。",
+        "評価方法を見る"
+      ]
+    ],
+    "school": "先行導入校の募集",
+    "paid": "中学・高校の理科向け有料先行アクセスは2027年2月開始です。生徒数をお知らせいただければ、利用できる実験の一覧と見積もりをお送りします。",
+    "schoolCTA": "先行導入に関心を登録",
+    "pilot": "SafeLab 無料パイロット",
+    "free": "職業訓練機関で実習生や社会人を指導する方へ。作業手順を仮想環境で練習するプログラムに参加しませんか。練習したい手順を教えてください。",
+    "pilotCTA": "無料で参加を申し込む",
+    "archive": "Bett 2026 のハイライト",
+    "email": "メールで問い合わせる",
+    "meet": {
+      "title": "チームと話す",
+      "stand": "Bett 会場で対面 · SM72",
+      "standWhen": "2027年1月20〜22日 · 15分 · 英国時間10〜16時",
+      "online": "オンラインデモ · Google Meet",
+      "onlineWhen": "2027年1月25日以降の平日 · 30分 · 英国時間10〜16時",
+      "weekday": "平日を選択してください。",
+      "date": "日付",
+      "uk": "英国時間",
+      "name": "お名前",
+      "email": "メールアドレス",
+      "manual": "希望日時を選んでメールを送信してください。空き状況はメールでお知らせします。まだ予約は確定していません。",
+      "draft": "メールを作成",
+      "loading": "処理中…",
+      "check": "メールのコードを入力してください。確定時に空き状況を再確認します。",
+      "code": "6桁のコード",
+      "wrong": "コードをご確認ください。",
+      "confirm": "予約を確定",
+      "verify": "コードを送信",
+      "booked": "予約完了。招待メールをご確認ください。",
+      "empty": "空きがありません。",
+      "retry": "選び直す",
+      "taken": "この時間は空いていません。",
+      "error": "確認できませんでした。再試行の前にメールをご確認ください。"
+    }
+  }
+}

@@ -37,6 +37,9 @@ jobs:
       run: npm ci
       
     - name: Build static site
+      env:
+        REACT_APP_BETT_BOOKING_URL: ${{ vars.REACT_APP_BETT_BOOKING_URL }}
+        REACT_APP_BETT_TURNSTILE_KEY: ${{ vars.REACT_APP_BETT_TURNSTILE_KEY }}
       run: npm run build-static
       
     - name: Setup Pages

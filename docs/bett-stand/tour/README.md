@@ -1,6 +1,8 @@
 # Bett UK 2027 · SM72 visitor tour
 
-This English preview is separate from the stand layout editor and the public site build. The web export serves one HTML guide to readers and crawlers. The local server and single-file copy request no indexing. The web export itself allows indexing when published. The page has no public navigation entry yet.
+The website builds a translated HTML guide at `/bett/` for each language. The previous page lives at `/bett-2026/`. The guide opens this English tour, map and enquiry forms on demand. Only the 3D button loads the scene. The embedded document points back to the guide as its canonical page.
+
+After changing the stand, run `npm run build:tour -- --site` from `docs/bett-stand` and commit the generated files in `public/bett-stand/` with the sources. This keeps the Unity checkout out of the site build. Refresh `tour/stand.png` from the initial camera view when artwork changes. Run `npm run build-static` at the repo root to update the local review site. These steps do not deploy.
 
 ## Preview
 
@@ -21,9 +23,11 @@ In 3D, scroll through the whole tour or select a stop to fly straight there. Hov
 
 For optional browser tests install Python Playwright and its Chromium browser. Run `python tour/smoke.py` after building to check the offline copy, picking, focus, navigation, playback and intercepted form submissions. With the preview server running, use `python tour/guide_test.py` to check requests, mobile layout, switching views and the guide without JavaScript or WebGL.
 
+Run `python tour/site_test.py http://localhost:8796` against the built website to test both routes and the embedded booth.
+
 ## Media and launch checks
 
 - The original Whimsycat FBX and colour atlas are read at build time. The scene reuses the existing stand and tints the original linework from `public/images/Transbackground.png` across all three walls.
-- In `build.mjs`, change `clip` to the approved Cloudinary public ID for the VR demo. Both monitors share one video. The education station and video player reuse `/labs/titration/tour.mp4` from the website. To host that clip externally too, update `hosted.titration` to the CORS-enabled URL. Only the offline export embeds local video files. The SafeLab laptop shows an illustrative dashboard pending real footage.
+- In `build.mjs`, change `clip` to the approved Cloudinary public ID for the VR demo. Both monitors share one video. The education station and video player reuse `/labs/titration/tour.mp4` from the website. To host that clip externally too, update `hosted.titration` to the CORS-enabled URL. Only the offline export embeds local video files. The SafeLab laptop shows the spill response still.
 - Check the two map extracts against the latest organiser plan before public use. These are from the supplied 14 December 2026 floorplan. If the crop changes, update the SM72 marker positions in `style.css`.
 - The QR signs start addressed email drafts. The two staff forms use the existing Bett Web3Forms key with separate programme tags. Check delivery to the intended inbox before launch. There is no checkout, guaranteed place or fixed price. Keep paid Founding Schools enquiries separate from the free SafeLab pilot funded by Ufi VocTech Trust.

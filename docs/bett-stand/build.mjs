@@ -4,7 +4,7 @@ import {readFile, mkdir, writeFile} from 'node:fs/promises'
 const read = path => readFile(path, 'utf8')
 const js = await build({
   entryPoints: ['viewer.js'], bundle: true, write: false, minify: true,
-  loader: {'.png':'dataurl', '.jpg':'dataurl', '.svg':'dataurl'}
+  loader: {'.png':'dataurl', '.jpg':'dataurl','.webp':'dataurl', '.svg':'dataurl'}
 })
 const css = await read('viewer.css')
 const license = '<!-- Three.js\n' + await read('node_modules/three/LICENSE') + '-->'

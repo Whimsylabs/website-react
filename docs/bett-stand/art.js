@@ -1,3 +1,8 @@
+import vrShot from './artwork/vr.webp'
+import marks from './artwork/marks.webp'
+import builder from './artwork/builder.webp'
+import viscometer from './artwork/viscometer.webp'
+import spill from './artwork/spill.webp'
 import logo from '../../public/images/logo.png'
 import cat from '../../public/images/cat_beaker.png'
 import vr from '../../public/images/cat_vr.png'
@@ -9,7 +14,7 @@ import supported from './Supported.png'
 const navy = '#201865', purple = '#6143d8', pink = '#ff64b0', aqua = '#74e8fb'
 const photos = {}
 export async function loadArt() {
-  for (const [name,src] of Object.entries({logo,cat,vr,lab,bench,funded,supported})) {
+  for (const [name,src] of Object.entries({logo,cat,vr,lab,bench,funded,supported,vrShot,marks,builder,viscometer,spill})) {
     const img = new Image()
     img.src = src
     await img.decode()

@@ -24,7 +24,8 @@ const Footer = ({ t, currentLang }) => {
                 <li><a href={getLocalizedPath("/school-trial/", currentLang)} className="nav-link">{journeys[currentLang].trial}</a></li>
                 <li><a href={getLocalizedPath("/students", currentLang)} className="nav-link">{audienceCopy[currentLang].students}</a></li>
                 <li><a href="/industrial/" className="nav-link">{audienceCopy[currentLang].industry} · SafeLab</a></li>
-                <li><a href={getLocalizedPath("/bett", currentLang)} className="nav-link" aria-label={t('footer.bettLabel')}>{t('footer.bett')}</a></li>
+                <li><a href={getLocalizedPath("/bett/", currentLang)} className="nav-link">Bett 2027</a></li>
+                <li><a href={getLocalizedPath("/bett-2026/", currentLang)} className="nav-link" aria-label={t('footer.bettLabel')}>{t('footer.bett')}</a></li>
                 <li><a href={getLocalizedPath("/contact", currentLang)} className="nav-link" aria-label={t('footer.contactLabel')}>{t('footer.contact')}</a></li>
                 <li><a href={getLocalizedPath("/blog", currentLang)} className="nav-link" aria-label={t('footer.blogLabel')}>{t('footer.blog')}</a></li>
                 <li><a href={getLocalizedPath("/", currentLang) + '#practical-emails'} className="nav-link">{practicalEmails[currentLang]?.footer || practicalEmails.en.footer}</a></li>

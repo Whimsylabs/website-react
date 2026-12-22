@@ -98,9 +98,10 @@ export function laptopPoster(photos,credit) {
     bar(c,0,0,mid,h,violet)
     bar(c,0,565,mid,28,'#74e8fb')
     type(c,'Education',mid/2,230,137,'white',578,'center')
-    type(c,'Secondary',mid/2,374,91,'white',564,'center')
-    type(c,'school science',mid/2,477,91,'white',564,'center')
-    c.drawImage(photos.cat,134,578,382,382*photos.cat.height/photos.cat.width)
+    type(c,'Build a',mid/2,374,91,'white',564,'center')
+    type(c,'practical',mid/2,477,91,'white',564,'center')
+    const shot=photos.builder
+    c.drawImage(shot,33,655,584,584*shot.height/shot.width)
     stripe(c,mid,h,38)
     const x=mid*1.5+19
     type(c,'SafeLab',x,230,141,ink,542,'center')
@@ -118,11 +119,11 @@ export function laptopScreens(photos) {
     c.drawImage(photos.bench,0,132,w,h-132)
     type(c,'Education',480,100,108,'white',840,'center')
   })
-  const safe=paint(960,540,ink,(c,w)=>{
-    bar(c,0,0,w,24,gold)
-    type(c,'SafeLab',480,205,174,gold,850,'center')
-    type(c,'Virtual process training',480,311,69,'white',870,'center')
-    type(c,'Demo',480,460,76,gold,840,'center')
+  const safe=paint(960,540,ink,(c,w,h)=>{
+    c.drawImage(photos.spill,0,0,w,h)
+    bar(c,0,0,w,92,gold)
+    type(c,'SafeLab',24,68,64,ink,330)
+    type(c,'Spill response',925,65,47,ink,520,'right')
   })
   return {education,safe}
 }
@@ -152,21 +153,8 @@ export function laptopCounter() {
   })
 }
 
-export function trainingWall(photos,credit) {
-  return paint(1800,1930,'white',(c,w,h)=>{
-    header(c,w)
-    type(c,'Train tomorrow’s',84,252,185,ink,1590)
-    type(c,'lab technicians.',84,451,185,ink,1590)
-    type(c,'Practise a procedure in VR.',97,765,95,ink,1580)
-    type(c,'Spot mistakes. Try again.',97,881,95,ink,1580)
-    // Keep both marks in the middle of the panel, above the front display.
-    const ufi=photos[credit]
-    const markHeight=254
-    c.drawImage(ufi,494,960,markHeight*ufi.width/ufi.height,markHeight)
-    c.drawImage(photos.logo,1120,960,markHeight*photos.logo.width/photos.logo.height,markHeight)
-    bar(c,0,1350,w,580,'#ebf2ff')
-    pipe(c,'M-30 1720 H697 Q775 1720 775 1630 V1490 M775 1740 H1435 Q1490 1740 1490 1810 V1980')
-    gauge(c,775,1613,207,.34)
-    stripe(c,w-52,h)
-  })
+export function equipment(c,w,h) {
+  bar(c,0,1329,w,h-1329,'#dce7fd')
+  pipe(c,'M-30 1720 H697 Q775 1720 775 1630 V1490 M775 1740 H1435 Q1490 1740 1490 1810 V1980')
+  gauge(c,775,1613,207,.34)
 }

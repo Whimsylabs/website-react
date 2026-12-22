@@ -33,6 +33,8 @@ jobs:
       - name: Build Static Site (MPA) 🏗️
         env:
           REACT_APP_CRM_WEBHOOK_URL: ${{ vars.REACT_APP_CRM_WEBHOOK_URL }}
+          REACT_APP_BETT_BOOKING_URL: ${{ vars.REACT_APP_BETT_BOOKING_URL }}
+          REACT_APP_BETT_TURNSTILE_KEY: ${{ vars.REACT_APP_BETT_TURNSTILE_KEY }}
         run: npm run build-static
         
       - name: Verify build output 🔍
