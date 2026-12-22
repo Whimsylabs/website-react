@@ -27,6 +27,20 @@ with sync_playwright() as playwright:
     page.goto(base + "/bett/")
     page.wait_for_selector(".sm72-preview")
     page.screenshot(path=out / "guide-desktop.png")
+    # The global page button styles must not flatten the two meeting choices.
+    choices = page.locator(".sm72-choices button")
+    assert choices.count() == 2
+    assert choices.first.evaluate("el => parseFloat(getComputedStyle(el).paddingLeft)") >= 16
+    choices.first.click()
+    if page.locator('#meet [type="date"]').count():
+        assert page.locator('#meet [type="date"]').get_attribute("max") == "2027-01-22"
+        assert page.locator('#meet [type="time"]').get_attribute("step") == "900"
+        choices.last.click()
+        assert page.locator('#meet [type="time"]').get_attribute("step") == "1800"
+        day = page.locator('#meet [type="date"]').bounding_box()
+        time = page.locator('#meet [type="time"]').bounding_box()
+        assert day["x"] + day["width"] < time["x"]
+        page.locator("#meet").screenshot(path=out / "meeting.png")
     assert not any("/bett-stand/visit.html" in url for url in requests)
     frame = page.frame_locator(".sm72-modal iframe")
     for opener, target in [(".sm72-map", "#map"), ("#schools a", "#apply"), ("#safe a", "#apply")]:
@@ -52,6 +66,8 @@ with sync_playwright() as playwright:
     page.wait_for_selector(".sm72-preview")
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     page.screenshot(path=out / "guide-mobile.png")
+    page.locator(".sm72-choices button").last.click()
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     page.click(".sm72-intro .sm72-link")
     frame.locator("body.ready #scene canvas").wait_for()
     page.screenshot(path=out / "tour-mobile.png")

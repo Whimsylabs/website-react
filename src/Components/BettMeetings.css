@@ -1,11 +1,11 @@
 .sm72 .sm72-meet { max-width: 1200px; width: 90%; margin: 0 auto 44px; }
-.sm72-choices, .sm72-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-.sm72-choices button { border: 2px solid var(--violet); padding: 18px 24px; border-radius: 16px; text-align: left; background: white; font-weight: 500; }
+.sm72-choices, .sm72-fields { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; }
+.sm72 .sm72-choices button { border: 2px solid var(--violet); padding: 18px 24px; border-radius: 16px; text-align: left; background: white; font-weight: 500; }
 .sm72-choices strong { display: block; font-size: 1.22em; }
-.sm72-choices button[aria-pressed=true], .sm72-choices button:hover { background: var(--violet); color: white; }
+.sm72 .sm72-choices button[aria-pressed=true], .sm72 .sm72-choices button:hover { background: var(--violet); color: white; }
 .sm72-meet form, .sm72-meet > p { margin-top: 16px; background: #fff; border-radius: 16px; padding: 24px; }
 .sm72-meet label { font-weight: 700; min-width: 0; }
-.sm72-meet input, .sm72-meet select { display: block; width: 100%; padding: 10px; margin-top: 4px; color: var(--ink); background: #f7f5ff; border: 1px solid #9893b8; border-radius: 8px; font: inherit; font-weight: 400; min-height: 46px; }
+.sm72-meet input, .sm72-meet select { box-sizing: border-box; display: block; width: 100%; padding: 10px; margin-top: 4px; color: var(--ink); background: #f7f5ff; border: 1px solid #9893b8; border-radius: 8px; font: inherit; font-weight: 400; min-height: 46px; }
 .sm72-fields { margin-bottom: 15px; }
 .sm72-meet button:disabled { opacity: .65; cursor: wait; }
 .sm72-meet form button + button { margin-left: 20px; }

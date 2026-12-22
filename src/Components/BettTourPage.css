@@ -21,7 +21,7 @@
 .sm72-intro { display: grid; grid-template-columns: 42fr 58fr; gap: 5%; align-items: center; padding: clamp(40px,5vw,80px) 0; }
 .sm72 .sm72-map { text-decoration: underline; text-underline-offset: .2em; margin-bottom: 12px; }
 .sm72 .sm72-preview { border-radius: 15px; box-shadow: 0 6px #63defb,0 12px #ff67ac,0 18px #5934ba,0 26px 40px #30155e33; }
-.sm72-preview img { display: block; width: 100%; height: auto; border: 4px solid var(--ink); border-radius: inherit; }
+.sm72-preview img { box-sizing: border-box; display: block; width: 100%; height: auto; border: 4px solid var(--ink); border-radius: inherit; }
 .sm72-preview:hover img { border-color: var(--violet); }
 .sm72-actions, .sm72-end { display: flex; align-items: center; flex-wrap: wrap; gap: 16px 24px; }
 .sm72 .sm72-link { background: var(--violet); color: white; text-decoration: none; border-radius: 32px; padding: .82em 1.25em; display: inline-block; align-self: flex-start; }
