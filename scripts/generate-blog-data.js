@@ -9,6 +9,19 @@ const path = require('path');
 // and only published in the given languages; posts not listed are published in all.
 const blogPostLanguageRestrictions = require('../src/i18n/blogPostLanguageRestrictions.json');
 
+// Keyword exports can use single or double quotes, comments and multiple
+// strings on one line. Parse the array without executing the post module.
+function readKeywords(match) {
+  if (!match) return null;
+  const ast = require('@babel/core').parseSync('[' + match[1] + ']', {
+    babelrc: false, configFile: false,
+  });
+  return ast.program.body[0].expression.elements.map(item => {
+    if (item?.type !== 'StringLiteral') throw new Error('Expected a string keyword');
+    return item.value;
+  });
+}
+
 const blogPosts = [
   'post1', 'post2', 'post3', 'post4', 'post5', 'post6',
   'post7', 'post8', 'post9', 'post10', 'post11', 'post12',
@@ -68,21 +81,7 @@ async function generateBlogData() {
           const description = descriptionMatch ? descriptionMatch[1] : 'Blog post description';
           const hasContent = !!contentMatch;
 
-          // Parse keywords array if it exists
-          let keywords = null;
-          if (keywordsMatch) {
-            try {
-              const keywordsString = keywordsMatch[1]
-                .split('\n')
-                .map(line => line.trim())
-                .filter(line => line && !line.startsWith('//'))
-                .map(line => line.replace(/^["']|["'],?$/g, ''))
-                .filter(k => k);
-              keywords = keywordsString;
-            } catch (e) {
-              console.warn(`Could not parse keywords for ${postId} in ${language}`);
-            }
-          }
+          const keywords = readKeywords(keywordsMatch);
           
           // For now, we'll mark that content exists but won't try to render it here
           // The BlogPost component will handle the actual content rendering
@@ -115,21 +114,7 @@ async function generateBlogData() {
               const title = titleMatch ? titleMatch[1] : `Blog Post ${postId}`;
               const description = descriptionMatch ? descriptionMatch[1] : 'Blog post description';
 
-              // Parse keywords array if it exists
-              let keywords = null;
-              if (keywordsMatch) {
-                try {
-                  const keywordsString = keywordsMatch[1]
-                    .split('\n')
-                    .map(line => line.trim())
-                    .filter(line => line && !line.startsWith('//'))
-                    .map(line => line.replace(/^["']|["'],?$/g, ''))
-                    .filter(k => k);
-                  keywords = keywordsString;
-                } catch (e) {
-                  console.warn(`Could not parse keywords for ${postId} in English fallback`);
-                }
-              }
+              const keywords = readKeywords(keywordsMatch);
 
               blogData[language].push({
                 id: postId,

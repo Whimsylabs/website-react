@@ -1,6 +1,6 @@
 import Walkthrough from './Walkthrough';
 import React from 'react';
-import { Helmet } from 'react-helmet-async';
+import PageHead from './PageHead';
 import { getLocalizedPath } from '../i18n';
 import directory from '../i18n/freeLabs.json';
 import students from '../i18n/students.json';
@@ -53,7 +53,7 @@ function Guide({ language, slug, children }) {
   const meta = metadata[slug][language];
   return (
     <>
-      <Helmet><title>{meta.title}</title><meta name="description" content={meta.description} /></Helmet>
+      <PageHead><title>{meta.title}</title><meta name="description" content={meta.description} /></PageHead>
       <Header language={language} />
       <main className="launch-guide" id="main-content">
         <div className="launch-intro">

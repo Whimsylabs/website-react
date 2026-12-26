@@ -1,5 +1,5 @@
 import React, { useRef, useState } from 'react';
-import { Helmet } from 'react-helmet-async';
+import PageHead from './PageHead';
 import Header from './Header';
 import Footer from './Footer';
 import MeasuringCylinder from './MeasuringCylinder';
@@ -178,7 +178,7 @@ export default function StudentsPage({ language: requestedLanguage = 'en', chall
   const page = challenge ? copy.challenges[challenge] : copy;
   return (
     <>
-      <Helmet><title>{page.title}</title><meta name="description" content={page.description} /></Helmet>
+      <PageHead><title>{page.title}</title><meta name="description" content={page.description} /></PageHead>
       <Header language={language} />
       <main id="main-content" className="student-page">
         {challenge ? (

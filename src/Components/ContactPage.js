@@ -3,7 +3,7 @@ import Header from './Header';
 import Footer from './Footer';
 import PageReader from './PageReader';
 import './ContactPage.css';
-import { Helmet } from 'react-helmet-async';
+import PageHead from './PageHead';
 import { submitWebsiteEnquiry } from '../utils/submitWebsiteEnquiry';
 import { trackAudienceEvent } from '../utils/audienceEvents';
 import { schoolEnquiry } from '../utils/schoolReferral';
@@ -122,11 +122,11 @@ const ContactPage = ({ language = 'en' }) => {
 
   return (
     <main className="container-fluid text-center p-0">
-      <Helmet>
+      <PageHead>
         <title>{copy.title}</title>
         <meta name="description" content={copy.description} />
         <meta name="keywords" content="contact WhimsyLabs, virtual lab trial, STEM education software, school lab simulation" />
-      </Helmet>
+      </PageHead>
       <Header currentLang={language} />
       <div id="contact-page-background" className="page-content">
         <div id="main-content" className="container">

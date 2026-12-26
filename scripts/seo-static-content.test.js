@@ -136,3 +136,17 @@ test('free lab lists and subject videos use localized copy and playable URLs', (
     }
   }
 });
+
+test('quoted metadata stays inside HTML attributes without changing the underlying text', () => {
+  const injector = new MetadataInjector();
+  const value = 'Science & "Learning" <3';
+  const page = injector.generateCompleteMetadata('/es/chemistry/', {
+    title: value, description: value, keywords: ['BETT 2026', value],
+  });
+  const encoded = 'Science &amp; &quot;Learning&quot; &lt;3';
+  assert.ok(page.meta.includes('<title>' + encoded + '</title>'));
+  assert.ok(page.meta.includes('name="keywords" content="BETT 2026,' + encoded + '"'));
+  for (const name of ['description', 'og:title', 'og:description', 'twitter:title', 'twitter:description']) {
+    assert.ok(page.meta.includes('="' + name + '" content="' + encoded + '"'), name);
+  }
+});

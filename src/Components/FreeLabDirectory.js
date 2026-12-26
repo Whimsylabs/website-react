@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Helmet } from 'react-helmet-async';
+import PageHead from './PageHead';
 import { getLocalizedPath } from '../i18n';
 import { freeLabs } from '../data/freeLabs';
 import directory from '../i18n/freeLabs.json';
@@ -48,7 +48,7 @@ export default function FreeLabDirectory({ language = 'en' }) {
 
   return (
     <>
-      <Helmet><title>{t.title}</title><meta name="description" content={t.description} /></Helmet>
+      <PageHead><title>{t.title}</title><meta name="description" content={t.description} /></PageHead>
       <Header language={language} />
       <main id="main-content" className="journal lab-directory">
         <div className="journal-inner">
