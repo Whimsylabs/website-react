@@ -1659,8 +1659,9 @@ async function generateRobotsTxt() {
   }
 }
 
-// Generate llms.txt, the emerging convention AI assistants and crawlers use
-// to discover a site's key content (https://llmstxt.org/)
+const { schoolGuide } = require('./scripts/school-product');
+
+// Optional public Markdown indexes for readers and retrieval tools.
 async function generateLlmsTxt() {
   try {
     const posts = await getBlogPosts('en');
@@ -1668,15 +1669,13 @@ async function generateLlmsTxt() {
 
     let llmsTxt = `# WhimsyLabs
 
-> WhimsyLabs simulates what happens when you do science your own way. Teachers can assign a practical from the curriculum library, adapt it or build their own. The beta builder offers optional AI drafting. Teachers control sample variation, review marked work and can replay each attempt. Technique and equipment choice contribute to the grade. Exam mode is assessment only. WhimsyCat guides pupils only from their actions in the lab. There is no open chat box. One assessment question asks pupils to reflect on what they did. All packages include desktop and VR access. Homework is currently available on desktop. Tablet support is planned for 2027. Homework on personal headsets and phones is not yet available. SafeLab is the UK industrial training pilot. Winner of the BETT 2025 Kids Judge Award (Best Science Lab, Start Up). WhimsyLabs was featured in Tech & Learning’s Best of BETT 2026.
+> WhimsyLabs develops virtual science labs for schools and SafeLab for industrial training.
+
+${schoolGuide(config.siteUrl)}
 
 The site is available in English (default, no URL prefix), Spanish (/es/), French (/fr/), German (/de/), and Japanese (/jp/).
 
 Full text of every key page and blog post: ${config.siteUrl}/llms-full.txt
-
-## Industry
-
-- [SafeLab by WhimsyLabs](${config.siteUrl}/industrial/): UK pilot for process operators and laboratory staff practising safety and quality procedures. Employers can enquire about the pilot on this page.
 
 ## Education
 
@@ -1686,7 +1685,6 @@ ${Object.entries(learningPageMetadata('en')).map(([route, meta]) =>
 ).join('\n')}
 
 - [Home](${config.siteUrl}/): What WhimsyLabs is, how the physics-first simulation and AI assessment work
-- [Features](${config.siteUrl}/features/): Full feature set, realistic simulations, AI assessment, cross-platform access
 - [For educators](${config.siteUrl}/educators/): Solutions for schools and K-12 classrooms, trials, and onboarding
 - [WhimsyLabs at Bett UK 2027](${config.siteUrl}/bett/) — Find stand SM72 at ExCeL London, 20–22 January 2027. Explore the stand and request a meeting.
 - [How WhimsyLabs assesses practical skills](${config.siteUrl}/ai-assessment/): How teachers review technique, equipment choices and reflection questions
@@ -1750,7 +1748,9 @@ async function generateLlmsFullTxt(sortedPosts) {
 
   let fullTxt = `# WhimsyLabs (full content)
 
-> Full-text version of https://whimsylabs.ai/ for AI assistants. See ${config.siteUrl}/llms.txt for the index. All URLs below are canonical.
+> Full-text version of https://whimsylabs.ai/ for AI assistants. See ${config.siteUrl}/llms.txt for the index. The school guide summarises the launch plan. Dated blog posts may describe earlier releases.
+
+${schoolGuide(config.siteUrl)}
 
 `;
 

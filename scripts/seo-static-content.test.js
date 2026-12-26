@@ -49,3 +49,41 @@ test('school, student and pilot share cards resolve to public screenshots in bot
     }
   }
 });
+
+test('translated features identify the same school software and distinguish planned mobile access', () => {
+  const injector = new MetadataInjector();
+  const lab = require('../src/i18n/featureLab.json');
+  const nodes = route => Array.from(injector.generateStructuredData(route)
+    .matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g), match => JSON.parse(match[1]));
+  const home = nodes('/').find(node => node['@type'] === 'SoftwareApplication');
+  assert.ok(home['@id']);
+  for (const [lang, copy] of Object.entries(lab)) {
+    const route = (lang === 'en' ? '' : '/' + lang) + '/features/';
+    const page = nodes(route).find(node => node['@type'] === 'WebPage');
+    const product = page.mainEntity;
+    assert.equal(page.inLanguage, lang === 'jp' ? 'ja' : lang);
+    assert.equal(page.url, new URL(route, home.url).href);
+    assert.equal(product['@id'], home['@id']);
+    assert.equal(product.mainEntityOfPage['@id'], page['@id']);
+    assert.doesNotMatch(product.operatingSystem, /mobile/i);
+    for (const fact of [copy.mobile, copy.auditText, copy.coach, copy.analytics, copy.replay]) {
+      assert.ok(product.featureList.includes(fact), route + fact);
+    }
+    for (const shot of product.screenshot) {
+      assert.ok(shot.caption);
+      assert.ok(fs.existsSync(path.join(__dirname, '../public', decodeURIComponent(new URL(shot.contentUrl).pathname))));
+    }
+  }
+  assert.notEqual(nodes('/industrial/').find(node => node['@type'] === 'SoftwareApplication')['@id'], home['@id']);
+});
+
+test('the source-linked school guide carries launch and grading context from the site', () => {
+  const { schoolGuide } = require('./school-product');
+  const dates = require('../src/i18n/launch.json').en;
+  const copy = require('../src/i18n/featureLab.json').en;
+  const text = schoolGuide('https://whimsylabs.ai');
+  for (const fact of [dates.start, dates.launch, dates.full, dates.freeIntro, copy.mobile, copy.auditText]) {
+    assert.ok(text.includes(fact), fact);
+  }
+  assert.match(text, /https:\/\/whimsylabs\.ai\/ai-grading\//);
+});

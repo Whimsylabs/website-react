@@ -3,6 +3,7 @@
  */
 
 // Import translations for multilingual metadata
+const { schoolProduct, featurePage } = require('./school-product');
 const studentCopy = require("../src/i18n/students.json");
 const { socialImage, imageAltTag } = require('./seo-social-image');
 const learningPageMetadata = require("../src/i18n/learningPageMetadata");
@@ -554,6 +555,10 @@ class MetadataInjector {
       });
     }
 
+    if (learningRoute === '/features') {
+      schemas.push(featurePage(this.baseUrl, canonicalUrl, siteLanguage));
+    }
+
     if (canonicalRoute === '/industrial/') {
       schemas.push({
         "@context": "https://schema.org",
@@ -574,15 +579,11 @@ class MetadataInjector {
     if (route === '/' || route.match(/^\/[a-z]{2}\/?$/)) {
       const productSchema = {
         "@context": "https://schema.org",
-        "@type": "SoftwareApplication",
-        "name": "WhimsyLabs Virtual Laboratory",
-        "applicationCategory": "EducationalApplication",
-        "operatingSystem": "Desktop and VR",
+        ...schoolProduct(this.baseUrl),
         "description": this.getDefaultMetadata(route).description,
         "award": [
           "BETT 2025 Kids Judge Award Winner - Best Science Lab (Start Up)"
-        ],
-        "publisher": { "@id": `${this.baseUrl}/#organization` }
+        ]
       };
       schemas.push(productSchema);
 
