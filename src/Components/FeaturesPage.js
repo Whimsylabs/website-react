@@ -1,7 +1,10 @@
 import React, { useRef, useState } from 'react';
 import Header from './Header';
 import Footer from './Footer';
-import FeatureTrial from './FeatureTrial';
+import FeatureBench from './FeatureBench';
+import FeatureAccess from './FeatureAccess';
+import { Evidence, Decision, HandsOn, LabLife } from './FeatureEvidence';
+import lab from '../i18n/featureLab.json';
 import BuilderDemo from './BuilderDemo';
 import DropReplay from './DropReplay';
 import { getLocalizedPath } from '../i18n';
@@ -13,6 +16,7 @@ import lessons from '../i18n/lessonExamples.json';
 import journeys from '../i18n/journeys.json';
 import labels from '../i18n/labFigureLabels.json';
 import './Features.css';
+import './FeatureLife.css';
 
 const stops = [
   ['probe', '/chemistry/'],
@@ -115,12 +119,15 @@ function Tour({ language, t }) {
 
 function TeachingModes({ language, t }) {
   const m = modes[language];
+  const copy = lab[language];
   const [exam, setExam] = useState(false);
   return (
     <section className="ft-wrap ft-section ft-split ft-modes">
       <div>
         <div className="ft-eyebrow">{m.modes}</div>
-        <h2>{m.title}</h2>
+        <h2>{copy.cat}</h2>
+        <p>{copy.coach}</p>
+        <h3>{m.title}</h3>
         <p>{m.variation}</p>
         <a href={getLocalizedPath('/ai-assessment/', language)}>{t.tour[2][2]} →</a>
       </div>
@@ -142,7 +149,7 @@ function Review({ language, t }) {
   const example = lessons[language];
   const [choice, choose] = useState(null);
   return (
-    <section className="ft-review">
+    <section className="ft-review" id="review">
       <div className="ft-wrap ft-section ft-split">
         <div>
           <div className="ft-eyebrow">{example.teacher}</div>
@@ -158,6 +165,7 @@ function Review({ language, t }) {
           <div className="ft-verdict" role="status">
             {choice !== null && <><strong>{example.attempts[choice].observation}</strong> {example.attempts[choice].feedback}</>}
           </div>
+          {choice !== null && <Decision language={language} pupil={choice} />}
           <a href={getLocalizedPath('/ai-grading/', language)}>{launch[language].audit} →</a>
         </div>
         <DropReplay language={language} />
@@ -171,31 +179,56 @@ export default function FeaturesPage({ language = 'en' }) {
   const guide = journeys[language];
   const dates = launch[language];
   const url = path => getLocalizedPath(path, language);
-  const trial = url('/school-trial/') + '?from=features';
+  const copy = lab[language];
+  const [plan, select] = useState('february');
+  const invitations = <div className="ft-links">
+    <a className="ft-cta" href="#join" onClick={() => select('february')}>{copy.early} ↗</a>
+    <a className="ft-september" href="#join" onClick={() => select('september')}>{copy.september} ↗</a>
+  </div>;
   return <>
     <Header currentLang={language} />
     <main className="ft" id="main-content">
-      <section className="ft-hero">
+      <section className="ft-hero" style={{ '--ft-bubbles': 'url("/images/bubbles.svg")' }}>
         <div className="ft-wrap ft-split">
           <div className="ft-lead">
-            <h1><span className="ft-eyebrow">{t.label}</span> {t.heading} <em>{t.emphasis}</em></h1>
-            <p>{t.intro}</p>
-            <div className="ft-links">
-              <a className="ft-cta" href={trial}>{guide.trial} ↗</a>
-              <a href="#tour">{t.explore} ↓</a>
-            </div>
+            <h1><span className="ft-eyebrow">{copy.label}</span> {copy.title} <em>{copy.accent}</em></h1>
+            <p>{copy.intro}</p>
+            {invitations}
           </div>
-          <FeatureTrial language={language} copy={t} />
+          <FeatureBench copy={copy} />
         </div>
+        <svg className="ft-wave" viewBox="0 0 1440 64" preserveAspectRatio="none" aria-hidden="true">
+          <path fill="#8183f8" opacity=".5" d="M0 16Q170 66 360 24T720 26T1080 22T1440 19V64H0Z" />
+          <path fill="#eeeaff" d="M0 32Q180 0 360 34T720 30T1080 32T1440 35V64H0Z" />
+        </svg>
       </section>
+      <nav className="ft-jumps" aria-label={t.explore}>
+        <a href="#evidence">{copy.audit} ↓</a>
+        <a href="#build-a-step">{copy.builder} ↓</a>
+        <a href="#sandbox">{copy.try} ↓</a>
+        <a href="#tour">{t.explore} ↓</a>
+      </nav>
       <div className="ft-proof">
         <span>✦ Kids Judge Bett 2025</span>
         <a href={url('/blog/whimsylabs-wins-techlearning-best-of-bett-2026/')}>✦ Tech &amp; Learning Best of Bett 2026 ↗</a>
       </div>
-      <Tour language={language} t={t} />
+      <Evidence language={language} copy={copy} />
       <Review language={language} t={t} />
-      <BuilderDemo language={language} compact />
+      <div className="ft-build">
+        <div className="ft-wrap">
+          <div>
+            <div className="ft-eyebrow">{copy.own}</div>
+            <h2>{copy.builder}</h2>
+            <p>{copy.rules}</p>
+          </div>
+          <a href={url('/experiment-builder/')}><Photo name="custom" language={language} /></a>
+        </div>
+        <BuilderDemo language={language} compact />
+      </div>
       <TeachingModes language={language} t={t} />
+      <LabLife language={language} copy={copy} />
+      <HandsOn language={language} copy={copy} t={t} />
+      <Tour language={language} t={t} />
       <section className="ft-wrap ft-section">
         <div className="ft-eyebrow">{dates.preview}</div>
         <h2>{t.subjects}</h2>
@@ -210,6 +243,9 @@ export default function FeaturesPage({ language = 'en' }) {
           })}
         </div>
         <a href={url('/free-virtual-labs/')}>{dates.free} →</a>
+        <aside className="ft-source">{copy.research}{' '}
+          <a href="https://doi.org/10.3102/00346543221079417">The Best of Two Worlds · Review of Educational Research ↗</a>
+        </aside>
       </section>
       <section className="ft-wrap ft-bottom">
         <div>
@@ -221,16 +257,13 @@ export default function FeaturesPage({ language = 'en' }) {
           <a href={url('/faq/')}>FAQ →</a>
         </div>
         <div className="ft-offer">
-          <div className="ft-eyebrow">{dates.promo}</div>
-          <h2>{dates.early}</h2>
-          <p><strong>{dates.start}</strong> · {dates.six}</p>
-          <p><strong>{dates.launch}</strong> · {dates.full}</p>
-          <div className="ft-links">
-            <a className="ft-cta" href={trial}>{guide.trial} ↗</a>
-            <a href={url('/school-pricing/')}>{guide.pricing} →</a>
-          </div>
+          <div className="ft-eyebrow">{dates.preview}</div>
+          <h2>{guide.trialHeading}</h2>
+          <p>{guide.trialIntro}</p>
+          <a href={url('/school-trial/') + '?from=features'}>{guide.trial} →</a>
         </div>
       </section>
+      <FeatureAccess language={language} copy={copy} plan={plan} select={select} />
     </main>
     <Footer language={language} />
   </>;

@@ -27,8 +27,8 @@ const translations = {
 
     // Features
     features: {
-      title: "Virtual Lab Features & AI Science Tutor | WhimsyLabs",
-      description: "Try a titration in the WhimsyLabs virtual lab. Build practicals, see how the AI science tutor gives hints and review pupil technique on desktop or in VR.",
+      title: "Virtual Labs for Schools & Audited AI Grading | WhimsyLabs",
+      description: "Build virtual labs for schools, try the WhimsyCat AI science tutor and check automated grading with 3D replays. Try a science practical on desktop or in VR.",
       uniqueFeatures: "AI Science Tutor & Virtual Lab Features",
       realisticSimulations: "Realistic Physics Simulations",
       realisticSimulationsDesc: "Experience true-to-life physics simulations with advanced fluid dynamics, realistic equipment handling, and authentic laboratory procedures that build real muscle memory.",
@@ -790,8 +790,8 @@ const translations = {
 
     // Features
     features: {
-      title: "Laboratorio virtual para docentes de ciencias | WhimsyLabs",
-      description: "Prueba una valoración, diseña prácticas y revisa las decisiones del alumnado. Explora el tutor IA y la evaluación supervisada en ordenador y realidad virtual.",
+      title: "Laboratorio virtual y evaluación con IA | WhimsyLabs",
+      description: "Crea prácticas de ciencias para ordenador y RV. Revisa la evaluación automática con reproducciones 3D, analiza la clase y descubre las pistas de WhimsyCat.",
       uniqueFeatures: "Tutor de Ciencias con IA y Funciones del Laboratorio Virtual",
       realisticSimulations: "Simulaciones Físicas Realistas",
       realisticSimulationsDesc: "Experimenta simulaciones físicas realistas con dinámicas de fluidos avanzadas, manejo realista de equipos y procedimientos de laboratorio auténticos que desarrollan memoria muscular real.",
@@ -1398,8 +1398,8 @@ const translations = {
 
     // Features
     features: {
-      title: "Laboratoire virtuel pour enseigner les sciences | WhimsyLabs",
-      description: "Testez un titrage, créez des TP et revoyez les gestes des élèves. Découvrez le tuteur IA et la notation supervisée sur ordinateur et en réalité virtuelle.",
+      title: "Laboratoire virtuel et notation par IA | WhimsyLabs",
+      description: "Créez vos TP sur ordinateur et en RV. Analysez les progrès de la classe, revoyez les gestes en 3D et vérifiez les notes proposées par WhimsyCat.",
       uniqueFeatures: "Fonctionnalités du Laboratoire Virtuel WhimsyLabs",
       realisticSimulations: "Simulations Physiques Réalistes",
       realisticSimulationsDesc: "Découvrez des simulations physiques réalistes avec une dynamique des fluides avancée, une manipulation d'équipement réaliste et des procédures de laboratoire authentiques qui développent une vraie mémoire musculaire.",
@@ -2006,8 +2006,8 @@ const translations = {
 
     // Features
     features: {
-      title: "Virtuelles Labor für den MINT-Unterricht | WhimsyLabs",
-      description: "Testen Sie eine Titration, planen Sie Versuche und prüfen Sie die Handgriffe Ihrer Klasse. Entdecken Sie den KI-Tutor und die Bewertung am PC und in VR.",
+      title: "Virtuelles Labor und KI-Bewertung | WhimsyLabs",
+      description: "Erstellen Sie Experimente für PC und VR. Prüfen Sie die automatische Bewertung mit 3D-Aufzeichnungen und verfolgen Sie die Fortschritte Ihrer Klasse.",
       uniqueFeatures: "Virtuelles Labor: Funktionen & Physiksimulation",
       realisticSimulations: "Realistische Physiksimulationen",
       realisticSimulationsDesc: "Erleben Sie lebensechte Physiksimulationen mit fortgeschrittener Fluiddynamik, realistischer Gerätehandhabung und authentischen Laborverfahren, die echtes Muskelgedächtnis aufbauen.",
@@ -2614,8 +2614,8 @@ const translations = {
 
     // Features
     features: {
-      title: "理科教員向け仮想実験室の機能 | WhimsyLabs",
-      description: "滴定を体験し、授業に合わせて実験を作り、生徒の操作を再生できます。パソコンとVRで使える仮想実験室で、AIチューターのヒントや教員が採点案を確認する仕組みをご覧ください。",
+      title: "仮想実験室と教員が検証できるAI採点 | WhimsyLabs",
+      description: "パソコンやVRで使える仮想実験室で独自の理科実験を設計。クラスの進捗を分析し、生徒の操作を3Dで再生して、教員がAIの採点案と根拠を確認できます。",
       uniqueFeatures: "WhimsyLabs仮想実験室の機能",
       realisticSimulations: "リアルな物理シミュレーション",
       realisticSimulationsDesc: "高度な流体力学、リアルな機器操作、本物の実験手順により、実際の実技スキルを習得する実物に近い物理シミュレーションを体験してください。",

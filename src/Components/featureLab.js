@@ -1,20 +1,4 @@
-/**
- * featureLab.js, progressive enhancement unique to the features page.
- * Same contract as subjectLab.js: everything animates markup that is already
- * in the server-rendered HTML, and the page is complete if it never runs.
- *
- * Two modules:
- *
- *  1. The droppable beaker ([data-feat-drop]), the flyer's "if they drop a
- *     beaker, it breaks" made literal. Grab it, drop it, watch it shatter,
- *     and a new one appears. The running total makes the point: £0.00.
- *
- *  2. WhimsyCat's visit report ([data-feat-watch]), the assessment concept
- *     demonstrated on the visitor: skills scored purely from their actions on
- *     this page (tabs explored, glassware stirred, beakers destroyed, depth
- *     of reading). Nothing leaves the browser.
- */
-
+// The original breakable beaker, scoped to the feature page bench.
 const clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n));
 
 function readVar(node, name, fallback) {
@@ -26,14 +10,16 @@ function readVar(node, name, fallback) {
 /* 1. The droppable beaker                                                   */
 /* ------------------------------------------------------------------------ */
 
-function initDrop(root, reduced, loops, cleanups) {
+export default function mountBench(root, report) {
+  const cleanups = [];
   const host = root.querySelector("[data-feat-drop]");
-  if (!host || reduced) return; // reduced motion keeps the static fallback
+  if (!host) return;
 
   const cv = host.querySelector("canvas");
-  const readout = host.querySelector("[data-drop-readout]");
+
   if (!cv) return;
   const ctx = cv.getContext("2d");
+  if (!ctx) return;
   const dpr = Math.min(2, window.devicePixelRatio || 1);
 
   host.classList.add("is-live");
@@ -47,7 +33,6 @@ function initDrop(root, reduced, loops, cleanups) {
 
   const beaker = { x: 0, y: 0, vx: 0, vy: 0, tilt: 0, held: false, alive: true, scale: 1 };
   const burner = { x: 0 }; // a spirit burner on the bench; park the beaker over it
-  const hint = host.querySelector(".feat-drop-hint");
   let shards = [];
   let drops = [];
   let wisps = [];
@@ -60,6 +45,7 @@ function initDrop(root, reduced, loops, cleanups) {
   let t = 0;
 
   const build = () => {
+    const fraction = W ? beaker.x / W : .38;
     W = host.clientWidth;
     H = host.clientHeight;
     if (!W || !H) return;
@@ -69,22 +55,11 @@ function initDrop(root, reduced, loops, cleanups) {
     benchY = H - 30;
     burner.x = Math.round(W * 0.76);
     if (!beaker.held && beaker.alive) {
-      beaker.x = clamp(beaker.x || W * 0.38, BK.rim, W - BK.rim);
+      beaker.x = clamp(W * fraction, BK.rim, W - BK.rim);
       beaker.y = benchY - BK.hh;
       beaker.vx = 0;
       beaker.vy = 0;
     }
-  };
-
-  const updateReadout = () => {
-    if (!readout) return;
-    readout.textContent = `${broken} broken · ${exploded} overheated · £0.00 in damages`;
-  };
-
-  // The pull-quote above keeps score: each claim lights up when proven
-  const light = (sel) => {
-    const el = root.querySelector(sel);
-    if (el) el.classList.add("is-lit");
   };
 
   const glassPath = () => {
@@ -131,10 +106,7 @@ function initDrop(root, reduced, loops, cleanups) {
     boils = [];
     wisps = [];
     burst(13, 12, 1, [readVar(host, "--lab-accent", "#0e8fc7")]);
-    updateReadout();
-    light("[data-pull-break]");
-    if (hint && exploded === 0) hint.textContent = "Now try the burner.";
-    window.dispatchEvent(new CustomEvent("whimsy:beaker-broken", { detail: { count: broken } }));
+    report(broken, exploded, false);
   };
 
   const explode = () => {
@@ -146,10 +118,7 @@ function initDrop(root, reduced, loops, cleanups) {
     wisps = [];
     flash = { x: beaker.x, y: benchY - 44, r: 12, a: 0.9 };
     burst(20, 18, 1.7, ["#e01b84", "#f59e0b", "#ffd77a"]);
-    updateReadout();
-    light("[data-pull-heat]");
-    if (hint) hint.textContent = "All of this, free forever.";
-    window.dispatchEvent(new CustomEvent("whimsy:compound-overheated", { detail: { count: exploded } }));
+    report(broken, exploded, true);
   };
 
   /* Pointer, grab anywhere on the beaker, throw with real velocity */
@@ -462,210 +431,31 @@ function initDrop(root, reduced, loops, cleanups) {
   };
 
   build();
-  loops.push(() => { step(); draw(); });
-}
-
-/* ------------------------------------------------------------------------ */
-/* 2. WhimsyCat's visit report                                               */
-/* ------------------------------------------------------------------------ */
-
-function initWatch(root, reduced, cleanups) {
-  const card = root.querySelector("[data-feat-watch]");
-  if (!card) return;
-
-  const logEl = card.querySelector("[data-watch-log]");
-  const cat = card.querySelector("[data-watch-cat]");
-  const rows = {};
-  card.querySelectorAll("[data-watch-skill]").forEach((row) => {
-    rows[row.getAttribute("data-watch-skill")] = {
-      fill: row.querySelector(".skill-bar-fill"),
-      score: row.querySelector(".skill-score"),
-    };
-  });
-
-  const scores = { curiosity: 0, stirring: 0, risk: 100, thoroughness: 0 };
-  let complete = false;
-
-  // Assessment complete when the visitor has genuinely done the lot,
-  // breakage is not penalised, which is rather the point of the place.
-  const checkComplete = () => {
-    if (complete) return;
-    if (scores.curiosity >= 80 && scores.stirring >= 80 && scores.thoroughness >= 90) {
-      complete = true;
-      card.classList.add("is-complete");
-      if (cat) cat.classList.add("cat-proud");
-      if (logEl) logEl.textContent = "Assessment complete. Pioneer material, apply within.";
-    }
+  const play = event => {
+    if (beaker.held) return;
+    beaker.alive = true;
+    beaker.scale = 1;
+    beaker.vx = beaker.vy = beaker.tilt = heat = 0;
+    const burn = event.detail === 'burn';
+    beaker.x = burn ? burner.x : W * .38;
+    beaker.y = burn ? benchY - BK.hh : BK.hh;
   };
-
-  const react = (kind) => {
-    if (!cat || reduced) return;
-    cat.classList.remove("cat-note", "cat-alarm");
-    // Restart the animation even when the same class is re-applied
-    void cat.offsetWidth;
-    cat.classList.add(kind);
+  root.addEventListener('experiment', play);
+  let frame;
+  const tick = () => {
+    step();
+    draw();
+    frame = requestAnimationFrame(tick);
   };
-
-  const paint = (key) => {
-    const row = rows[key];
-    if (!row) return;
-    const v = Math.round(scores[key]);
-    if (row.fill) row.fill.style.width = `${v}%`;
-    if (row.score) row.score.textContent = String(v);
-    checkComplete();
-  };
-
-  const say = (line, kind) => {
-    if (complete) return;
-    if (logEl) logEl.textContent = line;
-    react(kind || "cat-note");
-  };
-
-  // The assessor watches you: the cat leans toward the cursor. Small,
-  // damped, and skipped entirely under reduced motion.
-  if (cat && !reduced) {
-    let pending = false;
-    const track = (e) => {
-      if (pending) return;
-      pending = true;
-      window.requestAnimationFrame(() => {
-        pending = false;
-        const r = cat.getBoundingClientRect();
-        if (!r.width) return;
-        const dx = clamp((e.clientX - (r.left + r.width / 2)) / window.innerWidth, -0.5, 0.5);
-        cat.style.setProperty("--cat-tilt", `${(dx * 14).toFixed(1)}deg`);
-      });
-    };
-    document.addEventListener("pointermove", track, { passive: true });
-    cleanups.push(() => document.removeEventListener("pointermove", track));
-  }
-
-  const on = (target, type, fn, opts) => {
-    target.addEventListener(type, fn, opts);
-    cleanups.push(() => target.removeEventListener(type, fn, opts));
-  };
-
-  Object.keys(scores).forEach(paint);
-
-  // Confirm the calm state in the log, so toggling the reduced-motion
-  // checkbox visibly does something even down here
-  if (reduced && logEl) {
-    logEl.textContent = "Reduced motion is on. The lab sits still; everything still works.";
-  }
-
-  // Curiosity, distinct features inspected
-  const seenTabs = new Set();
-  root.querySelectorAll("[role='tab']").forEach((tab) => {
-    on(tab, "click", () => {
-      if (seenTabs.has(tab.id)) return;
-      seenTabs.add(tab.id);
-      scores.curiosity = Math.min(100, seenTabs.size * 20);
-      paint("curiosity");
-      say(`Subject inspected: ${tab.textContent.trim()}. Noted.`);
-    });
+  const observer = new IntersectionObserver(([entry]) => {
+    cancelAnimationFrame(frame);
+    if (entry.isIntersecting) tick();
   });
-
-  // Reading the documentation, FAQ disclosures (toggle doesn't bubble)
-  on(root, "toggle", (e) => {
-    if (!e.target.matches || !e.target.matches("details.lab-faq-item")) return;
-    if (!e.target.open) return;
-    scores.curiosity = Math.min(100, scores.curiosity + 12);
-    paint("curiosity");
-    say("Subject reads the documentation. Impressive.");
-  }, true);
-
-  // Stirring technique, pointer work over anything holding liquid
-  let stirLogged = 0;
-  let lastX = null;
-  let lastY = null;
-  root.querySelectorAll(".lab-rack, .lab-bench-row, .feat-shelf").forEach((zone) => {
-    on(zone, "pointermove", (e) => {
-      if (lastX !== null) {
-        const d = Math.hypot(e.clientX - lastX, e.clientY - lastY);
-        scores.stirring = Math.min(100, scores.stirring + d * 0.05);
-        paint("stirring");
-        if (scores.stirring >= 30 && stirLogged < 1) { stirLogged = 1; say("Fine swirling technique observed."); }
-        else if (scores.stirring >= 85 && stirLogged < 2) { stirLogged = 2; say("Excellent wrist action. Marked accordingly."); }
-      }
-      lastX = e.clientX;
-      lastY = e.clientY;
-    });
-    on(zone, "pointerleave", () => { lastX = null; lastY = null; });
-  });
-
-  // Risk assessment, starts perfect, and then people find the beaker
-  on(window, "whimsy:beaker-broken", (e) => {
-    const count = (e.detail && e.detail.count) || 1;
-    scores.risk = Math.max(0, scores.risk - (count === 1 ? 35 : 20));
-    paint("risk");
-    say(count === 1
-      ? "Beaker destroyed. Deliberately, by the look of it. £0.00 charged."
-      : `Beaker #${count} destroyed. The subject is enjoying this.`, "cat-alarm");
-  });
-
-  // Overheating a compound is worse. Technically. It is also the whole point.
-  on(window, "whimsy:compound-overheated", (e) => {
-    const count = (e.detail && e.detail.count) || 1;
-    scores.risk = Math.max(0, scores.risk - 30);
-    paint("risk");
-    say(count === 1
-      ? "Subject overheated a compound. It reacted. As advertised."
-      : "Another compound gone. The lab replaces itself; the lesson stays.", "cat-alarm");
-  });
-
-  // Thoroughness, how much of the lab tour was actually taken
-  let toldComplete = false;
-  on(window, "scroll", () => {
-    const doc = document.documentElement;
-    const depth = clamp(((window.scrollY + window.innerHeight) / doc.scrollHeight) * 100, 0, 100);
-    if (depth > scores.thoroughness + 1) {
-      scores.thoroughness = depth;
-      paint("thoroughness");
-      if (depth >= 96 && !toldComplete) {
-        toldComplete = true;
-        say("Full lab tour completed. Gold star.");
-      }
-    }
-  }, { passive: true });
-}
-
-/* ------------------------------------------------------------------------ */
-
-export default function initFeatureLab(root, opts) {
-  if (!root || typeof window === "undefined") return () => {};
-
-  // forceReduced can only ever ADD calm (the page's own reduced-motion
-  // toggle); a visitor whose OS asks for reduced motion always gets it.
-  const reduced =
-    (opts && opts.forceReduced) ||
-    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const loops = [];
-  const cleanups = [];
-
-  initDrop(root, reduced, loops, cleanups);
-  initWatch(root, reduced, cleanups);
-
-  // For the visitors who open the console, WhimsyCat noticed
-  if (!window.__whimsyMeow) {
-    window.__whimsyMeow = true;
-    // eslint-disable-next-line no-console
-    console.log(
-      "%c /\\_/\\\n( o.o )   WhimsyCat saw you open the console.\n > ^ <    Curiosity: noted. hello@whimsylabs.ai",
-      "font-family:monospace;color:#6d4ae0;font-size:12px;"
-    );
-  }
-
-  let raf = null;
-  if (!reduced && loops.length) {
-    const tick = () => {
-      for (let i = 0; i < loops.length; i += 1) loops[i]();
-      raf = window.requestAnimationFrame(tick);
-    };
-    raf = window.requestAnimationFrame(tick);
-  }
-
+  observer.observe(host);
   return () => {
-    if (raf) window.cancelAnimationFrame(raf);
-    cleanups.forEach((fn) => fn());
+    observer.disconnect();
+    cancelAnimationFrame(frame);
+    root.removeEventListener('experiment', play);
+    cleanups.forEach(fn => fn());
   };
 }

@@ -2,12 +2,15 @@ import React from 'react';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { renderToStaticMarkup } from 'react-dom/server.node';
 import '@testing-library/jest-dom';
+import { submitWebsiteEnquiry } from '../utils/submitWebsiteEnquiry';
+import lab from '../i18n/featureLab.json';
 import FeaturesPage from './FeaturesPage';
 import tour from '../i18n/featureTour.json';
 import lessons from '../i18n/lessonExamples.json';
 import modes from '../i18n/assessmentModes.json';
 import titration from '../i18n/titrationStudio.json';
 
+jest.mock('../utils/submitWebsiteEnquiry', () => ({ submitWebsiteEnquiry: jest.fn() }));
 jest.mock('./Header', () => () => null);
 jest.mock('./Footer', () => () => null);
 jest.mock('../i18n', () => ({
@@ -24,7 +27,7 @@ test.each(Object.keys(tour))('includes all feature descriptions and school links
     expect(content).toHaveTextContent(description);
   }
   for (const page of ['ai-grading', 'experiment-builder', 'school-pricing', 'free-virtual-labs']) {
-    expect(html).toContain('href="' + prefix + '/' + page + '/"');
+    expect(content.querySelector('a[href="' + prefix + '/' + page + '/' + (page === 'school-pricing' ? '#early-bird' : '') + '"]')).toBeTruthy();
   }
 });
 
@@ -59,4 +62,33 @@ test('compares pupils and switches between practice and exam evidence', () => {
   expect(screen.queryByText(tour.en.practiceText)).toBeNull();
   click(tour.en.practice);
   expect(screen.getByText(tour.en.practiceText)).toBeVisible();
+});
+
+test.each([
+  ['early', 'early_bird_2027', 'February', 'febDone'],
+  ['september', 'september_launch_2027', 'September', 'sepDone']
+])('delivers the selected %s registration with the correct intent', async (key, enquiry, month, receipt) => {
+  submitWebsiteEnquiry.mockResolvedValueOnce();
+  render(<FeaturesPage />);
+  fireEvent.click(screen.getByRole('link', { name: new RegExp(lab.en[key]) }));
+  for (const [label, value] of [['Name', 'Teacher'], ['Email', 'teacher@example.org'], ['School or organisation', 'School']]) {
+    fireEvent.change(screen.getByLabelText(label), { target: { value } });
+  }
+  click(new RegExp(lab.en[key]));
+  expect(await screen.findByText(lab.en[receipt])).toBeVisible();
+  expect(submitWebsiteEnquiry).toHaveBeenLastCalledWith(expect.objectContaining({
+    name: 'Teacher', email: 'teacher@example.org', school: 'School', message: expect.stringContaining(month)
+  }), expect.objectContaining({ metadata: expect.objectContaining({ enquiry, language: 'en' }) }));
+});
+
+test('an edited decision stays with its own pupil in the example', () => {
+  render(<FeaturesPage />);
+  click('Pupil A');
+  click('1/2');
+  click('Approve the grade');
+  expect(screen.getByText('✓ Teacher decision · 1/2')).toBeVisible();
+  click('Pupil B');
+  expect(screen.queryByText('✓ Teacher decision · 1/2')).toBeNull();
+  click('Pupil A');
+  expect(screen.getByText('✓ Teacher decision · 1/2')).toBeVisible();
 });
