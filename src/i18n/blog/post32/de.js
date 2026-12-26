@@ -49,7 +49,7 @@ export const content = (
       <figcaption>Vergleichen Sie den Vorschlag mit Handlungen und Antworten. Speichern Sie einen privaten Entwurf und bestimmen Sie die Freigabe.</figcaption>
     </figure>
     <h2>Was können Lehrkräfte heute prüfen?</h2>
-    <p>Bei unterstützten Prüfungen schlagen die Bewertungsregeln anhand der aufgezeichneten Schritte Punkte vor. KI kann Rückmeldungen entwerfen. Die Lehrkraft prüft die Belege, ändert Bewertungen und entscheidet über die Freigabe.</p>
+    <p>WhimsyLabs schlägt der Lehrkraft eine Note vor. Bei geeigneten Versuchen kann KI schriftliche Antworten bewerten. Hinzu kommen Prüfungen der aufgezeichneten Handlungen. Lehrkräfte können den Vorschlag übernehmen, einzelne Punkte ändern oder vor der Freigabe eine eigene Gesamtnote festlegen.</p>
     <p><a href="/de/ai-grading/">So prüfen Lehrkräfte die Bewertung →</a></p>
     <h2>Ist das eine Doppelkorrektur?</h2>
     <p>Bei einer Doppelkorrektur bewerten meist zwei Personen dieselbe Arbeit. Bei WhimsyLabs prüft die Lehrkraft den automatischen Vorschlag und legt die endgültige Note fest.</p>

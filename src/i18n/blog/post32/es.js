@@ -49,7 +49,7 @@ export const content = (
       <figcaption>Compara la propuesta con las acciones y respuestas. Guarda un borrador privado y decide cuándo publicarlo.</figcaption>
     </figure>
     <h2>¿Qué puede comprobar el docente hoy?</h2>
-    <p>En las prácticas de examen compatibles, las reglas del laboratorio proponen puntuaciones a partir de las evidencias. La IA puede redactar comentarios. El docente comprueba las evidencias, ajusta la nota y decide qué publicar.</p>
+    <p>WhimsyLabs propone una nota para que el docente la revise. En las prácticas compatibles, la IA puede puntuar respuestas escritas junto con las comprobaciones de las acciones registradas. El docente puede aceptar la propuesta, modificar puntuaciones individuales o sustituir la nota final antes de publicarla.</p>
     <p><a href="/es/ai-grading/">Cómo revisar las notas de prácticas →</a></p>
     <h2>¿Es una doble corrección?</h2>
     <p>En la doble corrección suelen intervenir dos evaluadores. En WhimsyLabs la corrección automática pasa por una revisión docente. El profesor ve la propuesta y decide la nota final.</p>

@@ -49,7 +49,7 @@ export const content = (
       <figcaption>Comparez la proposition aux gestes et réponses. Enregistrez un brouillon privé et choisissez quand le publier.</figcaption>
     </figure>
     <h2>Que peut vérifier le professeur aujourd’hui ?</h2>
-    <p>Pour les épreuves compatibles, les règles du laboratoire proposent des notes à partir des traces enregistrées. L’IA peut rédiger des commentaires. Le professeur vérifie les traces, ajuste les notes et décide de la publication.</p>
+    <p>WhimsyLabs propose une note à l’enseignant. Pour les TP compatibles, l’IA peut évaluer les réponses écrites en complément des vérifications des gestes enregistrés. L’enseignant peut accepter la proposition, modifier des points ou remplacer la note finale avant de la communiquer à l’élève.</p>
     <p><a href="/fr/ai-grading/">Comment vérifier les notes de travaux pratiques →</a></p>
     <h2>S’agit-il d’une double correction ?</h2>
     <p>La double correction fait généralement intervenir deux correcteurs. WhimsyLabs propose une correction automatique révisée par le professeur. Il voit la proposition et décide de la note finale.</p>

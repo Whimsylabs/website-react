@@ -49,7 +49,7 @@ export const content = (
       <figcaption>Check the proposal against the recorded actions and answers. Save a private draft and decide when to release it.</figcaption>
     </figure>
     <h2>What can a teacher check today?</h2>
-    <p>In supported exam practicals, the lab’s marking rules propose scores from recorded evidence. AI can draft feedback. The teacher checks the evidence, changes marks or comments and decides what pupils see.</p>
+    <p>WhimsyLabs suggests a grade for the teacher to review. In supported practicals, AI can score written answers alongside checks on recorded lab actions. Teachers can accept the suggestion, change individual marks or override the final grade before releasing it to the pupil.</p>
     <p><a href="/ai-grading/">How teachers review practical marks →</a></p>
     <h2>Is this dual marking or double marking?</h2>
     <p>Double marking usually involves two markers assessing the same work. WhimsyLabs uses automated marking with teacher review. The teacher can see the proposal, inspect the evidence and make the final decision.</p>
