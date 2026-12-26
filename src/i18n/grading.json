@@ -1,10 +1,10 @@
 {
   "en": {
-    "intro": "WhimsyCat suggests marks and feedback using the recorded actions and answers from a science practical. Teachers can inspect the evidence, change a score and approve the grade before it goes back to the pupil.",
+    "intro": "In supported exam practicals, the lab’s marking rules propose scores from recorded evidence. AI can draft feedback. The teacher checks the evidence, changes marks or comments and decides what pupils see.",
     "steps": [
       [
         "Choose a completed submission",
-        "Check the pupil, task and attempt. Request AI grading for a supported submission. A queued request has no mark to review yet."
+        "Choose the pupil and the saved attempt. For a supported exam, start with the proposed marks for technique, safety, data analysis and scientific communication."
       ],
       [
         "Trace a suggestion to the bench",
@@ -16,7 +16,7 @@
       ],
       [
         "Approve the grade",
-        "Review the score in force and the feedback. Saving a change and approving the work are separate decisions. Approval releases the grade to the pupil."
+        "Check the proposal against the recorded actions and answers. Save a private draft and decide when to release it."
       ]
     ],
     "custom": "What changes in a custom lab?",
@@ -25,14 +25,21 @@
     "save": "Check against the rubric",
     "reset": "Try again",
     "result": "Suggested mark",
-    "decision": "Teacher decision"
+    "decision": "Teacher decision",
+    "question": "Is this dual marking or double marking?",
+    "answer": "Double marking usually involves two markers assessing the same work. WhimsyLabs uses automated marking with teacher review. The teacher can see the proposal, inspect the evidence and make the final decision.",
+    "source": "University of Leicester marking guidance",
+    "pearson": "Pearson webinar with Dr Marisa French",
+    "clip": "The video shows an individual score change in the earlier grading screen. In the practical review, teachers can keep a draft private, release comments alone or choose how to calculate the final mark.",
+    "ofqual": "Why Ofqual calls for human judgement in high-stakes marking",
+    "report": "Pearson’s research on formative assessment and AI"
   },
   "es": {
-    "intro": "WhimsyCat propone notas y comentarios a partir de las acciones y respuestas de la práctica. El docente comprueba las evidencias, puede cambiar la nota y aprueba el resultado antes de entregarlo.",
+    "intro": "En las prácticas de examen compatibles, las reglas del laboratorio proponen puntuaciones a partir de las evidencias. La IA puede redactar comentarios. El docente comprueba las evidencias, ajusta la nota y decide qué publicar.",
     "steps": [
       [
         "Elige una entrega terminada",
-        "Comprueba estudiante, tarea e intento. Solicita la corrección por IA si está disponible y espera el resultado."
+        "Elige el intento guardado. Revisa técnica, seguridad, análisis de datos y comunicación científica."
       ],
       [
         "Rastrea la sugerencia",
@@ -44,7 +51,7 @@
       ],
       [
         "Aprueba la nota",
-        "Revisa la puntuación vigente y los comentarios. Primero guarda los cambios. Al aprobar se entrega la nota al estudiante."
+        "Compara la propuesta con las acciones y respuestas. Guarda un borrador privado y decide cuándo publicarlo."
       ]
     ],
     "custom": "¿Y en una práctica personalizada?",
@@ -53,14 +60,21 @@
     "save": "Comparar con la rúbrica",
     "reset": "Repetir",
     "result": "Nota sugerida",
-    "decision": "Decisión docente"
+    "decision": "Decisión docente",
+    "question": "¿Es una doble corrección?",
+    "answer": "En la doble corrección suelen intervenir dos evaluadores. En WhimsyLabs la corrección automática pasa por una revisión docente. El profesor ve la propuesta y decide la nota final.",
+    "source": "Guía de evaluación de la Universidad de Leicester",
+    "pearson": "Seminario de Pearson con la Dra. Marisa French",
+    "clip": "El vídeo muestra un cambio de nota individual en la pantalla anterior. En la revisión de prácticas puedes guardar un borrador privado, publicar solo comentarios o elegir cómo calcular la nota.",
+    "ofqual": "Por qué Ofqual exige criterio humano en la evaluación de alto impacto",
+    "report": "Investigación de Pearson sobre evaluación formativa e IA"
   },
   "fr": {
-    "intro": "WhimsyCat propose des notes et des commentaires à partir des gestes enregistrés et des réponses. Le professeur examine les éléments, peut modifier les points et valide la note avant sa remise.",
+    "intro": "Pour les épreuves compatibles, les règles du laboratoire proposent des notes à partir des traces enregistrées. L’IA peut rédiger des commentaires. Le professeur vérifie les traces, ajuste les notes et décide de la publication.",
     "steps": [
       [
         "Sélectionnez un travail terminé",
-        "Vérifiez l’élève, la tâche et la tentative. Demandez la correction par IA si elle est disponible et attendez le résultat."
+        "Choisissez la tentative enregistrée. Vérifiez la technique, la sécurité, l’analyse des données et la communication scientifique."
       ],
       [
         "Remontez à la manipulation",
@@ -72,7 +86,7 @@
       ],
       [
         "Validez la note",
-        "Relisez les points retenus et les commentaires. Enregistrez les modifications puis validez pour transmettre la note à l’élève."
+        "Comparez la proposition aux gestes et réponses. Enregistrez un brouillon privé et choisissez quand le publier."
       ]
     ],
     "custom": "Et pour un TP personnalisé ?",
@@ -81,14 +95,21 @@
     "save": "Comparer au barème",
     "reset": "Recommencer",
     "result": "Note proposée",
-    "decision": "Décision du professeur"
+    "decision": "Décision du professeur",
+    "question": "S’agit-il d’une double correction ?",
+    "answer": "La double correction fait généralement intervenir deux correcteurs. WhimsyLabs propose une correction automatique révisée par le professeur. Il voit la proposition et décide de la note finale.",
+    "source": "Guide de notation de l’Université de Leicester",
+    "pearson": "Webinaire Pearson avec la Dre Marisa French",
+    "clip": "La vidéo montre une correction individuelle dans l’ancien écran. Pour les travaux pratiques, vous pouvez garder un brouillon privé, publier uniquement des commentaires ou choisir le calcul de la note.",
+    "ofqual": "Pourquoi Ofqual demande un jugement humain pour les examens à forts enjeux",
+    "report": "Étude Pearson sur l’évaluation formative et l’IA"
   },
   "de": {
-    "intro": "WhimsyCat schlägt anhand der aufgezeichneten Handlungen und Antworten Punkte und Rückmeldungen vor. Lehrkräfte können die Belege prüfen, Punkte ändern und die Note vor der Rückgabe freigeben.",
+    "intro": "Bei unterstützten Prüfungen schlagen die Bewertungsregeln anhand der aufgezeichneten Schritte Punkte vor. KI kann Rückmeldungen entwerfen. Die Lehrkraft prüft die Belege, ändert Bewertungen und entscheidet über die Freigabe.",
     "steps": [
       [
         "Abgeschlossene Abgabe wählen",
-        "Prüfen Sie Person, Aufgabe und Versuch. Fordern Sie bei unterstützten Aufgaben die KI-Bewertung an und warten Sie auf das Ergebnis."
+        "Wählen Sie den gespeicherten Versuch. Prüfen Sie Technik, Sicherheit, Datenanalyse und wissenschaftliche Kommunikation."
       ],
       [
         "Vorschlag nachvollziehen",
@@ -100,7 +121,7 @@
       ],
       [
         "Note freigeben",
-        "Prüfen Sie die gültigen Punkte und die Rückmeldung. Speichern Sie Ihre Änderungen. Mit der Freigabe erhält die Klasse die jeweiligen Ergebnisse."
+        "Vergleichen Sie den Vorschlag mit Handlungen und Antworten. Speichern Sie einen privaten Entwurf und bestimmen Sie die Freigabe."
       ]
     ],
     "custom": "Was gilt für eigene Versuche?",
@@ -109,14 +130,21 @@
     "save": "Mit Kriterien vergleichen",
     "reset": "Erneut versuchen",
     "result": "Vorschlag",
-    "decision": "Entscheidung der Lehrkraft"
+    "decision": "Entscheidung der Lehrkraft",
+    "question": "Ist das eine Doppelkorrektur?",
+    "answer": "Bei einer Doppelkorrektur bewerten meist zwei Personen dieselbe Arbeit. Bei WhimsyLabs prüft die Lehrkraft den automatischen Vorschlag und legt die endgültige Note fest.",
+    "source": "Bewertungsleitfaden der Universität Leicester",
+    "pearson": "Pearson-Webinar mit Dr. Marisa French",
+    "clip": "Das Video zeigt eine Einzelkorrektur in der früheren Ansicht. Bei der Versuchsprüfung können Sie einen privaten Entwurf speichern, nur Kommentare freigeben oder die Berechnung der Note wählen.",
+    "ofqual": "Warum Ofqual bei wichtigen Prüfungen menschliches Urteilsvermögen verlangt",
+    "report": "Pearsons Studie zu formativer Bewertung und KI"
   },
   "jp": {
-    "intro": "WhimsyCatは実験中の操作記録と回答から採点とフィードバックを提案します。教師は根拠を確認し、必要に応じて点数を変更して、生徒への返却前に承認します。",
+    "intro": "対応する試験では、実験の採点ルールが記録に基づいて得点を提案します。AIは講評の下書きを作成できます。教員は根拠を確認し、点数と講評を修正して公開を決めます。",
     "steps": [
       [
         "提出済みの実験を選ぶ",
-        "生徒、課題、試行を確認します。対応する課題のAI採点を依頼し、処理が終わるまで待ちます。"
+        "保存された試行を選び、操作、安全、データ分析、科学的な説明を確認します。"
       ],
       [
         "根拠をたどる",
@@ -128,7 +156,7 @@
       ],
       [
         "成績を承認する",
-        "適用される点数とコメントを確認します。変更を保存した後、承認すると生徒に成績が返されます。"
+        "提案と操作記録や回答を照合し、非公開の下書きを保存して公開時期を決めます。"
       ]
     ],
     "custom": "独自の実験の場合は？",
@@ -137,6 +165,13 @@
     "save": "基準と比べる",
     "reset": "もう一度",
     "result": "採点案",
-    "decision": "教師の判断"
+    "decision": "教師の判断",
+    "question": "二重採点ですか？",
+    "answer": "二重採点では通常、二人の採点者が同じ答案を評価します。WhimsyLabsでは教員が自動採点の提案と根拠を確認して最終評価を決めます。",
+    "source": "レスター大学の採点ガイド",
+    "pearson": "マリサ・フレンチ博士のPearsonウェビナー",
+    "clip": "動画は従来の画面での個別の点数変更です。実験評価では非公開の下書きの保存、講評のみの公開、最終評価の算出方法の選択ができます。",
+    "ofqual": "重要な試験の採点で人の判断を求める理由（Ofqual）",
+    "report": "形成的評価とAIに関するPearsonの研究"
   }
 }
