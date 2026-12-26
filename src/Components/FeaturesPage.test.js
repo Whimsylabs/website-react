@@ -23,6 +23,8 @@ test.each(Object.keys(tour))('includes all feature descriptions and school links
   const content = document.createElement('div');
   content.innerHTML = html;
   expect(content.querySelectorAll('h1')).toHaveLength(1);
+  expect(content.querySelector('.ft-step button').textContent.trim()).toBe(lab[language].analytics);
+  expect(content.querySelector('.builder-blocks li')).not.toHaveTextContent(/^\d/);
   for (const [, description] of tour[language].tour) {
     expect(content).toHaveTextContent(description);
   }
@@ -91,4 +93,16 @@ test('an edited decision stays with its own pupil in the example', () => {
   expect(screen.queryByText('✓ Teacher decision · 1/2')).toBeNull();
   click('Pupil A');
   expect(screen.getByText('✓ Teacher decision · 1/2')).toBeVisible();
+});
+
+test('pausing the background keeps the bench controls and counts available', () => {
+  render(<FeaturesPage />);
+  click(/Drop it/);
+  click(/Pause motion/);
+  expect(screen.getByRole('button', { name: /Resume motion/ })).toHaveAttribute('aria-pressed', 'true');
+  click(/Heat it/);
+  expect(screen.getByText(lab.en.broken)).toHaveTextContent('1');
+  expect(screen.getByText(lab.en.overheated)).toHaveTextContent('1');
+  click(/Resume motion/);
+  expect(screen.getByText(lab.en.overheated)).toHaveTextContent('1');
 });

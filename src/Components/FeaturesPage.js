@@ -1,6 +1,7 @@
 import React, { useRef, useState } from 'react';
 import Header from './Header';
 import Footer from './Footer';
+import LavaLamp from './LavaLamp';
 import FeatureBench from './FeatureBench';
 import FeatureAccess from './FeatureAccess';
 import { Evidence, Decision, HandsOn, LabLife } from './FeatureEvidence';
@@ -65,7 +66,6 @@ function Tour({ language, t }) {
   }
   return (
     <section className="ft-wrap ft-section" id="tour" aria-labelledby="ft-tour-title" onKeyDown={keys}>
-      <div className="ft-eyebrow">{t.inside}</div>
       <div className="ft-tour-heading">
         <h2 id="ft-tour-title">{t.tourTitle}</h2>
         <div className="ft-arrows">{arrows}</div>
@@ -95,7 +95,6 @@ function Tour({ language, t }) {
               <span aria-hidden="true">⤢</span>
             </button>
             <div className="ft-notes">
-              <span className="ft-eyebrow">0{i+1} / 06</span>
               <h3>{t.tour[i][0]}</h3>
               <p>{t.tour[i][1]}</p>
               <a href={getLocalizedPath(path, language)}>{t.tour[i][2]} →</a>
@@ -124,7 +123,6 @@ function TeachingModes({ language, t }) {
   return (
     <section className="ft-wrap ft-section ft-split ft-modes">
       <div>
-        <div className="ft-eyebrow">{m.modes}</div>
         <h2>{copy.cat}</h2>
         <p>{copy.coach}</p>
         <h3>{m.title}</h3>
@@ -152,7 +150,6 @@ function Review({ language, t }) {
     <section className="ft-review" id="review">
       <div className="ft-wrap ft-section ft-split">
         <div>
-          <div className="ft-eyebrow">{example.teacher}</div>
           <h2>{t.compare}</h2>
           <p>{t.example}</p>
           <div className="ft-buttons">
@@ -180,6 +177,7 @@ export default function FeaturesPage({ language = 'en' }) {
   const dates = launch[language];
   const url = path => getLocalizedPath(path, language);
   const copy = lab[language];
+  const [paused, setPaused] = useState(false);
   const [plan, select] = useState('february');
   const invitations = <div className="ft-links">
     <a className="ft-cta" href="#join" onClick={() => select('february')}>{copy.early} ↗</a>
@@ -187,20 +185,20 @@ export default function FeaturesPage({ language = 'en' }) {
   </div>;
   return <>
     <Header currentLang={language} />
-    <main className="ft" id="main-content">
-      <section className="ft-hero" style={{ '--ft-bubbles': 'url("/images/bubbles.svg")' }}>
+    <main className="ft" id="main-content" data-paused={paused}>
+      <LavaLamp paused={paused} />
+      <section className="ft-hero">
         <div className="ft-wrap ft-split">
           <div className="ft-lead">
             <h1><span className="ft-eyebrow">{copy.label}</span> {copy.title} <em>{copy.accent}</em></h1>
             <p>{copy.intro}</p>
             {invitations}
           </div>
-          <FeatureBench copy={copy} />
+          <FeatureBench copy={copy} paused={paused} />
         </div>
-        <svg className="ft-wave" viewBox="0 0 1440 64" preserveAspectRatio="none" aria-hidden="true">
-          <path fill="#8183f8" opacity=".5" d="M0 16Q170 66 360 24T720 26T1080 22T1440 19V64H0Z" />
-          <path fill="#eeeaff" d="M0 32Q180 0 360 34T720 30T1080 32T1440 35V64H0Z" />
-        </svg>
+        <button type="button" className="ft-still" aria-pressed={paused} onClick={() => setPaused(value => !value)}>
+          <span aria-hidden="true">{paused ? '▷' : 'Ⅱ'}</span> {paused ? copy.resume : copy.pause}
+        </button>
       </section>
       <nav className="ft-jumps" aria-label={t.explore}>
         <a href="#evidence">{copy.audit} ↓</a>
@@ -217,20 +215,18 @@ export default function FeaturesPage({ language = 'en' }) {
       <div className="ft-build">
         <div className="ft-wrap">
           <div>
-            <div className="ft-eyebrow">{copy.own}</div>
             <h2>{copy.builder}</h2>
             <p>{copy.rules}</p>
           </div>
           <a href={url('/experiment-builder/')}><Photo name="custom" language={language} /></a>
         </div>
-        <BuilderDemo language={language} compact />
+        <BuilderDemo language={language} compact numbered={false} />
       </div>
       <TeachingModes language={language} t={t} />
       <LabLife language={language} copy={copy} />
       <HandsOn language={language} copy={copy} t={t} />
       <Tour language={language} t={t} />
       <section className="ft-wrap ft-section">
-        <div className="ft-eyebrow">{dates.preview}</div>
         <h2>{t.subjects}</h2>
         <div className="ft-subjects">
           {experiments.map(([name, key]) => {
@@ -257,7 +253,6 @@ export default function FeaturesPage({ language = 'en' }) {
           <a href={url('/faq/')}>FAQ →</a>
         </div>
         <div className="ft-offer">
-          <div className="ft-eyebrow">{dates.preview}</div>
           <h2>{guide.trialHeading}</h2>
           <p>{guide.trialIntro}</p>
           <a href={url('/school-trial/') + '?from=features'}>{guide.trial} →</a>

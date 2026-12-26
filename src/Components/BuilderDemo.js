@@ -5,7 +5,7 @@ import journeys from '../i18n/journeys.json';
 import { getLocalizedPath } from '../i18n';
 import './BuilderDemo.css';
 
-function Procedure({ words, preview }) {
+function Procedure({ words, preview, numbered }) {
   const [target, setTarget] = useState(25);
   const [fill, setFill] = useState(10);
   const complete = fill >= target;
@@ -13,7 +13,7 @@ function Procedure({ words, preview }) {
     <div className="procedure-preview">
       <strong>{preview}</strong>
       <div className="step-block">
-        <b>1 · {words.instruction}</b>
+        <b>{numbered && '1 · '}{words.instruction}</b>
         <label className="rule-block">
           {words.rule}
           <select value={target} onChange={e => setTarget(+e.target.value)}>
@@ -40,7 +40,7 @@ function Procedure({ words, preview }) {
   );
 }
 
-export default function BuilderDemo({ language, compact = false }) {
+export default function BuilderDemo({ language, compact = false, numbered = true }) {
   const words = builder[language];
   const blocks = useRef(null);
   const [pass, setPass] = useState(0);
@@ -73,7 +73,7 @@ export default function BuilderDemo({ language, compact = false }) {
           <ol key={pass} ref={blocks} className="builder-blocks">
             {words.stages.map((name, i) => (
               <li key={name} style={{ '--seq': i }}>
-                <b>{i+1} · {name}</b>
+                <b>{numbered && (i + 1) + ' · '}{name}</b>
                 {!compact && <span>{words.details[i]}</span>}
               </li>
             ))}
@@ -82,7 +82,7 @@ export default function BuilderDemo({ language, compact = false }) {
             {journeys[language].builder} →
           </a> : <button type="button" className="demo-replay" onClick={() => setPass(pass + 1)}>↻ {words.replay}</button>}
         </div>
-        <Procedure words={words} preview={launch[language].preview} />
+        <Procedure numbered={numbered} words={words} preview={launch[language].preview} />
       </div>
     </section>
   );

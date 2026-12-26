@@ -23,7 +23,7 @@ export function Evidence({ language, copy }) {
           {views.map(([title, text], i) =>
             <div key={title} className={'ft-step' + (active === i ? ' selected' : '')}>
               <h3><button type="button" aria-pressed={active === i} onClick={() => setActive(i)}>
-                <span>0{i + 1}</span> {title}
+                {title}
               </button></h3>
               <p>{text}</p>
             </div>)}
@@ -34,7 +34,7 @@ export function Evidence({ language, copy }) {
           </a>
           <div className="ft-buttons">
             {views.map(([title,, file], i) => <button key={file} type="button" onClick={() => setActive(i)}
-              aria-pressed={active === i} aria-label={title + ' · ' + (i+1)}>
+              aria-pressed={active === i} aria-label={title}>
               <img src={'/images/' + file} alt="" loading="lazy" />
             </button>)}
           </div>
@@ -75,7 +75,6 @@ export function HandsOn({ language, copy, t }) {
   return (
     <section className="ft-wrap ft-section ft-split ft-hands" id="sandbox">
       <div>
-        <div className="ft-eyebrow">{copy.time}</div>
         <h2>{copy.repeat}</h2>
         <p>{copy.sandbox}</p>
         <a href={getLocalizedPath('/students/titration/',language)}>{journeys[language].titrate} →</a>

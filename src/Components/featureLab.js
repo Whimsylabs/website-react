@@ -39,8 +39,6 @@ export default function mountBench(root, report) {
   let boils = [];
   let flash = null;
   let heat = 0;
-  let broken = 0;
-  let exploded = 0;
   let respawn = 0;
   let t = 0;
 
@@ -101,24 +99,22 @@ export default function mountBench(root, report) {
   const shatter = () => {
     beaker.alive = false;
     respawn = 150;
-    broken += 1;
     heat = 0;
     boils = [];
     wisps = [];
     burst(13, 12, 1, [readVar(host, "--lab-accent", "#0e8fc7")]);
-    report(broken, exploded, false);
+    report(false);
   };
 
   const explode = () => {
     beaker.alive = false;
     respawn = 175;
-    exploded += 1;
     heat = 0;
     boils = [];
     wisps = [];
     flash = { x: beaker.x, y: benchY - 44, r: 12, a: 0.9 };
     burst(20, 18, 1.7, ["#e01b84", "#f59e0b", "#ffd77a"]);
-    report(broken, exploded, true);
+    report(true);
   };
 
   /* Pointer, grab anywhere on the beaker, throw with real velocity */

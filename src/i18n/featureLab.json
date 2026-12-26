@@ -52,7 +52,9 @@
     "gradeAlt": "A teacher’s grading screen with a score breakdown and feedback",
     "replayAlt": "Pupil actions listed alongside the 3D replay",
     "dashboardAlt": "Class overview and marking queue in the teacher dashboard",
-    "research": "A review of 42 studies found that combining virtual and physical experiments often helped pupils understand concepts better than using either alone."
+    "research": "A review of 42 studies found that combining virtual and physical experiments often helped pupils understand concepts better than using either alone.",
+    "pause": "Pause motion",
+    "resume": "Resume motion"
   },
   "es": {
     "label": "Laboratorios virtuales de ciencias",
@@ -107,7 +109,9 @@
     "gradeAlt": "Panel de evaluación con notas y comentarios",
     "replayAlt": "Acciones junto a la reproducción en 3D",
     "dashboardAlt": "Resumen de clase y tareas pendientes",
-    "research": "Una revisión de 42 estudios concluyó que combinar experimentos virtuales y físicos solía favorecer la comprensión de conceptos frente al uso de una sola modalidad."
+    "research": "Una revisión de 42 estudios concluyó que combinar experimentos virtuales y físicos solía favorecer la comprensión de conceptos frente al uso de una sola modalidad.",
+    "pause": "Pausar animación",
+    "resume": "Reanudar animación"
   },
   "fr": {
     "label": "Laboratoires virtuels de sciences",
@@ -162,7 +166,9 @@
     "gradeAlt": "Détail des notes et commentaires",
     "replayAlt": "Actions et relecture en 3D",
     "dashboardAlt": "Aperçu de la classe et des corrections",
-    "research": "Selon une synthèse de 42 études, associer expériences virtuelles et réelles aidait souvent à mieux comprendre les concepts qu’avec une seule méthode."
+    "research": "Selon une synthèse de 42 études, associer expériences virtuelles et réelles aidait souvent à mieux comprendre les concepts qu’avec une seule méthode.",
+    "pause": "Suspendre les animations",
+    "resume": "Relancer les animations"
   },
   "de": {
     "label": "Virtuelles Labor für Schulen",
@@ -217,7 +223,9 @@
     "gradeAlt": "Bewertungsübersicht mit Rückmeldungen",
     "replayAlt": "Handlungen neben der 3D-Wiedergabe",
     "dashboardAlt": "Klassenübersicht mit offenen Bewertungen",
-    "research": "Eine Übersicht über 42 Studien zeigt, dass die Kombination von realen und virtuellen Experimenten oft zu einem besseren Konzeptverständnis führte als eine Methode allein."
+    "research": "Eine Übersicht über 42 Studien zeigt, dass die Kombination von realen und virtuellen Experimenten oft zu einem besseren Konzeptverständnis führte als eine Methode allein.",
+    "pause": "Animation anhalten",
+    "resume": "Animation fortsetzen"
   },
   "jp": {
     "label": "学校向け仮想実験室",
@@ -272,6 +280,8 @@
     "gradeAlt": "採点内訳とフィードバック",
     "replayAlt": "操作履歴と3D再生",
     "dashboardAlt": "クラス概要と採点待ちの課題",
-    "research": "42件の研究をまとめたレビューでは、仮想実験と実物を使った実験を組み合わせると、どちらか一方だけより概念の理解が深まる場合が多いと報告されています。"
+    "research": "42件の研究をまとめたレビューでは、仮想実験と実物を使った実験を組み合わせると、どちらか一方だけより概念の理解が深まる場合が多いと報告されています。",
+    "pause": "動きを止める",
+    "resume": "動きを再開する"
   }
 }
