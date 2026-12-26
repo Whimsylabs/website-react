@@ -94,33 +94,33 @@ function validateBlogPage(html, lang, pagePath) {
   }
 
   // 2. Count blog post previews in the root content only (not noscript)
-  // Match "post-box post-preview" specifically (not "post-preview-content")
-  const postPreviews = (rootContent.match(/class="post-box post-preview"/g) || []).length;
+  const postPreviews = (rootContent.match(/<article data-post-preview=/g) || []).length;
   if (postPreviews < MIN_BLOG_POSTS) {
     errors.push(`${pagePath}: Only ${postPreviews} posts rendered, expected at least ${MIN_BLOG_POSTS}`);
   }
 
-  // 3. Check for pagination (should exist if more than 10 posts)
-  const hasPagination = html.includes('pagination-container');
-  if (!hasPagination && postPreviews > 0) {
-    // Warning only - might be less than 10 posts total
-    console.log(`   ℹ️  ${lang.toUpperCase()}: No pagination found (${postPreviews} posts visible)`);
-  }
-
-  // 4. Check that window.__INITIAL_POSTS__ is present for hydration
+  // 3. Check that window.__INITIAL_POSTS__ is present for hydration
   const hasInitialPosts = html.includes('window.__INITIAL_POSTS__');
   if (!hasInitialPosts) {
     errors.push(`${pagePath}: Missing window.__INITIAL_POSTS__ for client hydration`);
   }
 
-  // 5. Validate __INITIAL_POSTS__ contains posts array
+  // 4. Validate __INITIAL_POSTS__ contains posts array
   if (hasInitialPosts) {
     const postsMatch = html.match(/window\.__INITIAL_POSTS__\s*=\s*(\[[\s\S]*?\]);/);
-    if (postsMatch) {
+    if (!postsMatch) {
+      errors.push(`${pagePath}: Cannot find the hydration array`);
+    } else {
       try {
         const posts = JSON.parse(postsMatch[1]);
         if (!Array.isArray(posts) || posts.length < MIN_BLOG_POSTS) {
           errors.push(`${pagePath}: __INITIAL_POSTS__ has only ${posts?.length || 0} posts, expected at least ${MIN_BLOG_POSTS}`);
+        } else {
+          const prefix = lang === 'en' ? '' : '/' + (lang === 'ja' ? 'jp' : lang);
+          const links = new Set(Array.from(rootContent.matchAll(/<article data-post-preview="[^"]+"[^>]*><a href="([^"]+)"/g), m => m[1]));
+          for (const post of posts) {
+            if (!links.has(`${prefix}/blog/${post.id}/`)) errors.push(`${pagePath}: Missing article link for ${post.id}`);
+          }
         }
       } catch (e) {
         errors.push(`${pagePath}: __INITIAL_POSTS__ contains invalid JSON`);
@@ -128,11 +128,17 @@ function validateBlogPage(html, lang, pagePath) {
     }
   }
 
-  // 6. Check sidebar contains full list of posts
-  const sidebarPosts = (html.match(/<div class="sidebar">[\s\S]*?<\/ul>/g) || [''])[0];
-  const sidebarLinks = (sidebarPosts.match(/<li/g) || []).length;
-  if (sidebarLinks < MIN_BLOG_POSTS) {
-    errors.push(`${pagePath}: Sidebar shows only ${sidebarLinks} posts, expected at least ${MIN_BLOG_POSTS}`);
+  // The build owns the collection schema. It should describe the visible cards.
+  const scripts = html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g);
+  const blogs = Array.from(scripts, m => JSON.parse(m[1])).filter(item => item['@type'] === 'Blog');
+  if (blogs.length !== 1 || !blogs[0].blogPost?.length) {
+    errors.push(`${pagePath}: Expected one Blog schema with article entries`);
+  } else {
+    for (const item of blogs[0].blogPost) {
+      if (!item.image || !rootContent.includes(`href="${new URL(item.url).pathname}"`)) {
+        errors.push(`${pagePath}: Missing image or article link for ${item.headline}`);
+      }
+    }
   }
 
   return {

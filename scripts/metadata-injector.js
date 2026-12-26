@@ -502,6 +502,27 @@ class MetadataInjector {
 
     let schemas = [organizationSchema, webSiteSchema];
 
+    if (data.archive?.length) {
+      const { spotlight, recent } = require('../src/data/blogIndex.json');
+      const slugs = require('../src/i18n/blogPostSlugs.json');
+      const featured = data.archive.find(post => post.id === slugs[spotlight]);
+      const visible = new Set([featured, ...data.archive.slice(0, recent)].filter(Boolean));
+      const url = this.baseUrl + (language === 'en' ? '' : '/' + language) + '/blog/';
+      const meta = translations[language].blog;
+      schemas.push({
+        '@context': 'https://schema.org',
+        '@type': 'Blog',
+        name: meta.title, description: meta.description, url,
+        inLanguage: langCode,
+        publisher: { '@type': 'Organization', name: 'WhimsyLabs', url: this.baseUrl },
+        blogPost: Array.from(visible, post => ({
+          '@type': 'BlogPosting', headline: post.title, url: url + post.id + '/',
+          datePublished: post.date, dateModified: post.dateModified || post.date,
+          image: post.previewImage && new URL(post.previewImage.src, url).href
+        }))
+      });
+    }
+
     const siteLanguage = langCode === 'ja' ? 'jp' : langCode;
     const learningRoute = canonicalRoute.replace(/^\/[a-z]{2}\//, '/').replace(/\/$/, '');
     const learningPage = learningPageMetadata(siteLanguage)[learningRoute];
@@ -874,7 +895,7 @@ class MetadataInjector {
     }
 
     return schemas.map(schema =>
-      `<script type="application/ld+json">${JSON.stringify(schema)}</script>`
+      `<script type="application/ld+json">${JSON.stringify(schema).replace(/</g, '\\u003c')}</script>`
     ).join('\n    ');
   }
 

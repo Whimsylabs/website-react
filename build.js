@@ -1331,7 +1331,7 @@ async function generatePageHTML(route, data = {}) {
     // use the rendered article via data.contentHtml)
     const completeMetadata = metadataInjector.generateCompleteMetadata(
       route,
-      data
+      props.posts ? { ...data, archive: props.posts } : data
     );
 
     // Render component to string

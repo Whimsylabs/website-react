@@ -1,51 +1,28 @@
-import { formatPostDate } from '../i18n/blogDataGenerator';
-import launch from '../i18n/launch.json';
 import React from 'react';
-// Removed React Router - using direct HTML links
-import './Blog.css';
+import { formatPostDate } from '../i18n/blogDataGenerator';
 import { firstBlogImage } from '../utils/firstBlogImage';
+import launch from '../i18n/launch.json';
 
-// Keep the card as one link. Paragraphs from an article can contain their own
-// links, which split the outer link when a browser parses the static HTML.
-const readMore = {
-  '': 'Continue reading', '/de': 'Weiterlesen', '/fr': 'Lire la suite',
-  '/es': 'Seguir leyendo', '/jp': '続きを読む'
-};
-
-const BlogPreview = ({ post, languagePrefix = '', index = 0 }) => {
+export default function BlogPreview({ post, prefix, language, topic }) {
   const image = post.previewImage || firstBlogImage(post.content);
-  const formatDate = value => formatPostDate(value, languagePrefix.replace('/', ''));
-  
+  const date = post.dateModified || post.date;
   return (
-    <article className="blog-preview-article">
-      <a href={`${languagePrefix}/blog/${post.id}/`} className="blog-preview-link">
-        <div className="post-box post-preview" id={`post-${post.id}`}>
-          {/* Extract and display the first image as a header */}
-          {image && (
-            <div className="post-header-image">
-              <img src={image.src} alt={image.alt} loading={index === 0 ? 'eager' : 'lazy'} decoding="async" />
-            </div>
-          )}
-          
-          <h3 className="post-heading">
-            <span className="post-title">{post.title}</span>
-          </h3>
-          <time className="post-date" dateTime={post.dateModified || post.date}>
-            {post.dateModified && launch[languagePrefix.slice(1) || 'en'].updated + ' '}
-            {formatDate(post.dateModified || post.date)}
-          </time>
-          
-          {/* Description for SEO - shows meta description if available */}
-          {post.description && (
-            <p className="post-description-text">{post.description}</p>
-          )}
-          
-          <span className="read-more-link">{readMore[languagePrefix] || readMore['']} →</span>
-          
+    <article data-post-preview={post.id} className="journal-post-preview">
+      <a href={prefix + '/blog/' + post.id + '/'}>
+        {image && <div className="journal-image">
+          <img src={image.src} alt={image.alt} loading="lazy" decoding="async" />
+        </div>}
+        <div className="journal-copy">
+          <div className="journal-meta">
+            <strong>{topic}</strong>
+            <time dateTime={date}>
+              {post.dateModified && launch[language].updated + ' '}{formatPostDate(date, language)}
+            </time>
+          </div>
+          <h2>{post.title}</h2>
+          <p>{post.description}</p>
         </div>
       </a>
     </article>
   );
-};
-
-export default BlogPreview;
+}

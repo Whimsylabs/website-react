@@ -55,8 +55,8 @@ const translations = {
 
     // Blog
     blog: {
-      title: "STEM Education & AI in Science Education Blog | WhimsyLabs",
-      description: "Stay updated with the latest in virtual laboratory technology, STEM education trends, AI in science education, and WhimsyLabs platform developments.",
+      title: "Science Teaching Blog | Virtual Labs & AI | WhimsyLabs",
+      description: "Explore practical lesson ideas, virtual science labs and AI assessment guides for biology, chemistry and physics teachers.",
     },
 
     // Services
@@ -820,8 +820,8 @@ const translations = {
 
     // Blog
     blog: {
-      title: "Blog de Laboratorio Virtual y Educación STEM | WhimsyLabs",
-      description: "Mantente actualizado con lo último en tecnología de laboratorio virtual, tendencias de educación STEM, estrategias de enseñanza y desarrollos de la plataforma WhimsyLabs.",
+      title: "Blog de ciencias | Laboratorios virtuales e IA | WhimsyLabs",
+      description: "Explora ideas para clases prácticas, laboratorios virtuales y guías de evaluación con IA para docentes de biología, química y física.",
       post10: {
         whimsyrambleAlt: "Tutor de IA WhimsyCat mostrando un mensaje de prueba para demostrar sus capacidades de comunicación"
       }
@@ -1430,8 +1430,8 @@ const translations = {
 
     // Blog
     blog: {
-      title: "Blog Laboratoire Virtuel & Éducation STEM | WhimsyLabs",
-      description: "Restez informé des dernières innovations en technologie de laboratoire virtuel, tendances de l'éducation STEM, stratégies pédagogiques et développements de la plateforme WhimsyLabs.",
+      title: "Blog sciences | Laboratoires virtuels et IA | WhimsyLabs",
+      description: "Découvrez des idées de travaux pratiques, des laboratoires virtuels et des guides sur l’évaluation par IA en biologie, chimie et physique.",
       post10: {
         whimsyrambleAlt: "Tuteur IA WhimsyCat affichant un message de test pour démontrer ses capacités de communication"
       }
@@ -2039,8 +2039,8 @@ const translations = {
 
     // Blog
     blog: {
-      title: "Virtuelles Labor & MINT-Bildung Blog | WhimsyLabs",
-      description: "Bleiben Sie auf dem Laufenden mit den neuesten Entwicklungen in der virtuellen Labor-Technologie, STEM-Bildungstrends, Unterrichtsstrategien und WhimsyLabs Plattform-Entwicklungen.",
+      title: "MINT-Blog | Virtuelle Labore und KI | WhimsyLabs",
+      description: "Entdecken Sie Unterrichtsideen, virtuelle Labore und Leitfäden zur KI-gestützten Bewertung für Biologie, Chemie und Physik.",
       post10: {
         whimsyrambleAlt: "WhimsyCat AI-Tutor zeigt eine Testnachricht zur Demonstration seiner Kommunikationsfähigkeiten"
       }
@@ -2648,8 +2648,8 @@ const translations = {
 
     // Blog
     blog: {
-      title: "仮想実験室＆STEM教育ブログ | WhimsyLabs",
-      description: "WhimsyLabsの最新情報をご覧ください。バーチャルラボ技術の革新的な開発、STEM教育のトレンド、効果的な教授戦略、プラットフォームの開発状況など、教育者の皆様に役立つ情報を定期的にお届けします。科学教育の未来を一緒に探求しましょう。",
+      title: "理科教育ブログ | バーチャルラボとAI | WhimsyLabs",
+      description: "生物・化学・物理の先生に向けて、実験授業のアイデアやバーチャルラボの活用法、AIを使った評価の手引きを紹介します。腎臓の解剖や顕微鏡観察の授業例もご覧ください。",
       post10: {
         whimsyrambleAlt: "WhimsyCat AIチューターがコミュニケーション能力を示すためのテストメッセージを表示"
       }
