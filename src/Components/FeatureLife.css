@@ -54,9 +54,15 @@
 .ft-mark .ft-buttons { margin: 10px 0; gap: 6px; }
 .ft-mark button { padding: 8px 12px; }
 .ft-hands .ft-trial { color: white; }
-.ft-build { padding-top: 60px; }
-.ft-build > .ft-wrap { display: grid; grid-template-columns: 1fr 42%; align-items: center; gap: 6%; }
-.ft-build img { width: 100%; height: auto; display: block; }
+.ft-build { padding-top: 60px; scroll-margin-top: 80px; }
+.ft-build > .ft-wrap { display: grid; grid-template-columns: 38% minmax(0, 1fr); align-items: center; gap: 5%; }
+.ft-build figure { margin: 0; }
+.ft-build video { display: block; width: 100%; height: auto; background: #191834; }
+.ft-build figcaption { color: var(--muted); font-size: 14px; margin-top: 10px; }
+.ft-build details { margin-top: 18px; }
+.ft-build summary { color: var(--link); font-weight: 600; }
+.ft-build details ol { padding-inline-start: 22px; }
+.ft-build details li { margin-block: 6px; }
 .ft-build .builder-layout { width: min(1170px,91%); max-width: none; gap: 6%; padding-inline: 0; }
 .ft-modes h3 { font-size: 22px; }
 .ft-life img { display: block; width: 100%; }
@@ -136,7 +142,6 @@
 .ft-life .ft-wrap > div:first-child img { margin: 28px auto; }
 .ft-build + .ft-modes { padding-block-start: 22px; }
 .ft-join h2 { color: #ffebb3; }
-.ft-build .ft-wrap > a { min-width: 0; }
 @media (max-width: 940px) {
   .ft-lead h1 { font-size: clamp(38px,8.6vw,64px); }
   .ft-bench::before { inset-inline: 6%; }

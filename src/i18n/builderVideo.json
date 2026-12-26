@@ -1,0 +1,93 @@
+{
+  "src": "/videos/lab-builder/measuring-volume.mp4",
+  "poster": "/videos/lab-builder/room.webp",
+  "duration": "PT38.125S",
+  "runtime": "0:38",
+  "copy": {
+    "en": {
+      "title": "How to build a custom virtual lab",
+      "description": "Watch a teacher build a measuring task, from choosing the equipment to setting the rule that checks a pupil’s work.",
+      "note": "Demo data · English interface · No audio",
+      "summary": "Read the walkthrough",
+      "steps": [
+        "Name the experiment and choose a room.",
+        "Add a beaker and a measuring cylinder.",
+        "Put 40 mL of water in the beaker.",
+        "Ask pupils to pour 25 mL into the measuring cylinder.",
+        "Add a volume check to the step.",
+        "Set it to finish when the cylinder holds at least 25 mL.",
+        "Preview the instructions pupils will see.",
+        "Choose Practice mode and enable tutorial guidance.",
+        "Publish this version so it’s ready to assign."
+      ]
+    },
+    "es": {
+      "title": "Cómo crear un laboratorio virtual",
+      "description": "Sigue el diseño de una práctica de medición, desde la elección del material hasta la regla que comprueba el trabajo del alumnado.",
+      "note": "Datos de ejemplo · Interfaz en inglés · Sin audio",
+      "summary": "Leer los pasos",
+      "steps": [
+        "Ponle nombre al experimento y elige una sala.",
+        "Añade un vaso de precipitados y una probeta.",
+        "Pon 40 mL de agua en el vaso.",
+        "Pide al alumnado que vierta 25 mL en la probeta.",
+        "Añade una condición de volumen al paso.",
+        "El paso se completa cuando la probeta contiene al menos 25 mL.",
+        "Revisa las instrucciones que verá el alumnado.",
+        "Activa el modo de práctica y la guía paso a paso.",
+        "Publica esta versión para poder asignarla."
+      ]
+    },
+    "fr": {
+      "title": "Créer un laboratoire virtuel sur mesure",
+      "description": "Suivez la création d’un exercice de mesure, du choix du matériel à la règle de validation du travail des élèves.",
+      "note": "Données fictives · Interface en anglais · Sans son",
+      "summary": "Lire les étapes",
+      "steps": [
+        "Nommez l’expérience et choisissez une salle.",
+        "Ajoutez un bécher et une éprouvette graduée.",
+        "Versez 40 mL d’eau dans le bécher au départ.",
+        "Demandez aux élèves de verser 25 mL dans l’éprouvette.",
+        "Ajoutez un contrôle du volume à cette étape.",
+        "Validez l’étape dès que l’éprouvette contient au moins 25 mL.",
+        "Vérifiez les consignes que verront les élèves.",
+        "Choisissez le mode Entraînement et activez le guidage.",
+        "Publiez cette version pour pouvoir l’attribuer à la classe."
+      ]
+    },
+    "de": {
+      "title": "Ein eigenes virtuelles Labor erstellen",
+      "description": "Verfolgen Sie, wie eine Lehrkraft eine Messaufgabe erstellt, Geräte auswählt und die Bedingung für den Abschluss festlegt.",
+      "note": "Beispieldaten · Englische Oberfläche · Ohne Ton",
+      "summary": "Anleitung lesen",
+      "steps": [
+        "Benennen Sie den Versuch und wählen Sie einen Raum.",
+        "Fügen Sie ein Becherglas und einen Messzylinder hinzu.",
+        "Füllen Sie das Becherglas mit 40 mL Wasser.",
+        "Die Klasse soll 25 mL in den Messzylinder gießen.",
+        "Fügen Sie eine Volumenprüfung hinzu.",
+        "Der Schritt endet, sobald der Messzylinder mindestens 25 mL enthält.",
+        "Prüfen Sie die Anleitung aus Sicht der Lernenden.",
+        "Wählen Sie den Übungsmodus und aktivieren Sie die Anleitung.",
+        "Veröffentlichen Sie die Version, um sie zuweisen zu können."
+      ]
+    },
+    "jp": {
+      "title": "オリジナルのバーチャル実験室を作る方法",
+      "description": "器具の選択から生徒の操作を確認する条件の設定まで、先生が体積を測る課題を作る様子をご覧ください。",
+      "note": "サンプルデータ・英語画面・音声なし",
+      "summary": "手順を読む",
+      "steps": [
+        "実験名を入力し、実験室を選びます。",
+        "ビーカーとメスシリンダーを追加します。",
+        "ビーカーに水を40 mL入れておきます。",
+        "メスシリンダーに水を25 mL注ぐように指示します。",
+        "手順に体積の判定条件を追加します。",
+        "メスシリンダーの水が25 mL以上になったら完了とします。",
+        "生徒に表示される指示を確認します。",
+        "練習モードを選び、チュートリアルを有効にします。",
+        "この版を公開し、クラスに割り当てられるようにします。"
+      ]
+    }
+  }
+}

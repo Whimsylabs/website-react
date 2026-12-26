@@ -1,4 +1,5 @@
 // Keep product claims in the same translation files that render the public pages.
+const film = require('../src/i18n/builderVideo.json');
 const lab = require('../src/i18n/featureLab.json');
 const tour = require('../src/i18n/featureTour.json');
 const modes = require('../src/i18n/assessmentModes.json');
@@ -31,6 +32,19 @@ function featurePage(baseUrl, canonicalUrl, language) {
     inLanguage: locale,
     description: copy.intro,
     publisher: product.publisher,
+    video: {
+      '@type': 'VideoObject',
+      '@id': canonicalUrl + '#lab-builder',
+      name: film.copy[language].title,
+      description: film.copy[language].description,
+      contentUrl: baseUrl + film.src,
+      thumbnailUrl: baseUrl + film.poster,
+      duration: film.duration,
+      uploadDate: '2026-12-26',
+      inLanguage: 'en',
+      caption: film.copy[language].steps.join(' '),
+      about: { '@id': product['@id'] }
+    },
     mainEntity: {
       ...product,
       mainEntityOfPage: { '@id': canonicalUrl + '#page' },
@@ -69,6 +83,7 @@ WhimsyLabs is a 3D virtual laboratory for teaching biology, chemistry and physic
 - ${link('Teacher review of AI grading', 'ai-grading/')}. ${copy.auditText}
 - ${link('WhimsyCat and exam mode', 'ai-assessment/')}. ${t.chatAnswer} ${modes.en.examText}
 - ${link('Custom experiments', 'experiment-builder/')}. Teachers can assign a practical from the library, adapt it or create one. The beta builder includes optional AI drafting. ${t.tour[3][1]}
+- ${link(film.copy.en.title, 'features/#lab-builder')}. Watch the 38-second walkthrough of a teacher setting a 25 mL volume check and publishing a practice lab.
 - ${link('Class analytics and replays', 'features/#evidence')}. ${copy.stats}
 - ${link('Teaching practical skills', 'educators/')}. Teachers can vary samples and ask pupils to explain their own measurements. Technique and equipment choices contribute to assessment.
 

@@ -8,6 +8,7 @@ import FeatureAccess from './FeatureAccess';
 import { Evidence, Decision, HandsOn, LabLife } from './FeatureEvidence';
 import lab from '../i18n/featureLab.json';
 import BuilderDemo from './BuilderDemo';
+import builderVideo from '../i18n/builderVideo.json';
 import DropReplay from './DropReplay';
 import { getLocalizedPath } from '../i18n';
 import tour from '../i18n/featureTour.json';
@@ -178,6 +179,7 @@ export default function FeaturesPage({ language = 'en' }) {
   const dates = launch[language];
   const url = path => getLocalizedPath(path, language);
   const copy = lab[language];
+  const film = builderVideo.copy[language];
   const [paused, setPaused] = useState(false);
   const [plan, select] = useState('february');
   const invitations = <div className="ft-links">
@@ -237,13 +239,26 @@ export default function FeaturesPage({ language = 'en' }) {
         <Review language={language} t={t} />
       </Liquid>
       <Liquid section="builder">
-        <div className="ft-build">
+        <div className="ft-build" id="lab-builder">
           <div className="ft-wrap">
             <div>
               <h2>{copy.builder}</h2>
-              <p>{copy.rules}</p>
+              <p>{film.description}</p>
+              <a href={url('/experiment-builder/')}>{journeys[language].builder} →</a>
+              <details>
+                <summary>{film.summary}</summary>
+                <ol>{film.steps.map(step => <li key={step}>{step}</li>)}</ol>
+              </details>
             </div>
-            <a href={url('/experiment-builder/')}><Photo name="custom" language={language} /></a>
+            <figure>
+              <video controls playsInline preload="none" width="1248" height="702"
+                aria-label={film.title} poster={builderVideo.poster} src={builderVideo.src}>
+                <track kind="captions" default srcLang={language === 'jp' ? 'ja' : language}
+                  label={film.title} src={`/videos/lab-builder/${language}.vtt`} />
+                <a href={builderVideo.src}>{film.title}</a>
+              </video>
+              <figcaption>{builderVideo.runtime} · {film.note}</figcaption>
+            </figure>
           </div>
           <BuilderDemo language={language} compact numbered={false} />
         </div>

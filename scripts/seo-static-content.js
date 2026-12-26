@@ -86,7 +86,7 @@ function pageFiles(route, language, component, schoolRoutes) {
   if (!component) return [];
   const files = ['src/Components/' + (component === 'Features' ? 'FeaturesPage' : component) + '.js'];
   if (route === '/') files.push('src/i18n/home/' + locale + '.js');
-  if (route === '/features') files.push('src/i18n/featureTour.json', 'src/i18n/featureLab.json',
+  if (route === '/features') files.push('src/i18n/builderVideo.json', 'src/i18n/featureTour.json', 'src/i18n/featureLab.json',
     'src/Components/FeatureTrial.js', 'src/Components/FeatureAccess.js', 'src/Components/FeatureEvidence.js', 'src/Components/FeatureBench.js');
   if (route === '/educators') files.push('src/i18n/educators.json');
   if (route === '/faq' || route === '/contact') files.push('src/i18n' + route + '/' + locale + '.js');

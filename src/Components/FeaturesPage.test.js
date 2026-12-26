@@ -3,6 +3,7 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import { renderToStaticMarkup } from 'react-dom/server.node';
 import '@testing-library/jest-dom';
 import { submitWebsiteEnquiry } from '../utils/submitWebsiteEnquiry';
+import film from '../i18n/builderVideo.json';
 import lab from '../i18n/featureLab.json';
 import FeaturesPage from './FeaturesPage';
 import tour from '../i18n/featureTour.json';
@@ -25,6 +26,14 @@ test.each(Object.keys(tour))('includes all feature descriptions and school links
   expect(content.querySelectorAll('h1')).toHaveLength(1);
   expect(content.querySelector('.ft-step button').textContent.trim()).toBe(lab[language].analytics);
   expect(content.querySelector('.builder-blocks li')).not.toHaveTextContent(/^\d/);
+  const clip = content.querySelector('#lab-builder video');
+  expect(clip).toHaveAttribute('src', film.src);
+  expect(clip).toHaveAttribute('preload', 'none');
+  expect(clip).not.toHaveAttribute('autoplay');
+  expect(clip.querySelector('track')).toHaveAttribute('srclang', language === 'jp' ? 'ja' : language);
+  for (const step of film.copy[language].steps) {
+    expect(content.querySelector('#lab-builder details')).toHaveTextContent(step);
+  }
   for (const [, description] of tour[language].tour) {
     expect(content).toHaveTextContent(description);
   }
