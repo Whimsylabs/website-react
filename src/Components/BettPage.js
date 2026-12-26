@@ -7,7 +7,7 @@ import BubbleContainer from "./BubbleContainer";
 import AnimatedTitle from "./AnimatedTitle";
 import withTranslation from "./withTranslation";
 import { getLocalizedPath } from "../i18n";
-import { sendToCRM, parseFullName } from "../utils/crmWebhook";
+import { submitCampaignEnquiry } from "../utils/submitCampaignEnquiry";
 
 const BettPage = ({ t, language }) => {
   const [formData, setFormData] = useState({
@@ -33,54 +33,17 @@ const BettPage = ({ t, language }) => {
     if (submissionInFlight.current) return;
     submissionInFlight.current = true;
     setFormStatus("sending");
-    const submittedFormData = { ...formData };
-
-    const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 15000);
     try {
-      const response = await fetch("https://api.web3forms.com/submit", {
-        method: "POST",
-        signal: controller.signal,
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
-        body: JSON.stringify({
-          access_key: "56f94211-0d3e-48a1-a2e0-2d174b945080",
-          name: submittedFormData.name,
-          school: submittedFormData.school,
-          email: submittedFormData.email,
-          phone: submittedFormData.phone,
-          message: submittedFormData.message,
-          subject: "Post-BETT 2026 Demo Request from WhimsyLabs Website",
-        }),
+      const status = await submitCampaignEnquiry(formData, {
+        subject: "Post-BETT 2026 Demo Request from WhimsyLabs Website",
+        formType: "demo_request",
+        source: "bett_page"
       });
-
-      const result = await response.json();
-      if (response.ok && result.success === true) {
-        // Mirror only accepted requests, using the same submitted values.
-        const { first_name, last_name } = parseFullName(submittedFormData.name);
-        sendToCRM({
-          form_type: 'demo_request',
-          email: submittedFormData.email,
-          first_name,
-          last_name,
-          company: submittedFormData.school,
-          phone: submittedFormData.phone,
-          message: submittedFormData.message,
-          metadata: {
-            source: 'bett_page'
-          }
-        });
-        setFormStatus("success");
+      setFormStatus(status);
+      if (status === "success") {
         setFormData({ name: "", school: "", email: "", phone: "", message: "" });
-      } else {
-        setFormStatus("error");
       }
-    } catch (error) {
-      setFormStatus("error");
     } finally {
-      clearTimeout(timeout);
       submissionInFlight.current = false;
     }
   };
@@ -225,7 +188,7 @@ const BettPage = ({ t, language }) => {
                   name="name"
                   value={formData.name}
                   onChange={handleInputChange}
-                  disabled={formStatus === "sending"}
+                  readOnly={formStatus === "sending"}
                   required
                   placeholder={t("bett.formNamePlaceholder")}
                 />
@@ -239,7 +202,7 @@ const BettPage = ({ t, language }) => {
                   name="school"
                   value={formData.school}
                   onChange={handleInputChange}
-                  disabled={formStatus === "sending"}
+                  readOnly={formStatus === "sending"}
                   required
                   placeholder={t("bett.formSchoolPlaceholder")}
                 />
@@ -254,7 +217,7 @@ const BettPage = ({ t, language }) => {
                 name="email"
                 value={formData.email}
                 onChange={handleInputChange}
-                disabled={formStatus === "sending"}
+                readOnly={formStatus === "sending"}
                 required
                 placeholder={t("bett.formEmailPlaceholder")}
               />
@@ -268,7 +231,7 @@ const BettPage = ({ t, language }) => {
                 name="phone"
                 value={formData.phone}
                 onChange={handleInputChange}
-                disabled={formStatus === "sending"}
+                readOnly={formStatus === "sending"}
                 placeholder={t("bett.formPhonePlaceholder")}
               />
             </div>
@@ -280,7 +243,7 @@ const BettPage = ({ t, language }) => {
                 name="message"
                 value={formData.message}
                 onChange={handleInputChange}
-                disabled={formStatus === "sending"}
+                readOnly={formStatus === "sending"}
                 rows="4"
                 placeholder={t("bett.formMessagePlaceholder")}
               ></textarea>
@@ -289,7 +252,7 @@ const BettPage = ({ t, language }) => {
             <button
               type="submit"
               className="bett-submit-btn"
-              disabled={formStatus === "sending"}
+              aria-disabled={formStatus === "sending"}
             >
               {formStatus === "sending"
                 ? t("bett.formSending")
@@ -298,6 +261,10 @@ const BettPage = ({ t, language }) => {
 
             {formStatus === "success" && (
               <div role="status" className="bett-form-success">{t("bett.formSuccess")}</div>
+            )}
+
+            {formStatus === "unconfirmed" && (
+              <div role="alert" className="bett-form-error">{t("bett.formUnconfirmed")}</div>
             )}
 
             {formStatus === "error" && (

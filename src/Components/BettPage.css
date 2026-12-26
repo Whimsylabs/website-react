@@ -428,7 +428,7 @@
 /* Contact Form Section */
 .bett-contact-section {
   padding: 4rem 0;
-  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+  background: linear-gradient(to bottom, transparent, #f8f9fa 5rem, #e9ecef 85%, transparent);
 }
 
 .bett-contact-section h2 {
@@ -507,12 +507,12 @@
   margin-top: 1rem;
 }
 
-.bett-submit-btn:hover:not(:disabled) {
+.bett-submit-btn:hover:not([aria-disabled="true"]) {
   transform: translateY(-2px);
   box-shadow: 0 10px 25px rgba(31, 25, 104, 0.3);
 }
 
-.bett-submit-btn:disabled {
+.bett-submit-btn[aria-disabled="true"] {
   opacity: 0.6;
   cursor: not-allowed;
 }

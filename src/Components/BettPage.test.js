@@ -6,7 +6,6 @@ import { sendToCRM } from '../utils/crmWebhook';
 jest.mock('./Header', () => () => null);
 jest.mock('./Footer', () => () => null);
 jest.mock('./BubbleContainer', () => ({ children }) => children);
-jest.mock('./SplashSection', () => ({ children }) => children);
 jest.mock('./AnimatedTitle', () => ({ text }) => text);
 jest.mock('./withTranslation', () => Component => Component);
 jest.mock('../i18n', () => ({ getLocalizedPath: path => path }));
@@ -46,7 +45,9 @@ test.each([
 ])('rejected BETT request %j preserves the draft and does not reach CRM', async ({ ok, success }) => {
   global.fetch.mockResolvedValue({ ok, json: async () => ({ success }) });
   fireEvent.submit(prepareForm());
-  expect(await screen.findByRole('alert')).toBeInTheDocument();
+  expect(await screen.findByRole('alert')).toHaveTextContent(
+    success === false ? 'bett.formError' : 'bett.formUnconfirmed'
+  );
   expect(sendToCRM).not.toHaveBeenCalled();
   expect(screen.getByLabelText('bett.formMessage')).toHaveValue('Please arrange a demo.');
   expect(screen.getByLabelText('bett.formPhone')).toHaveValue('01234567890');
@@ -63,7 +64,7 @@ test('pending BETT submissions freeze the draft and only accepted delivery reach
   });
   expect(global.fetch).toHaveBeenCalledTimes(1);
   expect(sendToCRM).not.toHaveBeenCalled();
-  for (const field of form.querySelectorAll('input, textarea')) expect(field).toBeDisabled();
+  for (const field of form.querySelectorAll('input, textarea')) expect(field).toHaveAttribute('readonly');
   expect(JSON.parse(global.fetch.mock.calls[0][1].body)).toEqual(expect.objectContaining({
     email: 'ada@example.test', phone: '01234567890', message: 'Please arrange a demo.'
   }));
@@ -85,11 +86,16 @@ test('a timeout unlocks the form, announces the failure and preserves the reques
       signal.addEventListener('abort', () => reject(new Error('timeout')));
     }));
     const form = prepareForm();
+    const phone = screen.getByLabelText('bett.formPhone');
+    phone.focus();
     fireEvent.submit(form);
+    expect(phone).toHaveFocus();
     await act(async () => { jest.advanceTimersByTime(15000); });
-    expect(screen.getByRole('alert')).toHaveTextContent('bett.formError');
+    expect(screen.getByRole('alert')).toHaveTextContent('bett.formUnconfirmed');
+    expect(phone).toHaveFocus();
+    expect(phone).not.toHaveAttribute('readonly');
     expect(screen.getByLabelText('bett.formPhone')).toHaveValue('01234567890');
-    expect(form.querySelector('button')).toBeEnabled();
+    expect(form.querySelector('button')).toHaveAttribute('aria-disabled', 'false');
     expect(sendToCRM).not.toHaveBeenCalled();
     expect(document.querySelectorAll('a[href="#contact"]')).toHaveLength(2);
     expect(document.getElementById('booking')).toContainElement(form);
