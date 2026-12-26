@@ -49,3 +49,67 @@ test('school, student and pilot share cards resolve to public screenshots in bot
     }
   }
 });
+
+test('translated features identify the same school software and distinguish planned mobile access', () => {
+  const injector = new MetadataInjector();
+  const lab = require('../src/i18n/featureLab.json');
+  const nodes = route => Array.from(injector.generateStructuredData(route)
+    .matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g), match => JSON.parse(match[1]));
+  const home = nodes('/').find(node => node['@type'] === 'SoftwareApplication');
+  assert.ok(home['@id']);
+  for (const [lang, copy] of Object.entries(lab)) {
+    const route = (lang === 'en' ? '' : '/' + lang) + '/features/';
+    const page = nodes(route).find(node => node['@type'] === 'WebPage');
+    const product = page.mainEntity;
+    assert.equal(page.inLanguage, lang === 'jp' ? 'ja' : lang);
+    assert.equal(page.url, new URL(route, home.url).href);
+    assert.equal(product['@id'], home['@id']);
+    assert.equal(product.mainEntityOfPage['@id'], page['@id']);
+    assert.doesNotMatch(product.operatingSystem, /mobile/i);
+    for (const fact of [copy.mobile, copy.auditText, copy.coach, copy.analytics, copy.replay]) {
+      assert.ok(product.featureList.includes(fact), route + fact);
+    }
+    for (const shot of product.screenshot) {
+      assert.ok(shot.caption);
+      assert.ok(fs.existsSync(path.join(__dirname, '../public', decodeURIComponent(new URL(shot.contentUrl).pathname))));
+    }
+  }
+  assert.notEqual(nodes('/industrial/').find(node => node['@type'] === 'SoftwareApplication')['@id'], home['@id']);
+});
+
+test('the source-linked school guide carries launch and grading context from the site', () => {
+  const { schoolGuide } = require('./school-product');
+  const dates = require('../src/i18n/launch.json').en;
+  const copy = require('../src/i18n/featureLab.json').en;
+  const text = schoolGuide('https://whimsylabs.ai');
+  for (const fact of [dates.start, dates.launch, dates.full, dates.freeIntro, copy.mobile, copy.auditText]) {
+    assert.ok(text.includes(fact), fact);
+  }
+  assert.match(text, /https:\/\/whimsylabs\.ai\/ai-grading\//);
+});
+
+test('walkthrough metadata points to the published video, poster and translated captions', () => {
+  const injector = new MetadataInjector();
+  const { walkthrough } = require('../src/data/walkthroughs.js');
+  const routes = ['/features', '/experiment-builder', '/ai-grading', '/ai-assessment', '/educators', '/school-trial'];
+  for (const route of routes) {
+    for (const lang of ['en', 'de', 'es', 'fr', 'jp']) {
+      const film = walkthrough(route, lang);
+      const url = (lang === 'en' ? '' : '/' + lang) + route + '/';
+      const markup = injector.generateStructuredData(url);
+      const nodes = Array.from(markup.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g),
+        match => JSON.parse(match[1]));
+      const videos = nodes.map(node => node.video || node).filter(node => node['@type'] === 'VideoObject');
+      assert.equal(videos.length, 1, url);
+      const [video] = videos;
+      assert.equal(video.name, film.title);
+      assert.equal(new URL(video.contentUrl).pathname, film.src);
+      assert.equal(new URL(video.thumbnailUrl).pathname, film.poster);
+      for (const asset of [film.src, film.poster, film.captions]) {
+        assert.ok(fs.existsSync(path.join(__dirname, '../public', asset)), asset);
+      }
+      const vtt = fs.readFileSync(path.join(__dirname, '../public', film.captions), 'utf8');
+      assert.deepEqual(vtt.trim().split(/\r?\n\r?\n/).slice(1).map(cue => cue.split(/\r?\n/)[1]), film.steps);
+    }
+  }
+});

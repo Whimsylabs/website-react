@@ -1,3 +1,4 @@
+import Walkthrough from './Walkthrough';
 import React from "react";
 import Header from "./Header";
 import Footer from "./Footer";
@@ -115,9 +116,7 @@ const AIAssessmentPage = ({ language = "en" }) => {
       <section className="aia-band aia-band--white">
         <div className="aia-inner">
           <div className="aia-row">
-            <div className="aia-row-image">
-              <img src="/images/grading%20dashboard3.jpg" alt={tLab.replay} loading="lazy" />
-            </div>
+            <Walkthrough route="/ai-assessment" language={locale} compact />
             <div className="aia-row-text">
               <h2>{launch[locale].audit}</h2>
               <p className="aia-answer">{grading[locale].steps[1][1]}</p>

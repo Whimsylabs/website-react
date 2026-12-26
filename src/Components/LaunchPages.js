@@ -1,3 +1,4 @@
+import Walkthrough from './Walkthrough';
 import React from 'react';
 import { Helmet } from 'react-helmet-async';
 import { getLocalizedPath } from '../i18n';
@@ -110,6 +111,7 @@ export function GradingPage({ language = 'en' }) {
   const path = route => getLocalizedPath(route, language);
   return (
     <Guide language={language} slug="ai-grading">
+      <Walkthrough route="/ai-grading" language={language} />
       <div className="launch-width audit-work">
         <ol>{t.steps.map(([title, text]) => <li key={title}><h2>{title}</h2><p>{text}</p></li>)}</ol>
         <MarkExample language={language} />

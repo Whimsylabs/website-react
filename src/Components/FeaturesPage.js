@@ -1,3 +1,4 @@
+import Walkthrough from './Walkthrough';
 import React, { useRef, useState } from 'react';
 import Header from './Header';
 import Footer from './Footer';
@@ -181,14 +182,35 @@ export default function FeaturesPage({ language = 'en' }) {
   const [paused, setPaused] = useState(false);
   const [plan, select] = useState('february');
   const invitations = <div className="ft-links">
-    <a className="ft-cta" href="#join" onClick={() => select('february')}>{copy.early} ↗</a>
-    <a className="ft-september" href="#join" onClick={() => select('september')}>{copy.september} ↗</a>
+    <a className="ft-cta" href="#join" onClick={() => select('february')}>{copy.early}&nbsp;↗</a>
+    <a className="ft-september" href="#join" onClick={() => select('september')}>{copy.september}&nbsp;↗</a>
   </div>;
   return <>
     <Header currentLang={language} />
     <main className="ft" id="main-content" data-paused={paused}>
       <LavaLamp paused={paused} />
       <section className="ft-hero">
+        <svg className="ft-doodles" aria-hidden="true" width="100%" height="100%">
+          <defs>
+            {/* The Bett stand restores the linework in this low-opacity watermark. */}
+            <filter id="ft-ink-contrast">
+              <feComponentTransfer><feFuncA type="linear" slope="13" /></feComponentTransfer>
+            </filter>
+            <mask id="ft-drawing" maskUnits="userSpaceOnUse" x="0" y="0" width="548.5" height="360" style={{ maskType: 'alpha' }}>
+              <image href="/images/Transbackground.png" width="548.5" height="360" filter="url(#ft-ink-contrast)" />
+            </mask>
+            <linearGradient id="ft-doodle-ink" x2="50%" y2="50%" spreadMethod="repeat">
+              <stop stopColor="#3e91e0" />
+              <stop offset="33.33%" stopColor="#8551d3" />
+              <stop offset="66.67%" stopColor="#ef63aa" />
+              <stop offset="100%" stopColor="#3e91e0" />
+            </linearGradient>
+            <pattern id="ft-wall" width="548.5" height="360" patternUnits="userSpaceOnUse">
+              <rect width="548.5" height="360" fill="url(#ft-doodle-ink)" mask="url(#ft-drawing)" />
+            </pattern>
+          </defs>
+          <rect width="100%" height="100%" fill="url(#ft-wall)" />
+        </svg>
         <div className="ft-wrap ft-split">
           <div className="ft-lead">
             <h1><span className="ft-eyebrow">{copy.label}</span> {copy.title} <em>{copy.accent}</em></h1>
@@ -211,28 +233,24 @@ export default function FeaturesPage({ language = 'en' }) {
         <span>✦ Kids Judge Bett 2025</span>
         <a href={url('/blog/whimsylabs-wins-techlearning-best-of-bett-2026/')}>✦ Tech &amp; Learning Best of Bett 2026 ↗</a>
       </div>
-      <Liquid colour="lagoon">
+      <Liquid section="dashboard">
         <Evidence language={language} copy={copy} />
         <Review language={language} t={t} />
       </Liquid>
-      <Liquid colour="berry">
+      <Liquid section="builder">
         <div className="ft-build">
-          <div className="ft-wrap">
-            <div>
-              <h2>{copy.builder}</h2>
-              <p>{copy.rules}</p>
-            </div>
-            <a href={url('/experiment-builder/')}><Photo name="custom" language={language} /></a>
-          </div>
+          <Walkthrough route="/features" language={language} heading={copy.builder}>
+            <a href={url('/experiment-builder/')}>{journeys[language].builder} →</a>
+          </Walkthrough>
           <BuilderDemo language={language} compact numbered={false} />
         </div>
         <TeachingModes language={language} t={t} />
       </Liquid>
-      <Liquid colour="cobalt">
+      <Liquid section="practice">
         <LabLife language={language} copy={copy} />
         <HandsOn language={language} copy={copy} t={t} />
       </Liquid>
-      <Liquid colour="reef">
+      <Liquid section="tour">
         <Tour language={language} t={t} />
         <section className="ft-wrap ft-section">
           <h2>{t.subjects}</h2>
@@ -252,7 +270,7 @@ export default function FeaturesPage({ language = 'en' }) {
           </aside>
         </section>
       </Liquid>
-      <Liquid colour="violet">
+      <Liquid section="access">
         <section className="ft-wrap ft-bottom">
           <div>
             <h2>{t.faq}</h2>

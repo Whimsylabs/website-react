@@ -1,0 +1,28 @@
+// Shared by static metadata and the page players.
+const builder = require('../i18n/builderVideo.json');
+const assign = require('../i18n/assignVideo.json');
+const review = require('../i18n/reviewVideo.json');
+
+const films = {
+  '/features': builder,
+  '/experiment-builder': builder,
+  '/educators': assign,
+  '/school-trial': assign,
+  '/ai-assessment': review,
+  '/ai-grading': review
+};
+
+function walkthrough(route, language) {
+  const film = films[route];
+  if (!film) return null;
+  const { note, summary } = builder.copy[language];
+  const folder = film.src.slice(0, film.src.lastIndexOf('/'));
+  return Object.assign({}, film.copy[language], {
+    note, summary, src: film.src, poster: film.poster,
+    runtime: film.runtime, duration: film.duration,
+    captions: folder + '/' + language + '.vtt',
+    id: route === '/features' ? 'lab-builder' : 'walkthrough'
+  });
+}
+
+module.exports = { walkthrough };

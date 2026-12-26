@@ -1,3 +1,4 @@
+import Walkthrough from './Walkthrough';
 import React from 'react';
 import { EarlyBird } from './LaunchPages';
 import launch from '../i18n/launch.json';
@@ -38,6 +39,7 @@ export default function Services({ language = 'en' }) {
           </div>
         </section>
         <BuilderDemo language={language} compact />
+        <Walkthrough route="/educators" language={language} />
         <div className="edu-inner edu-body">
           <h2>{copy.subjects}</h2>
           <div className="edu-subjects">

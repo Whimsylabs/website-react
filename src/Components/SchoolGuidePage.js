@@ -1,3 +1,4 @@
+import Walkthrough from './Walkthrough';
 import React, { useEffect, useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { getLocalizedPath } from '../i18n';
@@ -24,10 +25,8 @@ export { FreeLabsPage, GradingPage } from './LaunchPages';
 
 const languages = { en, es, fr, de, jp };
 const photos = {
-  'experiment-builder': { src: '/images/custom.jpg', width: 1509, height: 1204 },
   'practical-skills-assessment': { src: '/images/grading%20dashboard3.jpg', width: 881, height: 847 },
   'gcse-required-practicals': { src: '/images/Sandbox.jpg', width: 1742, height: 992 },
-  'school-trial': { src: '/images/whimsycat-observing.jpg', width: 829, height: 469 }
 };
 const specifications = {
   chemistry: 'https://www.aqa.org.uk/subjects/chemistry/gcse/chemistry-8462/specification/practical-assessment',
@@ -120,7 +119,9 @@ export default function SchoolGuidePage({ language = 'en', slug }) {
               {article.session && <a className="school-action" href="#compare-attempts">{article.title} ↓</a>}
               {!builder && !article.session && !pricing && <a className="school-action" href={destination}>{action} →</a>}
             </div>
-            {pricing ? <SchoolQuote copy={copy} language={language} /> : (
+            {pricing ? <SchoolQuote copy={copy} language={language} /> : builder || trial ? (
+              <Walkthrough route={'/' + slug} language={language} compact />
+            ) : (
               <figure className="school-shot">
                 <a href={photos[slug].src}>
                   <img {...photos[slug]} alt={article.imageAlt} />
