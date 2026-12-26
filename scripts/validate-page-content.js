@@ -412,7 +412,7 @@ function validateFile(filePath, relativePath) {
   // Standard school quotes stay private. Only the early bird rates are public.
   const route = relativePath.replace(/\\/g, '/').replace(/^(?:es|fr|de|jp)\//, '');
   if (route === 'school-pricing/index.html') {
-    const publicRates = ['£600', '£1,500', '£20', '£5'];
+    const publicRates = ['£600', '£1,000', '£1,500', '£20', '£10', '£5'];
     const visible = html.replace(/<script(?![^>]*ld\+json)[^>]*>[\s\S]*?<\/script>/gi, '');
     const amounts = visible.match(/(?:[£$€¥]|&pound;|GBP)\s*\d+(?:[,.]\d+)*|\d+\s*(?:£|GBP\b|ポンド)/gi) || [];
     if (!publicRates.every(rate => rootContent.includes(rate)) || amounts.some(rate => !publicRates.includes(rate))) {

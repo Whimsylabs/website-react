@@ -15,6 +15,7 @@ import './LaunchPages.css';
 
 const tiers = [
   { count: 30, price: '£600', unit: '£20' },
+  { count: 100, price: '£1,000', unit: '£10' },
   { count: 300, price: '£1,500', unit: '£5' }
 ];
 

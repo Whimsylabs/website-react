@@ -19,6 +19,9 @@ test.each(['en', 'es', 'fr', 'de', 'jp'])('early bird prices and private quote j
   expect(content).toHaveTextContent(guides['school-pricing'][language].heading);
   const offer = content.querySelector('#early-bird');
   expect(offer).toHaveTextContent('£600');
+  const middle = screen.getByText('£1,000').closest('a');
+  expect(middle).toHaveTextContent('£10 ');
+  expect(middle).toHaveAttribute('href', prefix + '/contact/?from=school-pricing&pupils=100');
   expect(offer).toHaveTextContent('£1,500');
   expect(content.textContent.replace(offer.textContent, '')).not.toMatch(/[£$€¥]\s*\d|\d\s*(?:£|GBP|ポンド)/i);
   const field = screen.getByRole('spinbutton');
