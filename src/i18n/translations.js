@@ -1169,7 +1169,7 @@ const translations = {
       description: "Prueba el simulador de química gratis y sin registro. Regula la bureta, agita el matraz y detecta el punto final de una titulación ácido-base en 3D.",
       hero: {
         title: "Laboratorio virtual de química para escuelas",
-        subtitle: "¿En qué gota desaparece el color rosa? Practica una titulación ácido-base en el simulador de química 3D. El reto es gratis y no requiere registro.",
+        subtitle: "¿En qué gota desaparece el color rosa? Practica una titulación ácido-base, también llamada valoración, en el simulador 3D. Es gratis y no requiere registro.",
         cta: "Solicitar Demo",
         ctaSecondary: "Ver Características",
       },

@@ -34,7 +34,7 @@ export default {
     },
     "is-whimsylabs-free": {
       "question": "Ist WhimsyLabs kostenlos?",
-      "answer": "Die <a href='/de/free-virtual-labs/'>kostenlosen virtuellen Labore</a> starten zur Bett UK am 20. Januar 2027. Lehrkräfte können einen <a href='/de/school-trial/'>Klassentest</a> anfragen. Der dauerhafte Einsatz erfordert eine Lizenz."
+      "answer": "Die <a href='/de/free-labs/'>kostenlose Laborvorschau</a> ist schon jetzt im Browser verfügbar. Der offizielle Start ist am 20. Januar 2027 auf der Bett UK. Lehrkräfte können einen <a href='/de/school-trial/'>Klassentest</a> anfragen. Der dauerhafte Einsatz erfordert eine Lizenz."
     },
     "do-i-need-vr-headsets-to-use-whimsylabs": {
       "question": "Benötige ich VR-Headsets, um WhimsyLabs zu nutzen?",

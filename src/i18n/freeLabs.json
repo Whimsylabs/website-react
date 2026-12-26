@@ -2,7 +2,7 @@
   "en": {
     "title": "Free Virtual Science Labs Online | WhimsyLabs",
     "heading": "Free virtual science labs",
-    "description": "Try biology, chemistry and physics in your browser. Explore a kidney, focus a microscope, titrate, wire a circuit or measure volume. No sign-in or headset needed.",
+    "description": "Try free lab previews in your browser. Explore a kidney, focus a microscope, titrate, wire a circuit or measure volume. No sign-in or headset needed.",
     "nav": "Free labs",
     "all": "All labs",
     "biology": "Biology",
@@ -23,7 +23,7 @@
   "es": {
     "title": "Laboratorios virtuales de ciencias gratis | WhimsyLabs",
     "heading": "Laboratorios virtuales gratis",
-    "description": "Explora un riñón, enfoca un microscopio, haz una valoración, monta un circuito o mide el volumen en el navegador. Sin registro ni gafas de RV.",
+    "description": "Prueba las demos en el navegador. Explora un riñón, enfoca un microscopio, haz una valoración, monta un circuito o mide el volumen. Sin registro ni gafas de RV.",
     "nav": "Laboratorios gratis",
     "all": "Todos",
     "biology": "Biología",
@@ -44,7 +44,7 @@
   "fr": {
     "title": "Labos de sciences gratuits en ligne | WhimsyLabs",
     "heading": "Labos virtuels gratuits",
-    "description": "Explorez un rein, réglez un microscope, réalisez un titrage, montez un circuit ou mesurez un volume dans votre navigateur. Sans compte ni casque de RV.",
+    "description": "En avant-première, explorez un rein, réglez un microscope, réalisez un titrage, montez un circuit ou mesurez un volume. Sans compte ni casque de RV.",
     "nav": "Labos gratuits",
     "all": "Tous",
     "biology": "Biologie",
@@ -65,7 +65,7 @@
   "de": {
     "title": "Kostenlose virtuelle Labore online | WhimsyLabs",
     "heading": "Kostenlose virtuelle Labore",
-    "description": "Erkunde eine Niere, stelle ein Mikroskop scharf, titriere, baue einen Stromkreis oder miss ein Volumen. Direkt im Browser, ohne Konto oder VR-Brille.",
+    "description": "In der kostenlosen Vorschau kannst du eine Niere erkunden, mikroskopieren, titrieren, einen Stromkreis bauen oder Volumen messen. Ohne Konto oder VR-Brille.",
     "nav": "Kostenlose Labore",
     "all": "Alle",
     "biology": "Biologie",
@@ -86,7 +86,7 @@
   "jp": {
     "title": "無料のバーチャル理科実験をブラウザで体験 | WhimsyLabs",
     "heading": "無料のバーチャル理科実験",
-    "description": "腎臓の解剖、顕微鏡のピント合わせ、滴定、電気回路の組み立て、体積の測定をブラウザで体験できます。登録もVRヘッドセットも不要です。",
+    "description": "無料の体験版では、腎臓の解剖、顕微鏡のピント合わせ、滴定、電気回路の組み立て、体積の測定をブラウザで試せます。登録もVRヘッドセットも不要です。",
     "nav": "無料の実験",
     "all": "すべて",
     "biology": "生物",
