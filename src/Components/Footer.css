@@ -44,16 +44,12 @@ footer p {
 .social-icons {
   display: flex;
   gap: 30px;
-  position: absolute;
-  right: 40px;
-  top: 50%; /* Center vertically using top 50% */
-  transform: translateY(-50%); /* Adjust for proper centering */
+  margin-top: 14px;
 }
 
 /* Social Icons */
 .social-icon {
-  height: 80%; /* Scale dynamically */
-  max-height: 100px;
+  height: 40px;
   width: auto;
   transition: transform 0.3s ease-in-out;
 }

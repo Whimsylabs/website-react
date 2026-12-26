@@ -482,8 +482,8 @@ const translations = {
       description: "Virtual labs built for SEND: control remapping, text-to-speech, self-paced practicals, and evidence for the 2026 SEND White Paper.",
     },
     chemistry: {
-      title: "Virtual Chemistry Lab | Titration Simulator | WhimsyLabs",
-      description: "Try a free titration simulator. Control the burette, swirl the flask and judge the endpoint. See how teachers build and assess a virtual chemistry practical.",
+      title: "Virtual Chemistry Lab | Free Titration Simulator | WhimsyLabs",
+      description: "Try a free titration in our online chemistry lab. Turn the burette tap, swirl the flask and spot the endpoint. See how teachers assess the technique.",
       hero: {
         title: "Virtual Chemistry Lab for Schools",
         subtitle: "Practise the last few drops of a titration in a free 3D chemistry simulation. Control the burette, swirl the flask and decide when to stop.",
@@ -555,8 +555,8 @@ const translations = {
 
     // Biology Page
     biology: {
-      title: "Virtual Biology Lab | 3D Kidney Dissection | WhimsyLabs",
-      description: "Try a virtual kidney dissection in 3D. Trace the path to the ureter, focus a microscope and plan a biology practical with WhimsyLabs.",
+      title: "Virtual Biology Lab | Free 3D Kidney Dissection | WhimsyLabs",
+      description: "Explore a kidney in a free virtual dissection. Trace the path from cortex to ureter, then compare onion and potato cells in our online biology lab.",
       hero: {
         title: "Virtual Biology Lab for Schools",
         subtitle: "Explore life sciences with ethical, engaging experiments. From cell biology to organ dissections, all without harming animals.",
@@ -628,8 +628,8 @@ const translations = {
 
     // Physics Page
     physics: {
-      title: "Virtual Physics Lab | Circuits & Measurement | WhimsyLabs",
-      description: "Wire series and parallel circuits in 3D, test a lamp and measure volume by water displacement. Explore virtual physics experiments for your class.",
+      title: "Virtual Physics Lab | Free 3D Circuit Simulator | WhimsyLabs",
+      description: "Build series and parallel circuits in a free 3D physics lab simulator. Test what keeps a lamp lit, then measure volume by water displacement.",
       hero: {
         title: "Virtual Physics Lab for Schools",
         subtitle: "Master physics concepts with interactive simulations. From circuits to mechanics, precise measurements without equipment limitations.",
@@ -1165,8 +1165,8 @@ const translations = {
       description: "Laboratorios virtuales accesibles: controles adaptables, texto a voz, ritmo propio y evidencias para alumnado con necesidades especiales.",
     },
     chemistry: {
-      title: "Laboratorio Virtual de Química | Simulaciones | WhimsyLabs",
-      description: "Explora experimentos virtuales de química interactivos con simulaciones realistas. Práctica segura e ilimitada de titulaciones, reacciones y química molecular.",
+      title: "Laboratorio virtual de química | Valoración en 3D | WhimsyLabs",
+      description: "Prueba el simulador de química gratis. Regula el goteo de la bureta, agita el matraz y observa cuándo desaparece el color rosa en una valoración.",
       hero: {
         title: "Laboratorio Virtual de Química para Escuelas",
         subtitle: "Experimentos de química seguros y atractivos con simulaciones físicas realistas. Desde titulaciones hasta reacciones de combustión, todo sin riesgos.",
@@ -1238,8 +1238,8 @@ const translations = {
 
     // Biology Page
     biology: {
-      title: "Laboratorio Virtual de Biología | Simulaciones | WhimsyLabs",
-      description: "Explora experimentos virtuales de biología con simulaciones realistas. Disecciones, microscopía y biología celular sin preocupaciones éticas.",
+      title: "Laboratorio virtual de biología | Disección de riñón | WhimsyLabs",
+      description: "Explora un riñón en 3D y sigue el recorrido de la orina hasta el uréter. Usa el microscopio virtual para comparar células de cebolla y patata gratis.",
       hero: {
         title: "Laboratorio Virtual de Biología para Escuelas",
         subtitle: "Explora las ciencias de la vida con experimentos éticos y atractivos. Desde biología celular hasta disecciones, sin dañar animales.",
@@ -1274,8 +1274,8 @@ const translations = {
 
     // Physics Page
     physics: {
-      title: "Laboratorio Virtual de Física | Simulaciones Interactivas | WhimsyLabs",
-      description: "Explora experimentos virtuales de física con simulaciones realistas. Mecánica, electricidad, ondas y más con recopilación de datos en tiempo real.",
+      title: "Laboratorio virtual de física | Circuitos en 3D | WhimsyLabs",
+      description: "Monta circuitos en serie y en paralelo con el simulador gratuito. Retira una bombilla para ver si la otra sigue encendida y mide el volumen de una piedra.",
       hero: {
         title: "Laboratorio Virtual de Física para Escuelas",
         subtitle: "Domina conceptos de física con simulaciones interactivas. Desde circuitos hasta mecánica, mediciones precisas sin limitaciones de equipo.",
@@ -1773,8 +1773,8 @@ const translations = {
       description: "Laboratoires virtuels accessibles : commandes adaptables, synthèse vocale, rythme personnalisé et suivi des élèves à besoins particuliers.",
     },
     chemistry: {
-      title: "Laboratoire Virtuel de Chimie | Simulations | WhimsyLabs",
-      description: "Explorez des expériences de chimie virtuelles interactives avec des simulations réalistes. Pratique sûre et illimitée des titrages, réactions et chimie moléculaire.",
+      title: "Laboratoire virtuel de chimie | Titrage en 3D | WhimsyLabs",
+      description: "Essayez gratuitement un titrage en 3D. Réglez le débit de la burette, agitez la fiole et repérez le moment où la couleur rose disparaît.",
       hero: {
         title: "Laboratoire Virtuel de Chimie pour Écoles",
         subtitle: "Des expériences de chimie sûres et engageantes avec des simulations physiques réalistes. Des titrages aux réactions de combustion, le tout sans danger.",
@@ -1846,8 +1846,8 @@ const translations = {
 
     // Biology Page
     biology: {
-      title: "Laboratoire Virtuel de Biologie | Simulations Bio | WhimsyLabs",
-      description: "Explorez des expériences virtuelles de biologie avec des simulations réalistes. Dissections, microscopie et biologie cellulaire sans préoccupations éthiques.",
+      title: "Laboratoire virtuel de biologie | Dissection du rein | WhimsyLabs",
+      description: "Disséquez un rein en 3D et suivez le trajet de l’urine jusqu’à l’uretère. Comparez des cellules d’oignon et de pomme de terre au microscope virtuel.",
       hero: {
         title: "Laboratoire Virtuel de Biologie pour Écoles",
         subtitle: "Explorez les sciences de la vie avec des expériences éthiques et engageantes. De la biologie cellulaire aux dissections, sans nuire aux animaux.",
@@ -1882,8 +1882,8 @@ const translations = {
 
     // Physics Page
     physics: {
-      title: "Laboratoire Virtuel de Physique | Simulations Physique | WhimsyLabs",
-      description: "Explorez des expériences virtuelles de physique avec des simulations réalistes. Mécanique, électricité, ondes et plus avec collecte de données en temps réel.",
+      title: "Laboratoire virtuel de physique | Circuits en 3D | WhimsyLabs",
+      description: "Montez des circuits en série et en dérivation dans le simulateur gratuit. Retirez une lampe et observez l’autre. Mesurez aussi le volume d’une pierre.",
       hero: {
         title: "Laboratoire Virtuel de Physique pour Écoles",
         subtitle: "Maîtrisez les concepts de physique avec des simulations interactives. Des circuits à la mécanique, mesures précises sans limitations d'équipement.",
@@ -2381,8 +2381,8 @@ const translations = {
       description: "Virtuelle Labore für Lernende mit Förderbedarf: anpassbare Steuerung, Sprachausgabe, eigenes Tempo und lückenlose Lernnachweise.",
     },
     chemistry: {
-      title: "Virtuelles Chemielabor | Chemie-Simulationen | WhimsyLabs",
-      description: "Entdecken Sie interaktive virtuelle Chemieexperimente mit realistischen Simulationen. Sichere, unbegrenzte Übung für Titrationen, Reaktionen und Molekülchemie.",
+      title: "Virtuelles Chemielabor | Titration in 3D | WhimsyLabs",
+      description: "Üben Sie eine Titration kostenlos im Browser. Drehen Sie den Hahn der Bürette, schwenken Sie den Kolben und beobachten Sie, wann die rosa Farbe verschwindet.",
       hero: {
         title: "Virtuelles Chemielabor für Schulen",
         subtitle: "Sichere, ansprechende Chemieexperimente mit realistischen Physiksimulationen. Von Titrationen bis Verbrennungsreaktionen, alles ohne Gefahren.",
@@ -2454,8 +2454,8 @@ const translations = {
 
     // Biology Page
     biology: {
-      title: "Virtuelles Biologielabor | Interaktive Simulationen | WhimsyLabs",
-      description: "Erkunden Sie virtuelle Biologieexperimente mit realistischen Simulationen. Sezierungen, Mikroskopie und Zellbiologie ohne ethische Bedenken.",
+      title: "Virtuelles Biologielabor | Nierenpräparation in 3D | WhimsyLabs",
+      description: "Öffnen Sie eine Niere in 3D und verfolgen Sie den Weg des Urins zum Harnleiter. Vergleichen Sie Zwiebel- und Kartoffelzellen am virtuellen Mikroskop.",
       hero: {
         title: "Virtuelles Biologielabor für Schulen",
         subtitle: "Erkunden Sie Lebenswissenschaften mit ethischen, ansprechenden Experimenten. Von Zellbiologie bis zu Sezierungen, alles ohne Tiere zu schädigen.",
@@ -2490,8 +2490,8 @@ const translations = {
 
     // Physics Page
     physics: {
-      title: "Virtuelles Physiklabor | Interaktive Simulationen | WhimsyLabs",
-      description: "Erkunden Sie virtuelle Physikexperimente mit realistischen Simulationen. Mechanik, Elektrizität, Wellen und mehr mit Echtzeit-Datenerfassung.",
+      title: "Virtuelles Physiklabor | Stromkreise in 3D | WhimsyLabs",
+      description: "Bauen Sie kostenlos Reihen- und Parallelschaltungen in 3D. Entfernen Sie eine Lampe und prüfen Sie, ob die andere leuchtet. Messen Sie das Volumen eines Steins.",
       hero: {
         title: "Virtuelles Physiklabor für Schulen",
         subtitle: "Meistern Sie Physikkonzepte mit interaktiven Simulationen. Von Schaltkreisen bis zur Mechanik, präzise Messungen ohne Ausrüstungsbeschränkungen.",
@@ -3070,8 +3070,8 @@ const translations = {
       description: "操作の再割り当て、音声読み上げ、自分のペースで進められる実習など、特別な支援を要する生徒のために設計されたバーチャル理科実験室です。",
     },
     chemistry: {
-      title: "バーチャル化学実験室 | インタラクティブ化学シミュレーション | WhimsyLabs",
-      description: "リアルなシミュレーションでインタラクティブな仮想化学実験を体験できます。滴定、反応、分子化学の安全で無制限の練習が可能。",
+      title: "バーチャル化学実験室 | 無料の3D滴定シミュレーション | WhimsyLabs",
+      description: "ブラウザで滴定を無料体験。ビュレットのコックを調節し、三角フラスコを振り混ぜながら、最後の一滴でピンク色が消える瞬間を見極めましょう。授業で実験操作を評価する方法も紹介します。",
       hero: {
         title: "学校向けバーチャル化学実験室",
         subtitle: "リアルな物理シミュレーションによる安全で魅力的な化学実験。滴定から燃焼反応まで, すべて危険なく。",
@@ -3143,8 +3143,8 @@ const translations = {
 
     // Biology Page
     biology: {
-      title: "バーチャル生物学実験室 | インタラクティブシミュレーション | WhimsyLabs",
-      description: "リアルなシミュレーションでインタラクティブな仮想生物学実験を体験できます。解剖、顕微鏡、細胞生物学を倫理的に学習が可能。",
+      title: "バーチャル生物学実験室 | 3Dで腎臓を解剖・顕微鏡で細胞を観察 | WhimsyLabs",
+      description: "腎臓の3Dモデルを開き、皮質から尿管まで尿の通り道をたどりましょう。バーチャル顕微鏡のピントを合わせて、タマネギとジャガイモの細胞の違いも無料で観察できます。",
       hero: {
         title: "学校向けバーチャル生物学実験室",
         subtitle: "倫理的で魅力的な実験で生命科学を探求。細胞生物学から解剖まで, 動物を傷つけずに学習。",
@@ -3179,8 +3179,8 @@ const translations = {
 
     // Physics Page
     physics: {
-      title: "バーチャル物理学実験室 | インタラクティブシミュレーション | WhimsyLabs",
-      description: "リアルなシミュレーションでインタラクティブな仮想物理学実験を体験できます。力学、電気、波動など、リアルタイムデータ収集で学習。",
+      title: "バーチャル物理学実験室 | 無料の3D電気回路シミュレーション | WhimsyLabs",
+      description: "直列回路と並列回路を3Dで組み立て、電球を一つ外したとき、もう一つの電球が光り続けるか試してみましょう。水位の変化から石の体積を求める実験もブラウザで無料体験できます。",
       hero: {
         title: "学校向けバーチャル物理学実験室",
         subtitle: "インタラクティブシミュレーションで物理概念を習得。回路から力学まで, 機器の制限なしに正確な測定。",

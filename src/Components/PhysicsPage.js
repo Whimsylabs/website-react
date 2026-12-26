@@ -24,7 +24,7 @@ const PhysicsPage = ({ t, currentLang }) => {
   useEffect(() => initSubjectLab(pageRef.current), []);
 
   const featured = [
-    { key: "circuits", shot: "/images/Sandbox.jpg", hue: "#d97706", soft: "rgba(217, 119, 6, 0.14)" },
+    { key: "circuits", shot: "/labs/circuits/preview.webp", hue: "#d97706", soft: "rgba(217, 119, 6, 0.14)" },
     { key: "mechanics", shot: "/images/handGrabbingSmall.png", hue: "#0e8fc7", soft: "rgba(20, 183, 255, 0.14)" },
     { key: "waves", shot: "/images/Challenges.jpg", hue: "#c2107a", soft: "rgba(224, 27, 132, 0.12)" },
     { key: "optics", shot: "/images/finalLab.png", hue: "#6d4ae0", soft: "rgba(109, 74, 224, 0.13)" },
@@ -257,7 +257,7 @@ const PhysicsPage = ({ t, currentLang }) => {
               </div>
               <div className="section-visual animate-on-scroll">
                 <figure className="lab-figure">
-                  <img src="/images/handGrabbingSmall.png" alt={extra.labImageAlt} loading="lazy" />
+                  <img src="/labs/subjects/physics.webp" alt={extra.labImageAlt} loading="lazy" />
                   <figcaption>{extra.featureNote}</figcaption>
                 </figure>
               </div>

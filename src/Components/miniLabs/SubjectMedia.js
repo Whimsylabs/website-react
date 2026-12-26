@@ -1,4 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
+import directory from '../../i18n/freeLabs.json';
+import { freeLabs } from '../../data/freeLabs';
+import { getLocalizedPath } from '../../i18n';
 import copy from '../../i18n/subjectLabs/media.json';
 import './SubjectMedia.css';
 
@@ -78,16 +81,21 @@ export default function SubjectMedia({ subject, language }) {
   const words = copy[language] || copy.en;
   const item = words[subject];
   const path = '/labs/subjects/' + subject;
+  const lab = freeLabs(language).find(entry => entry.subject === subject && entry.href.endsWith('#mini-lab'));
   return (
     <section className="lab-band lab-band--tint subject-media" data-lab-band="light" aria-labelledby="film-title">
       <div className="container">
         <h2 className="section-title" id="film-title">{item.title}</h2>
         <div className="subject-media-grid">
           <figure>
-            <video controls playsInline preload="none" width="1280" height="720"
+            <video id="lab-film" controls playsInline preload="none" width="1280" height="720"
               poster={path + '.webp'} src={path + '.mp4'}
               aria-labelledby="film-title" aria-describedby="film-caption" />
             <figcaption id="film-caption">{item.caption}</figcaption>
+            <div className="subject-media-links">
+              <a href={lab.href}>{lab.heading} →</a>
+              <a href={getLocalizedPath('/free-labs/', language)}>{directory[language].heading} →</a>
+            </div>
           </figure>
           <Instrument key={subject} subject={subject} words={words} item={item} path={path} />
         </div>

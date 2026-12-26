@@ -2,6 +2,7 @@ import Walkthrough from './Walkthrough';
 import React from 'react';
 import { Helmet } from 'react-helmet-async';
 import { getLocalizedPath } from '../i18n';
+import directory from '../i18n/freeLabs.json';
 import students from '../i18n/students.json';
 import launch from '../i18n/launch.json';
 import grading from '../i18n/grading.json';
@@ -79,6 +80,7 @@ export function FreeLabsPage({ language = 'en' }) {
     <Guide language={language} slug="free-virtual-labs">
       <div className="launch-width">
         <h2>{launch[language].preview}</h2>
+        <a className="launch-link" href={path('/free-labs/')}>{directory[language].heading} →</a>
         <div className="free-grid">
           {['titration','circuits','microscopy','water-displacement'].map(key => {
             const lab = copy.challenges[key];

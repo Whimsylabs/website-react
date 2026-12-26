@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import "./Header.css";
 import LanguageSwitcher from "./LanguageSwitcher";
+import directory from "../i18n/freeLabs.json";
 import audienceCopy from "../i18n/students.json";
 import withTranslation from "./withTranslation";
 import { getLocalizedPath } from "../i18n";
@@ -13,6 +14,11 @@ const MOBILE_BREAKPOINT = 1141;
 /* Stroked glyphs on the same 24x24 grid the subject-lab tabs use, so the Labs
    menu reads as part of the same system as /features and /chemistry. */
 const GLYPHS = {
+  directory: (
+    <g fill="none" stroke="currentColor" strokeWidth="1.8">
+      {[4, 14].flatMap(x => [4, 14].map(y => <rect key={x + '-' + y} x={x} y={y} width="6" height="6" rx="1" />))}
+    </g>
+  ),
   biology: (
     <g fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinejoin="round">
       <path d="M19,4.5 C19,13.5 13.5,19 4.5,19 C4.5,10 10,4.5 19,4.5 Z" />
@@ -58,6 +64,7 @@ const TRAIL_LINKS = [
 /* Subject pages plus the buyer's guide. Labels reuse the footer keys, which
    already carry translations for all five languages. */
 const LAB_LINKS = [
+  { route: "/free-labs", glyph: "directory" },
   { route: "/biology", key: "footer.biology", ariaKey: "footer.biologyLabel", glyph: "biology" },
   { route: "/chemistry", key: "footer.chemistry", ariaKey: "footer.chemistryLabel", glyph: "chemistry" },
   { route: "/physics", key: "footer.physics", ariaKey: "footer.physicsLabel", glyph: "physics" },
@@ -182,14 +189,14 @@ const Header = ({ t, currentLang }) => {
       <a
         href={getLocalizedPath(route, currentLang)}
         className={`site-labs-item ${className || ""} ${isActive(route) ? "is-active" : ""}`}
-        aria-label={t(ariaKey)}
+        aria-label={ariaKey ? t(ariaKey) : undefined}
         aria-current={isActive(route) ? "page" : undefined}
         onClick={() => closeMenu(false)}
       >
         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
           {GLYPHS[glyph]}
         </svg>
-        <span>{t(key)}</span>
+        <span>{key ? t(key) : directory[currentLang].nav}</span>
       </a>
     </li>
   );

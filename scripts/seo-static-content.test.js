@@ -113,3 +113,26 @@ test('walkthrough metadata points to the published video, poster and translated 
     }
   }
 });
+
+test('free lab lists and subject videos use localized copy and playable URLs', () => {
+  const injector = new MetadataInjector();
+  const media = require('../src/i18n/subjectLabs/media.json');
+  const { freeLabs } = require('../src/data/freeLabs');
+  const nodes = route => Array.from(injector.generateStructuredData(route)
+    .matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g), match => JSON.parse(match[1]));
+  for (const lang of Object.keys(media)) {
+    const prefix = lang === 'en' ? '' : '/' + lang;
+    const directory = nodes(prefix + '/free-labs/').find(node => node['@type'] === 'CollectionPage');
+    assert.equal(directory.inLanguage, lang === 'jp' ? 'ja' : lang);
+    const items = directory.mainEntity.itemListElement;
+    assert.deepEqual(items.map(({ item }) => item.url), freeLabs(lang).map(lab => injector.baseUrl + lab.href));
+    for (const subject of ['biology', 'chemistry', 'physics']) {
+      const films = nodes(prefix + '/' + subject + '/').filter(node => node['@type'] === 'VideoObject');
+      assert.equal(films.length, 1);
+      assert.equal(films[0].description, media[lang][subject].caption);
+      for (const asset of [films[0].contentUrl, films[0].thumbnailUrl]) {
+        assert.ok(fs.existsSync(path.join(__dirname, '../public', new URL(asset).pathname)), asset);
+      }
+    }
+  }
+});

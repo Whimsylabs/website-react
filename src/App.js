@@ -3,6 +3,7 @@ import { HelmetProvider } from "react-helmet-async";
 import MetaTags from "./Components/MetaTags";
 import SchemaMarkup from "./Components/SchemaMarkup";
 import { observeSchoolActions } from "./utils/audienceEvents";
+import FreeLabDirectory from "./Components/FreeLabDirectory";
 import Blog from "./Components/Blog";
 import StudentsPage, { WaterDisplacementPage, CircuitsChallengePage, TitrationChallengePage, MicroscopyChallengePage } from "./Components/StudentsPage";
 import {
@@ -50,6 +51,7 @@ const learningPages = {
   "/gcse-required-practicals": GCSERequiredPracticalsPage,
   "/school-pricing": SchoolPricingPage,
   "/school-trial": SchoolTrialPage,
+  "/free-labs": FreeLabDirectory,
   "/free-virtual-labs": FreeLabsPage,
   "/ai-grading": GradingPage,
   "/students/water-displacement": WaterDisplacementPage,

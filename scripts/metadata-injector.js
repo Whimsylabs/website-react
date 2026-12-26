@@ -3,6 +3,7 @@
  */
 
 // Import translations for multilingual metadata
+const { directorySchema, subjectVideo } = require('./lab-media');
 const { schoolProduct, featurePage, videoSchema } = require('./school-product');
 const studentCopy = require("../src/i18n/students.json");
 const { socialImage, imageAltTag } = require('./seo-social-image');
@@ -527,8 +528,11 @@ class MetadataInjector {
     const siteLanguage = langCode === 'ja' ? 'jp' : langCode;
     const learningRoute = canonicalRoute.replace(/^\/[a-z]{2}\//, '/').replace(/\/$/, '');
     const learningPage = learningPageMetadata(siteLanguage)[learningRoute];
-    const video = videoSchema(this.baseUrl, canonicalUrl, learningRoute, siteLanguage);
-    if (learningPage) {
+    const video = videoSchema(this.baseUrl, canonicalUrl, learningRoute, siteLanguage)
+      || subjectVideo(this.baseUrl, canonicalUrl, learningRoute, siteLanguage);
+    if (learningRoute === '/free-labs') {
+      schemas.push(directorySchema(this.baseUrl, canonicalUrl, siteLanguage, learningPage));
+    } else if (learningPage) {
       const activity = learningRoute.startsWith('/students/');
       const studio = {
         '/students/titration': titration, '/students/microscopy': microscopy, '/students/circuits': circuits,

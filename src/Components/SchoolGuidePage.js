@@ -21,6 +21,7 @@ import assessmentModes from '../i18n/assessmentModes.json';
 import ReagentPreview from './ReagentPreview';
 import { FlaskExample, MarkExample } from './LessonExample';
 
+export { default as FreeLabDirectory } from './FreeLabDirectory';
 export { FreeLabsPage, GradingPage } from './LaunchPages';
 
 const languages = { en, es, fr, de, jp };

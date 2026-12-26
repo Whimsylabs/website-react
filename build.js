@@ -205,6 +205,7 @@ const routeComponentMap = {
   "/gcse-required-practicals": "GCSERequiredPracticalsPage",
   "/school-pricing": "SchoolPricingPage",
   "/school-trial": "SchoolTrialPage",
+  "/free-labs": "FreeLabDirectory",
   "/free-virtual-labs": "FreeLabsPage",
   "/ai-grading": "GradingPage",
   "/students/water-displacement": "WaterDisplacementPage",
