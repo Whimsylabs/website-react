@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 import React from "react";
 export const title = "76% der Lehrkräfte nutzen KI. 66% sehen kritisches Denken schwinden";
 export const description =
@@ -64,6 +65,8 @@ export const content = (
       ).
     </p>
 
+    {labFigure('practice', 'de')}
+
     <h2>Warum begrüßen Lehrkräfte KI für sich und fürchten sie für Lernende?</h2>
 
     <p>
@@ -115,6 +118,8 @@ export const content = (
     <p>
       Das Ergebnis ist KI, die auf der richtigen Seite der von den NEU-Mitgliedern gezogenen Linie arbeitet. Die Anstrengung, die kritisches Denken aufbaut, wird geschützt statt ausgelagert; Lernende können ihr Denken nicht an WhimsyCat abgeben, selbst wenn sie es versuchen. Und weil unsere Bewertung den Prozess statt der Endantwort benotet, wird das Denken der Lernenden für die Lehrkraft sichtbar, statt hinter einem polierten Ergebnis zu verschwinden, das ihres sein mag oder auch nicht. Lehrkräfte sagten der NEU, sie wollten KI, die eine hoch qualifizierte Profession stützt, statt sie zu ersetzen. Das ist ein Anforderungsprofil, und genau danach haben wir gebaut.
     </p>
+
+    {labFigure('trial', 'de')}
 
     <h2>Was sollten die 49 % ohne Richtlinie tun?</h2>
 

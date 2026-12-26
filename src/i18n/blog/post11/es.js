@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 // Spanish - Post 11: Laboratorios virtuales vs. laboratorios físicos: Un análisis de costo-beneficio para las escuelas y nuestra misión impulsada por el impacto
 import React from "react";
 
@@ -18,9 +19,7 @@ export const content = (
     <p>Compara los costes de una valoración en el laboratorio físico y el virtual. Cuenta los intentos, el tiempo del personal, los equipos y el material.</p>
     <h2>¿Cuánto cuesta repetir una práctica?</h2>
     <p>Imagina una clase de 30 con 15 buretas. En cada ronda, 15 estudiantes manejan la llave. Si cambian de papel en la segunda ronda, los 30 la habrán usado una vez. Para practicar dos veces por persona, presupuestad 60 intentos individuales.</p>
-    <figure className="blog-image">
-      <img src="/images/grading dashboard3.jpg" alt="Panel docente con un ejemplo de evaluación de una práctica" style={{ maxWidth: "100%", height: "auto" }} />
-    </figure>
+    {labFigure('tools', 'es')}
     <h2>Compara tres opciones para la misma clase</h2>
     <ol>
       <li>En el laboratorio, cuenta reactivos, preparación, limpieza y reposición de material. Mantén en el presupuesto el mantenimiento de la sala.</li>

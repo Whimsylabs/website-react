@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 // Spanish - Post 13: La ciencia detrás de las simulaciones físicas en tiempo real en laboratorios virtuales
 import React from "react";
 
@@ -28,6 +29,8 @@ export const content = (
       </a>
       ). WhimsyLabs ha logrado lo que los competidores consideraban imposible: simulaciones físicas en tiempo real que funcionan en hardware de consumo básico, lo suficientemente sofisticadas para un aprendizaje científico genuino pero lo suficientemente optimizadas para sentirse receptivas y divertidas. Este avance técnico, que combina dinámica de fluidos computacional, modelado de interacciones moleculares y optimización de motores de juegos, es la razón por la que WhimsyLabs es, con mucho, la plataforma de laboratorio virtual más sofisticada disponible y, críticamente, la única que los estudiantes genuinamente disfrutan usar.
     </p>
+
+    {labFigure('move', 'es')}
 
     <h2>¿Por qué las simulaciones dinámicas son importantes para la educación?</h2>
 
@@ -178,6 +181,8 @@ export const content = (
     <p>
       Los competidores que usan animaciones preescritas no pueden proporcionar esta retroalimentación dinámica. Sus sistemas previenen errores por completo (eliminando agencia y significado) o proporcionan mensajes genéricos de "error" desconectados de fallas procedimentales reales. La física en tiempo real de WhimsyLabs asegura que las consecuencias emerjan naturalmente de las acciones de los estudiantes, creando una comprensión auténtica de causa y efecto que la retroalimentación genérica no puede igualar.
     </p>
+
+    {labFigure('terminal', 'es')}
 
     <h2>¿Cómo optimizamos tanto para sofisticación como para rendimiento?</h2>
 

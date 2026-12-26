@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 import React from "react";
 export const title = "Warum KI eine Pipettiertechnik nicht falsch bewerten kann";
 export const description = "KI-Bewertungssysteme scheitern bei der Interpretation schriftlicher Antworten, aber prozessbasierte Bewertung physischer Handlungen in virtuellen Laboren eliminiert Mehrdeutigkeiten vollständig. Hier erfahren Sie, warum das Messen von Handlungen besser ist als das Analysieren von Texten.";
@@ -55,6 +56,8 @@ export const content = (
     <p>
       Das grundlegende Problem ist, dass KI-Textinterpretation auf Mustererkennung basiert. Das System lernt, wie "korrekte" Antworten typischerweise aussehen, und bewertet Einreichungen basierend auf der Ähnlichkeit zu diesen Mustern. Wenn ein Schüler korrektes Verständnis auf unerwartete Weise ausdrückt, erkennt das System es nicht.
     </p>
+
+    {labFigure('quiz', 'de')}
 
     <h2>Wie sieht prozessbasierte Bewertung aus?</h2>
 
@@ -127,6 +130,8 @@ export const content = (
     <p>
       Unser KI-Tutor, WhimsyCat, verwendet diese Prozessdaten, um personalisiertes Feedback zu geben. Wenn ein Schüler einen Fehler macht, identifiziert WhimsyCat genau, was schief gegangen ist, nicht basierend auf der Analyse einer mehrdeutigen schriftlichen Erklärung, sondern basierend auf der Beobachtung der spezifischen Handlung, die von der korrekten Technik abwich.
     </p>
+
+    {labFigure('cat', 'de')}
 
     <h2>Die Implikationen für KI in der Bewertung</h2>
 

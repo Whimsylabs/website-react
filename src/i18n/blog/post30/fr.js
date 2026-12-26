@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 import React from "react";
 
 export const title = "Chiffrer un essai de laboratoire virtuel en classe";
@@ -13,16 +14,7 @@ export const keywords = [
 
 export const content = (
   <>
-    <figure className="blog-image">
-      <img
-        src="/images/kids_judge_bett.png"
-        alt="Étudiants de diverses écoles utilisant le laboratoire scientifique virtuel WhimsyLabs"
-        style={{ width: '100%', maxWidth: '700px', margin: '0 auto 1.5rem', display: 'block', borderRadius: '8px' }}
-      />
-      <figcaption style={{ textAlign: 'center', fontStyle: 'italic', color: '#666', marginBottom: '1.5rem' }}>
-        Technologie éducative scientifique premium, accessible grâce au financement par subventions
-      </figcaption>
-    </figure>
+    {labFigure('flasks', 'fr')}
 
     <p>Avant le premier titrage, faut-il acheter des burettes, prévoir une séance supplémentaire ou proposer un entraînement virtuel ? Repérez les élèves qui ont le moins de chances de pratiquer. Consultez <a href="https://www.nfer.ac.uk/publications/science-education-2019/" target="_blank" rel="noopener noreferrer">le rapport du NFER</a>.</p>
 

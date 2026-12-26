@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 import React from "react";
 
 export const title = "¿Qué debería preguntar un centro sobre los chatbots de IA?";
@@ -36,6 +37,8 @@ export const content = (
       <li><strong>Respuesta escrita.</strong> ¿Quién la ve y en qué momento puede revisarla el docente?</li>
       <li><strong>Pistas.</strong> ¿Qué acción provoca la pista? ¿Puede el docente comprobarlo?</li>
     </ul>
+
+    {labFigure('quiz', 'es')}
 
     <h2>Prueba una acción con dos explicaciones posibles</h2>
     <p>

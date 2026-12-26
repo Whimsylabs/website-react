@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 import React from "react";
 export const title = "76% of Teachers Use AI. 66% Say It Erodes Critical Thinking.";
 export const description =
@@ -64,6 +65,8 @@ export const content = (
       ).
     </p>
 
+    {labFigure('practice', 'en')}
+
     <h2>Why Do Teachers Embrace AI for Themselves but Fear It for Pupils?</h2>
 
     <p>
@@ -115,6 +118,8 @@ export const content = (
     <p>
       The result is AI that operates on the right side of the line the NEU's members have drawn. The struggle that builds critical thinking is protected, not outsourced; a pupil cannot offload the thinking to WhimsyCat even if they try. And because our assessment grades the process rather than the final answer, the pupil's reasoning becomes visible to the teacher instead of hidden behind a polished output that may or may not be theirs. Teachers told the NEU they want AI that supports a highly skilled profession rather than substituting for one. That is a specification, and it is the one we built to.
     </p>
+
+    {labFigure('trial', 'en')}
 
     <h2>What Should the 49% Without a Policy Do?</h2>
 

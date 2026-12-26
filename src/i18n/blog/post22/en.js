@@ -11,7 +11,7 @@ export const content = (
     <figure className="blog-image">
       <img
         src="/images/seccenter.jpg"
-        alt="School administrator reviewing EdTech vendor security documentation"
+        alt="Security dashboard showing event counts and recent activity."
         style={{ width: '100%', maxWidth: '700px', margin: '0 auto 1.5rem', display: 'block', borderRadius: '8px' }}
       />
       <figcaption style={{ textAlign: 'center', fontStyle: 'italic', color: '#666', marginBottom: '1.5rem' }}>

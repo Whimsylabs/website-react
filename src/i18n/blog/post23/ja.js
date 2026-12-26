@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 import React from "react";
 
 export const title = "教師が専門家です。私たちはツールを作るだけです。";
@@ -11,7 +12,7 @@ export const content = (
     <figure className="blog-image">
       <img
         src="/images/custom.jpg"
-        alt="バーチャル実験の準備をする教員"
+        alt="実験エディターに表示された滴定用の器具と試薬。"
         style={{ width: '100%', maxWidth: '700px', margin: '0 auto 1.5rem', display: 'block', borderRadius: '8px' }}
       />
       <figcaption style={{ textAlign: 'center', fontStyle: 'italic', color: '#666', marginBottom: '1.5rem' }}>
@@ -72,6 +73,8 @@ export const content = (
     <p>
       物理エンジンが残りを担当します。指定した機器や試薬が何であれ、バーチャルラボはそれらを正確にシミュレートします。生徒はリアルな測定値、適切な技術フィードバック、本物のラボ作業の感覚を得られます。
     </p>
+
+    {labFigure('goggles', 'ja')}
 
     <h2>教師のコントロールが重要な理由</h2>
     <p>

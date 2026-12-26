@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 import React from "react";
 
 export const title = "Teachers Are the Experts. We Just Build the Tools.";
@@ -11,7 +12,7 @@ export const content = (
     <figure className="blog-image">
       <img
         src="/images/custom.jpg"
-        alt="Science teacher planning a virtual practical"
+        alt="The experiment builder lists the apparatus and reagents for a titration."
         style={{ width: '100%', maxWidth: '700px', margin: '0 auto 1.5rem', display: 'block', borderRadius: '8px' }}
       />
       <figcaption style={{ textAlign: 'center', fontStyle: 'italic', color: '#666', marginBottom: '1.5rem' }}>
@@ -72,6 +73,8 @@ export const content = (
     <p>
       The physics engine does the rest. Whatever equipment and reagents you specify, the virtual lab simulates them accurately. Students get realistic measurements, proper technique feedback, and the authentic feel of lab work.
     </p>
+
+    {labFigure('goggles', 'en')}
 
     <h2>Why Teacher Control Matters</h2>
     <p>

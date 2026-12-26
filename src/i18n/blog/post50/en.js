@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 import React from "react";
 export const title = "How to Spend the Inclusive Mainstream Fund on Practical Science";
 export const description =
@@ -43,6 +44,8 @@ export const content = (
       </a>
       ). Every one of these barriers is predictable in exactly the fund's sense: a school does not need to wait for a diagnosis to know that some of its pupils cannot use a Bunsen burner safely, cannot manage a crowded bench, or will spend the practical watching a partner work.
     </p>
+
+    {labFigure('kidney', 'en')}
 
     <h2>What could a practical science trial look like?</h2>
     <p>If some pupils find it difficult to follow a demonstration in a crowded lab, try a short rehearsal on a school computer. Ask them to practise reading a measuring cylinder. Then observe their technique with real apparatus.</p>

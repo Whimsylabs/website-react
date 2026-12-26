@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 // English - post6: The Sandbox Learning Revolution: Why Freedom to Fail is Essential for STEM Education
 import React from "react";
 
@@ -154,6 +155,8 @@ export const content = (
       </a>
       ).
     </p>
+
+    {labFigure('sandbox', 'en')}
 
     <h3>Diverse Approaches, Diverse Learners</h3>
 

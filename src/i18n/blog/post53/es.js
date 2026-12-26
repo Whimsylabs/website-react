@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 import React from "react";
 export const title = "Ciencias del IB: la simulación en la investigación científica";
 export const description =
@@ -40,6 +41,8 @@ export const content = (
       La palabra clave es <em>mismos</em>. La vía de la simulación no es una vía más fácil ni una concesión para los centros que carecen de instalaciones. La investigación sigue teniendo que mostrar una pregunta de investigación bien acotada, una metodología justificada por el alumno, datos tratados correctamente y con las incertidumbres abordadas, y un análisis que se enfrente a las limitaciones del enfoque elegido. Quien opta por la simulación hereda un conjunto específico de limitaciones que debe comentar, y los examinadores distinguen sin dificultad si ha reflexionado sobre ellas.
     </p>
 
+    {labFigure('lamps', 'es')}
+
     <h2>¿Dónde destaca de verdad una EI basada en simulación?</h2>
 
     <p>
@@ -79,6 +82,8 @@ export const content = (
     <p>
       Esta es la prueba práctica que conviene aplicar antes de permitir que una clase base sus EI en cualquier plataforma: <strong>¿produce la simulación datos con variación realista y puede el alumno explicar de dónde procede esa variación?</strong> Si cada ejecución devuelve el mismo número limpio, no sirve, por bien que haga todo lo demás.
     </p>
+
+    {labFigure('record', 'es')}
 
     <h2>¿Y el componente colaborativo?</h2>
 

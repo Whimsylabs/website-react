@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 import React from "react";
 export const title = "Neue VR-Studie: Technologie ohne Pädagogik reicht nicht";
 export const description = "Eine Studie in Frontiers in Virtual Reality begleitete den semesterlangen VR-Einsatz in der Neuroanatomie. Das Ergebnis? Die Lehrkraft verstand das Potenzial von VR, aber es fehlte ihr an pädagogischem Wissen. Hier erfahren Sie, was virtuelle Labore wirklich brauchen, um zu funktionieren.";
@@ -57,6 +58,8 @@ export const content = (
       Diese Lücke, starkes TCK, aber schwaches TPK, tritt bei der Einführung von Bildungstechnologie häufig auf. Begeisterte Lehrkräfte erkennen das Potenzial eines neuen Werkzeugs. Sie verstehen seine Möglichkeiten. Doch diese Möglichkeiten in eine wirksame Pädagogik zu übersetzen, erfordert eine andere Art von Wissen, und dieses Wissen fehlt oft.
     </p>
 
+    {labFigure('manual', 'de')}
+
     <h2>Die Schüler fühlten sich verloren, frustriert und unsicher, warum sie das taten</h2>
 
     <p>
@@ -110,6 +113,8 @@ export const content = (
     <p>
       Wir lösen auch das „semesterlange“ Problem, das die Studie hervorhebt. WhimsyLabs ist für den dauerhaften Einsatz konzipiert, nicht für einmalige Demos. Unsere <strong>prozessbasierte Bewertung</strong> erfasst, wie Schüler über mehrere Sitzungen hinweg arbeiten, und verfolgt die Entwicklung von Technik und experimentellem Denken im Zeitverlauf. Lehrkräfte erhalten Dashboards, die Lernverläufe zeigen, nicht nur Momentaufnahmen einzelner Sitzungen.
     </p>
+
+    {labFigure('goggles', 'de')}
 
     <h2>Pädagogik zuerst, Technologie zweitrangig</h2>
 

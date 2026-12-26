@@ -1,3 +1,4 @@
+import { labFigure } from '../../i18n/labFigure';
 import React from "react";
 import { getLocalizedPath, getCurrentLanguage } from '../../i18n';
 
@@ -79,6 +80,8 @@ export const content = (
       educational deserts where students have minimal access to qualified STEM
       instruction.
     </p>
+    {labFigure('bench', 'en')}
+
     <h2>How Do Virtual Labs Reduce Teacher Workload?</h2>
     <p>
       WhimsyLabs addresses the teacher shortage crisis not by replacing
@@ -212,6 +215,8 @@ export const content = (
       on high-value pedagogical activities like curriculum design, individual
       student mentorship, and addressing complex conceptual difficulties.
     </p>
+    {labFigure('replay', 'en')}
+
     <h2>What Impact Does This Have on Global Education?</h2>
     <p>
       Globally, our platform addresses critical access inequalities. Rural

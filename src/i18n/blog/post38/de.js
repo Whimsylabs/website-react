@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 import React from "react";
 export const title = "Britische Schulen: über 50 Mio. £ für KI-Bildung, BETT 2026";
 export const description = "Die Erweiterung der EdTech-Testbeds auf 23 Mio. £, der Konnektivitätsfonds von 45 Mio. £ und der bevorstehende KI-Bildungsgipfel signalisieren einen großen Wandel. Was Schulen jetzt vorbereiten sollten.";
@@ -77,6 +78,8 @@ export const content = (
       <strong>Fünftens, zuverlässige Infrastruktur.</strong> Hochgeschwindigkeitsinternet in jeder Schule, mit dem 45-Millionen-Pfund-Konnektivitätsfonds als erstem Schritt.
     </p>
 
+    {labFigure('coach', 'de')}
+
     <h2>Der KI-Bildungsgipfel 2026</h2>
 
     <p>
@@ -152,6 +155,8 @@ export const content = (
     <p>
       <strong>Investieren Sie in die Schulung des Personals.</strong> Das Engagement der Regierung für neue Qualifizierungswege für Lehrer signalisiert, dass KI-Kompetenz zu einer erwarteten beruflichen Fähigkeit werden wird.
     </p>
+
+    {labFigure('replay', 'de')}
 
     <h2>Wie WhimsyLabs dazu passt</h2>
 

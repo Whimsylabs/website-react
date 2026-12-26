@@ -1,3 +1,4 @@
+import { labFigure } from '../../i18n/labFigure';
 import React from "react";
 import { getLocalizedPath, getCurrentLanguage } from '../../i18n';
 
@@ -45,15 +46,7 @@ export const content = (
       guidance with industry-leading precision.
     </p>
 
-    <img
-      src="/images/logo.png"
-      alt="whimsycat!"
-      className="rounded shadow center limited-size"
-    />
-    <p className="caption">
-      WhimsyCat is based off our logo, our icon for embodying scientific
-      curiosity and playfulness.
-    </p>
+    {labFigure('cat', 'en')}
 
     <h2>Proactive Learning Support: Beyond Query-Based Assistance</h2>
 
@@ -180,6 +173,8 @@ export const content = (
       </a>
       ).
     </p>
+
+    {labFigure('coach', 'en')}
 
     <h2>Ethical AI Design: Transparency and Teacher Support and Enhancement</h2>
 

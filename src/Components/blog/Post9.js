@@ -1,3 +1,4 @@
+import { labFigure } from '../../i18n/labFigure';
 import React from "react";
 import { getLocalizedPath, getCurrentLanguage } from '../../i18n';
 
@@ -229,6 +230,8 @@ export const content = (
       environments like our art department), and visible progress through points
       and unlocked rewards sustains motivation to continue improving.
     </p>
+    {labFigure('practice', 'en')}
+
     <h2>Why Is Low-Stakes Practice So Effective?</h2>
     <p>
       One of the most powerful aspects of our recommendation system is that it

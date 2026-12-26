@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 import React from "react";
 
 export const title = "仮想化学実験室：教師のための完全ガイド";
@@ -15,16 +16,7 @@ export const keywords = [
 
 export const content = (
   <>
-    <figure className="blog-image">
-      <img
-        src="/images/Challenges.jpg"
-        alt="WhimsyLabs化学シミュレーションで仮想滴定を行う生徒"
-        style={{ width: '100%', maxWidth: '700px', margin: '0 auto 1.5rem', display: 'block', borderRadius: '8px' }}
-      />
-      <figcaption style={{ textAlign: 'center', fontStyle: 'italic', color: '#666', marginBottom: '1.5rem' }}>
-        仮想化学実験室では、実際の機器に触れる前に無制限に技術を練習できます。
-      </figcaption>
-    </figure>
+    {labFigure('pink', 'ja')}
 
     <p>
       あなたは化学教師です。実践的な作業が理解に不可欠であることを知っています。現実も知っています：限られた実験室時間、高価な消耗品、安全への懸念、そして常に与えられるわけではない個別の注意を必要とする30人の生徒。仮想化学実験室はそのすべてを解決するわけではありません。しかし、あなたが期待する以上に役立つかもしれません。
@@ -118,6 +110,8 @@ export const content = (
       <li>濃縮試薬を使用した作業の前に適切な技術を構築する</li>
     </ul>
 
+    {labFigure('tools', 'ja')}
+
     <h2>既存のカリキュラムとの統合</h2>
     <p>
       仮想実験室は、物理的な作業を補完するときに最も効果的であり、置き換えるときではありません。すでに行っていることにどう組み込むかを以下に示します。
@@ -186,6 +180,8 @@ export const content = (
     <p>
       適切な仮想実験室プラットフォームには追跡機能が含まれています。誰がどの実験を完了したか、何回試行したか、どこで苦労したかを確認できます。これは実際には、物理的な宿題で得られるよりも多くの可視性です。
     </p>
+
+    {labFigure('record', 'ja')}
 
     <h2>WhimsyLabs化学機能</h2>
     <p>

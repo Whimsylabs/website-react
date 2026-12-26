@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 import React from "react";
 
 export const title = "Einen Schulversuch mit virtuellem Labor kalkulieren";
@@ -13,16 +14,7 @@ export const keywords = [
 
 export const content = (
   <>
-    <figure className="blog-image">
-      <img
-        src="/images/kids_judge_bett.png"
-        alt="Schüler aus verschiedenen Schulen nutzen das virtuelle WhimsyLabs-Wissenschaftslabor"
-        style={{ width: '100%', maxWidth: '700px', margin: '0 auto 1.5rem', display: 'block', borderRadius: '8px' }}
-      />
-      <figcaption style={{ textAlign: 'center', fontStyle: 'italic', color: '#666', marginBottom: '1.5rem' }}>
-        Premium-Naturwissenschafts-Bildungstechnologie, zugänglich durch Fördermittel
-      </figcaption>
-    </figure>
+    {labFigure('flasks', 'de')}
 
     <p>Was hilft vor der ersten Titration am meisten? Vergleichen Sie zusätzliche Büretten, eine Übungsgruppe und eine virtuelle Probe. Wer kommt bisher selten zum Üben? Hintergrund bietet <a href="https://www.nfer.ac.uk/publications/science-education-2019/" target="_blank" rel="noopener noreferrer">der NFER-Bericht</a>.</p>
 

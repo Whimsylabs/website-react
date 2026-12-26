@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 import React from "react";
 export const title = "Virtuelle Labore für Online-Schulen: Praktika auf Distanz";
 export const description =
@@ -29,6 +30,8 @@ export const content = (
     <p>
       Diese Schulen erledigen das meiste mindestens so gut wie eine Präsenzschule, manches sogar besser. Live-Unterricht in kleinen Gruppen, flexible Stundenpläne und echte Zugänglichkeit für Lernende, die kein Schulgebäude betreten können, sind reale Stärken. Dann kommen die Naturwissenschaften, und das Modell stößt an eine Wand, über die auch der beste Unterricht nicht hinweghilft: Irgendwann muss eine Schülerin oder ein Schüler Geräte in die Hand nehmen.
     </p>
+
+    {labFigure('bench', 'de')}
 
     <h2>Warum sind Praktika der schwierigste Teil des Online-Unterrichts?</h2>
 
@@ -84,6 +87,8 @@ export const content = (
     <p>
       <strong>Sie muss asynchron funktionieren.</strong> Eine Schule, die Stundenpläne für Großbritannien, den Nahen Osten und Südostasien bedient, hat zu jeder Tages- und Nachtzeit arbeitende Lernende. Praktische Arbeit, die eine Lehrkraft in Echtzeit erfordert, ist praktische Arbeit, zu der ein Teil der Lerngruppe keinen Zugang hat.
     </p>
+
+    {labFigure('flasks', 'de')}
 
     <h2>Erfüllen simulierte Praktika die Anforderungen der Prüfungsanbieter?</h2>
 

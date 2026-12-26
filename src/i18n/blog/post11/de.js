@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 // German - Post 11: Virtuelle Labore vs. Physische Labore: Eine Kosten-Nutzen-Analyse für Schulen und unsere wirkungsorientierte Mission
 import React from "react";
 
@@ -18,9 +19,7 @@ export const content = (
     <p>Vergleichen Sie bei einer Titration die Kosten für Material, Arbeitszeit und Geräte pro Versuch in der Schule und im virtuellen Labor.</p>
     <h2>Was kostet ein weiterer Versuch?</h2>
     <p>Bei 30 Lernenden und 15 Büretten bedienen zunächst 15 den Hahn. Nach einem Wechsel waren alle einmal dran. Zwei Durchgänge pro Person ergeben 60 einzelne Versuche.</p>
-    <figure className="blog-image">
-      <img src="/images/grading dashboard3.jpg" alt="Lehrkraftansicht mit einer Beispielbewertung des Versuchs" style={{ maxWidth: "100%", height: "auto" }} />
-    </figure>
+    {labFigure('tools', 'de')}
     <h2>Drei Varianten für dieselbe Stunde</h2>
     <ol>
       <li>Im Fachraum zählen Reagenzien, Vorbereitung, Reinigung und Ersatzglas. Planen Sie die laufende Wartung weiter ein.</li>

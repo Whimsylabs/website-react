@@ -1,3 +1,4 @@
+import { labFigure } from '../../i18n/labFigure';
 import React from "react";
 import { getLocalizedPath, getCurrentLanguage } from '../../i18n';
 
@@ -19,7 +20,9 @@ const RelatedArticles = () => {
   const language = getCurrentLanguage();
   return (
     <>
-      <h2>Related Articles</h2>
+      {labFigure('move', 'en')}
+
+    <h2>Related Articles</h2>
       <ul>
         <li>
           <a href={getLocalizedPath("/blog/physicality-in-virtual-labs", language)}>
@@ -207,6 +210,8 @@ export const content = (
       experience natural rather than requiring adjustment to unrealistic virtual
       behavior.
     </p>
+
+    {labFigure('terminal', 'en')}
 
     <h2>Why Do Competitors Struggle to Make Virtual Labs Fun?</h2>
 

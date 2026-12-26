@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 import React from "react";
 export const title = "Évaluer les TP quand les étudiants utilisent l’IA";
 export const description = "L’enquête HEPI 2026 porte sur l’IA à l’université au Royaume-Uni. Une relecture des gestes et une question ciblée aident à évaluer le travail pratique.";
@@ -61,6 +62,8 @@ export const content = (
       Même lorsque la détection fonctionne, elle ne traite que le symptôme. Un étudiant qui échappe avec succès à la détection n'a toujours rien appris du devoir. Un étudiant qui est pris a été puni, mais la structure d'incitation sous-jacente reste inchangée. Tant que nous évaluons des résultats que l'IA peut produire, nous incitons les étudiants à utiliser l'IA pour les produire. La détection traite le comportement comme un échec moral alors qu'il s'agit en réalité d'une réponse rationnelle à des incitations mal alignées.
     </p>
 
+    {labFigure('record', 'fr')}
+
     <h2>Le vrai problème : Évaluer des résultats qui ne nécessitent plus de réflexion humaine</h2>
 
     <p>
@@ -91,6 +94,8 @@ export const content = (
     <p>Deux étudiants relèvent le même volume. L’un a agité après chaque goutte. L’autre a fermé le robinet avant de mélanger. Demandez-leur ce qu’ils ont observé et ce qu’ils referaient.</p>
 
     <p>Une question porte sur les gestes de chaque étudiant. Comparez la note proposée à son explication. La décision finale revient à l’enseignant.</p>
+    {labFigure('replay', 'fr')}
+
     <h2>La crise de l'évaluation est aussi une opportunité</h2>
 
     <p>

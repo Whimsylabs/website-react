@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 import React from "react";
 
 export const title = "Les Enseignants Sont les Experts. Nous Créons les Outils.";
@@ -11,7 +12,7 @@ export const content = (
     <figure className="blog-image">
       <img
         src="/images/custom.jpg"
-        alt="Professeur de sciences préparant un TP virtuel"
+        alt="L’éditeur affiche le matériel et les réactifs d’un titrage."
         style={{ width: '100%', maxWidth: '700px', margin: '0 auto 1.5rem', display: 'block', borderRadius: '8px' }}
       />
       <figcaption style={{ textAlign: 'center', fontStyle: 'italic', color: '#666', marginBottom: '1.5rem' }}>
@@ -72,6 +73,8 @@ export const content = (
     <p>
       Le moteur physique fait le reste. Quel que soit l'équipement et les réactifs que vous spécifiez, le laboratoire virtuel les simule avec précision. Les élèves obtiennent des mesures réalistes, un retour approprié sur la technique et la sensation authentique du travail de laboratoire.
     </p>
+
+    {labFigure('goggles', 'fr')}
 
     <h2>Pourquoi le contrôle de l'enseignant est important</h2>
     <p>

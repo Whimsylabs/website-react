@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 // German - post3: Praktisches Lernen: Virtuelle Nierendisskussion verbessert SEND-Studentenengagement
 import React from "react";
 
@@ -24,6 +25,8 @@ export const content = (
       fortschrittliche physisch-interaktive Sektionswerkzeuge und ausgeklügelte 
       Mikroskopsimulationstechnologie bietet, die auf dem Bildungsmarkt unübertroffen sind.
     </p>
+
+    {labFigure('kidney', 'de')}
 
     <p>
       Im Gegensatz zu herkömmlichen VR-Laboren, die Studierende passiv durch einen Prozess 

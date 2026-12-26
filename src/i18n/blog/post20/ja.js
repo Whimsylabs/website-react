@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 // Japanese - Post 20: AI Assessment
 import React from "react";
 
@@ -81,6 +82,8 @@ export const content = (
     <p>
       Pearsonはこれを「より豊富な形式の証拠」と呼んでいます。従来の評価ではこの種のデータを収集することはできません。AI問題にとってさらに重要なのは、この証拠は学生が実際に作業を行ったことを必要とするということです。
     </p>
+
+    {labFigure('log', 'ja')}
 
     <h2>学生の不正ではなく、教師を助けるAI</h2>
     <p>

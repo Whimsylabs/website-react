@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 import React from "react";
 
 export const title = "Quand l'IA lit mal 'au moins un' : la notation textuelle échoue";
@@ -69,6 +70,8 @@ export const content = (
       La recherche sur la notation automatisée des dissertations a documenté ces échecs de manière extensive. Les systèmes d'IA pénalisent les structures de phrases non conventionnelles même quand le contenu scientifique est exact. Ils récompensent la prose verbeuse et confiante plutôt que les réponses concises et précises. Ils montrent des schémas de biais constants qui désavantagent certains styles d'écriture indépendamment des connaissances démontrées.
     </p>
 
+    {labFigure('tools', 'fr')}
+
     <h2>Les coûts cachés des erreurs de notation par IA</h2>
 
     <p>
@@ -123,6 +126,8 @@ export const content = (
     <p>
       Un étudiant d'Allemagne, du Japon ou d'Espagne effectue le même mouvement de pipetage. Un étudiant qui parle anglais comme langue seconde démontre la même compréhension en agitant un ballon au bon moment. Le langage universel de la procédure scientifique transcende les ambiguïtés qui affectent la notation textuelle par IA.
     </p>
+
+    {labFigure('record', 'fr')}
 
     <h2>Qu'en est-il des compétences de communication écrite ?</h2>
 

@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 import React from "react";
 
 export const title = "KI-Förderung an britischen Schulen und die 49 Mio. £";
@@ -24,6 +25,8 @@ export const content = (
     <h2>Ein Test im Unterricht</h2>
     <p>Vergleichen Sie bei einer Titration die übliche Bewertung mit einer Wiederholung am Bildschirm. Prüfen Sie bei gleicher Klassengröße Zeitaufwand, Rückmeldungen und Kosten.</p>
     <p><a href="/de/grants/">Fördermöglichkeiten für Schulen</a></p>
+
+    {labFigure('replay', 'de')}
 
     <h2>Verwandte Artikel</h2>
     <ul>

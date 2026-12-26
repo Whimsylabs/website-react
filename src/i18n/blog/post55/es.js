@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 import React from "react";
 export const title = "Gafas de VR del alumnado: prácticas de ciencias en casa";
 export const description =
@@ -36,6 +37,8 @@ export const content = (
     <p>
       El centro podría permitir que el alumnado use su propio visor con la licencia escolar. Antes de asignar una práctica, conviene comprobar qué visores serán compatibles y qué cubrirá la licencia.
     </p>
+
+    {labFigure('probe', 'es')}
 
     <h2>¿No es injusto para los estudiantes que no tienen visor?</h2>
 
@@ -87,6 +90,8 @@ export const content = (
     <p>
       Un centro en línea podría ofrecer esta opción al alumnado que ya tenga un visor compatible. El resto de la clase podría completar la misma práctica en ordenador.
     </p>
+
+    {labFigure('scope', 'es')}
 
     <h2>¿Qué deberían comprobar los centros antes de activarlo?</h2>
 

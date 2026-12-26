@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 import React from "react";
 export const title = "IB Sciences: Simulation and the Scientific Investigation";
 export const description =
@@ -40,6 +41,8 @@ export const content = (
       The important word is <em>same</em>. A simulation route is not an easier route, and it is not a concession for schools that lack facilities. The investigation still has to show a focused research question, a methodology the student justified, data handled properly with uncertainties addressed, and analysis that engages with the limitations of the approach taken. A student who chooses simulation inherits a specific set of limitations to discuss, and examiners can tell whether they have thought about them.
     </p>
 
+    {labFigure('lamps', 'en')}
+
     <h2>Where Does a Simulation-Based IA Genuinely Excel?</h2>
 
     <p>
@@ -79,6 +82,8 @@ export const content = (
     <p>
       This is the practical test to apply before letting a class base IAs on any platform: <strong>does the simulation produce data with realistic variation, and can the student explain where that variation comes from?</strong> If every run returns the same clean number, it is unsuitable, whatever else it does well.
     </p>
+
+    {labFigure('record', 'en')}
 
     <h2>What About the Collaborative Element?</h2>
 

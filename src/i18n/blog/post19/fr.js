@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 // French - Post 19: OECD AI Learning Paradox
 import React from "react";
 
@@ -17,16 +18,7 @@ export const keywords = [
 
 export const content = (
   <div>
-    <figure className="blog-image">
-      <img
-        src="https://res.cloudinary.com/dgrrhld5t/image/upload/v1770038801/lab_wide_senxx0.png"
-        alt="Étudiants engagés dans un apprentissage pratique en laboratoire virtuel"
-        style={{ width: '100%', maxWidth: '700px', margin: '0 auto 1.5rem', display: 'block', borderRadius: '8px' }}
-      />
-      <figcaption style={{ textAlign: 'center', fontStyle: 'italic', color: '#666', marginBottom: '1.5rem' }}>
-        L'apprentissage pratique développe des compétences qui perdurent au-delà de l'assistant IA
-      </figcaption>
-    </figure>
+    {labFigure('coach', 'fr')}
 
     <p>Un élève résout un problème avec un indice. Qu’en sera-t-il sans aide ? Le rapport <a href="https://www.oecd.org/en/publications/oecd-digital-education-outlook-2026_062a7394-en.html" target="_blank" rel="noopener noreferrer">
         <em>Perspectives de l'Éducation Numérique de l'OCDE 2026</em>
@@ -69,6 +61,8 @@ export const content = (
     <p>Dans WhimsyLabs, choisissez ou adaptez un TP du programme. WhimsyCat peut guider les élèves en fonction de leurs gestes. Il n’y a pas de fenêtre de discussion libre.</p>
 
     <p>Demandez un deuxième essai en autonomie. Revoyez les dernières gouttes. Quel matériel ont-ils choisi ? Quand ont-ils ralenti le débit ? Qu’ont-ils vu après agitation ?</p>
+
+    {labFigure('record', 'fr')}
 
     <h2>Évaluer la méthode</h2>
 

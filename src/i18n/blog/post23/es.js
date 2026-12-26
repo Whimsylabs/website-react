@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 import React from "react";
 
 export const title = "Los Profesores Son Expertos. Nosotros Damos Herramientas.";
@@ -11,7 +12,7 @@ export const content = (
     <figure className="blog-image">
       <img
         src="/images/custom.jpg"
-        alt="Docente de ciencias preparando una práctica virtual"
+        alt="El editor muestra los materiales y reactivos de una valoración."
         style={{ width: '100%', maxWidth: '700px', margin: '0 auto 1.5rem', display: 'block', borderRadius: '8px' }}
       />
       <figcaption style={{ textAlign: 'center', fontStyle: 'italic', color: '#666', marginBottom: '1.5rem' }}>
@@ -72,6 +73,8 @@ export const content = (
     <p>
       El motor de física hace el resto. Sea cual sea el equipo y los reactivos que especifiques, el laboratorio virtual los simula con precisión. Los estudiantes obtienen mediciones realistas, retroalimentación apropiada sobre la técnica y la sensación auténtica del trabajo de laboratorio.
     </p>
+
+    {labFigure('goggles', 'es')}
 
     <h2>Por qué importa el control del profesor</h2>
     <p>

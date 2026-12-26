@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 import React from "react";
 
 export const title = "高等教育向けバーチャルラボ：2026年購入ガイド";
@@ -17,7 +18,7 @@ export const content = (
     <figure className="blog-image">
       <img
         src="/images/finalLab.png"
-        alt="バーチャル実験室を使う教師と生徒"
+        alt="仮想実験室を背景に白衣を着た二人。"
         style={{ width: '100%', maxWidth: '700px', margin: '0 auto 1.5rem', display: 'block', borderRadius: '8px' }}
       />
       <figcaption style={{ textAlign: 'center', fontStyle: 'italic', color: '#666', marginBottom: '1.5rem' }}>
@@ -156,6 +157,8 @@ export const content = (
     <p>
       表示価格を超えて、総所有コストを考慮してください。ソリューションには特別なハードウェアが必要ですか？トレーニング、統合、またはサポートに隠れたコストはありますか？更新しない場合、コンテンツはどうなりますか？
     </p>
+
+    {labFigure('quest', 'ja')}
 
     <h2>2026年の変化</h2>
     <p>

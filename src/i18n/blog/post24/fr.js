@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 import React from "react";
 export const title = "Logiciel de Laboratoire Virtuel pour le Secondaire : Guide d'Achat";
 export const date = "2026-02-09";
@@ -14,16 +15,7 @@ export const keywords = [
 
 export const content = (
   <>
-    <figure className="blog-image">
-      <img
-        src="/images/cat_desktop.png"
-        alt="Enseignant évaluant les options de logiciels de laboratoire virtuel sur ordinateur portable"
-        style={{ width: '100%', maxWidth: '700px', margin: '0 auto 1.5rem', display: 'block', borderRadius: '8px' }}
-      />
-      <figcaption style={{ textAlign: 'center', fontStyle: 'italic', color: '#666', marginBottom: '1.5rem' }}>
-        Choisir le bon logiciel de laboratoire virtuel est l'une des décisions EdTech les plus importantes qu'un établissement puisse prendre.
-      </figcaption>
-    </figure>
+    {labFigure('bench', 'fr')}
 
     <p>
       Les logiciels de laboratoire virtuel ne sont plus un luxe. Ils deviennent une infrastructure essentielle pour les départements scientifiques. Mais avec des dizaines d'options sur le marché, comment choisir la bonne ?
@@ -91,6 +83,8 @@ export const content = (
       <li><strong>"Quelle est votre feuille de route pour l'année prochaine ?"</strong></li>
       <li><strong>"Pouvons-nous parler à d'autres établissements utilisant votre plateforme ?"</strong></li>
     </ul>
+
+    {labFigure('trial', 'fr')}
 
     <h2>Signaux d'alarme à éviter</h2>
     <ul>

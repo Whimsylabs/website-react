@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 // German - Post 13: Die Wissenschaft hinter Echtzeit-Physiksimulationen in virtuellen Laboren
 import React from "react";
 
@@ -28,6 +29,8 @@ export const content = (
       </a>
       ). WhimsyLabs hat erreicht, was Konkurrenten für unmöglich hielten: Echtzeit-Physiksimulationen, die auf einfacher Consumer-Hardware laufen und ausgereift genug für echtes wissenschaftliches Lernen sind, dabei aber optimiert genug, um sich reaktionsschnell und unterhaltsam anzufühlen. Dieser technische Durchbruch – der rechnerische Strömungsdynamik, molekulare Interaktionsmodellierung und Gaming-Engine-Optimierung kombiniert – ist der Grund, warum WhimsyLabs bei weitem die ausgefeilteste virtuelle Laborplattform ist und kritischerweise die einzige, die Studierende wirklich gerne nutzen.
     </p>
+
+    {labFigure('move', 'de')}
 
     <h2>Warum sind dynamische Simulationen für die Bildung wichtig?</h2>
 
@@ -178,6 +181,8 @@ export const content = (
     <p>
       Konkurrenten, die vorgeskriptete Animationen verwenden, können dieses dynamische Feedback nicht bieten. Ihre Systeme verhindern entweder Fehler vollständig (wodurch Handlungsfähigkeit und Bedeutung entfernt werden) oder bieten generische „Fehler"-Nachrichten, die von tatsächlichen Verfahrensfehlern getrennt sind. WhimsyLabs' Echtzeit-Physik stellt sicher, dass Konsequenzen natürlich aus Studierendenaktionen entstehen und authentisches Ursache-Wirkungs-Verständnis schaffen, das generisches Feedback nicht erreichen kann.
     </p>
+
+    {labFigure('terminal', 'de')}
 
     <h2>Wie optimieren wir sowohl für Ausgefeiltheit als auch für Leistung?</h2>
 

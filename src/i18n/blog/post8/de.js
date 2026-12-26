@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 // German - post8: Wie virtuelle Labore die MINT-Lehrkräftemangel-Krise lösen: Eine britische und globale Perspektive
 import React from "react";
 
@@ -62,6 +63,8 @@ export const content = (
       </a>
       ). Die Auswirkungen sind in Gebieten mit hohem Bedarf und ländlichen Gebieten am stärksten und schaffen Bildungswüsten, wo Schüler minimalen Zugang zu qualifizierten MINT-Lehrkräften haben.
     </p>
+
+    {labFigure('bench', 'de')}
 
     <h2>Wie reduzieren virtuelle Labore die Arbeitsbelastung von Lehrkräften?</h2>
 
@@ -145,6 +148,8 @@ export const content = (
     <p>
       Für Schulen, die mit Lehrkräftemangel konfrontiert sind, bedeutet dies, dass Schüler keine reduzierte praktische Arbeit oder eliminierte Laborerfahrungen mehr haben. Stattdessen erhalten sie unbegrenzten Zugang zu hochwertiger, beaufsichtigter (durch KI) praktischer Bildung, die authentische Fähigkeiten entwickelt, während Lehrkräfte sich auf hochwertige pädagogische Aktivitäten wie Lehrplandesign, individuelle Schülerbetreuung und die Behandlung komplexer konzeptioneller Schwierigkeiten konzentrieren können.
     </p>
+
+    {labFigure('replay', 'de')}
 
     <h2>Welche Auswirkungen hat dies auf die britische und globale Bildung?</h2>
 

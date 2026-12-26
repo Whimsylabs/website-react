@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 import React from "react";
 
 export const title = "IA scolaire au Royaume-Uni et les 49 millions de livres";
@@ -24,6 +25,8 @@ export const content = (
     <h2>Un essai en classe</h2>
     <p>Comparez votre évaluation habituelle d’un titrage avec la relecture des gestes à l’écran. À effectif égal, examinez le temps, le coût et la qualité des retours.</p>
     <p><a href="/fr/grants/">Guide du financement scolaire</a></p>
+
+    {labFigure('replay', 'fr')}
 
     <h2>Articles connexes</h2>
     <ul>

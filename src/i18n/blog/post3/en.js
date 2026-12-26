@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 // English - post3: Hands-On Learning: Virtual Kidney Dissection Enhances SEND Student Engagement
 import React from "react";
 
@@ -20,6 +21,8 @@ export const content = (
       sophisticated microscope simulation technology unmatched in the
       educational market.
     </p>
+
+    {labFigure('kidney', 'en')}
 
     <p>
       Unlike conventional VR labs that guide students passively through a

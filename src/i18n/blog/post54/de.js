@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 import React from "react";
 export const title = "Virtuelle Labore im gesamten Schulverbund einführen";
 export const description =
@@ -44,6 +45,8 @@ export const content = (
       <strong>Die technische Bandbreite wurde zu spät entdeckt.</strong> Der Gerätebestand eines Verbunds ist nie einheitlich, wie sehr die IT-Strategie auch etwas anderes behauptet. In der dritten Schulwoche festzustellen, dass die Chromebooks einer Schule vier Jahre älter sind als die aller anderen, ist im Pilotprojekt ein behebbares Problem und im Regelbetrieb ein ernstes.
     </p>
 
+    {labFigure('custom', 'de')}
+
     <h2>Wie sollte ein Verbund ein Pilotprojekt aufsetzen?</h2>
 
     <p>
@@ -78,6 +81,8 @@ export const content = (
         <strong>Zugang.</strong> Konkret: Haben die Jugendlichen teilgenommen, die praktische Arbeit sonst verpassen? Lernende mit Anwesenheitsproblemen, medizinischem Bedarf, Angst vor Laborumgebungen oder sonderpädagogischem Förderbedarf sind die Gruppe, bei der virtuelle Labore am häufigsten einen in den Daten sichtbaren Effekt erzeugen.
       </li>
     </ul>
+
+    {labFigure('log', 'de')}
 
     <h2>Sollte die Beschaffung zentral oder dezentral erfolgen?</h2>
 

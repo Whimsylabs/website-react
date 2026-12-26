@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 import React from "react";
 
 export const title = "Virtuelles Physiklabor: Simulationen, die wirklich lehren";
@@ -12,6 +13,8 @@ export const content = (
     <p>
       Das Problem ist, dass die meisten Physiksimulationen es nicht richtig machen. Und wenn sie es falsch machen, lernen Schüler falsche Intuitionen. Das ist schlimmer, als gar keine Simulationen zu verwenden.
     </p>
+
+    {labFigure('lamps', 'de')}
 
     <h2>Warum Physik einzigartig für Simulation geeignet ist</h2>
     <p>
@@ -63,6 +66,8 @@ export const content = (
     <p>
       Forschung bestätigt diese Vorteile. Eine umfassende Überprüfung von Physiksimulationen ergab, dass die Genauigkeit des zugrunde liegenden Modells der stärkste Prädiktor für Lernergebnisse war (<a href="https://doi.org/10.1103/PhysRevPhysEducRes.13.010124" target="_blank" rel="noopener noreferrer">de Jong et al., 2013</a>). Genauigkeit zählt.
     </p>
+
+    {labFigure('wire', 'de')}
 
     <h2>Praktische Beispiele: Physikexperimente, die funktionieren</h2>
     <p>
@@ -120,6 +125,8 @@ export const content = (
     <p>
       Forschung zum Laborlernen betont Datenanalyse als Kernkompetenz, die in traditionellen Laboren oft unzureichende Aufmerksamkeit erhält (<a href="https://doi.org/10.1119/1.4902381" target="_blank" rel="noopener noreferrer">Holmes et al., 2015</a>). Virtuelle Labore mit richtigen Datenexport-Fähigkeiten adressieren diese Lücke direkt.
     </p>
+
+    {labFigure('terminal', 'de')}
 
     <h2>Was die Forschung sagt</h2>
     <p>

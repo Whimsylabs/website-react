@@ -1,3 +1,4 @@
+import { labFigure } from '../../i18n/labFigure';
 import React from "react";
 import { getLocalizedPath, getCurrentLanguage } from '../../i18n';
 
@@ -167,6 +168,8 @@ export const content = (
       </a>
       ).
     </p>
+
+    {labFigure('sandbox', 'en')}
 
     <h2>Diverse Approaches, Diverse Learners</h2>
 

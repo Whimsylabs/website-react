@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 import React from "react";
 
 export const title = "Laboratorio Virtual de Física: Simulaciones que Realmente Enseñan";
@@ -12,6 +13,8 @@ export const content = (
     <p>
       El problema es que la mayoría de las simulaciones de física no lo hacen bien. Y cuando lo hacen mal, los estudiantes aprenden intuiciones incorrectas. Eso es peor que no usar simulaciones en absoluto.
     </p>
+
+    {labFigure('lamps', 'es')}
 
     <h2>Por qué la física es única para la simulación</h2>
     <p>
@@ -63,6 +66,8 @@ export const content = (
     <p>
       La investigación confirma estos beneficios. Una revisión exhaustiva de las simulaciones de física encontró que la precisión del modelo subyacente fue el predictor más fuerte de los resultados de aprendizaje (<a href="https://doi.org/10.1103/PhysRevPhysEducRes.13.010124" target="_blank" rel="noopener noreferrer">de Jong et al., 2013</a>). La fidelidad importa.
     </p>
+
+    {labFigure('wire', 'es')}
 
     <h2>Ejemplos prácticos: Experimentos de física que funcionan</h2>
     <p>
@@ -120,6 +125,8 @@ export const content = (
     <p>
       La investigación sobre el aprendizaje en laboratorio enfatiza el análisis de datos como una habilidad central que a menudo recibe atención insuficiente en los laboratorios tradicionales (<a href="https://doi.org/10.1119/1.4902381" target="_blank" rel="noopener noreferrer">Holmes et al., 2015</a>). Los laboratorios virtuales con capacidades adecuadas de exportación de datos abordan esta brecha directamente.
     </p>
+
+    {labFigure('terminal', 'es')}
 
     <h2>Lo que dice la investigación</h2>
     <p>

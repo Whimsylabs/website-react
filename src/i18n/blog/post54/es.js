@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 import React from "react";
 export const title = "Cómo implantar laboratorios virtuales en una red de centros";
 export const description =
@@ -44,6 +45,8 @@ export const content = (
       <strong>La variabilidad técnica se descubrió tarde.</strong> El parque de dispositivos de una red nunca es uniforme, por mucho que la estrategia de TI diga lo contrario. Descubrir en la tercera semana de curso que los Chromebooks de un centro son cuatro años más antiguos que los de los demás es un problema recuperable en un piloto y muy serio a escala.
     </p>
 
+    {labFigure('custom', 'es')}
+
     <h2>¿Cómo debería estructurar un piloto una red de centros?</h2>
 
     <p>
@@ -78,6 +81,8 @@ export const content = (
         <strong>Acceso.</strong> En concreto: ¿participaron los alumnos que normalmente se pierden el trabajo práctico? El alumnado con dificultades de asistencia, necesidades médicas, ansiedad ante los entornos de laboratorio o necesidades educativas especiales es el grupo en el que los laboratorios virtuales producen con más frecuencia un efecto visible en los datos.
       </li>
     </ul>
+
+    {labFigure('log', 'es')}
 
     <h2>¿La compra debe ser centralizada o delegada?</h2>
 

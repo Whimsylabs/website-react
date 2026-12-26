@@ -23,7 +23,7 @@ export const content = (
     </p>
     <img
       src="/images/handGrabbingSmall.png"
-      alt="360 hand grab wowee"
+      alt="仮想の手でビーカーを回す様子を三つの角度から示した図。"
       className="rounded shadow center limited-size"
     />
     <p className="caption">

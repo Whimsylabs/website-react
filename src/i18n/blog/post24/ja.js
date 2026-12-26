@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 import React from "react";
 export const title = "中等教育向けバーチャルラボソフトウェア：購入ガイド";
 export const date = "2026-02-09";
@@ -14,16 +15,7 @@ export const keywords = [
 
 export const content = (
   <>
-    <figure className="blog-image">
-      <img
-        src="/images/cat_desktop.png"
-        alt="ノートパソコンで仮想実験室ソフトウェアのオプションを評価する教師"
-        style={{ width: '100%', maxWidth: '700px', margin: '0 auto 1.5rem', display: 'block', borderRadius: '8px' }}
-      />
-      <figcaption style={{ textAlign: 'center', fontStyle: 'italic', color: '#666', marginBottom: '1.5rem' }}>
-        適切な仮想実験室ソフトウェアを選ぶことは、学校が行うEdTechの決定の中で最も重要なものの一つです。
-      </figcaption>
-    </figure>
+    {labFigure('bench', 'ja')}
 
     <p>
       仮想実験室ソフトウェアはもはやあれば便利というものではありません。理科部門にとって不可欠なインフラになりつつあります。しかし、市場に数十のオプションがある中で、どのように正しいものを選べばよいでしょうか？
@@ -91,6 +83,8 @@ export const content = (
       <li><strong>「来年のロードマップは何ですか？」</strong></li>
       <li><strong>「プラットフォームを使用している他の学校と話すことができますか？」</strong></li>
     </ul>
+
+    {labFigure('trial', 'ja')}
 
     <h2>避けるべき危険信号</h2>
     <ul>

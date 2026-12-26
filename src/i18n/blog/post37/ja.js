@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 import React from "react";
 export const title = "答えではなくプロセスを評価する：実験室評価の未来";
 export const description = "アリゾナ州立大学は、最終的な答えだけでなく、仮想実験室での推論プロセスで学生を評価しています。このプロセスベースの評価への移行は、WhimsyLabsが最初から構築してきたものを反映しています。";
@@ -50,6 +51,8 @@ export const content = (
       ）。
     </p>
 
+    {labFigure('log', 'ja')}
+
     <h2>プロセスベースの評価とは何か？</h2>
 
     <p>
@@ -99,6 +102,8 @@ export const content = (
     <p>
       プロセスベースの評価は解決策を提供します。学生が何を結論づけるかではなく、どのように推論するかを評価すると、AI生成の回答は無関係になります。学生はChatGPTを使用して自分の代わりに仮想実験を行うことはできません。推論プロセスは自分自身のものでなければなりません。これにより、プロセスベースの評価は教育的に優れているだけでなく、<strong>本物のAI耐性</strong>があります。
     </p>
+
+    {labFigure('trial', 'ja')}
 
     <h2>WhimsyLabsはこれをどのように常に行ってきたか</h2>
 

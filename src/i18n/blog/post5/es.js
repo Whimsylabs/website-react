@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 // Spanish - post5: Conoce a WhimsyCat: El tutor de IA revolucionario transformando la educación científica
 import React from "react";
 
@@ -46,15 +47,7 @@ export const content = (
       en la industria.
     </p>
 
-    <img
-      src="/images/logo.png"
-      alt="¡whimsycat!"
-      className="rounded shadow center limited-size"
-    />
-    <p className="caption">
-      WhimsyCat está basado en nuestro logo, nuestro ícono para encarnar la
-      curiosidad científica y la alegría.
-    </p>
+    {labFigure('cat', 'es')}
 
     <h3>Soporte de Aprendizaje Proactivo: Más Allá de la Asistencia Basada en Consultas</h3>
 
@@ -189,6 +182,8 @@ export const content = (
       </a>
       ).
     </p>
+
+    {labFigure('coach', 'es')}
 
     <h3>Diseño de IA Ético: Transparencia y Soporte y Mejora del Maestro</h3>
 

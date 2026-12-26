@@ -1,3 +1,4 @@
+import { labFigure } from '../../i18n/labFigure';
 import React from "react";
 
 export const title = "A teacher’s checklist for AI in the science classroom";
@@ -24,6 +25,8 @@ export const content = (
       Use the <a href="https://www.gov.uk/government/publications/generative-ai-product-safety-standards/generative-ai-product-safety-standards">Department for Education’s AI product safety standards</a> alongside your school’s own review.
       This checklist helps you gather evidence for that conversation. A demonstration alone cannot establish compliance.
     </p>
+
+    {labFigure('pink', 'en')}
 
     <h2>1. What can a pupil actually enter?</h2>
     <p>

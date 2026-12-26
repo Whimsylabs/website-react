@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 import React from "react";
 export const title = "Nueva investigación en RV: la tecnología sin pedagogía no basta";
 export const description = "Un estudio de Frontiers in Virtual Reality siguió el uso de RV durante un semestre en neuroanatomía. ¿El hallazgo? Los instructores entendían el potencial de la RV pero carecían de conocimiento pedagógico. Esto es lo que los laboratorios virtuales necesitan para funcionar de verdad.";
@@ -57,6 +58,8 @@ export const content = (
       Esta brecha, un fuerte CTC pero un débil CPT, aparece con frecuencia en la adopción de tecnología educativa. Los docentes entusiastas ven el potencial de una nueva herramienta. Entienden sus capacidades. Pero traducir esas capacidades en una pedagogía eficaz requiere un tipo de conocimiento diferente, y ese conocimiento a menudo falta.
     </p>
 
+    {labFigure('manual', 'es')}
+
     <h2>Los estudiantes se sentían perdidos, frustrados e inseguros de por qué hacían esto</h2>
 
     <p>
@@ -110,6 +113,8 @@ export const content = (
     <p>
       También abordamos el problema del "semestre completo" que destaca el estudio. WhimsyLabs está diseñado para un uso sostenido, no para demostraciones puntuales. Nuestra <strong>evaluación basada en el proceso</strong> capta cómo trabajan los estudiantes a lo largo de múltiples sesiones, haciendo seguimiento del desarrollo de la técnica y del pensamiento experimental con el tiempo. Los docentes obtienen paneles que muestran trayectorias de aprendizaje, no solo instantáneas de una única sesión.
     </p>
+
+    {labFigure('goggles', 'es')}
 
     <h2>Pedagogía primero, tecnología después</h2>
 

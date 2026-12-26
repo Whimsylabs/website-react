@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 // French - Post 33: EdTech Critics Response
 import React from "react";
 
@@ -83,6 +84,8 @@ export const content = (
       renforce ce constat : <em>« sans une stratégie centrée sur l'humain, même la meilleure technologie échouera. »</em> De nombreuses écoles ont acheté la technologie sans acquérir la stratégie pour la mettre en œuvre efficacement.
     </p>
 
+    {labFigure('wire', 'fr')}
+
     <h2>Qu'est-ce qui distingue l'apprentissage actif ?</h2>
 
     <p>
@@ -146,6 +149,8 @@ export const content = (
     <p>
       Notre approche bac à sable va encore plus loin. Plutôt que de suivre des protocoles prédéterminés, les élèves conçoivent leurs propres expériences. Face à un problème tel que « déterminer la concentration de cet acide inconnu », ils doivent sélectionner l'équipement approprié, planifier leur procédure, exécuter les techniques, analyser leurs résultats et itérer lorsque les choses ne fonctionnent pas comme prévu. C'est ce que font réellement les scientifiques. Cela exige un engagement actif à chaque étape.
     </p>
+
+    {labFigure('pink', 'fr')}
 
     <h2>L'évaluation par IA peut-elle être pertinente plutôt que menaçante ?</h2>
 

@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 import React from "react";
 export const title = "英国の学校がAI教育に5,000万ポンド以上を獲得：BETT 2026がEdTechに示すもの";
 export const description = "EdTech Testbedsの2,300万ポンドへの拡大、4,500万ポンドの接続性基金、そして今後のAI教育サミットは大きな転換を示しています。学校が準備すべきことをご紹介します。";
@@ -77,6 +78,8 @@ export const content = (
       <strong>第五に、信頼性の高いインフラ。</strong>すべての学校に高速インターネット、4,500万ポンドの接続性基金が最初のステップです。
     </p>
 
+    {labFigure('coach', 'ja')}
+
     <h2>AI教育サミット2026</h2>
 
     <p>
@@ -152,6 +155,8 @@ export const content = (
     <p>
       <strong>スタッフ研修に投資する。</strong>教師のための新しいスキルパスウェイへの政府のコミットメントは、AI能力が期待される専門能力になることを示しています。
     </p>
+
+    {labFigure('replay', 'ja')}
 
     <h2>WhimsyLabsの位置づけ</h2>
 

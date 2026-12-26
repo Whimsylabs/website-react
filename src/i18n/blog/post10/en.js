@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 // English - post10: Emotional Intelligence in AI Tutors: How WhimsyCat Detects and Responds to Student Frustration
 import React from "react";
 
@@ -209,15 +210,7 @@ export const content = (
       ).
     </p>
 
-    <img
-      src="/images/Whimsyramble.png"
-      alt={"WhimsyCat AI tutor displaying a test message to demonstrate its communication capabilities"}
-      className="rounded shadow center limited-size"
-      style={{ maxWidth: "600px", width: "100%" }}
-    />
-    <p className="caption">
-      An example message from WhimsyCat, demonstrating it's ability to communicate with students in a way that isn't interuptive or in the way. Students can click on the message to dismiss it.
-    </p>
+    {labFigure('coach', 'en')}
 
     <h2>What Makes WhimsyCat's Approach Unique?</h2>
 

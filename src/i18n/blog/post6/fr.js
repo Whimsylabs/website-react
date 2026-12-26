@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 // French - post6: La révolution de l'apprentissage sandbox : Pourquoi la liberté d'échouer est essentielle pour l'éducation STEM
 import React from "react";
 
@@ -174,6 +175,8 @@ export const content = (
       </a>
       ).
     </p>
+
+    {labFigure('sandbox', 'fr')}
 
     <h3>Approches Diverses, Apprenants Divers</h3>
 

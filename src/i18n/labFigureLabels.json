@@ -1,0 +1,187 @@
+{
+  "probe": {
+    "en": {"alt": "A virtual hand holds a blue instrument beside a digital pH meter."},
+    "es": {"alt": "Una mano virtual sostiene una sonda junto a un medidor de pH digital."},
+    "fr": {"alt": "Une main virtuelle tient une sonde près d’un pH-mètre numérique."},
+    "de": {"alt": "Eine virtuelle Hand hält eine Sonde neben einem digitalen pH-Meter."},
+    "ja": {"alt": "仮想の手がデジタルpH計の横で電極を持っている。"}
+  },
+  "manual": {
+    "en": {"alt": "An open lab manual viewed through a VR headset."},
+    "es": {"alt": "Manual de laboratorio abierto visto desde unas gafas de RV."},
+    "fr": {"alt": "Manuel de laboratoire ouvert vu dans un casque de RV."},
+    "de": {"alt": "Ein aufgeschlagenes Laborhandbuch in der VR-Ansicht."},
+    "ja": {"alt": "VRヘッドセット越しに開いた実験マニュアルを見る。"}
+  },
+  "coach": {
+    "en": {"alt": "WhimsyCat beside a beaker with the next instruction in the top left.", "caption": "Which part of the task does the prompt leave for the pupil to decide?"},
+    "es": {"alt": "WhimsyCat junto a un vaso de precipitados con la siguiente instrucción arriba a la izquierda.", "caption": "¿Qué parte de la tarea deja la indicación en manos del alumno?"},
+    "fr": {"alt": "WhimsyCat près du bécher avec la consigne suivante en haut à gauche.", "caption": "Que reste-t-il à décider pour l’élève après cette consigne ?"},
+    "de": {"alt": "WhimsyCat neben einem Becherglas mit der nächsten Anweisung oben links.", "caption": "Was muss die lernende Person nach diesem Hinweis noch selbst entscheiden?"},
+    "ja": {"alt": "ビーカーの横にWhimsyCatがいて、左上に次の指示が表示される。", "caption": "この指示を見た後、生徒自身が判断することは何だろうか。"}
+  },
+  "stocks": {
+    "en": {"alt": "Virtual reagent bottles of different sizes arranged beside a tray."},
+    "es": {"alt": "Frascos de reactivos virtuales de varios tamaños junto a una bandeja."},
+    "fr": {"alt": "Flacons virtuels de réactifs de différentes tailles près d’un plateau."},
+    "de": {"alt": "Virtuelle Reagenzflaschen verschiedener Größen neben einer Schale."},
+    "ja": {"alt": "トレーの横に並ぶ大きさの異なる仮想試薬瓶。"}
+  },
+  "log": {
+    "en": {"alt": "An example timeline shows when protective equipment was put on.", "caption": "Which actions can you verify from the record? What would you still ask the pupil?"},
+    "es": {"alt": "Un registro de ejemplo indica cuándo se usó el equipo de protección.", "caption": "¿Qué acciones puedes verificar en el registro? ¿Qué le preguntarías al alumno?"},
+    "fr": {"alt": "Un exemple de chronologie indique quand la protection a été mise.", "caption": "Quelles actions peut-on vérifier dans le relevé ? Que demanderiez-vous encore à l’élève ?"},
+    "de": {"alt": "Ein Beispielprotokoll zeigt, wann die Schutzausrüstung angelegt wurde.", "caption": "Welche Schritte belegt das Protokoll? Was würdest du noch nachfragen?"},
+    "ja": {"alt": "保護具を装着した時刻を示す操作履歴の例。", "caption": "履歴から確認できる操作はどれだろう。生徒本人に聞きたいことは何だろう。"}
+  },
+  "lamps": {
+    "en": {"alt": "Two bulbs glow in a circuit connected to a bench power supply.", "caption": "What would happen to the other lamp if you disconnected one lead?"},
+    "es": {"alt": "Dos bombillas encendidas en un circuito conectado a una fuente de alimentación.", "caption": "¿Qué pasaría con la otra lámpara si desconectaras un cable?"},
+    "fr": {"alt": "Deux lampes brillent dans un circuit relié à une alimentation de laboratoire.", "caption": "Que deviendrait l’autre lampe si on débranchait un fil ?"},
+    "de": {"alt": "Zwei Lampen leuchten im Stromkreis mit einem Labornetzgerät.", "caption": "Was passiert mit der anderen Lampe, wenn du ein Kabel abziehst?"},
+    "ja": {"alt": "実験用電源につないだ回路で電球が二つ点灯している。", "caption": "導線を一本外すと、もう一方の電球はどうなるだろうか。"}
+  },
+  "move": {
+    "en": {"alt": "One lamp is lifted from the bench while the other remains lit."},
+    "es": {"alt": "Se levanta una lámpara de la mesa mientras la otra sigue encendida."},
+    "fr": {"alt": "Une lampe est soulevée et l’autre reste allumée."},
+    "de": {"alt": "Eine Lampe wird angehoben, die andere leuchtet weiter."},
+    "ja": {"alt": "片方のランプを持ち上げても、もう片方は点灯している。"}
+  },
+  "terminal": {
+    "en": {"alt": "Close-up of red and black leads connected to the lamp holder."},
+    "es": {"alt": "Detalle de los cables rojo y negro conectados al portalámparas."},
+    "fr": {"alt": "Gros plan sur les fils rouge et noir reliés à la douille."},
+    "de": {"alt": "Rote und schwarze Messleitung an der Lampenfassung im Detail."},
+    "ja": {"alt": "電球のソケットに接続した赤と黒の導線の拡大図。"}
+  },
+  "drops": {
+    "en": {"alt": "Three views of the coloured patch where a drop of indicator meets the liquid.", "caption": "A patch of colour appears where the drop lands. What would you check after mixing?"},
+    "es": {"alt": "Tres vistas de la mancha de color que forma una gota de indicador en el líquido."},
+    "fr": {"alt": "Trois vues de la tache colorée formée par une goutte d’indicateur dans le liquide."},
+    "de": {"alt": "Drei Ansichten des Farbflecks, den ein Indikatortropfen in der Flüssigkeit bildet."},
+    "ja": {"alt": "指示薬の一滴が液面に作る色の広がりを三つの角度から見る。"}
+  },
+  "quiz": {
+    "en": {"alt": "A pupil selects a reason for wearing gloves and sees feedback on the answer.", "caption": "What reasoning can a pupil show by choosing an answer? What would you ask next?"},
+    "es": {"alt": "El alumno elige un motivo para usar guantes y recibe comentarios sobre su respuesta.", "caption": "¿Qué razonamiento revela la elección del alumno? ¿Qué le preguntarías después?"},
+    "fr": {"alt": "L’élève choisit une raison de porter des gants et reçoit un retour sur sa réponse.", "caption": "Que révèle le choix de l’élève sur son raisonnement ? Quelle question poser ensuite ?"},
+    "de": {"alt": "Ein Schüler begründet die Wahl der Handschuhe und erhält eine Rückmeldung.", "caption": "Was verrät die gewählte Antwort über den Gedankengang? Wie würdest du nachfragen?"},
+    "ja": {"alt": "手袋を着ける理由を選ぶと、回答へのフィードバックが表示される。", "caption": "選んだ答えから考え方がどこまで分かるだろう。次は何を尋ねるだろうか。"}
+  },
+  "goggles": {
+    "en": {"alt": "The practice screen asks the pupil to put on goggles before moving on to gloves."},
+    "es": {"alt": "La práctica pide al alumno que se ponga las gafas de seguridad antes de pasar a los guantes."},
+    "fr": {"alt": "L’écran d’entraînement demande de mettre les lunettes avant de passer aux gants."},
+    "de": {"alt": "Die Übung fordert dazu auf, vor den Handschuhen die Schutzbrille aufzusetzen."},
+    "ja": {"alt": "練習画面では、手袋の前に保護眼鏡を着けるよう促している。"}
+  },
+  "practice": {
+    "en": {"alt": "Practice mode offers a restart and a switch to open exploration without grading."},
+    "es": {"alt": "El modo de práctica permite reiniciar o explorar libremente sin calificación."},
+    "fr": {"alt": "Le mode entraînement permet de recommencer ou de passer à une exploration libre sans note."},
+    "de": {"alt": "Im Übungsmodus kann man neu beginnen oder ohne Benotung frei experimentieren."},
+    "ja": {"alt": "練習モードでは最初からやり直したり、採点なしの自由実験に切り替えたりできる。"}
+  },
+  "sandbox": {
+    "en": {"alt": "The free exploration screen offers a return to step-by-step practice."},
+    "es": {"alt": "La pantalla de exploración libre permite volver a la práctica guiada."},
+    "fr": {"alt": "L’écran d’exploration libre permet de revenir à l’entraînement guidé."},
+    "de": {"alt": "Von der freien Erkundung führt eine Schaltfläche zurück zur angeleiteten Übung."},
+    "ja": {"alt": "自由実験の画面から手順に沿った練習に戻れる。"}
+  },
+  "trial": {
+    "en": {"alt": "The lab computer offers a rough titration run before a precise measurement.", "caption": "How would the first run change your approach to the next one?"},
+    "es": {"alt": "El ordenador del laboratorio ofrece una valoración preliminar antes de la medición precisa.", "caption": "¿Qué cambiarías en el siguiente intento tras la primera prueba?"},
+    "fr": {"alt": "L’ordinateur propose un titrage approximatif avant la mesure précise.", "caption": "Que changeriez-vous après le premier essai ?"},
+    "de": {"alt": "Der Laborcomputer bietet eine grobe Titration vor der genauen Messung an.", "caption": "Was würdest du nach dem ersten Durchgang ändern?"},
+    "ja": {"alt": "実験用端末で精密な測定の前に予備滴定を選べる。", "caption": "予備滴定の結果を見て、次の操作をどう変えるだろうか。"}
+  },
+  "record": {
+    "en": {"alt": "The initial burette reading of 10.00 mL is saved. The final reading of 35.00 mL awaits confirmation.", "caption": "What volume did the pupil deliver between these readings?"},
+    "es": {"alt": "La lectura inicial de 10,00 mL está guardada. Falta confirmar la lectura final de 35,00 mL.", "caption": "¿Qué volumen dispensó el alumno entre estas lecturas?"},
+    "fr": {"alt": "La lecture initiale de 10,00 mL est enregistrée. La lecture finale de 35,00 mL reste à confirmer.", "caption": "Quel volume l’élève a-t-il versé entre ces deux lectures ?"},
+    "de": {"alt": "Der Anfangswert von 10,00 ml ist gespeichert. Der Endwert von 35,00 ml muss noch bestätigt werden.", "caption": "Welches Volumen wurde zwischen den beiden Ablesungen abgegeben?"},
+    "ja": {"alt": "ビュレットの初期値10.00 mLは記録済みで、最終値35.00 mLは確定前。", "caption": "二つの読み取り値から、加えた液量を求めてみよう。"}
+  },
+  "bench": {
+    "en": {"alt": "The titration bench with pipettes on the left and a burette over a flask on the right.", "caption": "Ask pupils to locate the pipettes and burette before starting the practical."},
+    "es": {"alt": "Mesa de valoración con pipetas a la izquierda y una bureta sobre un matraz a la derecha.", "caption": "Pide a la clase que localice las pipetas y la bureta antes de empezar."},
+    "fr": {"alt": "Paillasse de titrage avec les pipettes à gauche et la burette au-dessus d’une fiole à droite.", "caption": "Avant le TP, demandez aux élèves de repérer les pipettes et la burette."},
+    "de": {"alt": "Titrationsplatz mit Pipetten links und einer Bürette über dem Kolben rechts.", "caption": "Lassen Sie die Klasse vor dem Versuch Pipetten und Bürette finden."},
+    "ja": {"alt": "滴定台の左側にピペット、右側にフラスコとその上のビュレットがある。", "caption": "実験を始める前に、ピペットとビュレットの位置を確認しよう。"}
+  },
+  "pink": {
+    "en": {"alt": "WhimsyCat watches a flask of pink solution under the burette.", "caption": "Can you tell from the final colour alone when the pupil slowed the flow?"},
+    "es": {"alt": "WhimsyCat observa un matraz con solución rosa bajo la bureta.", "caption": "¿Basta el color final para saber cuándo redujo el alumno el caudal?"},
+    "fr": {"alt": "WhimsyCat observe une fiole de solution rose sous la burette.", "caption": "La couleur finale suffit-elle à savoir quand l’élève a ralenti le débit ?"},
+    "de": {"alt": "WhimsyCat beobachtet einen Kolben mit rosa Lösung unter der Bürette.", "caption": "Zeigt die Endfarbe allein, wann der Zufluss gedrosselt wurde?"},
+    "ja": {"alt": "WhimsyCatがビュレットの下のピンク色の溶液を見ている。", "caption": "最後の色だけで、いつ滴下を遅くしたか分かるだろうか。"}
+  },
+  "flasks": {
+    "en": {"alt": "Two conical flasks of different sizes beside the reagent bottles."},
+    "es": {"alt": "Dos matraces Erlenmeyer de distinto tamaño junto a los reactivos."},
+    "fr": {"alt": "Deux fioles coniques de tailles différentes près des réactifs."},
+    "de": {"alt": "Zwei unterschiedlich große Erlenmeyerkolben neben den Reagenzflaschen."},
+    "ja": {"alt": "試薬瓶の横に並ぶ大小二つの三角フラスコ。"}
+  },
+  "quest": {
+    "en": {"alt": "The titration bench rendered at the Quest 3 quality setting, with instructions beside the equipment."},
+    "es": {"alt": "Mesa de valoración con la configuración gráfica de Quest 3 e instrucciones junto al material."},
+    "fr": {"alt": "Paillasse de titrage avec les réglages graphiques du Quest 3 et les consignes près du matériel."},
+    "de": {"alt": "Titrationsplatz mit der Grafikeinstellung für Quest 3 und Anweisungen neben den Geräten."},
+    "ja": {"alt": "Quest 3用の画質設定で表示した滴定台。器具の横に手順が表示される。"}
+  },
+  "cat": {
+    "en": {"alt": "WhimsyCat wearing protective goggles."},
+    "es": {"alt": "WhimsyCat con gafas de protección."},
+    "fr": {"alt": "WhimsyCat porte des lunettes de protection."},
+    "de": {"alt": "WhimsyCat mit Schutzbrille."},
+    "ja": {"alt": "保護眼鏡をかけたWhimsyCat。"}
+  },
+  "wire": {
+    "en": {"alt": "A virtual hand guides a red lead to a lamp terminal."},
+    "es": {"alt": "Una mano virtual acerca el cable rojo al borne de la lámpara."},
+    "fr": {"alt": "Une main virtuelle guide le fil rouge vers la borne de la lampe."},
+    "de": {"alt": "Eine virtuelle Hand führt das rote Kabel zum Lampenanschluss."},
+    "ja": {"alt": "仮想の手が赤い導線をランプの端子に近づける。"}
+  },
+  "tools": {
+    "en": {"alt": "Pipettes, reagent bottles and a flask laid out for a titration.", "caption": "Which piece of equipment would you use to transfer a fixed volume?"},
+    "es": {"alt": "Pipetas, frascos de reactivos y un matraz preparados para una valoración.", "caption": "¿Qué material usarías para transferir un volumen fijo?"},
+    "fr": {"alt": "Pipettes, flacons de réactifs et fiole préparés pour un titrage.", "caption": "Quel instrument choisiriez-vous pour transférer un volume précis ?"},
+    "de": {"alt": "Pipetten, Reagenzflaschen und Kolben für eine Titration.", "caption": "Welches Gerät würdest du für die Übertragung eines festen Volumens wählen?"},
+    "ja": {"alt": "滴定のために準備したピペット、試薬瓶、フラスコ。", "caption": "一定量の液体を移すにはどの器具を使うだろうか。"}
+  },
+  "kidney": {
+    "en": {"alt": "An opened kidney shows the outer cortex, inner pyramids and the ureter.", "caption": "Trace the route from the centre of the kidney into the ureter."},
+    "es": {"alt": "Un riñón abierto muestra la corteza, las pirámides renales y el uréter.", "caption": "Sigue el recorrido desde el centro del riñón hasta el uréter."},
+    "fr": {"alt": "Le rein ouvert révèle le cortex, les pyramides rénales et l’uretère.", "caption": "Suivez le trajet du centre du rein jusqu’à l’uretère."},
+    "de": {"alt": "Die geöffnete Niere zeigt Rinde, Markpyramiden und Harnleiter.", "caption": "Verfolge den Weg von der Nierenmitte zum Harnleiter."},
+    "ja": {"alt": "切り開いた腎臓に見える皮質、腎錐体、尿管。", "caption": "腎臓の中央から尿管までの経路をたどってみよう。"}
+  },
+  "scope": {
+    "en": {"alt": "A microscope and slides set out on the virtual biology bench."},
+    "es": {"alt": "Microscopio y portaobjetos en la mesa virtual de biología."},
+    "fr": {"alt": "Microscope et lames sur la paillasse virtuelle de biologie."},
+    "de": {"alt": "Mikroskop und Objektträger am virtuellen Biologiearbeitsplatz."},
+    "ja": {"alt": "仮想の生物実験台に並ぶ顕微鏡とスライドガラス。"}
+  },
+  "displacement": {
+    "en": {"alt": "A stone in a measuring cylinder raises the water level from 25 mL to 40 mL.", "caption": "Ask each partner to explain the change in water level."}
+  },
+  "custom": {
+    "en": {"alt": "The experiment builder lists the apparatus and reagents for a titration."},
+    "es": {"alt": "El editor muestra los materiales y reactivos de una valoración."},
+    "fr": {"alt": "L’éditeur affiche le matériel et les réactifs d’un titrage."},
+    "de": {"alt": "Der Editor zeigt Geräte und Reagenzien für eine Titration."},
+    "ja": {"alt": "実験エディターに表示された滴定用の器具と試薬。"}
+  },
+  "replay": {
+    "en": {"alt": "A practical replay with recorded actions beneath the lab scene.", "caption": "Pause at a decision and ask the pupil what they saw."},
+    "es": {"alt": "Repetición de una práctica con las acciones debajo de la escena.", "caption": "Pausa la reproducción en una decisión y pregunta al alumno qué observó."},
+    "fr": {"alt": "Rediffusion d’un TP avec les actions sous la scène.", "caption": "Arrêtez la vidéo au moment d’un choix et demandez à l’élève ce qu’il a vu."},
+    "de": {"alt": "Wiedergabe des Versuchs mit den aufgezeichneten Schritten darunter.", "caption": "Halten Sie die Wiedergabe bei einer Entscheidung an und fragen Sie nach der Beobachtung."},
+    "ja": {"alt": "実験の再生画面とその下の操作履歴。", "caption": "判断した場面で再生を止め、生徒が何を見たか聞いてみよう。"}
+  }
+}

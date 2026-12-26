@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 import React from "react";
 export const title = "Das umgedrehte Praktikum: kompetent an der Laborbank ankommen";
 export const description =
@@ -35,6 +36,8 @@ export const content = (
     <p>
       Wenn sie das Labor betreten, kennen sie bereits den Ablauf der Arbeitsschritte, wissen, welches Gerät wofür da ist, wo die Gefahren liegen, welche Schutzausrüstung die Aufgabe verlangt und wie der Versuch aussieht, wenn er schiefgeht. Die Belehrung hat bereits stattgefunden, an einem Ort, an dem ein Fehler nichts gekostet hat.
     </p>
+
+    {labFigure('goggles', 'de')}
 
     <h2>Warum verändert das, was eine Laborstunde sein kann?</h2>
 
@@ -88,6 +91,8 @@ export const content = (
       Das ist das Argument, das wir ausführlich zur{" "}
       <a href="/de/blog/physicality-in-virtual-labs/">Körperlichkeit in virtuellen Laboren</a> dargelegt haben, und im umgedrehten Praktikum zahlt es sich am handfestesten aus. In der Simulation aufgebautes Muskelgedächtnis ist der gesamte Mechanismus, über den dieses Modell später Zeit spart.
     </p>
+
+    {labFigure('practice', 'de')}
 
     <h2>Wie setzt man es praktisch um?</h2>
 

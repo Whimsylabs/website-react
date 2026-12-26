@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 // English - Post 33: EdTech Critics Response
 import React from "react";
 
@@ -81,6 +82,8 @@ export const content = (
       reinforces this point: <em>"without a human-centered strategy, even the best technology will fail."</em> Many schools purchased the technology without purchasing the strategy to implement it effectively.
     </p>
 
+    {labFigure('wire', 'en')}
+
     <h2>What Makes Active Learning Different?</h2>
 
     <p>
@@ -144,6 +147,8 @@ export const content = (
     <p>
       Our sandbox approach extends this further. Rather than following predetermined recipes, students design their own experiments. Given a problem such as "determine the concentration of this unknown acid," they must select appropriate equipment, plan their procedure, execute the techniques, analyse their results, and iterate when things don't work as expected. This is what scientists actually do. It requires active engagement at every step.
     </p>
+
+    {labFigure('pink', 'en')}
 
     <h2>Can AI Assessment Be Meaningful Rather Than Threatening?</h2>
 

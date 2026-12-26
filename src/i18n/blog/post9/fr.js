@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 // French - Post 9: Tutorat IA 24h/24 et 7j/7 : Comment les recommandations quotidiennes personnalisées empêchent les élèves de prendre du retard
 import React from "react";
 
@@ -135,6 +136,8 @@ export const content = (
     <p>
       Le système de points crée une boucle de rétroaction positive : les domaines de difficulté génèrent des recommandations personnalisées, compléter les recommandations développe les compétences et gagne des points, les points gagnés débloquent des récompenses dans notre boutique (articles cosmétiques, options de personnalisation du laboratoire, accès à des environnements créatifs comme notre département artistique), et les progrès visibles grâce aux points et aux récompenses débloquées maintiennent la motivation pour continuer à s'améliorer.
     </p>
+
+    {labFigure('practice', 'fr')}
 
     <h2>Pourquoi la pratique à faible enjeu est-elle si efficace ?</h2>
 

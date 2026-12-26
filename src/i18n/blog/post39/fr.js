@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 import React from "react";
 export const title = "OCDE : évaluer le processus, pas le produit, en sciences";
 export const description = "Le Digital Education Outlook 2026 de l'OCDE recommande officiellement 'l'évaluation orientée processus' pour l'ère de l'IA. Cette validation internationale confirme ce que WhimsyLabs construit depuis le début.";
@@ -74,6 +75,8 @@ export const content = (
       Le rapport de l'OCDE indique clairement que la détection n'est pas la solution. Le contenu généré par l'IA ne fera que devenir plus difficile à identifier, et la course aux armements de détection détourne l'énergie éducative de l'apprentissage vers la surveillance. La solution n'est pas d'attraper les tricheurs mais de changer ce que nous évaluons. Si nous évaluons le processus, pas le produit, l'IA devient un outil plutôt qu'une menace.
     </p>
 
+    {labFigure('trial', 'fr')}
+
     <h2>Pourquoi les laboratoires scientifiques sont l'étude de cas parfaite</h2>
 
     <p>
@@ -105,6 +108,8 @@ export const content = (
     <p>
       <strong>La comparaison avec les parcours experts</strong> place le comportement de l'étudiant en contexte. Nous avons cartographié comment les scientifiques experts abordent les expériences courantes, identifiant les arbres de décision et les schémas de résolution de problèmes qui caractérisent la pensée scientifique habile. Quand l'approche d'un étudiant diverge significativement des parcours experts, cela signale une opportunité d'orientation ciblée.
     </p>
+
+    {labFigure('log', 'fr')}
 
     <h2>Ce que la recherche soutient</h2>
 

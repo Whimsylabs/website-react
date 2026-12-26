@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 import React from "react";
 
 export const title = "AI Science Tutors in the Classroom: What Actually Works";
@@ -8,16 +9,7 @@ export const keywords = "AI tutor science, AI science education, AI in science c
 
 export const content = (
   <>
-    <figure className="blog-image">
-      <img
-        src="/images/logo.png"
-        alt="WhimsyCat AI tutor helping a student in a virtual science lab"
-        style={{ width: '100%', maxWidth: '500px', margin: '0 auto 1.5rem', display: 'block', borderRadius: '8px' }}
-      />
-      <figcaption style={{ textAlign: 'center', fontStyle: 'italic', color: '#666', marginBottom: '1.5rem' }}>
-        WhimsyCat provides real-time guidance while students work in the virtual lab.
-      </figcaption>
-    </figure>
+    {labFigure('coach', 'en')}
 
     <p>
       If you've been to any education conference in the past two years, you've heard the pitch. AI tutors will revolutionise learning. Every student will have a personal tutor. Achievement gaps will close. Teachers will be freed from drudgery to focus on what matters.
@@ -172,6 +164,8 @@ export const content = (
     <p>
       Technology should augment human expertise, not bypass it.
     </p>
+
+    {labFigure('quiz', 'en')}
 
     <h2>Research on Intelligent Tutoring Systems</h2>
     <p>

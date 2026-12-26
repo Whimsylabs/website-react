@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 import React from "react";
 
 export const title = "教室でのAI理科チューター：実際に効果があるもの";
@@ -8,16 +9,7 @@ export const keywords = "AIチューター理科, AI科学教育, 理科教室�
 
 export const content = (
   <>
-    <figure className="blog-image">
-      <img
-        src="/images/logo.png"
-        alt="WhimsyCat AIチューターが仮想理科実験室で生徒を支援している様子"
-        style={{ width: '100%', maxWidth: '500px', margin: '0 auto 1.5rem', display: 'block', borderRadius: '8px' }}
-      />
-      <figcaption style={{ textAlign: 'center', fontStyle: 'italic', color: '#666', marginBottom: '1.5rem' }}>
-        WhimsyCatは、生徒が仮想実験室で作業している間、リアルタイムでガイダンスを提供します。
-      </figcaption>
-    </figure>
+    {labFigure('coach', 'ja')}
 
     <p>
       過去2年間に教育関連のカンファレンスに参加したことがあれば、このセールストークを聞いたことがあるでしょう。AIチューターが学習を革命的に変える。すべての生徒が個人チューターを持つようになる。学力格差は解消される。教師は雑務から解放され、本当に重要なことに集中できるようになる。
@@ -172,6 +164,8 @@ export const content = (
     <p>
       テクノロジーは人間の専門知識を増強すべきであり、それをバイパスすべきではありません。
     </p>
+
+    {labFigure('quiz', 'ja')}
 
     <h2>インテリジェントチュータリングシステムに関する研究</h2>
     <p>

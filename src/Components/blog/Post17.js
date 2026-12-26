@@ -10,7 +10,7 @@ export const content = (
   <div>
     <figure className="blog-image">
         <img
-          src="https://res.cloudinary.com/dgrrhld5t/image/upload/v1770038650/workthatbody_v2xzkx.png"
+          src="/images/blog-labs/bett-2026.webp" width="1280" height="960"
           alt="WhimsyLabs booth at BETT 2026 with visitors experiencing the virtual laboratory"
           style={{ width: '100%', maxWidth: '600px', margin: '0 auto 1.5rem', display: 'block', borderRadius: '8px' }}
         />

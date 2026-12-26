@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 // Spanish - Post 33: EdTech Critics Response
 import React from "react";
 
@@ -83,6 +84,8 @@ export const content = (
       refuerza este punto: <em>"sin una estrategia centrada en el ser humano, incluso la mejor tecnología fracasará."</em> Muchas escuelas compraron la tecnología sin comprar la estrategia para implementarla eficazmente.
     </p>
 
+    {labFigure('wire', 'es')}
+
     <h2>¿Qué Hace Diferente al Aprendizaje Activo?</h2>
 
     <p>
@@ -146,6 +149,8 @@ export const content = (
     <p>
       Nuestro enfoque sandbox lleva esto más allá. En lugar de seguir recetas predeterminadas, los estudiantes diseñan sus propios experimentos. Dado un problema como "determinar la concentración de este ácido desconocido," deben seleccionar el equipo apropiado, planificar su procedimiento, ejecutar las técnicas, analizar sus resultados, e iterar cuando las cosas no funcionan como se esperaba. Esto es lo que realmente hacen los científicos. Requiere participación activa en cada paso de la <strong>simulación de laboratorio</strong>.
     </p>
+
+    {labFigure('pink', 'es')}
 
     <h2>¿Puede la Evaluación con IA Ser Significativa en Lugar de Amenazante?</h2>
 

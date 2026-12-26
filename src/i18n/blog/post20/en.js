@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 // English - Post 20: AI Assessment
 import React from "react";
 
@@ -81,6 +82,8 @@ export const content = (
     <p>
       Pearson calls this "richer forms of evidence." Traditional assessments simply cannot capture this kind of data. More importantly for the AI problem, this evidence requires the student to have actually performed the work.
     </p>
+
+    {labFigure('log', 'en')}
 
     <h2>AI That Helps Teachers, Not Students Cheat</h2>
     <p>

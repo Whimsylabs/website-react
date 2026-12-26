@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 import React from "react";
 export const title = "El 76% de docentes usa IA. El 66% ve caer el pensamiento crítico";
 export const description =
@@ -64,6 +65,8 @@ export const content = (
       ).
     </p>
 
+    {labFigure('practice', 'es')}
+
     <h2>¿Por qué el profesorado abraza la IA para sí y la teme para su alumnado?</h2>
 
     <p>
@@ -115,6 +118,8 @@ export const content = (
     <p>
       El resultado es una IA que opera en el lado correcto de la línea que han trazado los afiliados del NEU. La lucha que construye el pensamiento crítico queda protegida, no externalizada; un estudiante no puede descargar su razonamiento en WhimsyCat aunque lo intente. Y como nuestra evaluación califica el proceso y no la respuesta final, el razonamiento del alumnado se vuelve visible para el docente en lugar de quedar oculto tras un resultado pulido que puede ser suyo o no. El profesorado le dijo al NEU que quiere una IA que sostenga a una profesión altamente cualificada, no que la sustituya. Eso es una especificación, y es la que hemos seguido.
     </p>
+
+    {labFigure('trial', 'es')}
 
     <h2>¿Qué debería hacer el 49 % que no tiene política?</h2>
 

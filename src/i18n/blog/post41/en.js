@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 import React from "react";
 export const title = "What the 2026 SEND White Paper Means for Science Teaching";
 export const description =
@@ -44,6 +45,8 @@ export const content = (
 
     <h2>Try a rehearsal before the bench session</h2>
     <p>In a virtual titration a pupil can repeat the last few drops before working with physical equipment. Try the controls with that pupil and ask about the pace, visuals and support they need. Check separately how they manage the apparatus in the school lab.</p>
+
+    {labFigure('drops', 'en')}
 
     <h2>Use the replay in a conversation</h2>
     <p>Look together at when the pupil slowed down or changed equipment. Let them explain the decision. A replay gives a SENCO and teacher one example to discuss alongside the pupil’s own account and classroom observations.</p>

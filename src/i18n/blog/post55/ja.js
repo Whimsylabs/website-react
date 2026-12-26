@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 import React from "react";
 export const title = "生徒所有のVRヘッドセット：自宅で理科の実験を";
 export const description =
@@ -36,6 +37,8 @@ export const content = (
     <p>
       学校のライセンスで、生徒が自分のヘッドセットを使えるようになることを想定しています。宿題を出す前に、対応機種とライセンスの範囲を確認しましょう。
     </p>
+
+    {labFigure('probe', 'ja')}
 
     <h2>ヘッドセットを持たない生徒には不公平ではないか</h2>
 
@@ -87,6 +90,8 @@ export const content = (
     <p>
       オンライン校では、対応するヘッドセットを持つ生徒にVRでの実験という選択肢を提供できるようになります。ほかの生徒もパソコンで同じ実験に取り組めます。
     </p>
+
+    {labFigure('scope', 'ja')}
 
     <h2>導入前に学校が確認すべきこと</h2>
 

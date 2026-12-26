@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 // Japanese - Post 19: OECD AI Learning Paradox
 import React from "react";
 
@@ -17,16 +18,7 @@ export const keywords = [
 
 export const content = (
   <div>
-    <figure className="blog-image">
-      <img
-        src="https://res.cloudinary.com/dgrrhld5t/image/upload/v1770038801/lab_wide_senxx0.png"
-        alt="バーチャルラボで実践的学習に取り組む学生たち"
-        style={{ width: '100%', maxWidth: '700px', margin: '0 auto 1.5rem', display: 'block', borderRadius: '8px' }}
-      />
-      <figcaption style={{ textAlign: 'center', fontStyle: 'italic', color: '#666', marginBottom: '1.5rem' }}>
-        実践的な学習は、AIアシスタントを超えて残り続けるスキルを構築します
-      </figcaption>
-    </figure>
+    {labFigure('coach', 'ja')}
 
     <p>ヒントで問題が解けた生徒は、次に自力で解けるでしょうか。OECDの<a href="https://www.oecd.org/en/publications/oecd-digital-education-outlook-2026_062a7394-en.html" target="_blank" rel="noopener noreferrer">
         <em>「デジタル教育アウトルック2026」</em>
@@ -69,6 +61,8 @@ export const content = (
     <p>WhimsyLabsでは、教員がカリキュラムに沿った実験を選び、必要に応じて調整します。WhimsyCatは生徒の操作に応じてヒントを出せます。自由入力のチャット欄はありません。</p>
 
     <p>次は自分の力で繰り返してもらい、最後の数滴を再生します。どの器具を選び、いつ流量を落とし、混ぜた後に何を観察したでしょうか。</p>
+
+    {labFigure('record', 'ja')}
 
     <h2>手順を評価する</h2>
 

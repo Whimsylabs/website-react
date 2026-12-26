@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 import React from "react";
 export const title = "Virtual Lab Software for Secondary Schools: A Buyer's Guide";
 export const date = "2026-02-09";
@@ -14,16 +15,7 @@ export const keywords = [
 
 export const content = (
   <>
-    <figure className="blog-image">
-      <img
-        src="/images/cat_desktop.png"
-        alt="Teacher evaluating virtual lab software options on laptop"
-        style={{ width: '100%', maxWidth: '700px', margin: '0 auto 1.5rem', display: 'block', borderRadius: '8px' }}
-      />
-      <figcaption style={{ textAlign: 'center', fontStyle: 'italic', color: '#666', marginBottom: '1.5rem' }}>
-        Choosing the right virtual lab software is one of the most important EdTech decisions a school can make.
-      </figcaption>
-    </figure>
+    {labFigure('bench', 'en')}
 
     <p>
       Virtual lab software is no longer a nice-to-have. It's becoming essential infrastructure for science departments. But with dozens of options on the market, how do you choose the right one?
@@ -156,6 +148,8 @@ export const content = (
       <li><strong>"What happens if we have technical issues during an assessment?"</strong> Downtime during exams is catastrophic. What's their SLA?</li>
       <li><strong>"How do you handle feature requests?"</strong> Will they listen to your teachers, or is feedback ignored?</li>
     </ul>
+
+    {labFigure('trial', 'en')}
 
     <h2>Red Flags to Avoid</h2>
     <p>

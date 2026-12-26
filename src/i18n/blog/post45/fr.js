@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 import React from "react";
 export const title = "Les casques VR de votre école n'ont plus de feuille de route";
 export const description =
@@ -56,6 +57,8 @@ export const content = (
       Rien de tout cela n'éteint le moindre casque. Les appareils déjà déployés continuent de fonctionner, les enrôlements existants restent opérationnels, et la couche d'administration est désormais gratuite, ce qui constitue une vraie économie à court terme. Mais du point de vue des achats, la plateforme dispose maintenant d'un horizon de support publié et d'aucun successeur annoncé. Cette combinaison porte un nom dans la planification informatique : une falaise de support.
     </p>
 
+    {labFigure('manual', 'fr')}
+
     <h2>Pourquoi cela concerne-t-il particulièrement les établissements scolaires ?</h2>
 
     <p>
@@ -97,6 +100,8 @@ export const content = (
     <p>
       Troisièmement, et surtout, auditez vos logiciels, pas seulement votre matériel. Pour chaque application VR dont dépendent vos enseignants, posez une seule question : <strong>si ces casques disparaissaient demain, les apprentissages survivraient-ils ?</strong> Si une application n'existe que sur une seule plateforme, la réponse est non, et chaque séquence pédagogique bâtie dessus hérite de la date de péremption du matériel. Si l'application fonctionne sur les appareils que vous possédez déjà en nombre, la réponse est oui, et les casques redeviennent ce qu'ils auraient toujours dû être : un plus, pas une dépendance.
     </p>
+
+    {labFigure('sandbox', 'fr')}
 
     <h2>Comment choisir un logiciel de laboratoire qui survivra au casque ?</h2>
 

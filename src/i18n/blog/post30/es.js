@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 import React from "react";
 
 export const title = "Cómo presupuestar una prueba de laboratorio escolar";
@@ -13,16 +14,7 @@ export const keywords = [
 
 export const content = (
   <>
-    <figure className="blog-image">
-      <img
-        src="/images/kids_judge_bett.png"
-        alt="Estudiantes de diversas escuelas usando el laboratorio virtual de ciencias WhimsyLabs"
-        style={{ width: '100%', maxWidth: '700px', margin: '0 auto 1.5rem', display: 'block', borderRadius: '8px' }}
-      />
-      <figcaption style={{ textAlign: 'center', fontStyle: 'italic', color: '#666', marginBottom: '1.5rem' }}>
-        Tecnología educativa científica premium, accesible a través de financiación por subvenciones
-      </figcaption>
-    </figure>
+    {labFigure('flasks', 'es')}
 
     <p>¿Qué ayudaría al alumnado a practicar una valoración antes de entrar en el laboratorio? Compara la compra de buretas, una sesión adicional y el ensayo virtual. Identifica a quienes tienen menos oportunidades de practicar. Consulta <a href="https://www.nfer.ac.uk/publications/science-education-2019/" target="_blank" rel="noopener noreferrer">el informe del NFER</a>.</p>
 

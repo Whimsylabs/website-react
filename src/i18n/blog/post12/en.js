@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 // English - post12: How Virtual Reality Prepares Students for Real-World STEM Careers: The Only Platform Teaching Physical Laboratory Skills
 import React from "react";
 
@@ -26,6 +27,8 @@ export const content = (
       freedom for experimental design, skills that transfer directly to
       professional STEM careers.
     </p>
+
+    {labFigure('probe', 'en')}
 
     <h2>Why Do Graduates Lack Real-World Laboratory Skills?</h2>
 
@@ -284,6 +287,8 @@ export const content = (
       scientists who think independently and contribute unique insights rather
       than mechanically following established procedures.
     </p>
+
+    {labFigure('flasks', 'en')}
 
     <h2>How Does This Approach Compare to Competitors?</h2>
 

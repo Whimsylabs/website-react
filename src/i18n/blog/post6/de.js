@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 // German - post6: Die Sandbox-Lernrevolution: Warum die Freiheit zu scheitern für die STEM-Bildung wesentlich ist
 import React from "react";
 
@@ -164,6 +165,8 @@ export const content = (
       </a>
       ).
     </p>
+
+    {labFigure('sandbox', 'de')}
 
     <h3>Verschiedene Ansätze, verschiedene Lernende</h3>
 

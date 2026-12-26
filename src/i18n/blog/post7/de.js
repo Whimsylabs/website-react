@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 import React from "react";
 
 export const title =
@@ -53,11 +54,7 @@ export const content = (
 
     <h2>Was ändert eine virtuelle Titration?</h2>
     <p>Am Bildschirm lässt sich das Dosieren üben, ohne weitere Lösung zu verbrauchen. Planen Sie zusätzlich Zeit an der echten Bürette ein.</p>
-    <img
-      src="/images/Sandbox.jpg"
-      alt="Virtual lab experiment showing sustainability"
-      className="rounded shadow center limited-size"
-    />
+    {labFigure('stocks', 'de')}
     <p>Computer benötigen Strom. Berücksichtigen Sie zusätzliche Geräte, Laufzeiten und die tatsächlich entsorgten Lösungen.</p>
 
     <h2>Förderung nachhaltiger Entwicklungsziele durch Bildung</h2>

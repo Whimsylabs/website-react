@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 import React from "react";
 
 export const title = "英国の学校向けAI支援と4,900万ポンドの内訳";
@@ -24,6 +25,8 @@ export const content = (
     <h2>理科の授業で比較する</h2>
     <p>滴定の手技を従来の方法で評価する場合と実験の再生を使う場合で、生徒数をそろえて所要時間、費用、助言の内容を比較します。</p>
     <p><a href="/jp/grants/">学校向け資金調達ガイド</a></p>
+
+    {labFigure('replay', 'ja')}
 
     <h2>関連記事</h2>
     <ul>

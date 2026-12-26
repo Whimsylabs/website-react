@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 import React from "react";
 
 export const title = "What should a school ask about AI chatbots?";
@@ -35,6 +36,8 @@ export const content = (
       <li><strong>Written assessment.</strong> Who sees a submitted answer? When can a teacher review it?</li>
       <li><strong>Hints.</strong> Which action triggers the hint? Can a teacher check the evidence that prompted it?</li>
     </ul>
+
+    {labFigure('quiz', 'en')}
 
     <h2>Try a mistake with two possible explanations</h2>
     <p>

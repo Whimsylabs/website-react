@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 import React from "react";
 export const title = "76 % des enseignants utilisent l'IA. 66 % : l'esprit critique recule";
 export const description =
@@ -64,6 +65,8 @@ export const content = (
       ).
     </p>
 
+    {labFigure('practice', 'fr')}
+
     <h2>Pourquoi adopter l'IA pour soi et la redouter pour ses élèves ?</h2>
 
     <p>
@@ -115,6 +118,8 @@ export const content = (
     <p>
       Le résultat est une IA qui se situe du bon côté de la ligne tracée par les adhérents du NEU. L'effort qui construit l'esprit critique est protégé et non externalisé ; un élève ne peut pas déléguer sa réflexion à WhimsyCat, même s'il essaie. Et parce que notre évaluation note le processus plutôt que la réponse finale, le raisonnement de l'élève devient visible pour l'enseignant au lieu de disparaître derrière un rendu soigné dont rien ne garantit qu'il soit le sien. Les enseignants ont dit au NEU qu'ils voulaient une IA au service d'une profession hautement qualifiée, et non un substitut à celle-ci. C'est un cahier des charges, et c'est celui que nous avons suivi.
     </p>
+
+    {labFigure('trial', 'fr')}
 
     <h2>Que faire quand on fait partie des 49 % sans politique ?</h2>
 

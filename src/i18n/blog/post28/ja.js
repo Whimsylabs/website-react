@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 import React from "react";
 
 export const title = "バーチャル生物実験室：解剖、顕微鏡観察など";
@@ -15,6 +16,8 @@ export const content = (
     <p>
       バーチャル生物実験室はこれらの問題をすべて解決するわけではありません。しかし、あなたが予想するよりも多くの問題に対処します。
     </p>
+
+    {labFigure('kidney', 'ja')}
 
     <h2>生物実習の本当の課題</h2>
     <p>
@@ -63,6 +66,8 @@ export const content = (
     <p>
       大学の生物学コースでバーチャルと物理的な顕微鏡観察を比較した研究では、バーチャル顕微鏡を使用した生徒は識別タスクで同等かそれ以上のパフォーマンスを示し、技術的なトラブルシューティングに費やす時間が少なかったことがわかりました（<a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3762808/" target="_blank" rel="noopener noreferrer">Heidger et al., 2002</a>）。技術がメカニクスを処理し、生徒が生物学に集中することを可能にします。
     </p>
+
+    {labFigure('scope', 'ja')}
 
     <h2>効果的な具体的なユースケース</h2>
     <p>

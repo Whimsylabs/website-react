@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 import React from "react";
 
 export const title = "How to Evidence Inclusion in Science for Ofsted's New Toolkit";
@@ -35,6 +36,8 @@ export const content = (
       Ask each pupil which part they would like another go at. A shared result can conceal a
       difference in the opportunities pupils have had to practise.
     </p>
+
+    {labFigure('displacement', 'en')}
 
     <h2>Ask about barriers before choosing a change</h2>
     <p>

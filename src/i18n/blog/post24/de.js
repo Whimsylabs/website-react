@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 import React from "react";
 export const title = "Virtuelle Laborsoftware für Sekundarschulen: Ein Kaufratgeber";
 export const date = "2026-02-09";
@@ -14,16 +15,7 @@ export const keywords = [
 
 export const content = (
   <>
-    <figure className="blog-image">
-      <img
-        src="/images/cat_desktop.png"
-        alt="Lehrer bewertet virtuelle Laborsoftware-Optionen am Laptop"
-        style={{ width: '100%', maxWidth: '700px', margin: '0 auto 1.5rem', display: 'block', borderRadius: '8px' }}
-      />
-      <figcaption style={{ textAlign: 'center', fontStyle: 'italic', color: '#666', marginBottom: '1.5rem' }}>
-        Die Wahl der richtigen virtuellen Laborsoftware ist eine der wichtigsten EdTech-Entscheidungen, die eine Schule treffen kann.
-      </figcaption>
-    </figure>
+    {labFigure('bench', 'de')}
 
     <p>
       Virtuelle Laborsoftware ist kein optionales Extra mehr. Sie wird zur unverzichtbaren Infrastruktur für naturwissenschaftliche Fachbereiche. Aber wie wählen Sie bei Dutzenden von Optionen auf dem Markt die richtige aus?
@@ -91,6 +83,8 @@ export const content = (
       <li><strong>"Was ist Ihre Roadmap für das nächste Jahr?"</strong></li>
       <li><strong>"Können wir mit anderen Schulen sprechen, die Ihre Plattform nutzen?"</strong></li>
     </ul>
+
+    {labFigure('trial', 'de')}
 
     <h2>Warnsignale, die Sie vermeiden sollten</h2>
     <ul>

@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 import React from "react";
 export const title = "La práctica invertida: llegar al laboratorio ya competente";
 export const description =
@@ -35,6 +36,8 @@ export const content = (
     <p>
       Para cuando entran en el laboratorio ya conocen la secuencia de operaciones, qué hace cada instrumento, dónde están los riesgos, qué equipo de protección exige la tarea y qué aspecto tiene el experimento cuando sale mal. Las instrucciones de seguridad ya se han dado, en un lugar donde equivocarse no costaba nada.
     </p>
+
+    {labFigure('goggles', 'es')}
 
     <h2>¿Por qué cambia esto lo que puede llegar a ser una sesión de laboratorio?</h2>
 
@@ -88,6 +91,8 @@ export const content = (
       Este es el argumento que hemos desarrollado con detalle sobre la{" "}
       <a href="/es/blog/physicality-in-virtual-labs/">fisicidad en los laboratorios virtuales</a>, y la práctica invertida es donde da sus frutos de forma más concreta. La memoria muscular construida en la simulación es todo el mecanismo por el que este modelo ahorra tiempo después.
     </p>
+
+    {labFigure('practice', 'es')}
 
     <h2>¿Cómo se pone en marcha?</h2>
 

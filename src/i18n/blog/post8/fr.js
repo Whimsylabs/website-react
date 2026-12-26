@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 // French - post8: Comment les laboratoires virtuels résolvent la crise de pénurie d'enseignants STEM : Une perspective britannique et mondiale
 import React from "react";
 
@@ -62,6 +63,8 @@ export const content = (
       </a>
       ). L'impact est le plus grave dans les zones à besoins élevés et rurales, créant des déserts éducatifs où les élèves ont un accès minimal à un enseignement STEM qualifié.
     </p>
+
+    {labFigure('bench', 'fr')}
 
     <h2>Comment les laboratoires virtuels réduisent-ils la charge de travail des enseignants ?</h2>
 
@@ -143,6 +146,8 @@ export const content = (
     <p>
       Pour les écoles confrontées à des pénuries d'enseignants, cela signifie que les élèves n'ont plus de travail pratique réduit ou d'expériences de laboratoire éliminées. Au lieu de cela, ils obtiennent un accès illimité à une éducation pratique de haute qualité, supervisée (par l'IA) qui développe des compétences authentiques tout en libérant les enseignants pour se concentrer sur des activités pédagogiques à haute valeur ajoutée comme la conception de programmes, le mentorat individuel des élèves et le traitement des difficultés conceptuelles complexes.
     </p>
+
+    {labFigure('replay', 'fr')}
 
     <h2>Quel impact cela a-t-il sur l'éducation britannique et mondiale ?</h2>
 

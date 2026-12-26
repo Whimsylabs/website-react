@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 import React from "react";
 
 export const title = "Virtual Biology Lab: Dissections, Microscopy, and More";
@@ -15,6 +16,8 @@ export const content = (
     <p>
       Virtual biology labs don't solve all these problems. But they address more of them than you might expect.
     </p>
+
+    {labFigure('kidney', 'en')}
 
     <h2>The Real Challenges of Biology Practicals</h2>
     <p>
@@ -63,6 +66,8 @@ export const content = (
     <p>
       Studies comparing virtual and physical microscopy in undergraduate biology courses found that students using virtual microscopes performed as well or better on identification tasks, while spending less time on technical troubleshooting (<a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3762808/" target="_blank" rel="noopener noreferrer">Heidger et al., 2002</a>). The technology handles the mechanics, freeing students to focus on the biology.
     </p>
+
+    {labFigure('scope', 'en')}
 
     <h2>Specific Use Cases That Work</h2>
     <p>

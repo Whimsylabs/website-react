@@ -1,3 +1,4 @@
+import { labFigure } from '../../i18n/labFigure';
 import React from "react";
 import { getLocalizedPath, getCurrentLanguage } from '../../i18n';
 
@@ -11,16 +12,7 @@ export const keywords = "science education funding, school grants, accessible ed
 
 export const content = (
   <>
-    <figure className="blog-image">
-      <img
-        src="/images/kids_judge_bett.png"
-        alt="Students from diverse schools using WhimsyLabs virtual science lab"
-        style={{ width: '100%', maxWidth: '700px', margin: '0 auto 1.5rem', display: 'block', borderRadius: '8px' }}
-      />
-      <figcaption style={{ textAlign: 'center', fontStyle: 'italic', color: '#666', marginBottom: '1.5rem' }}>
-        Premium science education technology, accessible through grant funding
-      </figcaption>
-    </figure>
+    {labFigure('flasks', 'en')}
 
     <p>Your department wants more pupils to practise titration before their first session at the bench. Would another set of burettes, a lunchtime practice group or a virtual rehearsal make the biggest difference? Start with the pupils who currently miss out. See <a href="https://www.nfer.ac.uk/publications/science-education-2019/" target="_blank" rel="noopener noreferrer">the NFER report</a> for background on science education.</p>
 

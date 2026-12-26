@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 import React from "react";
 export const title = "La pratique inversée : arriver à la paillasse compétent";
 export const description =
@@ -35,6 +36,8 @@ export const content = (
     <p>
       Lorsqu'ils entrent au laboratoire, ils connaissent déjà l'enchaînement des opérations, le rôle de chaque instrument, l'emplacement des risques, les équipements de protection exigés par la tâche et l'allure de l'expérience quand elle tourne mal. La consigne de sécurité a déjà eu lieu, dans un endroit où se tromper ne coûtait rien.
     </p>
+
+    {labFigure('goggles', 'fr')}
 
     <h2>Pourquoi cela change-t-il ce qu'une séance de laboratoire peut être ?</h2>
 
@@ -88,6 +91,8 @@ export const content = (
       C'est l'argument que nous avons développé en détail à propos de la{" "}
       <a href="/fr/blog/physicality-in-virtual-labs/">physicalité dans les laboratoires virtuels</a>, et la séance pratique inversée est l'endroit où il paie le plus concrètement. La mémoire gestuelle construite en simulation est tout le mécanisme par lequel ce modèle fait gagner du temps ensuite.
     </p>
+
+    {labFigure('practice', 'fr')}
 
     <h2>Comment le mettre en œuvre concrètement ?</h2>
 

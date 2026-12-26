@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 import React from "react";
 import { getLocalizedPath } from '../../index';
 
@@ -36,6 +37,8 @@ export const content = (
     <p>
       L'IA éducative spécialisée, en revanche, est conçue dès le départ autour des principes des sciences de l'apprentissage. Plutôt que de simplement fournir des réponses, ces systèmes incitent les étudiants à questionner, prédire et tester leur propre compréhension. Ils gèrent la charge cognitive, facilitent l'engagement actif et savent quand retenir l'information pour que les étudiants puissent la découvrir eux-mêmes. La différence est analogue à celle entre une calculatrice qui vous donne la réponse et un tuteur qui demande : « Que pensez-vous qu'il se passe si nous changeons cette variable ? »
     </p>
+
+    {labFigure('quiz', 'fr')}
 
     <h2>Que montre réellement la recherche ?</h2>
     <p>
@@ -95,6 +98,8 @@ export const content = (
     <p>
       Les chercheurs principaux de l'étude ont souligné que leur tuteur IA fonctionnait parce qu'il était conçu pour « imiter l'expérience d'apprentissage qu'on obtiendrait d'un tuteur humain expert » en répondant aux besoins individuels par un retour opportun tout en appliquant la science de la façon dont les étudiants apprennent le mieux. Travailler avec un tuteur personnel expert est considéré depuis longtemps comme la forme d'éducation la plus efficace, mais ce modèle ne peut pas s'adapter pour répondre aux besoins de millions d'étudiants. L'IA spécialisée offre une voie pour démocratiser cette expérience.
     </p>
+
+    {labFigure('cat', 'fr')}
 
     <h2>Qu'est-ce qui rend WhimsyCat différent ?</h2>
     <p>

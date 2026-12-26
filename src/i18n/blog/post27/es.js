@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 import React from "react";
 
 export const title = "Tutores de IA para ciencias en el aula: lo que realmente funciona";
@@ -8,16 +9,7 @@ export const keywords = "tutor IA ciencias, educación científica IA, IA en el 
 
 export const content = (
   <>
-    <figure className="blog-image">
-      <img
-        src="/images/logo.png"
-        alt="WhimsyCat, tutor de IA, ayudando a un estudiante en un laboratorio virtual de ciencias"
-        style={{ width: '100%', maxWidth: '500px', margin: '0 auto 1.5rem', display: 'block', borderRadius: '8px' }}
-      />
-      <figcaption style={{ textAlign: 'center', fontStyle: 'italic', color: '#666', marginBottom: '1.5rem' }}>
-        WhimsyCat proporciona orientación en tiempo real mientras los estudiantes trabajan en el laboratorio virtual.
-      </figcaption>
-    </figure>
+    {labFigure('coach', 'es')}
 
     <p>
       Si has asistido a alguna conferencia educativa en los últimos dos años, has escuchado el discurso. Los tutores de IA revolucionarán el aprendizaje. Cada estudiante tendrá un tutor personal. Las brechas de rendimiento se cerrarán. Los docentes quedarán liberados del trabajo tedioso para enfocarse en lo que importa.
@@ -172,6 +164,8 @@ export const content = (
     <p>
       La tecnología debe aumentar la experiencia humana, no eludirla.
     </p>
+
+    {labFigure('quiz', 'es')}
 
     <h2>Investigación sobre Sistemas de Tutoría Inteligente</h2>
     <p>

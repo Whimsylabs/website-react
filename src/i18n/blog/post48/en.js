@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 import React from "react";
 
 export const title = "How to Write AI Into Your US Federal Education Grant Application";
@@ -57,6 +58,8 @@ export const content = (
         technique with physical equipment.
       </p>
     </blockquote>
+
+    {labFigure('bench', 'en')}
 
     <h2>Explain what the technology contributes</h2>
     <p>

@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 import React from "react";
 
 export const title = "Laboratoire Virtuel de Biologie : Dissections, Microscopie et Plus";
@@ -15,6 +16,8 @@ export const content = (
     <p>
       Les laboratoires virtuels de biologie ne résolvent pas tous ces problèmes. Mais ils en adressent plus que vous ne pourriez l'imaginer.
     </p>
+
+    {labFigure('kidney', 'fr')}
 
     <h2>Les Vrais Défis des Travaux Pratiques de Biologie</h2>
     <p>
@@ -63,6 +66,8 @@ export const content = (
     <p>
       Les études comparant la microscopie virtuelle et physique dans les cours de biologie universitaires ont trouvé que les élèves utilisant des microscopes virtuels performaient aussi bien ou mieux sur les tâches d'identification, tout en passant moins de temps sur le dépannage technique (<a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3762808/" target="_blank" rel="noopener noreferrer">Heidger et al., 2002</a>). La technologie gère la mécanique, libérant les élèves pour se concentrer sur la biologie.
     </p>
+
+    {labFigure('scope', 'fr')}
 
     <h2>Cas d'Utilisation Spécifiques Qui Fonctionnent</h2>
     <p>

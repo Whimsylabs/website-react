@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 import React from "react";
 export const title = "Eigene VR-Brillen der Schüler: Praktika zu Hause machen";
 export const description =
@@ -36,6 +37,8 @@ export const content = (
     <p>
       Eine Schullizenz könnte die Nutzung einer eigenen VR-Brille ermöglichen. Vor der Aufgabenvergabe sollte die Schule klären, welche Modelle unterstützt werden und was die Lizenz abdeckt.
     </p>
+
+    {labFigure('probe', 'de')}
 
     <h2>Ist das nicht unfair gegenüber Lernenden ohne Brille?</h2>
 
@@ -87,6 +90,8 @@ export const content = (
     <p>
       Eine Onlineschule könnte diese Option Lernenden mit einer kompatiblen VR-Brille anbieten. Die übrige Klasse könnte denselben Versuch am Computer durchführen.
     </p>
+
+    {labFigure('scope', 'de')}
 
     <h2>Was sollten Schulen vorab prüfen?</h2>
 

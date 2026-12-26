@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 import React from "react";
 
 export const title = "学校で仮想実験室を試すための予算の立て方";
@@ -13,16 +14,7 @@ export const keywords = [
 
 export const content = (
   <>
-    <figure className="blog-image">
-      <img
-        src="/images/kids_judge_bett.png"
-        alt="様々な学校の生徒がWhimsyLabs仮想科学ラボを使用している様子"
-        style={{ width: '100%', maxWidth: '700px', margin: '0 auto 1.5rem', display: 'block', borderRadius: '8px' }}
-      />
-      <figcaption style={{ textAlign: 'center', fontStyle: 'italic', color: '#666', marginBottom: '1.5rem' }}>
-        助成金を通じてアクセス可能になるプレミアム科学教育技術
-      </figcaption>
-    </figure>
+    {labFigure('flasks', 'ja')}
 
     <p>初めての滴定の前に、ビュレットの追加購入、補習、仮想実験のどれが役立つでしょうか。練習の機会が少ない生徒から考えてみます。背景資料として<a href="https://www.nfer.ac.uk/publications/science-education-2019/" target="_blank" rel="noopener noreferrer">NFERの報告書</a>を参照してください。</p>
 

@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 import React from "react";
 
 export const title = "学校がAIチャットボットの導入前に確かめたいこと";
@@ -37,6 +38,8 @@ export const content = (
       <li><strong>記述式の解答。</strong>誰が読めますか。教員はいつから確認できますか。</li>
       <li><strong>ヒント。</strong>どの操作をきっかけに表示されますか。教員はその操作を確認できますか。</li>
     </ul>
+
+    {labFigure('quiz', 'ja')}
 
     <h2>同じ操作に二つの理由が考えられる場面を試す</h2>
     <p>

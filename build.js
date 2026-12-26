@@ -35,6 +35,37 @@ const componentRenderer = new ComponentRenderer();
 const assetExtractor = new AssetExtractor("./build");
 const metadataInjector = new MetadataInjector();
 
+// Previews and individual pages must use the same localised article.
+function loadArticle(postId, language) {
+  let postModule;
+  // Map language codes: config uses 'jp', translation files use 'ja'
+  const langCode = language === 'jp' ? 'ja' : language;
+
+  // Try to load translated content first, fall back to English
+  try {
+    if (language !== 'en') {
+      postModule = require(`./src/i18n/blog/${postId}/${langCode}.js`);
+    }
+  } catch (e) {
+    // Distinguish a genuinely missing translation (expected, fall back to
+    // English) from a translation file that EXISTS but failed to load (a real
+    // bug, e.g. a missing `import React`). The latter must be loud, otherwise
+    // the page silently ships English content under a translated URL.
+    if (e.code === 'MODULE_NOT_FOUND') {
+      console.warn(`⚠️ No ${langCode} translation for ${postId}, using English fallback`);
+    } else {
+      console.error(`❌ ${langCode} translation for ${postId} FAILED TO LOAD, serving ENGLISH instead: ${e.message.split('\n')[0]}`);
+    }
+  }
+
+  // Fall back to English if no translation
+  if (!postModule || !postModule.content) {
+    const postNum = postId.replace('post', '');
+    postModule = require(`./src/Components/blog/Post${postNum}.js`);
+  }
+  return postModule;
+}
+
 // Configuration
 const config = {
   srcDir: "./src",
@@ -1240,6 +1271,7 @@ async function generatePageHTML(route, data = {}) {
         const language = data.language || 'en';
         const allPosts = await getBlogPosts(language);
 
+        const { firstBlogImage } = require('./src/utils/firstBlogImage');
         // Format posts for the Blog component
         props.posts = allPosts.map(post => ({
           id: post.id,
@@ -1247,7 +1279,7 @@ async function generatePageHTML(route, data = {}) {
           date: post.date,
           dateModified: post.dateModified,
           description: post.description,
-          content: null // Content loaded on individual post pages
+          previewImage: firstBlogImage(loadArticle(blogSlugToPostId[post.id], language).content)
         })).sort((a, b) => new Date(b.date) - new Date(a.date));
 
         console.log(`✅ Loaded ${props.posts.length} posts for blog listing in ${language}`);
@@ -1270,39 +1302,9 @@ async function generatePageHTML(route, data = {}) {
         const ReactDOMServer = require('react-dom/server');
         const language = data.language || 'en';
         
-        // Map slug to post ID (post1, post2, etc.)
-        const slugToPostId = blogSlugToPostId;
-        
-        const postId = slugToPostId[data.slug];
-        let postModule = null;
-        
+        const postId = blogSlugToPostId[data.slug];
         if (postId) {
-          // Map language codes: config uses 'jp', translation files use 'ja'
-          const langCode = language === 'jp' ? 'ja' : language;
-          
-          // Try to load translated content first, fall back to English
-          try {
-            if (language !== 'en') {
-              postModule = require(`./src/i18n/blog/${postId}/${langCode}.js`);
-            }
-          } catch (e) {
-            // Distinguish a genuinely missing translation (expected, fall back to
-            // English) from a translation file that EXISTS but failed to load (a real
-            // bug, e.g. a missing `import React`). The latter must be loud, otherwise
-            // the page silently ships English content under a translated URL.
-            if (e.code === 'MODULE_NOT_FOUND') {
-              console.warn(`⚠️ No ${langCode} translation for ${postId}, using English fallback`);
-            } else {
-              console.error(`❌ ${langCode} translation for ${postId} FAILED TO LOAD, serving ENGLISH instead: ${e.message.split('\n')[0]}`);
-            }
-          }
-          
-          // Fall back to English if no translation
-          if (!postModule || !postModule.content) {
-            const postNum = postId.replace('post', '');
-            postModule = require(`./src/Components/blog/Post${postNum}.js`);
-          }
-          
+          const postModule = loadArticle(postId, language);
           if (postModule && postModule.content) {
             // Keep React's text boundaries, including explicit spaces around links.
             // These article bodies are hydrated when the page loads.

@@ -1,3 +1,4 @@
+import { labFigure } from '../../i18n/labFigure';
 import React from "react";
 
 export const title = "The Critics Are Right: Most EdTech Is Useless";
@@ -83,6 +84,8 @@ export const content = (
       is even blunter: <em>"without a human-centered strategy, even the best technology will fail."</em> Schools bought the tech. They didn't buy the strategy.
     </p>
 
+    {labFigure('wire', 'en')}
+
     <h2>Active Learning Actually Works (Who Knew?)</h2>
 
     <p>
@@ -118,6 +121,8 @@ export const content = (
     <p>
       Our sandbox mode takes this even further. Students aren't following recipes. They're designing experiments! Given a problem like "determine the concentration of this unknown acid," they have to choose their own equipment, plan their own procedures, execute the techniques, analyse results, and figure out what went wrong when (not if) things don't work first time. That's what real scientists do. And you simply cannot do that passively.
     </p>
+
+    {labFigure('pink', 'en')}
 
     <h2>AI That Watches What You DO (Not Just What You Write)</h2>
 

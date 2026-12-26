@@ -1,3 +1,4 @@
+import { labFigure } from '../../i18n/labFigure';
 import React from "react";
 import { getLocalizedPath, getCurrentLanguage } from '../../i18n';
 
@@ -28,16 +29,7 @@ const ContactCTA = () => {
 
 export const content = (
   <div>
-    <figure className="blog-image">
-      <img
-        src="https://res.cloudinary.com/dgrrhld5t/image/upload/v1770038801/lab_wide_senxx0.png"
-        alt="Students engaged in hands-on virtual laboratory learning"
-        style={{ width: '100%', maxWidth: '700px', margin: '0 auto 1.5rem', display: 'block', borderRadius: '8px' }}
-      />
-      <figcaption style={{ textAlign: 'center', fontStyle: 'italic', color: '#666', marginBottom: '1.5rem' }}>
-        Hands-on learning builds skills that survive beyond the AI assistant
-      </figcaption>
-    </figure>
+    {labFigure('coach', 'en')}
 
     <p>When a pupil gets a tricky problem right with a hint, what happens the next time they meet it alone? The OECD’s <a href="https://www.oecd.org/en/publications/oecd-digital-education-outlook-2026_062a7394-en.html" target="_blank" rel="noopener noreferrer">
         <em>Digital Education Outlook 2026</em>
@@ -80,6 +72,8 @@ export const content = (
     <p>In WhimsyLabs, choose a curriculum practical or adapt it for your class. During practice, WhimsyCat can offer guidance based on actions in the lab. Pupils have no open chat box.</p>
 
     <p>Ask pupils to repeat the task independently. Replay the last few drops with them. Which piece of equipment did they choose? When did they slow down? What did they see after swirling?</p>
+
+    {labFigure('record', 'en')}
 
     <h2>Mark the method</h2>
 

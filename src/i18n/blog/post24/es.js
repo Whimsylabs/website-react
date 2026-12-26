@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 import React from "react";
 export const title = "Laboratorios Virtuales para Secundaria: Guía de Compra";
 export const date = "2026-02-09";
@@ -14,16 +15,7 @@ export const keywords = [
 
 export const content = (
   <>
-    <figure className="blog-image">
-      <img
-        src="/images/cat_desktop.png"
-        alt="Profesor evaluando opciones de software de laboratorio virtual en portátil"
-        style={{ width: '100%', maxWidth: '700px', margin: '0 auto 1.5rem', display: 'block', borderRadius: '8px' }}
-      />
-      <figcaption style={{ textAlign: 'center', fontStyle: 'italic', color: '#666', marginBottom: '1.5rem' }}>
-        Elegir el software de laboratorio virtual adecuado es una de las decisiones EdTech más importantes que puede tomar un centro educativo.
-      </figcaption>
-    </figure>
+    {labFigure('bench', 'es')}
 
     <p>
       El software de laboratorio virtual ya no es un lujo. Se está convirtiendo en infraestructura esencial para los departamentos de ciencias. Pero con docenas de opciones en el mercado, ¿cómo elegir la correcta?
@@ -91,6 +83,8 @@ export const content = (
       <li><strong>"¿Cuál es su hoja de ruta para el próximo año?"</strong></li>
       <li><strong>"¿Podemos hablar con otros centros que usen su plataforma?"</strong></li>
     </ul>
+
+    {labFigure('trial', 'es')}
 
     <h2>Señales de alerta a evitar</h2>
     <ul>

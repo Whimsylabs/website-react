@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 import React from "react";
 
 export const title = "Royal Society Projektförderung für Schulen 2027";
@@ -18,6 +19,8 @@ export const content = (
         allowFullScreen
       />
     </div>
+    {labFigure('lamps', 'de')}
+
     <h2>Die Partnerschaft planen</h2>
     <p>Eine britische Schule mit Lernenden im Alter von 5 bis 18 Jahren stellt den Antrag. Die Klasse führt mit einer geeigneten berufstätigen MINT-Fachkraft eine neue Untersuchung über ein bis sechs Schultrimester durch.</p>
     <p>Bis zu 3.000 £ stehen vor allem für notwendige Geräte zur Verfügung. Laufende Kosten und Käufe beim Projektpartner sind ausgeschlossen. Dieser darf wirtschaftlich nicht profitieren. Fragen Sie die Royal Society vorab zu VR-Geräten und Lizenzen.</p>

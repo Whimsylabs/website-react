@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 // French - post12: Comment la réalité virtuelle prépare les étudiants aux carrières STEM du monde réel : La seule plateforme enseignant les compétences physiques de laboratoire
 import React from "react";
 
@@ -24,6 +25,8 @@ export const content = (
       </a>
       ). Le problème ? L'éducation traditionnelle enseigne aux étudiants quoi faire dans les laboratoires mais ne parvient pas à développer la mémoire musculaire physique, la fluidité procédurale et les capacités de conception expérimentale qu'exige la science professionnelle. WhimsyLabs est la seule plateforme de laboratoire virtuel au monde qui comble cette lacune critique en enseignant des mouvements physiques authentiques grâce à une interaction VR haute fidélité et en offrant une liberté sandbox complète pour la conception expérimentale—des compétences qui se transfèrent directement aux carrières STEM professionnelles.
     </p>
+
+    {labFigure('probe', 'fr')}
 
     <h2>Pourquoi les diplômés manquent-ils de compétences réelles en laboratoire ?</h2>
 
@@ -181,6 +184,8 @@ export const content = (
     <p>
       Cette diversité d'approche est précisément ce qu'exige la science professionnelle. Les équipes de recherche bénéficient de la diversité cognitive—différentes perspectives, stratégies de résolution de problèmes et approches expérimentales. En encourageant plutôt qu'en contraignant l'expression des étudiants, WhimsyLabs développe des scientifiques qui pensent de manière indépendante et apportent des perspectives uniques plutôt que de suivre mécaniquement des procédures établies.
     </p>
+
+    {labFigure('flasks', 'fr')}
 
     <h2>Comment cette approche se compare-t-elle aux concurrents ?</h2>
 

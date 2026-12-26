@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 import React from "react";
 export const title = "Den Prozess bewerten, nicht die Antwort: Zukunft der Laborbewertung";
 export const description = "Die Arizona State University bewertet Studierende jetzt nach ihrem Denkprozess in virtuellen Laboren, nicht nur nach den Endergebnissen. Diese Verlagerung zur prozessbasierten Bewertung spiegelt wider, was WhimsyLabs von Anfang an entwickelt hat.";
@@ -50,6 +51,8 @@ export const content = (
       ).
     </p>
 
+    {labFigure('log', 'de')}
+
     <h2>Was ist prozessbasierte Bewertung?</h2>
 
     <p>
@@ -99,6 +102,8 @@ export const content = (
     <p>
       Prozessbasierte Bewertung bietet eine Lösung. Wenn man bewertet, wie Studierende denken, anstatt was sie schlussfolgern, werden KI-generierte Antworten irrelevant. Ein Student kann ChatGPT nicht verwenden, um virtuelle Experimente durchzuführen. Der Denkprozess muss sein eigener sein. Dies macht prozessbasierte Bewertung nicht nur pädagogisch überlegen, sondern <strong>authentisch KI-resistent</strong>.
     </p>
+
+    {labFigure('trial', 'de')}
 
     <h2>Wie WhimsyLabs dies schon immer getan hat</h2>
 

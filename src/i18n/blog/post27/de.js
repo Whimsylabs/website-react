@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 import React from "react";
 
 export const title = "KI-Tutoren im Naturwissenschaftsunterricht: Was Funktioniert";
@@ -8,16 +9,7 @@ export const keywords = "KI-Tutor Naturwissenschaften, KI Wissenschaftsunterrich
 
 export const content = (
   <>
-    <figure className="blog-image">
-      <img
-        src="/images/logo.png"
-        alt="WhimsyCat KI-Tutor hilft einem Schüler im virtuellen Naturwissenschaftslabor"
-        style={{ width: '100%', maxWidth: '500px', margin: '0 auto 1.5rem', display: 'block', borderRadius: '8px' }}
-      />
-      <figcaption style={{ textAlign: 'center', fontStyle: 'italic', color: '#666', marginBottom: '1.5rem' }}>
-        WhimsyCat bietet Echtzeit-Anleitung, während Schüler im virtuellen Labor arbeiten.
-      </figcaption>
-    </figure>
+    {labFigure('coach', 'de')}
 
     <p>
       Wenn Sie in den letzten zwei Jahren auf irgendeiner Bildungskonferenz waren, haben Sie den Pitch gehört. KI-Tutoren werden das Lernen revolutionieren. Jeder Schüler wird einen persönlichen Tutor haben. Leistungslücken werden sich schließen. Lehrkräfte werden von Routinearbeit befreit, um sich auf das Wesentliche zu konzentrieren.
@@ -172,6 +164,8 @@ export const content = (
     <p>
       Technologie sollte menschliche Expertise erweitern, nicht umgehen.
     </p>
+
+    {labFigure('quiz', 'de')}
 
     <h2>Forschung zu Intelligenten Tutorsystemen</h2>
     <p>

@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 import React from "react";
 
 export const title = "Virtuelles Chemielabor: Ein vollständiger Leitfaden für Lehrkräfte";
@@ -15,16 +16,7 @@ export const keywords = [
 
 export const content = (
   <>
-    <figure className="blog-image">
-      <img
-        src="/images/Challenges.jpg"
-        alt="Schüler führt eine virtuelle Titration in der WhimsyLabs Chemiesimulation durch"
-        style={{ width: '100%', maxWidth: '700px', margin: '0 auto 1.5rem', display: 'block', borderRadius: '8px' }}
-      />
-      <figcaption style={{ textAlign: 'center', fontStyle: 'italic', color: '#666', marginBottom: '1.5rem' }}>
-        Virtuelle Chemielabore ermöglichen es Schülern, Techniken unbegrenzt zu üben, bevor sie echte Geräte anfassen.
-      </figcaption>
-    </figure>
+    {labFigure('pink', 'de')}
 
     <p>
       Sie sind Chemielehrer. Sie wissen, dass praktische Arbeit für das Verständnis unerlässlich ist. Sie kennen aber auch die Realität: begrenzte Laborzeit, teure Verbrauchsmaterialien, Sicherheitsbedenken und dreißig Schüler, die individuelle Aufmerksamkeit brauchen, die Sie nicht immer geben können. Virtuelle Chemielabore werden nicht all das lösen. Aber sie können mehr helfen, als Sie vielleicht erwarten.
@@ -118,6 +110,8 @@ export const content = (
       <li>Entwickeln Sie die richtige Technik vor jeder Arbeit mit konzentrierten Reagenzien</li>
     </ul>
 
+    {labFigure('tools', 'de')}
+
     <h2>Integration in Ihren bestehenden Lehrplan</h2>
     <p>
       Virtuelle Labore funktionieren am besten, wenn sie physische Arbeit ergänzen, nicht ersetzen. So fügen Sie sie in das ein, was Sie bereits tun.
@@ -186,6 +180,8 @@ export const content = (
     <p>
       Ordentliche virtuelle Labor-Plattformen beinhalten Tracking. Sie können sehen, wer welche Experimente abgeschlossen hat, wie viele Versuche sie gemacht haben und wo sie Schwierigkeiten hatten. Das ist tatsächlich mehr Einblick, als Sie bei physischen Hausaufgaben bekommen.
     </p>
+
+    {labFigure('record', 'de')}
 
     <h2>WhimsyLabs Chemie-Funktionen</h2>
     <p>

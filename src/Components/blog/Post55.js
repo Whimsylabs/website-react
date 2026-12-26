@@ -1,3 +1,4 @@
+import { labFigure } from '../../i18n/labFigure';
 import React from "react";
 
 export const title = "Student-Owned VR Headsets: Practicals at Home";
@@ -40,6 +41,8 @@ export const content = (
     <p>
       Schools could let pupils use a headset they already own under the same school licence. Before setting a task, check which headsets will be supported and what the licence covers.
     </p>
+
+    {labFigure('probe', 'en')}
 
     <h2>Isn't This Unfair to Students Without a Headset?</h2>
 
@@ -91,6 +94,8 @@ export const content = (
     <p>
       An online school could offer VR to pupils who already own a compatible headset. The desktop version would let classmates complete the same task on a computer.
     </p>
+
+    {labFigure('scope', 'en')}
 
     <h2>What Should Schools Check Before Enabling This?</h2>
 

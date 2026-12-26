@@ -1,3 +1,4 @@
+import { labFigure } from '../../i18n/labFigure';
 import React from "react";
 import { getLocalizedPath, getCurrentLanguage } from '../../i18n';
 
@@ -19,7 +20,9 @@ const RelatedArticles = () => {
   const language = getCurrentLanguage();
   return (
     <>
-      <h2>Related Articles</h2>
+      {labFigure('probe', 'en')}
+
+    <h2>Related Articles</h2>
       <ul>
         <li>
           <a href={getLocalizedPath("/blog/science-real-time-physics-simulations-virtual-labs", language)}>
@@ -207,6 +210,8 @@ export const content = (
       (Quest 2+, Pico4+, etc). In addition, our desktop mode provides the same
       experience on a standard computer or chromebook.
     </p>
+
+    {labFigure('flasks', 'en')}
 
     <h2>Why Is Complete Sandbox Freedom Essential for Career Preparation?</h2>
 

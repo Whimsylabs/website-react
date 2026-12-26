@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 import React from "react";
 
 export const title = "Was sollten Schulen über KI-Chatbots wissen?";
@@ -36,6 +37,8 @@ export const content = (
       <li><strong>Schriftliche Antwort.</strong> Wer kann die Antwort lesen und ab wann kann die Lehrkraft sie prüfen?</li>
       <li><strong>Hinweise.</strong> Welche Handlung löst den Hinweis aus? Kann die Lehrkraft das nachvollziehen?</li>
     </ul>
+
+    {labFigure('quiz', 'de')}
 
     <h2>Probieren Sie eine Handlung mit zwei möglichen Erklärungen aus</h2>
     <p>

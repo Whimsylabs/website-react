@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 import React from "react";
 export const title = "Laboratoires virtuels pour écoles en ligne : sciences à distance";
 export const description =
@@ -29,6 +30,8 @@ export const content = (
     <p>
       Ces écoles font l'essentiel au moins aussi bien qu'un établissement physique, et certaines choses mieux. L'enseignement en direct en petits groupes, la souplesse des emplois du temps et une accessibilité réelle pour les élèves qui ne peuvent pas se rendre dans un bâtiment sont de véritables atouts. Puis viennent les sciences, et le modèle se heurte à un mur qu'aucune qualité d'enseignement ne permet de franchir : à un moment donné, l'élève doit manipuler du matériel.
     </p>
+
+    {labFigure('bench', 'fr')}
 
     <h2>Pourquoi les travaux pratiques sont-ils le point le plus difficile de la scolarité en ligne ?</h2>
 
@@ -84,6 +87,8 @@ export const content = (
     <p>
       <strong>Elle doit fonctionner en asynchrone.</strong> Une école qui articule des emplois du temps britanniques, moyen-orientaux et sud-est asiatiques a des élèves au travail à toute heure. Un travail pratique qui exige la présence d'un professeur en temps réel est un travail pratique auquel une partie de la cohorte n'a pas accès.
     </p>
+
+    {labFigure('flasks', 'fr')}
 
     <h2>Les travaux pratiques simulés satisfont-ils les organismes de certification ?</h2>
 

@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 import React from "react";
 
 export const title = "バーチャル物理実験室：本当に教えるシミュレーション";
@@ -12,6 +13,8 @@ export const content = (
     <p>
       問題は、ほとんどの物理シミュレーションがそれを正しく行っていないことです。そして間違っていると、生徒は間違った直感を学んでしまいます。それはシミュレーションを全く使わないよりも悪いのです。
     </p>
+
+    {labFigure('lamps', 'ja')}
 
     <h2>なぜ物理学はシミュレーションに独自に適しているのか</h2>
     <p>
@@ -63,6 +66,8 @@ export const content = (
     <p>
       研究はこれらの利点を確認しています。物理シミュレーションの包括的なレビューでは、基礎となるモデルの精度が学習成果の最も強い予測因子であることがわかりました（<a href="https://doi.org/10.1103/PhysRevPhysEducRes.13.010124" target="_blank" rel="noopener noreferrer">de Jong et al., 2013</a>）。忠実度が重要です。
     </p>
+
+    {labFigure('wire', 'ja')}
 
     <h2>実践例：うまくいく物理実験</h2>
     <p>
@@ -120,6 +125,8 @@ export const content = (
     <p>
       実験室学習に関する研究は、データ分析が従来の実験室ではしばしば不十分な注目しか受けないコアスキルであることを強調しています（<a href="https://doi.org/10.1119/1.4902381" target="_blank" rel="noopener noreferrer">Holmes et al., 2015</a>）。適切なデータエクスポート機能を備えたバーチャルラボは、このギャップに直接対処します。
     </p>
+
+    {labFigure('terminal', 'ja')}
 
     <h2>研究が示すこと</h2>
     <p>

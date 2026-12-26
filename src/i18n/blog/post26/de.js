@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 import React from "react";
 
 export const title = "Virtuelle Labore in der Hochschulbildung: Kaufratgeber 2026";
@@ -17,7 +18,7 @@ export const content = (
     <figure className="blog-image">
       <img
         src="/images/finalLab.png"
-        alt="Klasse im virtuellen Labor"
+        alt="Zwei Personen in Laborkitteln vor dem virtuellen Labor."
         style={{ width: '100%', maxWidth: '700px', margin: '0 auto 1.5rem', display: 'block', borderRadius: '8px' }}
       />
       <figcaption style={{ textAlign: 'center', fontStyle: 'italic', color: '#666', marginBottom: '1.5rem' }}>
@@ -156,6 +157,8 @@ export const content = (
     <p>
       Neben dem Schlagzeilenpreis sollten Sie die Gesamtbetriebskosten berücksichtigen. Erfordert die Lösung spezielle Hardware? Gibt es versteckte Kosten für Schulung, Integration oder Support? Was passiert mit Ihren Inhalten, wenn Sie nicht verlängern?
     </p>
+
+    {labFigure('quest', 'de')}
 
     <h2>Was sich 2026 geändert hat</h2>
     <p>

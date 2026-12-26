@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 import React from "react";
 
 export const title = "Tuteurs IA en sciences dans la classe : ce qui fonctionne vraiment";
@@ -8,16 +9,7 @@ export const keywords = "tuteur IA sciences, éducation scientifique IA, IA dans
 
 export const content = (
   <>
-    <figure className="blog-image">
-      <img
-        src="/images/logo.png"
-        alt="WhimsyCat, tuteur IA, aidant un élève dans un laboratoire virtuel de sciences"
-        style={{ width: '100%', maxWidth: '500px', margin: '0 auto 1.5rem', display: 'block', borderRadius: '8px' }}
-      />
-      <figcaption style={{ textAlign: 'center', fontStyle: 'italic', color: '#666', marginBottom: '1.5rem' }}>
-        WhimsyCat fournit des conseils en temps réel pendant que les élèves travaillent dans le laboratoire virtuel.
-      </figcaption>
-    </figure>
+    {labFigure('coach', 'fr')}
 
     <p>
       Si vous avez assisté à une conférence sur l'éducation ces deux dernières années, vous avez entendu le discours. Les tuteurs IA vont révolutionner l'apprentissage. Chaque élève aura un tuteur personnel. Les écarts de réussite se combleront. Les enseignants seront libérés des tâches fastidieuses pour se concentrer sur l'essentiel.
@@ -172,6 +164,8 @@ export const content = (
     <p>
       La technologie devrait augmenter l'expertise humaine, pas la contourner.
     </p>
+
+    {labFigure('quiz', 'fr')}
 
     <h2>Recherche sur les Systèmes de Tutorat Intelligent</h2>
     <p>

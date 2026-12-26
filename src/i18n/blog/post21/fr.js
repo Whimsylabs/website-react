@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 import React from "react";
 
 export const title = "Aides de la Royal Society pour les écoles en 2027";
@@ -18,6 +19,8 @@ export const content = (
         allowFullScreen
       />
     </div>
+    {labFigure('lamps', 'fr')}
+
     <h2>Préparer le partenariat</h2>
     <p>Un établissement britannique accueillant des élèves de 5 à 18 ans dépose la demande. Les élèves mènent une nouvelle recherche sur un à six trimestres avec un professionnel des sciences ou des techniques en activité et admissible.</p>
     <p>Jusqu’à 3 000 £ sont prévus principalement pour le matériel indispensable. Les frais courants et les achats auprès du partenaire sont exclus. Le partenaire ne peut tirer de bénéfice commercial du projet. Vérifiez les dépenses de réalité virtuelle ou de logiciels avec la Royal Society.</p>

@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 import React from "react";
 export const title = "Grading the Process, Not the Answer: The Future of Lab Assessment";
 export const description = "Arizona State University now grades students on their reasoning pathway through virtual labs, not just final answers. This shift to process-based assessment reflects what WhimsyLabs has built from the start.";
@@ -63,6 +64,8 @@ export const content = (
       Third, lab reports assess writing as much as science. Students who struggle with academic English, who have dyslexia, or who simply express ideas better verbally than in writing are penalised regardless of their scientific understanding. The format privileges a narrow skill set that may not reflect the capabilities most relevant to scientific practice.
     </p>
 
+    {labFigure('log', 'en')}
+
     <h2>What Is Process-Based Assessment?</h2>
 
     <p>
@@ -116,6 +119,8 @@ export const content = (
     <p>
       Furthermore, process-based assessment aligns with what actually matters for scientific careers. Working scientists are not judged primarily on whether they reach correct conclusions. They are judged on whether their methods are sound, whether their reasoning is rigorous, and whether they can adapt when results are unexpected. Students who learn to value the process of scientific reasoning, rather than just the outcome, are better prepared for authentic scientific practice.
     </p>
+
+    {labFigure('trial', 'en')}
 
     <h2>How WhimsyLabs Has Always Done This</h2>
 

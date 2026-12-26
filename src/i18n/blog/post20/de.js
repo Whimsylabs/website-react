@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 // German - Post 20: AI Assessment
 import React from "react";
 
@@ -81,6 +82,8 @@ export const content = (
     <p>
       Pearson nennt dies „reichhaltigere Formen von Beweisen". Traditionelle Bewertungen können diese Art von Daten einfach nicht erfassen. Noch wichtiger für das KI-Problem: Diese Beweise erfordern, dass der Schüler die Arbeit tatsächlich durchgeführt hat.
     </p>
+
+    {labFigure('log', 'de')}
 
     <h2>KI, die Lehrern hilft, nicht Schülern beim Betrügen</h2>
     <p>

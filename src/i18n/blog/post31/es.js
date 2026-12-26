@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 import React from "react";
 
 export const title = "Financiación británica de la IA escolar y los 49 millones";
@@ -24,6 +25,8 @@ export const content = (
     <h2>Una prueba en clase</h2>
     <p>Compara el método habitual de evaluación de una valoración con la revisión de la grabación. Analiza el tiempo, los comentarios y los costes para el mismo número de alumnos.</p>
     <p><a href="/es/grants/">Guía de financiación escolar</a></p>
+
+    {labFigure('replay', 'es')}
 
     <h2>Artículos relacionados</h2>
     <ul>

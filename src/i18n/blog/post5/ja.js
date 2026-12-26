@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 // Japanese - post5: WhimsyCatとの出会い：理科教育を変革する革命的AIチューター
 import React from "react";
 
@@ -29,14 +30,7 @@ export const content = (
       WhimsyLabsは、WhimsyCat（仮想実験室教育における最も洗練されたAIチューター）を通じてこの課題に対処し、比類のない個別化されたガイダンス、リアルタイムフィードバック、適応的学習経路を提供します。単に質問に答える基本的な教育AIシステムとは異なり、WhimsyCatは、学習サポートにおける画期的進歩を表しています。生徒の行動を積極的に監視し、潜在的なエラーが発生する前に予測し、業界をリードする精度で文脈ガイダンスを提供します。このAIチューターは、実際の実験の予習（予習）や復習（復習）を支援し、生徒が自分のペースで探究学習を行えるようサポートします。
     </p>
 
-    <img
-      src="/images/logo.png"
-      alt="whimsycat!"
-      className="rounded shadow center limited-size"
-    />
-    <p className="caption">
-      WhimsyCatは私たちのロゴをベースにしており、科学的好奇心と遊び心を体現するアイコンです。
-    </p>
+    {labFigure('cat', 'ja')}
 
     <h3>プロアクティブ学習サポート：クエリベースの支援を超えて</h3>
 
@@ -119,6 +113,8 @@ export const content = (
       </a>
       ）。
     </p>
+
+    {labFigure('coach', 'ja')}
 
     <h3>倫理的AIデザイン：透明性と教師のサポートと強化</h3>
 

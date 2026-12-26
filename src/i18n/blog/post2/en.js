@@ -43,7 +43,7 @@ export const content = (
     </p>
     <img
       src="/images/handGrabbingSmall.png"
-      alt="360 hand grab wowee"
+      alt="Three views of a virtual hand rotating a beaker."
       className="rounded shadow center limited-size"
     />
     <p className="caption">

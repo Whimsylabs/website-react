@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 // French - Post 7: Laboratoires verts, avenir plus vert
 import React from "react";
 
@@ -53,11 +54,7 @@ export const content = (
 
     <h2>Que change un titrage virtuel ?</h2>
     <p>En répétant un titrage à l’écran, les élèves manipulent le robinet sans consommer plus de solution. Prévoyez aussi une séance à la paillasse.</p>
-    <img
-      src="/images/Sandbox.jpg"
-      alt="Virtual lab experiment showing sustainability"
-      className="rounded shadow center limited-size"
-    />
+    {labFigure('stocks', 'fr')}
     <p>Le matériel consomme de l’énergie. Comparez les appareils nécessaires, leur durée d’utilisation et les déchets mesurés en classe.</p>
 
     <h2>Faire progresser les objectifs de développement durable par l'éducation</h2>

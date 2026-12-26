@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 import React from "react";
 
 export const title = "Wenn KI 'mindestens eins' falsch liest: Textbewertung scheitert";
@@ -69,6 +70,8 @@ export const content = (
       Forschung zur automatisierten Aufsatzbewertung hat diese Fehler ausführlich dokumentiert. KI-Systeme bestrafen unkonventionelle Satzstrukturen, selbst wenn der wissenschaftliche Inhalt korrekt ist. Sie belohnen weitschweifige, selbstbewusst klingende Prosa gegenüber prägnanten, genauen Antworten. Sie zeigen konsistente Voreingenommenheitsmuster, die bestimmte Schreibstile benachteiligen, unabhängig vom demonstrierten Wissen.
     </p>
 
+    {labFigure('tools', 'de')}
+
     <h2>Die versteckten Kosten von KI-Bewertungsfehlern</h2>
 
     <p>
@@ -123,6 +126,8 @@ export const content = (
     <p>
       Ein Schüler aus Deutschland, Japan oder Spanien führt dieselbe Pipettierbewegung aus. Ein Schüler, der Englisch als Zweitsprache spricht, demonstriert dasselbe Verständnis, indem er einen Kolben im richtigen Moment schwenkt. Die universelle Sprache wissenschaftlicher Verfahren überwindet die Mehrdeutigkeiten, die textbasierte KI-Bewertung plagen.
     </p>
+
+    {labFigure('record', 'de')}
 
     <h2>Was ist mit schriftlichen Kommunikationsfähigkeiten?</h2>
 

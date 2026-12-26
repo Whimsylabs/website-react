@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 // English - post8: How Virtual Labs Solve the STEM Teacher Shortage Crisis: A UK and Global Perspective
 import React from "react";
 
@@ -49,6 +50,8 @@ export const content = (
         of 400 from the previous year despite rising pupil numbers
       </li>
     </ul>
+
+    {labFigure('bench', 'en')}
 
     <h2>International Comparisons: A Global Challenge</h2>
 
@@ -133,6 +136,8 @@ export const content = (
       </p>
       <cite>— Magic EdTech, "The Ultimate Guide to Virtual Labs" (2025)</cite>
     </blockquote>
+
+    {labFigure('replay', 'en')}
 
     <h2>What Schools Can Do Now</h2>
 

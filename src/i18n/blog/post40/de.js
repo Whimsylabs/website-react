@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 import React from "react";
 export const title = "Praktische Leistungen beim Einsatz von KI beurteilen";
 export const description = "Die HEPI-Umfrage 2026 untersucht die KI-Nutzung im Studium. Aufzeichnungen und gezielte Rückfragen helfen, praktische Laborarbeit zu beurteilen.";
@@ -61,6 +62,8 @@ export const content = (
       Selbst wenn Erkennung funktioniert, behandelt sie nur das Symptom. Ein Studierender, der die Erkennung erfolgreich umgeht, hat trotzdem nichts aus der Aufgabe gelernt. Ein Studierender, der erwischt wird, wurde bestraft, aber die zugrundeliegende Anreizstruktur bleibt unverändert. Solange wir Ergebnisse bewerten, die KI produzieren kann, schaffen wir Anreize für Studierende, KI zu nutzen, um sie zu produzieren. Erkennung behandelt das Verhalten als moralisches Versagen, wenn es tatsächlich eine rationale Reaktion auf falsch ausgerichtete Anreize ist.
     </p>
 
+    {labFigure('record', 'de')}
+
     <h2>Das eigentliche Problem: Bewertung von Ergebnissen, die kein menschliches Denken mehr erfordern</h2>
 
     <p>
@@ -91,6 +94,8 @@ export const content = (
     <p>Zwei Studierende notieren dasselbe Volumen. Eine Person schwenkte nach jedem Tropfen, die andere schloss den Hahn vor dem Mischen. Welche Beobachtung war entscheidend? Was würden sie wiederholen?</p>
 
     <p>Eine Reflexionsfrage greift das eigene Vorgehen auf. Vergleichen Sie die vorgeschlagene Note mit der Erklärung. Lehrende entscheiden über die endgültige Note.</p>
+    {labFigure('replay', 'de')}
+
     <h2>Die Bewertungskrise ist auch eine Chance</h2>
 
     <p>

@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 import React from "react";
 
 export const title = "Royal Society Partnership Grants for schools in 2027";
@@ -18,6 +19,8 @@ export const content = (
         allowFullScreen
       />
     </div>
+    {labFigure('lamps', 'en')}
+
     <h2>Plan the partnership before the purchase</h2>
     <p>A UK school or college working with pupils aged 5–18 starts the application. Agree a new investigation with an eligible practising STEM professional. Allow one to six terms. The pupils should carry out the research themselves.</p>
     <p>Up to £3,000 is available, mainly for essential project equipment. Routine departmental costs and purchases from the STEM partner are excluded. The partner cannot profit from the project. Check any proposed VR kit or licence with the Royal Society before putting it in the budget.</p>

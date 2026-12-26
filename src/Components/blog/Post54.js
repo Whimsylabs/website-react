@@ -1,3 +1,4 @@
+import { labFigure } from '../../i18n/labFigure';
 import React from "react";
 
 export const title = "Rolling Out Virtual Labs Across a School Group";
@@ -48,6 +49,8 @@ export const content = (
       <strong>Technical variance was discovered late.</strong> Device estates in a group are never uniform, however much the IT strategy says otherwise. Finding out in week three of term that one school's Chromebooks are four years older than everyone else's is a recoverable problem in a pilot and a serious one at scale.
     </p>
 
+    {labFigure('custom', 'en')}
+
     <h2>How Should a Group Structure a Pilot?</h2>
 
     <p>
@@ -82,6 +85,8 @@ export const content = (
         <strong>Access.</strong> Specifically: did the pupils who normally miss practical work take part? Students with attendance difficulties, medical needs, anxiety around laboratory environments, or SEND requirements are the group where virtual labs most often produce an effect that shows up in the data.
       </li>
     </ul>
+
+    {labFigure('log', 'en')}
 
     <h2>Should Procurement Be Central or Devolved?</h2>
 

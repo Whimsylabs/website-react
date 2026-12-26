@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 import React from "react";
 
 export const title = "Laboratorio Virtual de Química: Guía Completa para Profesores";
@@ -15,16 +16,7 @@ export const keywords = [
 
 export const content = (
   <>
-    <figure className="blog-image">
-      <img
-        src="/images/Challenges.jpg"
-        alt="Estudiante realizando una titulación virtual en la simulación de química de WhimsyLabs"
-        style={{ width: '100%', maxWidth: '700px', margin: '0 auto 1.5rem', display: 'block', borderRadius: '8px' }}
-      />
-      <figcaption style={{ textAlign: 'center', fontStyle: 'italic', color: '#666', marginBottom: '1.5rem' }}>
-        Los laboratorios virtuales de química permiten a los estudiantes practicar técnicas de forma ilimitada antes de tocar equipos reales.
-      </figcaption>
-    </figure>
+    {labFigure('pink', 'es')}
 
     <p>
       Eres profesor de química. Sabes que el trabajo práctico es esencial para la comprensión. También conoces la realidad: tiempo de laboratorio limitado, consumibles caros, preocupaciones de seguridad y treinta estudiantes que necesitan atención individual que no siempre puedes dar. Los laboratorios virtuales de química no resolverán todo eso. Pero pueden ayudar más de lo que podrías esperar.
@@ -118,6 +110,8 @@ export const content = (
       <li>Desarrolla la técnica adecuada antes de cualquier trabajo con reactivos concentrados</li>
     </ul>
 
+    {labFigure('tools', 'es')}
+
     <h2>Integración con tu currículo existente</h2>
     <p>
       Los laboratorios virtuales funcionan mejor cuando complementan el trabajo físico, no lo reemplazan. Así es como encajarlos en lo que ya estás haciendo.
@@ -186,6 +180,8 @@ export const content = (
     <p>
       Las plataformas de laboratorio virtual adecuadas incluyen seguimiento. Puedes ver quién completó qué experimentos, cuántos intentos hicieron y dónde tuvieron dificultades. Esto es en realidad más visibilidad de la que obtienes con las tareas físicas.
     </p>
+
+    {labFigure('record', 'es')}
 
     <h2>Características de química de WhimsyLabs</h2>
     <p>

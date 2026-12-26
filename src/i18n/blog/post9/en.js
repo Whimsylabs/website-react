@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 // English - post9: 24/7 AI Tutoring: How Personalized Daily Recommendations Keep Students from Falling Behind
 import React from "react";
 
@@ -216,6 +217,8 @@ export const content = (
       environments like our art department), and visible progress through points
       and unlocked rewards sustains motivation to continue improving.
     </p>
+    {labFigure('practice', 'en')}
+
     <h2>Why Is Low-Stakes Practice So Effective?</h2>
     <p>
       One of the most powerful aspects of our recommendation system is that it

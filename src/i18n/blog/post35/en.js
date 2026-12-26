@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 import React from "react";
 import { getLocalizedPath } from '../../index';
 
@@ -36,6 +37,8 @@ export const content = (
     <p>
       Purpose-built educational AI, by contrast, is architected from the ground up around learning science principles. Rather than simply providing answers, these systems prompt students to question, predict, and test their own understanding. They manage cognitive load, facilitate active engagement, and know when to withhold information so students can discover it themselves. The difference is analogous to the difference between a calculator that gives you the answer and a tutor who asks: "What do you think happens if we change this variable?"
     </p>
+
+    {labFigure('quiz', 'en')}
 
     <h2>What Does the Research Actually Show?</h2>
     <p>
@@ -95,6 +98,8 @@ export const content = (
     <p>
       The study's lead researchers emphasized that their AI tutor worked because it was designed to "mimic the learning experience one would get from an expert human tutor" by addressing individual needs through timely feedback while applying the science of how students learn best. Working with an expert personal tutor has long been regarded as the most efficient form of education, but this model cannot scale to meet the needs of millions of students. Purpose-built AI offers a path to democratizing that experience.
     </p>
+
+    {labFigure('cat', 'en')}
 
     <h2>What Makes WhimsyCat Different?</h2>
     <p>

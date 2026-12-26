@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 import React from "react";
 
 export const title = "Virtuelles Biologielabor: Sezieren, Mikroskopie und mehr";
@@ -15,6 +16,8 @@ export const content = (
     <p>
       Virtuelle Biologielabore lösen nicht alle diese Probleme. Aber sie adressieren mehr davon, als Sie vielleicht erwarten.
     </p>
+
+    {labFigure('kidney', 'de')}
 
     <h2>Die wahren Herausforderungen biologischer Praktika</h2>
     <p>
@@ -63,6 +66,8 @@ export const content = (
     <p>
       Studien, die virtuelle und physische Mikroskopie in Bachelor-Biologiekursen verglichen, fanden heraus, dass Schüler mit virtuellen Mikroskopen bei Identifikationsaufgaben genauso gut oder besser abschnitten, während sie weniger Zeit mit technischer Fehlerbehebung verbrachten (<a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3762808/" target="_blank" rel="noopener noreferrer">Heidger et al., 2002</a>). Die Technologie übernimmt die Mechanik und befreit Schüler, sich auf die Biologie zu konzentrieren.
     </p>
+
+    {labFigure('scope', 'de')}
 
     <h2>Spezifische Anwendungsfälle, die funktionieren</h2>
     <p>

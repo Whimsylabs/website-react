@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 import React from "react";
 
 export const title = "Lehrkräfte sind die Experten. Wir bauen nur die Werkzeuge.";
@@ -11,7 +12,7 @@ export const content = (
     <figure className="blog-image">
       <img
         src="/images/custom.jpg"
-        alt="Lehrkraft bei der Planung eines virtuellen Versuchs"
+        alt="Der Editor zeigt Geräte und Reagenzien für eine Titration."
         style={{ width: '100%', maxWidth: '700px', margin: '0 auto 1.5rem', display: 'block', borderRadius: '8px' }}
       />
       <figcaption style={{ textAlign: 'center', fontStyle: 'italic', color: '#666', marginBottom: '1.5rem' }}>
@@ -72,6 +73,8 @@ export const content = (
     <p>
       Die Physik-Engine erledigt den Rest. Welche Geräte und Reagenzien Sie auch angeben, das virtuelle Labor simuliert sie genau. Schüler erhalten realistische Messungen, angemessenes Feedback zur Technik und das authentische Gefühl von Laborarbeit.
     </p>
+
+    {labFigure('goggles', 'de')}
 
     <h2>Warum Lehrerkontrolle wichtig ist</h2>
     <p>

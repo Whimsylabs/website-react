@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 import React from "react";
 
 export const title = "Laboratorios Virtuales en Educación Superior: Guía 2026";
@@ -17,7 +18,7 @@ export const content = (
     <figure className="blog-image">
       <img
         src="/images/finalLab.png"
-        alt="Docente y estudiantes en un laboratorio virtual"
+        alt="Dos personas con bata delante del laboratorio virtual."
         style={{ width: '100%', maxWidth: '700px', margin: '0 auto 1.5rem', display: 'block', borderRadius: '8px' }}
       />
       <figcaption style={{ textAlign: 'center', fontStyle: 'italic', color: '#666', marginBottom: '1.5rem' }}>
@@ -156,6 +157,8 @@ export const content = (
     <p>
       Más allá del precio principal, considere el coste total de propiedad. ¿Requiere la solución hardware especial? ¿Hay costes ocultos para formación, integración o soporte? ¿Qué pasa con su contenido si no renueva?
     </p>
+
+    {labFigure('quest', 'es')}
 
     <h2>Qué ha cambiado en 2026</h2>
     <p>

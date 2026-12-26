@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 import React from "react";
 export const title = "Casques VR des élèves : faire ses TP de sciences chez soi";
 export const description =
@@ -36,6 +37,8 @@ export const content = (
     <p>
       Une licence scolaire pourrait permettre aux élèves d’utiliser leur propre casque. Avant de donner un devoir, il faudra vérifier les modèles compatibles et les conditions de la licence.
     </p>
+
+    {labFigure('probe', 'fr')}
 
     <h2>N'est-ce pas injuste pour les élèves sans casque ?</h2>
 
@@ -87,6 +90,8 @@ export const content = (
     <p>
       Un établissement à distance pourrait proposer cette option aux élèves qui possèdent déjà un casque compatible. Le reste de la classe pourrait réaliser le même exercice sur ordinateur.
     </p>
+
+    {labFigure('scope', 'fr')}
 
     <h2>Que doivent vérifier les établissements avant d'activer cette possibilité ?</h2>
 

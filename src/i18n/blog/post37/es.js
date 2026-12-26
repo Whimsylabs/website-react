@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 import React from "react";
 export const title = "Evaluar el Proceso, No la Respuesta: el Futuro del Laboratorio";
 export const description = "La Universidad Estatal de Arizona ahora califica a los estudiantes por su proceso de razonamiento en laboratorios virtuales, no solo por las respuestas finales. Este cambio hacia la evaluación basada en procesos refleja lo que WhimsyLabs ha construido desde el principio.";
@@ -50,6 +51,8 @@ export const content = (
       ).
     </p>
 
+    {labFigure('log', 'es')}
+
     <h2>¿Qué Es la Evaluación Basada en Procesos?</h2>
 
     <p>
@@ -99,6 +102,8 @@ export const content = (
     <p>
       La evaluación basada en procesos ofrece una solución. Cuando evalúas cómo razonan los estudiantes en lugar de qué concluyen, las respuestas generadas por IA se vuelven irrelevantes. Un estudiante no puede usar ChatGPT para realizar experimentos virtuales en su nombre. El proceso de razonamiento debe ser suyo. Esto hace que la evaluación basada en procesos sea no solo pedagógicamente superior sino <strong>auténticamente resistente a la IA</strong>.
     </p>
+
+    {labFigure('trial', 'es')}
 
     <h2>Cómo WhimsyLabs Siempre Ha Hecho Esto</h2>
 

@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 import React from "react";
 
 export const title = "Ayudas de la Royal Society para centros en 2027";
@@ -18,6 +19,8 @@ export const content = (
         allowFullScreen
       />
     </div>
+    {labFigure('lamps', 'es')}
+
     <h2>Preparar la colaboración</h2>
     <p>Un centro británico con alumnado de 5 a 18 años inicia la solicitud. Los estudiantes realizan una investigación nueva de uno a seis trimestres con un profesional STEM en activo que cumpla los requisitos.</p>
     <p>Hasta 3.000 £ principalmente para material imprescindible. Se excluyen los gastos ordinarios y las compras al socio STEM. El socio no puede obtener un beneficio comercial del proyecto. Confirma con la Royal Society cualquier gasto en licencias o equipos de realidad virtual.</p>

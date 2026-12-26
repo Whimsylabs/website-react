@@ -1,3 +1,4 @@
+import { labFigure } from '../../i18n/labFigure';
 import React from "react";
 import { getLocalizedPath, getCurrentLanguage } from '../../i18n';
 
@@ -29,6 +30,8 @@ export const content = (
     <h2>A check for science departments</h2>
     <p>For a titration, compare the time needed to review pupils’ techniques with your usual approach and with a replay. Ask teachers whether the evidence changes their feedback. Cost both approaches for the same number of pupils.</p>
     <p><a href="/grants/">School funding guide</a></p>
+
+    {labFigure('replay', 'en')}
 
     <h2>Related Articles</h2>
     <ul>

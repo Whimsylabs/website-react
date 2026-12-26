@@ -1,3 +1,4 @@
+import { labFigure } from '../../i18n/labFigure';
 import React from "react";
 
 export const title = "Comparing physical and virtual lab costs at your school";
@@ -20,9 +21,7 @@ export const content = (
     <p>Use a class titration to compare the cost of physical and virtual lab practice. Count pupil attempts, staff time, devices and consumables.</p>
     <h2>What does one more attempt cost?</h2>
     <p>Imagine a class of 30 sharing 15 burettes in pairs. In one run, 15 pupils can control the taps. Swap roles for a second run and all 30 get a turn. If you want everyone to practise twice before a marked practical, budget for 60 individual attempts. Count who actually handled the apparatus.</p>
-    <figure className="blog-image">
-      <img src="/images/grading dashboard3.jpg" alt="WhimsyLabs teacher dashboard with an example breakdown of practical marks" style={{ maxWidth: "100%", height: "auto" }} />
-    </figure>
+    {labFigure('tools', 'en')}
     <h2>Compare three ways to teach the same lesson</h2>
     <ol>
       <li>At the bench, count the reagents for each run, staff time to prepare and clear up, and replacement glassware. Keep the cost of maintaining the lab in your budget even if some practice moves online.</li>

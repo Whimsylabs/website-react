@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 import React from "react";
 export const title = "Cómo evaluar las prácticas cuando el alumnado usa IA";
 export const description = "La encuesta HEPI de 2026 estudió el uso de IA entre universitarios británicos. Una repetición y una pregunta ayudan a evaluar la técnica de laboratorio.";
@@ -61,6 +62,8 @@ export const content = (
       Incluso cuando la detección funciona, solo aborda el síntoma. Un estudiante que evade exitosamente la detección aún no ha aprendido nada de la tarea. Un estudiante que es atrapado ha sido castigado, pero la estructura de incentivos subyacente permanece sin cambios. Mientras evaluemos resultados que la IA puede producir, incentivamos a los estudiantes a usar IA para producirlos. La detección trata el comportamiento como un fracaso moral cuando en realidad es una respuesta racional a incentivos mal alineados.
     </p>
 
+    {labFigure('record', 'es')}
+
     <h2>El verdadero problema: Evaluar resultados que ya no requieren pensamiento humano</h2>
 
     <p>
@@ -91,6 +94,8 @@ export const content = (
     <p>Dos estudiantes anotan el mismo volumen. Uno agitó tras cada gota. Otro cerró el grifo antes de mezclar. Pregunta qué observaron y qué repetirían.</p>
 
     <p>Una pregunta de reflexión parte de las acciones de cada estudiante. Contrasta la nota propuesta con su explicación. El docente decide la nota final.</p>
+    {labFigure('replay', 'es')}
+
     <h2>La crisis de evaluación también es una oportunidad</h2>
 
     <p>

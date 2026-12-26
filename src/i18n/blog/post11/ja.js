@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 // Japanese - Post 11: シミュレーション教材 vs. 実際の実験:学校のための費用対効果分析と当社の社会的使命
 import React from "react";
 
@@ -16,9 +17,7 @@ export const content = (
     <p>滴定を例に、実験回数、教職員の準備時間、機器、消耗品を含めて、実際の実験室とバーチャル実験室の費用を比較します。</p>
     <h2>もう一度実験するといくらかかる？</h2>
     <p>30人のクラスで15本のビュレットをペアで使うと、1回で15人がコックを操作できます。交代すれば全員が1回ずつ経験できます。1人2回ずつ練習する場合、合計60回分の予算を考えます。</p>
-    <figure className="blog-image">
-      <img src="/images/grading dashboard3.jpg" alt="実験の評価例を示す教師用ダッシュボード" style={{ maxWidth: "100%", height: "auto" }} />
-    </figure>
+    {labFigure('tools', 'ja')}
     <h2>同じ授業で3つの方法を比較する</h2>
     <ol>
       <li>実験室では試薬、準備と片付けの時間、ガラス器具の交換費用を計算します。維持費も残しておきます。</li>

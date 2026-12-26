@@ -1,3 +1,4 @@
+import { labFigure } from '../../i18n/labFigure';
 import React from "react";
 import { getLocalizedPath, getCurrentLanguage } from '../../i18n';
 
@@ -87,11 +88,7 @@ export const content = (
 
     <h2>What changes when pupils rehearse a titration?</h2>
     <p>Each time a pupil repeats a titration on screen, they can practise controlling the tap without using more solution or rinsing another flask. They still need time at a real bench to practise the physical technique.</p>
-    <img
-      src="/images/Sandbox.jpg"
-      alt="Virtual lab experiment showing sustainability"
-      className="rounded shadow center limited-size"
-    />
+    {labFigure('stocks', 'en')}
     <p>A screen still uses electricity. Count any extra devices, how long they run and how much solution you actually discard in class before claiming an environmental saving.</p>
 
     <h2>Advancing Sustainable Development Goals Through Education</h2>

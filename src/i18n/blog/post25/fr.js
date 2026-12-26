@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 import React from "react";
 
 export const title = "Laboratoire Virtuel de Chimie : Guide Complet pour les Enseignants";
@@ -15,16 +16,7 @@ export const keywords = [
 
 export const content = (
   <>
-    <figure className="blog-image">
-      <img
-        src="/images/Challenges.jpg"
-        alt="Élève effectuant un titrage virtuel dans la simulation de chimie WhimsyLabs"
-        style={{ width: '100%', maxWidth: '700px', margin: '0 auto 1.5rem', display: 'block', borderRadius: '8px' }}
-      />
-      <figcaption style={{ textAlign: 'center', fontStyle: 'italic', color: '#666', marginBottom: '1.5rem' }}>
-        Les laboratoires virtuels de chimie permettent aux élèves de pratiquer les techniques de manière illimitée avant de toucher l'équipement réel.
-      </figcaption>
-    </figure>
+    {labFigure('pink', 'fr')}
 
     <p>
       Vous êtes professeur de chimie. Vous savez que le travail pratique est essentiel pour la compréhension. Vous connaissez aussi la réalité : temps de laboratoire limité, consommables coûteux, préoccupations de sécurité et trente élèves qui ont besoin d'une attention individuelle que vous ne pouvez pas toujours donner. Les laboratoires virtuels de chimie ne résoudront pas tout cela. Mais ils peuvent aider plus que vous ne le pensez.
@@ -118,6 +110,8 @@ export const content = (
       <li>Développez la bonne technique avant tout travail avec des réactifs concentrés</li>
     </ul>
 
+    {labFigure('tools', 'fr')}
+
     <h2>Intégration avec votre programme existant</h2>
     <p>
       Les laboratoires virtuels fonctionnent mieux quand ils complètent le travail physique, pas quand ils le remplacent. Voici comment les intégrer dans ce que vous faites déjà.
@@ -186,6 +180,8 @@ export const content = (
     <p>
       Les bonnes plateformes de laboratoire virtuel incluent un suivi. Vous pouvez voir qui a terminé quels expériences, combien de tentatives ils ont fait et où ils ont eu des difficultés. C'est en fait plus de visibilité que ce que vous obtenez avec les devoirs physiques.
     </p>
+
+    {labFigure('record', 'fr')}
 
     <h2>Fonctionnalités de chimie WhimsyLabs</h2>
     <p>

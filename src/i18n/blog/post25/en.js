@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 import React from "react";
 export const title = "Virtual Chemistry Lab: A Teacher's Complete Guide";
 export const date = "2026-02-11";
@@ -14,16 +15,7 @@ export const keywords = [
 
 export const content = (
   <>
-    <figure className="blog-image">
-      <img
-        src="/images/Challenges.jpg"
-        alt="Student performing a virtual titration in WhimsyLabs chemistry simulation"
-        style={{ width: '100%', maxWidth: '700px', margin: '0 auto 1.5rem', display: 'block', borderRadius: '8px' }}
-      />
-      <figcaption style={{ textAlign: 'center', fontStyle: 'italic', color: '#666', marginBottom: '1.5rem' }}>
-        Virtual chemistry labs let students practise techniques unlimited times before touching real equipment.
-      </figcaption>
-    </figure>
+    {labFigure('pink', 'en')}
 
     <p>
       You're a chemistry teacher. You know that practical work is essential for understanding. You also know the reality: limited lab time, expensive consumables, safety concerns, and thirty students who need individual attention you can't always give. Virtual chemistry labs won't solve all of that. But they can help more than you might expect.
@@ -117,6 +109,8 @@ export const content = (
       <li>Build proper technique before any work with concentrated reagents</li>
     </ul>
 
+    {labFigure('tools', 'en')}
+
     <h2>Integrating with Your Existing Curriculum</h2>
     <p>
       Virtual labs work best when they complement physical work, not replace it. Here's how to fit them into what you're already doing.
@@ -185,6 +179,8 @@ export const content = (
     <p>
       Proper virtual lab platforms include tracking. You can see who completed which experiments, how many attempts they made, and where they struggled. This is actually more visibility than you get with physical homework.
     </p>
+
+    {labFigure('record', 'en')}
 
     <h2>WhimsyLabs Chemistry Features</h2>
     <p>

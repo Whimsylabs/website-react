@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 // Spanish - Post 7: Laboratorios verdes, futuro más verde
 import React from "react";
 
@@ -53,11 +54,7 @@ export const content = (
 
     <h2>¿Qué cambia al ensayar una valoración?</h2>
     <p>Al repetir una valoración en pantalla se practica el manejo de la llave sin consumir más disolución. Reserva tiempo para manipular también la bureta real.</p>
-    <img
-      src="/images/Sandbox.jpg"
-      alt="Virtual lab experiment showing sustainability"
-      className="rounded shadow center limited-size"
-    />
+    {labFigure('stocks', 'es')}
     <p>Los equipos consumen energía. Compara los dispositivos, el tiempo de uso y los residuos reales antes de estimar el ahorro.</p>
 
     <h2>Avanzando los objetivos de desarrollo sostenible a través de la educación</h2>

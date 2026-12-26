@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 // Japanese - post7: グリーンラボ、グリーンな未来：シミュレーション教材がSTEM教育における持続可能性をどのように変革しているか
 import React from "react";
 
@@ -54,11 +55,7 @@ export const content = (
 
     <h2>滴定を画面で練習すると何が変わる？</h2>
     <p>画面上で滴定を繰り返すと、試薬を追加せずにコックの操作を練習できます。実際の器具を使う時間も確保しましょう。</p>
-    <img
-      src="/images/Sandbox.jpg"
-      alt="Virtual lab experiment showing sustainability"
-      className="rounded shadow center limited-size"
-    />
+    {labFigure('stocks', 'ja')}
     <p>端末は電力を消費します。機器の追加、使用時間、実際に廃棄する試薬の量を比較してください。</p>
 
     <h2>教育を通じて持続可能な開発目標を前進させる</h2>

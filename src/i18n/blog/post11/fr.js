@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 // French - Post 11: Laboratoires virtuels vs. laboratoires physiques : Une analyse coûts-avantages pour les écoles et notre mission axée sur l'impact
 import React from "react";
 
@@ -18,9 +19,7 @@ export const content = (
     <p>Comparez le coût d’un titrage en classe et en simulation. Comptez les essais, le temps de préparation, le matériel et les consommables.</p>
     <h2>Combien coûte un essai supplémentaire ?</h2>
     <p>Pour 30 élèves et 15 burettes, 15 élèves manipulent le robinet à chaque passage. En inversant les rôles, chacun fait un titrage. Pour deux essais par élève, prévoyez 60 manipulations individuelles.</p>
-    <figure className="blog-image">
-      <img src="/images/grading dashboard3.jpg" alt="Tableau de bord enseignant avec un exemple de notes de TP" style={{ maxWidth: "100%", height: "auto" }} />
-    </figure>
+    {labFigure('tools', 'fr')}
     <h2>Comparer trois façons d’organiser le même TP</h2>
     <ol>
       <li>À la paillasse, comptez les réactifs, le temps de préparation, le nettoyage et le remplacement de la verrerie. Conservez le budget d’entretien de la salle.</li>

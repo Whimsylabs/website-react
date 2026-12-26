@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 import React from "react";
 export const title = "Assessing Practical Science When Students Use AI";
 export const description = "The HEPI 2026 survey asked UK undergraduates about AI use. See how a replay and a follow-up question can help teachers assess practical technique.";
@@ -61,6 +62,8 @@ export const content = (
       Even when detection works, it addresses only the symptom. A student who successfully evades detection has still learned nothing from the assignment. A student who is caught has been punished, but the underlying incentive structure remains unchanged. As long as we assess outputs that AI can produce, we incentivise students to use AI to produce them. Detection treats the behaviour as a moral failure when it is actually a rational response to misaligned incentives.
     </p>
 
+    {labFigure('record', 'en')}
+
     <h2>The Real Problem: Assessing Outputs That No Longer Require Human Thinking</h2>
 
     <p>
@@ -91,6 +94,8 @@ export const content = (
     <p>Two students report the same titre. One swirled after each drop. The other closed the tap before mixing. Ask each student what they observed and which action they would repeat.</p>
 
     <p>One reflection question draws on the student’s own actions. Review the suggested mark alongside their explanation. The lecturer makes the final judgement.</p>
+    {labFigure('replay', 'en')}
+
     <h2>The Assessment Crisis Is Also an Opportunity</h2>
 
     <p>

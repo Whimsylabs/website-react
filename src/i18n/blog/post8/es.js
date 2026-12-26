@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 // Spanish - post8: Cómo los laboratorios virtuales resuelven la crisis de escasez de docentes STEM: Una perspectiva británica y global
 import React from "react";
 
@@ -62,6 +63,8 @@ export const content = (
       </a>
       ). El impacto es más severo en áreas de alta necesidad y rurales, creando desiertos educativos donde los estudiantes tienen acceso mínimo a instrucción STEM calificada.
     </p>
+
+    {labFigure('bench', 'es')}
 
     <h2>¿Cómo reducen los laboratorios virtuales la carga de trabajo docente?</h2>
 
@@ -145,6 +148,8 @@ export const content = (
     <p>
       Para las escuelas que enfrentan escasez de docentes, esto significa que los estudiantes ya no tienen trabajo práctico reducido o experiencias de laboratorio eliminadas. En cambio, obtienen acceso ilimitado a educación práctica de alta calidad, supervisada (por IA) que desarrolla habilidades auténticas mientras libera a los docentes para enfocarse en actividades pedagógicas de alto valor como diseño curricular, mentoría individual de estudiantes y abordar dificultades conceptuales complejas.
     </p>
+
+    {labFigure('replay', 'es')}
 
     <h2>¿Qué impacto tiene esto en la educación británica y global?</h2>
 

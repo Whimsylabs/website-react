@@ -1,3 +1,4 @@
+import { labFigure } from '../../i18n/labFigure';
 import React from "react";
 import { getLocalizedPath, getCurrentLanguage } from '../../i18n';
 
@@ -14,7 +15,7 @@ export const content = (
     <figure className="blog-image">
       <img
         src="/images/finalLab.png"
-        alt="Teacher and pupils exploring a virtual lab"
+        alt="Two people in lab coats in front of the virtual lab."
         style={{ width: '100%', maxWidth: '700px', margin: '0 auto 1.5rem', display: 'block', borderRadius: '8px' }}
       />
       <figcaption style={{ textAlign: 'center', fontStyle: 'italic', color: '#666', marginBottom: '1.5rem' }}>
@@ -153,6 +154,8 @@ export const content = (
     <p>
       Beyond the headline price, consider total cost of ownership. Does the solution require special hardware? Are there hidden costs for training, integration, or support? What happens to your content if you don't renew?
     </p>
+
+    {labFigure('quest', 'en')}
 
     <h2>What's Changed in 2026</h2>
     <p>

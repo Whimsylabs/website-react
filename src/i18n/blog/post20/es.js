@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 // Spanish - Post 20: AI Assessment
 import React from "react";
 
@@ -81,6 +82,8 @@ export const content = (
     <p>
       Pearson llama a esto "formas más ricas de evidencia". Las evaluaciones tradicionales simplemente no pueden capturar este tipo de datos. Más importante aún para el problema de la IA, esta evidencia requiere que el estudiante haya realizado realmente el trabajo.
     </p>
+
+    {labFigure('log', 'es')}
 
     <h2>IA que ayuda a los profesores, no a los estudiantes a hacer trampa</h2>
     <p>
