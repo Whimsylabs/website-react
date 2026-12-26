@@ -1,0 +1,73 @@
+{
+  "src": "/videos/class-assignment/walkthrough.mp4",
+  "poster": "/videos/class-assignment/preview.webp",
+  "duration": "PT21.083S",
+  "runtime": "0:21",
+  "copy": {
+    "en": {
+      "title": "Assign a virtual lab to a class",
+      "description": "Follow the measuring task from a published lab to a Year 10 assignment. Set two attempts and give the class a tip about reading the cylinder.",
+      "steps": [
+        "Open the published lab and select “Assign this lab”.",
+        "Check the experiment and its published revision.",
+        "Choose Year 10 Chemistry and include the whole class.",
+        "Allow two attempts.",
+        "Ask pupils to measure 25 mL and read the scale at eye level.",
+        "Check the summary and select “Assign it”.",
+        "Confirm the assignment and instructions for all ten pupils."
+      ]
+    },
+    "es": {
+      "title": "Asignar una práctica virtual a una clase",
+      "description": "Convierte una práctica de medición en una tarea de química para Year 10. Configura dos intentos y explica cómo leer la probeta.",
+      "steps": [
+        "Abre la práctica publicada y selecciona «Assign this lab».",
+        "Comprueba el experimento y la versión publicada.",
+        "Elige Química de Year 10 e incluye a toda la clase.",
+        "Permite dos intentos.",
+        "Pide que midan 25 mL con la escala a la altura de los ojos.",
+        "Revisa el resumen y pulsa «Assign it».",
+        "Confirma la tarea y las instrucciones para los diez estudiantes."
+      ]
+    },
+    "fr": {
+      "title": "Attribuer un TP virtuel à une classe",
+      "description": "Transformez un TP de mesure en devoir de chimie pour une classe de Year 10. Autorisez deux essais et expliquez comment lire la graduation.",
+      "steps": [
+        "Ouvrez le TP publié et sélectionnez « Assign this lab ».",
+        "Vérifiez le TP et sa version publiée.",
+        "Choisissez la classe de chimie de Year 10 au complet.",
+        "Autorisez deux essais.",
+        "Demandez de mesurer 25 mL en lisant la graduation à hauteur des yeux.",
+        "Vérifiez le résumé et choisissez « Assign it ».",
+        "Confirmez le devoir et les consignes pour les dix élèves."
+      ]
+    },
+    "de": {
+      "title": "Einer Klasse einen virtuellen Versuch zuweisen",
+      "description": "Machen Sie aus dem veröffentlichten Messversuch eine Aufgabe für Jahrgang 10. Erlauben Sie zwei Versuche und geben Sie einen Tipp zum Ablesen.",
+      "steps": [
+        "Öffnen Sie den Versuch und wählen Sie „Assign this lab“.",
+        "Prüfen Sie den Versuch und die veröffentlichte Version.",
+        "Wählen Sie den gesamten Chemiekurs der Jahrgangsstufe 10.",
+        "Erlauben Sie zwei Versuche.",
+        "Lassen Sie 25 mL abmessen und die Skala auf Augenhöhe ablesen.",
+        "Prüfen Sie die Übersicht und wählen Sie „Assign it“.",
+        "Kontrollieren Sie Aufgabe und Anleitung für alle zehn Lernenden."
+      ]
+    },
+    "jp": {
+      "title": "クラスにバーチャル実験を割り当てる",
+      "description": "公開した体積測定の実験をYear 10の化学の課題にします。試行回数を2回に設定し、目盛りの読み方を伝えます。",
+      "steps": [
+        "公開した実験を開き、「Assign this lab」を選びます。",
+        "実験名と公開済みの版を確認します。",
+        "Year 10の化学のクラス全員を選びます。",
+        "試行回数を2回に設定します。",
+        "25 mLを量り、目の高さで目盛りを読むよう指示します。",
+        "概要を確認し、「Assign it」を選びます。",
+        "10人全員への課題と指示を確認します。"
+      ]
+    }
+  }
+}

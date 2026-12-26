@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 import React from "react";
 
 export const title = "Tutores de IA para ciencias en el aula: lo que realmente funciona";
@@ -8,16 +9,7 @@ export const keywords = "tutor IA ciencias, educación científica IA, IA en el 
 
 export const content = (
   <>
-    <figure className="blog-image">
-      <img
-        src="/images/logo.png"
-        alt="WhimsyCat, tutor de IA, ayudando a un estudiante en un laboratorio virtual de ciencias"
-        style={{ width: '100%', maxWidth: '500px', margin: '0 auto 1.5rem', display: 'block', borderRadius: '8px' }}
-      />
-      <figcaption style={{ textAlign: 'center', fontStyle: 'italic', color: '#666', marginBottom: '1.5rem' }}>
-        WhimsyCat proporciona orientación en tiempo real mientras los estudiantes trabajan en el laboratorio virtual.
-      </figcaption>
-    </figure>
+    {labFigure('coach', 'es')}
 
     <p>
       Si has asistido a alguna conferencia educativa en los últimos dos años, has escuchado el discurso. Los tutores de IA revolucionarán el aprendizaje. Cada estudiante tendrá un tutor personal. Las brechas de rendimiento se cerrarán. Los docentes quedarán liberados del trabajo tedioso para enfocarse en lo que importa.
@@ -115,13 +107,13 @@ export const content = (
 
     <h3>Manejar situaciones verdaderamente nuevas</h3>
     <p>
-      Los tutores de IA funcionan bien cuando el comportamiento del estudiante cae dentro de patrones esperados. Están entrenados con datos de estudiantes anteriores, y responden basándose en lo que funcionó antes.
+      Un error repetido puede dar lugar a una pista. El docente puede preguntar por qué se tomó esa decisión.
     </p>
     <p>
       Pero los estudiantes son creativos. Cometen errores que nadie anticipó. Hacen preguntas que revelan conceptos erróneos que el sistema no fue diseñado para abordar. Encuentran formas de romper cosas que los desarrolladores nunca imaginaron.
     </p>
     <p>
-      Cuando una situación cae fuera de los datos de entrenamiento, los tutores de IA pueden dar respuestas que van desde inútiles hasta activamente confusas. Un docente humano puede improvisar. La IA no puede.
+      Quizá el estudiante esté probando una idea. El docente puede preguntar qué esperaba y decidir si interviene.
     </p>
 
     <h2>El enfoque de WhimsyCat</h2>
@@ -173,6 +165,8 @@ export const content = (
       La tecnología debe aumentar la experiencia humana, no eludirla.
     </p>
 
+    {labFigure('quiz', 'es')}
+
     <h2>Investigación sobre Sistemas de Tutoría Inteligente</h2>
     <p>
       La base de evidencia para la tutoría inteligente es sustancial, pero matizada. Esto es lo que sabemos:
@@ -210,7 +204,7 @@ export const content = (
       Ese es el futuro que estamos construyendo con WhimsyCat. No una IA que reemplaza la experiencia docente, sino una IA que la extiende. Tecnología que hace las cosas que la IA hace bien, mientras se mantiene firmemente en su carril en las cosas que solo los humanos pueden hacer.
     </p>
     <p>
-      Si te gustaría ver cómo se ve eso en la práctica, <a href="/contact/">ponte en contacto</a>. Te mostraremos WhimsyCat en acción y te dejaremos juzgar por ti mismo lo que puede y no puede hacer.
+      Si te gustaría ver cómo se ve eso en la práctica, <a href="/es/contact/">ponte en contacto</a>. Te mostraremos WhimsyCat en acción y te dejaremos juzgar por ti mismo lo que puede y no puede hacer.
     </p>
 
     <div className="references-section">

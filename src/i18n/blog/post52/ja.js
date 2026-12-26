@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 import React from "react";
 export const title = "反転型実験実習：習熟してから実験台に立つ";
 export const description =
@@ -35,6 +36,8 @@ export const content = (
     <p>
       実験室に入る時点で、生徒はすでに操作の順序、どの器具が何をするのか、危険がどこにあるのか、その作業にどの保護具が必要か、そして実験が失敗したときにどう見えるのかを知っています。安全上の説明はすでに終わっており、しかも間違えても何の代償もない場所で行われたのです。
     </p>
+
+    {labFigure('goggles', 'ja')}
 
     <h2>なぜ実験授業のあり方が変わるのか</h2>
 
@@ -88,6 +91,8 @@ export const content = (
       これは{" "}
       <a href="/jp/blog/physicality-in-virtual-labs/">仮想実験室における身体性</a>について詳しく論じてきた主張であり、反転型実験実習こそ、それが最も具体的に報われる場面です。シミュレーションで培った筋肉の記憶こそが、このモデルが後になって時間を節約する仕組みそのものです。
     </p>
+
+    {labFigure('practice', 'ja')}
 
     <h2>実際にどう運用するのか</h2>
 

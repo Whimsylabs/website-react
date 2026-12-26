@@ -26,7 +26,7 @@ const PAGE_KEYWORDS = {
     'real-time physics', 'automated assessment'
   ],
   // Services - audience-focused
-  '/services/index.html': [
+  '/educators/index.html': [
     'virtual lab', 'virtual lab for schools', 'classroom lab software', 
     'K-12 virtual lab', 'virtual lab for teachers', 'school science software',
     'STEM teacher shortage solution', 'lab equipment cost reduction'
@@ -56,7 +56,7 @@ const PAGE_KEYWORDS = {
     'virtuelles labor', 'physiksimulation', 'KI tutor', 'interaktive simulation',
     'praktisches lernen', 'echtzeit physik', 'automatische bewertung'
   ],
-  '/de/services/index.html': [
+  '/de/educators/index.html': [
     'virtuelles labor', 'labor für schulen', 'unterrichtssoftware',
     'schul laborsoftware', 'MINT lehrermangel'
   ],
@@ -79,7 +79,7 @@ const PAGE_KEYWORDS = {
     'laboratorio virtual', 'simulación física', 'tutor IA', 'simulación interactiva',
     'aprendizaje práctico', 'física en tiempo real', 'evaluación automática'
   ],
-  '/es/services/index.html': [
+  '/es/educators/index.html': [
     'laboratorio virtual', 'laboratorio para escuelas', 'software educativo',
     'software de laboratorio escolar', 'escasez de profesores STEM'
   ],
@@ -102,7 +102,7 @@ const PAGE_KEYWORDS = {
     'laboratoire virtuel', 'simulation physique', 'tuteur IA', 'simulation interactive',
     'apprentissage pratique', 'physique en temps réel', 'évaluation automatique'
   ],
-  '/fr/services/index.html': [
+  '/fr/educators/index.html': [
     'laboratoire virtuel', 'laboratoire pour écoles', 'logiciel éducatif',
     'logiciel de laboratoire scolaire', 'pénurie enseignants STEM'
   ],
@@ -125,7 +125,7 @@ const PAGE_KEYWORDS = {
     '仮想実験室', '物理シミュレーション', 'AIチューター', 'インタラクティブシミュレーション',
     '実践的学習', 'リアルタイム物理', '自動評価'
   ],
-  '/jp/services/index.html': [
+  '/jp/educators/index.html': [
     '仮想実験室', '学校向けラボ', '教育ソフトウェア',
     '学校用実験室ソフト', 'STEM教員不足'
   ],

@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 import React from "react";
 export const title = "OECD: Grade the Process, Not the Product, in Science Education";
 export const description = "The OECD Digital Education Outlook 2026 officially recommends 'process-oriented assessment' for the AI age. This international validation confirms what WhimsyLabs has built from the start.";
@@ -73,6 +74,8 @@ export const content = (
       The OECD report makes clear that detection is not the solution. AI-generated content will only become harder to identify, and the detection arms race diverts educational energy from learning to policing. The solution is not to catch cheaters but to change what we assess. If we assess the process, not the product, AI becomes a tool rather than a threat.
     </p>
 
+    {labFigure('trial', 'en')}
+
     <h2>Why Science Labs Are the Perfect Case Study</h2>
 
     <p>
@@ -104,6 +107,8 @@ export const content = (
     <p>
       <strong>Expert pathway comparison</strong> places student behaviour in context. We have mapped how expert scientists approach common experiments, identifying the decision trees and problem-solving patterns that characterise skilled scientific thinking. When a student's approach diverges significantly from expert pathways, it signals an opportunity for targeted guidance. When their approach aligns with expert reasoning even if they reach an incorrect conclusion, it suggests their scientific thinking is developing appropriately.
     </p>
+
+    {labFigure('log', 'en')}
 
     <h2>What the Research Supports</h2>
 
@@ -184,7 +189,7 @@ export const content = (
         </li>
         <li>
           <a href="/blog/oecd-ai-learning-paradox-virtual-labs/">
-            The OECD AI Learning Paradox and What It Means for Virtual Labs
+            What Can Pupils Do After the AI Hints Stop?
           </a>
         </li>
         <li>

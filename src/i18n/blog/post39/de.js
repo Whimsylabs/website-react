@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 import React from "react";
 export const title = "OECD: Den Prozess bewerten, nicht das Produkt";
 export const description = "Der OECD Digital Education Outlook 2026 empfiehlt offiziell 'prozessorientierte Bewertung' für das KI-Zeitalter. Diese internationale Bestätigung bekräftigt, was WhimsyLabs von Anfang an entwickelt hat.";
@@ -74,6 +75,8 @@ export const content = (
       Der OECD-Bericht macht deutlich, dass Erkennung nicht die Lösung ist. KI-generierte Inhalte werden nur schwerer zu identifizieren sein, und das Erkennungs-Wettrüsten lenkt pädagogische Energie vom Lernen auf die Überwachung um. Die Lösung besteht nicht darin, Betrüger zu fangen, sondern das zu ändern, was wir bewerten. Wenn wir den Prozess statt des Produkts bewerten, wird KI zum Werkzeug statt zur Bedrohung.
     </p>
 
+    {labFigure('trial', 'de')}
+
     <h2>Warum Wissenschaftslabore die perfekte Fallstudie sind</h2>
 
     <p>
@@ -105,6 +108,8 @@ export const content = (
     <p>
       <strong>Expertenpfadvergleich</strong> setzt das Verhalten der Schüler in einen Kontext. Wir haben kartiert, wie Expertenwissenschaftler an gängige Experimente herangehen, und identifiziert die Entscheidungsbäume und Problemlösungsmuster, die geschicktes wissenschaftliches Denken charakterisieren. Wenn der Ansatz eines Schülers erheblich von Expertenpfaden abweicht, signalisiert dies eine Gelegenheit für gezielte Anleitung.
     </p>
+
+    {labFigure('log', 'de')}
 
     <h2>Was die Forschung unterstützt</h2>
 
@@ -177,7 +182,7 @@ export const content = (
         </li>
         <li>
           <a href="/de/blog/oecd-ai-learning-paradox-virtual-labs/">
-            Das OECD KI-Lernparadoxon und was es für virtuelle Labore bedeutet
+            Was gelingt der Klasse ohne Hinweise der KI?
           </a>
         </li>
       </ul>

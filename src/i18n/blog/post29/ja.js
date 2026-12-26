@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 import React from "react";
 
 export const title = "バーチャル物理実験室：本当に教えるシミュレーション";
@@ -12,6 +13,8 @@ export const content = (
     <p>
       問題は、ほとんどの物理シミュレーションがそれを正しく行っていないことです。そして間違っていると、生徒は間違った直感を学んでしまいます。それはシミュレーションを全く使わないよりも悪いのです。
     </p>
+
+    {labFigure('lamps', 'ja')}
 
     <h2>なぜ物理学はシミュレーションに独自に適しているのか</h2>
     <p>
@@ -63,6 +66,8 @@ export const content = (
     <p>
       研究はこれらの利点を確認しています。物理シミュレーションの包括的なレビューでは、基礎となるモデルの精度が学習成果の最も強い予測因子であることがわかりました（<a href="https://doi.org/10.1103/PhysRevPhysEducRes.13.010124" target="_blank" rel="noopener noreferrer">de Jong et al., 2013</a>）。忠実度が重要です。
     </p>
+
+    {labFigure('wire', 'ja')}
 
     <h2>実践例：うまくいく物理実験</h2>
     <p>
@@ -121,6 +126,8 @@ export const content = (
       実験室学習に関する研究は、データ分析が従来の実験室ではしばしば不十分な注目しか受けないコアスキルであることを強調しています（<a href="https://doi.org/10.1119/1.4902381" target="_blank" rel="noopener noreferrer">Holmes et al., 2015</a>）。適切なデータエクスポート機能を備えたバーチャルラボは、このギャップに直接対処します。
     </p>
 
+    {labFigure('terminal', 'ja')}
+
     <h2>研究が示すこと</h2>
     <p>
       よく設計された物理シミュレーションの証拠は強力です。大規模な研究では、電気回路についてPhETシミュレーションから学ぶ生徒と実践的な機器を使用する生徒を比較しました。シミュレーショングループは概念評価で著しく優れた成績を収め、基礎となる原理のより深い理解を示しました（<a href="https://doi.org/10.1119/1.2885199" target="_blank" rel="noopener noreferrer">Finkelstein et al., 2010</a>）。
@@ -151,7 +158,7 @@ export const content = (
       言葉は多くのことしか説明できません。物理学は経験を通じて最もよく理解されます。
     </p>
     <p>
-      物理を教えていて、本物の物理シミュレーションエンジンが何ができるかを見たい場合は、<a href="/contact/">デモをリクエスト</a>してください。物理が実際に機能する実験、生徒の間違いが実際の結果を生む実験、データ分析が本物の物理的関係を明らかにする実験をお見せします。
+      物理を教えていて、本物の物理シミュレーションエンジンが何ができるかを見たい場合は、<a href="/jp/contact/">デモをリクエスト</a>してください。物理が実際に機能する実験、生徒の間違いが実際の結果を生む実験、データ分析が本物の物理的関係を明らかにする実験をお見せします。
     </p>
     <p>
       あなたの生徒は正しい直感を教えるシミュレーションに値します。WhimsyLabsはそれを提供します。
@@ -196,7 +203,7 @@ export const content = (
     <h2>関連記事</h2>
     <ul>
       <li><a href="/jp/blog/science-real-time-physics-simulations-virtual-labs/">バーチャルラボでのリアルタイム物理：学習を楽しくする</a></li>
-      <li><a href="/jp/blog/why-traditional-virtual-labs-fail-physics-engine/">従来のバーチャルラボが失敗する理由：物理エンジンの問題</a></li>
+      <li><a href="/jp/blog/why-traditional-virtual-labs-fail-physics-engine/">仮想実験室で物理シミュレーションを使う意味</a></li>
       <li><a href="/jp/blog/sandbox-learning-revolution-stem-education/">サンドボックス学習革命：失敗する自由が不可欠な理由</a></li>
       <li><a href="/jp/blog/teachers-are-experts-custom-experiment-designer/">教師は専門家です：カスタム実験デザイナー</a></li>
     </ul>

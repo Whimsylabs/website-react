@@ -72,6 +72,7 @@ data/seo-metrics/queries/*.json
 data/seo-metrics/pages/*.json
 data/geo-metrics/imports/*.csv
 data/geo-metrics/normalized/*.json
+data/geo-metrics/reviewed/
 data/reports/*.json
 data/reports/*.md
 data/reports/*.html
@@ -97,6 +98,12 @@ secret/*
 # system is reusable; only client-identifying material is excluded.
 /docs/*-partnership-pack.html
 /docs/*-partnership-pack.pdf
+# Any client pack (welcome, onboarding, proposal...) names a client
+/docs/*-pack.html
+/docs/*-pack.pdf
+# Internal handbooks and redirect drafts are not public material
+/docs/*-handbook.md
+/docs/cloudflare-bulk-redirects.csv
 /packs/clients/*.json
 !/packs/clients/_example.json
 /packs/partials/roadmap-*.html
@@ -105,5 +112,9 @@ docs/pricing-copy-draft.md
 docs/pricing-research-aug-2026.md
 /packs
 
+# Internal search reports and pre-publication reviews
+/work/
+
 # Private business document
 private/
+AGENTS.md

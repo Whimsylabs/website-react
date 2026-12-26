@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 import React from "react";
 export const title = "Reino Unido: +50 M£ para educación con IA y la señal de BETT 2026";
 export const description = "La expansión de 23 millones de libras en EdTech Testbeds, el fondo de conectividad de 45 millones y la próxima Cumbre de Educación con IA señalan un cambio importante. Esto es lo que las escuelas deben preparar.";
@@ -77,6 +78,8 @@ export const content = (
       <strong>Quinto, infraestructura confiable.</strong> Internet de alta velocidad en cada escuela, con el fondo de conectividad de 45 millones de libras como paso inicial.
     </p>
 
+    {labFigure('coach', 'es')}
+
     <h2>La Cumbre de Educación con IA 2026</h2>
 
     <p>
@@ -153,6 +156,8 @@ export const content = (
       <strong>Invertir en capacitación del personal.</strong> El compromiso del gobierno con nuevas vías de habilidades para docentes señala que la competencia en IA se convertirá en una capacidad profesional esperada.
     </p>
 
+    {labFigure('replay', 'es')}
+
     <h2>Dónde encaja WhimsyLabs</h2>
 
     <p>
@@ -172,12 +177,12 @@ export const content = (
       <ul>
         <li>
           <a href="/blog/uk-government-ai-education-funding-2026/">
-            Reino Unido invierte 49 millones de libras en educación con IA: Qué significa para las escuelas
+            Financiación británica de la IA escolar y los 49 millones
           </a>
         </li>
         <li>
           <a href="/es/blog/whimsylabs-wins-techlearning-best-of-bett-2026/">
-            WhimsyLabs gana el premio Tech&amp;Learning Best of BETT 2026
+            WhimsyLabs en Best of BETT 2026 de Tech &amp; Learning
           </a>
         </li>
         <li>

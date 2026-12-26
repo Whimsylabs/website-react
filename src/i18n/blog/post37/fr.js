@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 import React from "react";
 export const title = "Évaluer le Processus, Pas la Réponse : l'Avenir du Laboratoire";
 export const description = "L'Université d'État de l'Arizona évalue désormais les étudiants sur leur processus de raisonnement dans les laboratoires virtuels, pas seulement sur les réponses finales. Ce passage à l'évaluation basée sur le processus reflète ce que WhimsyLabs a construit depuis le début.";
@@ -50,6 +51,8 @@ export const content = (
       ).
     </p>
 
+    {labFigure('log', 'fr')}
+
     <h2>Qu'est-ce que l'Évaluation Basée sur le Processus ?</h2>
 
     <p>
@@ -100,6 +103,8 @@ export const content = (
       L'évaluation basée sur le processus offre une solution. Quand vous évaluez comment les étudiants raisonnent plutôt que ce qu'ils concluent, les réponses générées par IA deviennent non pertinentes. Un étudiant ne peut pas utiliser ChatGPT pour effectuer des expériences virtuelles à sa place. Le processus de raisonnement doit être le sien. Cela rend l'évaluation basée sur le processus non seulement pédagogiquement supérieure mais <strong>authentiquement résistante à l'IA</strong>.
     </p>
 
+    {labFigure('trial', 'fr')}
+
     <h2>Comment WhimsyLabs a Toujours Fait Cela</h2>
 
     <p>
@@ -138,7 +143,7 @@ export const content = (
     </p>
 
     <p>
-      C'est précisément pourquoi nous avons construit WhimsyLabs pour fonctionner dans des navigateurs web standards. Les écoles n'ont pas besoin d'acheter des casques VR ou de construire des installations spécialisées. Les étudiants peuvent réaliser des expériences physiquement précises sur leurs Chromebooks, tablettes ou ordinateurs existants. Les données de processus sont capturées automatiquement.
+      WhimsyLabs enregistre les étapes suivies par les élèves dans le navigateur de leur ordinateur. Les enseignants peuvent ainsi évaluer les gestes de laboratoire sans acheter de casques. Chaque offre inclut l’ordinateur et la réalité virtuelle. Les devoirs sont déjà disponibles sur ordinateur. La prise en charge des tablettes est prévue pour 2027. Les devoirs sur casque personnel et téléphone ne sont pas encore disponibles.
     </p>
 
     <p>

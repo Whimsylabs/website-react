@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 import React from "react";
 export const title = "Grading the Process, Not the Answer: The Future of Lab Assessment";
 export const description = "Arizona State University now grades students on their reasoning pathway through virtual labs, not just final answers. This shift to process-based assessment reflects what WhimsyLabs has built from the start.";
@@ -63,6 +64,8 @@ export const content = (
       Third, lab reports assess writing as much as science. Students who struggle with academic English, who have dyslexia, or who simply express ideas better verbally than in writing are penalised regardless of their scientific understanding. The format privileges a narrow skill set that may not reflect the capabilities most relevant to scientific practice.
     </p>
 
+    {labFigure('log', 'en')}
+
     <h2>What Is Process-Based Assessment?</h2>
 
     <p>
@@ -117,6 +120,8 @@ export const content = (
       Furthermore, process-based assessment aligns with what actually matters for scientific careers. Working scientists are not judged primarily on whether they reach correct conclusions. They are judged on whether their methods are sound, whether their reasoning is rigorous, and whether they can adapt when results are unexpected. Students who learn to value the process of scientific reasoning, rather than just the outcome, are better prepared for authentic scientific practice.
     </p>
 
+    {labFigure('trial', 'en')}
+
     <h2>How WhimsyLabs Has Always Done This</h2>
 
     <p>
@@ -155,7 +160,7 @@ export const content = (
     </p>
 
     <p>
-      This is precisely why we built WhimsyLabs to run in standard web browsers. Schools do not need to purchase VR headsets or build specialised facilities. Students can perform physics-accurate experiments on their existing Chromebooks, tablets, or computers. The process data is captured automatically, without requiring teachers to learn new assessment methods or students to adapt to unfamiliar hardware.
+      WhimsyLabs records the steps pupils take in a desktop browser, so a school can assess practical technique without buying headsets. Every package includes desktop and VR. Pupils can do homework on desktop now. Tablet support is planned for 2027. Homework on personal headsets and phones is still in development.
     </p>
 
     <p>

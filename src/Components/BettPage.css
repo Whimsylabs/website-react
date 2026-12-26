@@ -1,7 +1,7 @@
 /* BETT Page Styles */
 
-html {
-  scroll-behavior: smooth;
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.bett-hero-section) { scroll-behavior: smooth; }
 }
 
 .bett-hero-section {
@@ -425,58 +425,6 @@ html {
   line-height: 1.6;
 }
 
-/* Booking Section */
-.bett-booking-section {
-  padding: 4rem 0;
-  max-width: 1200px;
-  margin: 0 auto;
-}
-
-.bett-booking-section h2 {
-  font-size: 2.5rem;
-  color: #e417bb;
-  margin-bottom: 1rem;
-}
-
-.bett-booking-description {
-  font-size: 1.2rem;
-  color: #555;
-  margin-bottom: 3rem;
-  max-width: 800px;
-  margin-left: auto;
-  margin-right: auto;
-}
-
-.bett-calendly-container {
-  max-width: 900px;
-  margin: 0 auto;
-  border-radius: 15px;
-  overflow: hidden;
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
-}
-
-.bett-calendly-note {
-  margin-top: 2rem;
-  font-size: 0.9rem;
-  color: #666;
-  font-style: italic;
-}
-
-.bett-calendly-fallback {
-  margin-bottom: 1rem;
-  font-size: 0.9rem;
-  color: #666;
-}
-
-.bett-calendly-fallback a {
-  color: #1f1968;
-  text-decoration: underline;
-}
-
-.bett-calendly-fallback a:hover {
-  color: #dabeff;
-}
-
 /* Contact Form Section */
 .bett-contact-section {
   padding: 4rem 0;
@@ -838,4 +786,16 @@ html {
   50% {
     transform: translateY(-20px);
   }
+}
+
+.bett-hero-ctas .bett-cta-button,
+.bett-cta-buttons .btn, .bett-award-badge {
+  box-sizing: border-box;
+  max-width: 100%;
+  white-space: normal;
+}
+.bett-hero-badges .bett-award-badge,
+.bett-hero-badges .bett-award-badge.techlearning {
+  color: #1f1968;
+  font-weight: 700;
 }

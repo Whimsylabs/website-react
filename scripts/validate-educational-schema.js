@@ -1,6 +1,6 @@
 /**
  * Educational Schema Validation
- * Validates Course and LearningResource schemas across all language versions
+ * Validates SoftwareApplication and LearningResource schemas across all language versions
  */
 
 const fs = require('fs');
@@ -48,60 +48,30 @@ function extractSchemas(filePath) {
   }
 }
 
-/**
- * Validate Course schema
- */
-function validateCourseSchema(schema, language, filePath) {
+// The homepage describes lab software. Credentials require a genuine course.
+function validateLabSoftware(schemas) {
   const errors = [];
-  const warnings = [];
-
-  // Required fields
-  const requiredFields = ['name', 'description', 'provider', 'teaches', 'inLanguage'];
-  requiredFields.forEach(field => {
-    if (!schema[field]) {
-      errors.push(`Missing required field: ${field}`);
+  const apps = schemas.filter(schema => schema['@type'] === 'SoftwareApplication');
+  if (apps.length !== 1) errors.push('Expected one SoftwareApplication');
+  if (schemas.some(schema => schema['@type'] === 'Course' || schema.educationalCredentialAwarded)) {
+    errors.push('The platform homepage must not advertise a course or certificate');
+  }
+  for (const app of apps) {
+    if (!app.name?.includes('WhimsyLabs') || !app.description?.trim()) {
+      errors.push('Missing WhimsyLabs software name or description');
     }
-  });
-
-  // Validate inLanguage matches expected language
-  if (schema.inLanguage && schema.inLanguage !== language) {
-    errors.push(`inLanguage mismatch: expected "${language}", got "${schema.inLanguage}"`);
+    if (app.applicationCategory !== 'EducationalApplication') errors.push('Unexpected software category');
+    if (app.operatingSystem !== 'Desktop and VR') errors.push('Check desktop and VR availability');
+    if (!app.publisher?.['@id'] || !schemas.some(org =>
+      org['@type'] === 'Organization' && org['@id'] === app.publisher['@id']
+    )) errors.push('Software publisher must link to the page’s Organization');
+    if ((app.award || []).some(award => /tech.*learning|bett 2026/i.test(award))) {
+      errors.push('Editorial coverage does not belong in the software award field');
+    }
   }
-
-  // Validate teaches is an array with items
-  if (schema.teaches && !Array.isArray(schema.teaches)) {
-    errors.push('Field "teaches" must be an array');
-  } else if (schema.teaches && schema.teaches.length === 0) {
-    warnings.push('Field "teaches" is empty');
-  }
-
-  // Check for translation (name should not be English for non-English pages)
-  if (language !== 'en' && schema.name && schema.name.includes('Interactive STEM Education')) {
-    errors.push('Course name appears to be in English instead of translated');
-  }
-
-  // Check for Spanish translation markers
-  if (language === 'es' && schema.name && !schema.name.includes('Educación')) {
-    warnings.push('Spanish Course name may not be translated');
-  }
-
-  // Check for French translation markers
-  if (language === 'fr' && schema.name && !schema.name.includes('Éducation')) {
-    warnings.push('French Course name may not be translated');
-  }
-
-  // Check for German translation markers
-  if (language === 'de' && schema.name && !schema.name.includes('Bildung')) {
-    warnings.push('German Course name may not be translated');
-  }
-
-  // Check for Japanese translation markers
-  if (language === 'ja' && schema.name && !schema.name.includes('教育')) {
-    warnings.push('Japanese Course name may not be translated');
-  }
-
-  return { errors, warnings };
+  return { errors, warnings: [] };
 }
+
 
 /**
  * Validate LearningResource schema
@@ -168,7 +138,7 @@ function validateLearningResourceSchema(schema, language, filePath) {
  * Validate homepage files
  */
 function validateHomepages() {
-  console.log(`${colors.bold}Validating Course schemas on homepages...${colors.reset}`);
+  console.log(`${colors.bold}Validating SoftwareApplication schemas on homepages...${colors.reset}`);
 
   const homepages = [
     { path: 'index.html', language: 'en' },
@@ -188,15 +158,7 @@ function validateHomepages() {
     }
 
     const schemas = extractSchemas(filePath);
-    const courseSchema = schemas.find(s => s['@type'] === 'Course');
-
-    if (!courseSchema) {
-      console.log(`${colors.red}❌ ${htmlPath}: Missing Course schema${colors.reset}`);
-      errorCount++;
-      return;
-    }
-
-    const { errors, warnings } = validateCourseSchema(courseSchema, language, htmlPath);
+    const { errors, warnings } = validateLabSoftware(schemas);
 
     if (errors.length > 0) {
       console.log(`${colors.red}❌ ${htmlPath}:${colors.reset}`);

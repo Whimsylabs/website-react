@@ -1,3 +1,4 @@
+import { labFigure } from '../../i18n/labFigure';
 import React from "react";
 
 export const title = "Why AI Cannot Misgrade a Pipetting Technique";
@@ -59,6 +60,8 @@ export const content = (
     <p>
       The fundamental problem is that AI text interpretation operates on pattern matching. The system learns what "correct" answers typically look like and scores submissions based on similarity to those patterns. When a student expresses correct understanding in an unexpected way, the system fails to recognise it.
     </p>
+
+    {labFigure('quiz', 'en')}
 
     <h2>What Does Process-Based Assessment Look Like?</h2>
 
@@ -143,6 +146,8 @@ export const content = (
     <p>
       Our AI tutor, WhimsyCat, uses this process data to provide personalised feedback. When a student makes an error, WhimsyCat identifies exactly what went wrong, not based on parsing an ambiguous written explanation, but based on observing the specific action that deviated from correct technique. The feedback is precise because the assessment is precise.
     </p>
+
+    {labFigure('cat', 'en')}
 
     <h2>The Implications for AI in Assessment</h2>
 

@@ -1,0 +1,27 @@
+{
+  "en": {
+    "heading": "Annex C of our Data Processing Agreement lists two authorised sub-processors.",
+    "aws": "Cloud hosting and data storage in Ireland (EU).",
+    "cloudflare": "Content delivery and security, including DDoS protection, at UK and EU edge locations."
+  },
+  "es": {
+    "heading": "El anexo C de nuestro acuerdo de tratamiento de datos enumera dos subencargados autorizados.",
+    "aws": "Alojamiento en la nube y almacenamiento de datos en Irlanda (UE).",
+    "cloudflare": "Distribución de contenidos y seguridad, incluida la protección contra ataques DDoS, en nodos del Reino Unido y la UE."
+  },
+  "fr": {
+    "heading": "L’annexe C de notre accord de traitement des données mentionne deux sous-traitants ultérieurs autorisés.",
+    "aws": "Hébergement dans le cloud et stockage des données en Irlande (UE).",
+    "cloudflare": "Diffusion de contenu et sécurité, y compris la protection contre les attaques DDoS, sur des nœuds du réseau au Royaume-Uni et dans l’UE."
+  },
+  "de": {
+    "heading": "Anhang C unseres Auftragsverarbeitungsvertrags nennt zwei autorisierte Unterauftragnehmer.",
+    "aws": "Cloud-Hosting und Datenspeicherung in Irland (EU).",
+    "cloudflare": "Bereitstellung von Inhalten und Sicherheitsdienste einschließlich DDoS-Schutz an Netzwerkknoten im Vereinigten Königreich und in der EU."
+  },
+  "jp": {
+    "heading": "データ処理契約の付属書Cには、承認された再委託先が2社記載されています。",
+    "aws": "アイルランド（EU）でのクラウドホスティングとデータ保管。",
+    "cloudflare": "英国およびEUのエッジ拠点でのコンテンツ配信とDDoS攻撃対策を含むセキュリティサービス。"
+  }
+}

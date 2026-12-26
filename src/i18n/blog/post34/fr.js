@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 import React from "react";
 export const title = "Étude VR : la technologie sans pédagogie ne suffit pas";
 export const description = "Une étude de Frontiers in Virtual Reality a suivi l'usage de la VR sur tout un semestre en neuroanatomie. Le constat ? Les enseignants comprenaient le potentiel de la VR mais manquaient de savoir pédagogique. Voici ce dont les laboratoires virtuels ont vraiment besoin pour fonctionner.";
@@ -57,6 +58,8 @@ export const content = (
       Cet écart, un TCK solide mais un TPK faible, apparaît fréquemment dans l'adoption des technologies éducatives. Des enseignants enthousiastes voient le potentiel d'un nouvel outil. Ils en comprennent les capacités. Mais traduire ces capacités en une pédagogie efficace requiert un autre type de savoir, et ce savoir fait souvent défaut.
     </p>
 
+    {labFigure('manual', 'fr')}
+
     <h2>Les étudiants se sentaient perdus, frustrés et incertains de la raison de tout cela</h2>
 
     <p>
@@ -111,6 +114,8 @@ export const content = (
       Nous traitons également le problème du « semestre entier » que l'étude met en lumière. WhimsyLabs est conçu pour un usage durable, pas pour des démonstrations ponctuelles. Notre <strong>évaluation fondée sur le processus</strong> capture la façon dont les étudiants travaillent au fil de multiples séances, en suivant le développement de la technique et de la pensée expérimentale dans le temps. Les enseignants obtiennent des tableaux de bord montrant les trajectoires d'apprentissage, et pas seulement des instantanés d'une seule séance.
     </p>
 
+    {labFigure('goggles', 'fr')}
+
     <h2>La pédagogie d'abord, la technologie ensuite</h2>
 
     <p>
@@ -155,7 +160,7 @@ export const content = (
       <ul>
         <li>
           <a href="/fr/blog/oecd-ai-learning-paradox-virtual-labs/">
-            Le paradoxe de l'apprentissage par IA de l'OCDE : pourquoi l'IA générative échoue avec les étudiants (et comment les laboratoires virtuels réussissent)
+            Que font les élèves sans les indices de l’IA ?
           </a>
         </li>
         <li>

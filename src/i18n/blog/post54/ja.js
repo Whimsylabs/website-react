@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 import React from "react";
 export const title = "学校グループ全体で仮想実験室を導入する方法";
 export const description =
@@ -44,6 +45,8 @@ export const content = (
       <strong>技術面のばらつきの発覚が遅かった。</strong> IT戦略が何と書いていようと、グループ内の端末環境が均一であることはありません。ある学校のChromebookが他校より4年古いと学期の第3週に判明するのは、試験導入なら取り返しのつく問題ですが、全体展開では深刻な問題です。
     </p>
 
+    {labFigure('custom', 'ja')}
+
     <h2>グループはどのように試験導入を設計すべきか</h2>
 
     <p>
@@ -78,6 +81,8 @@ export const content = (
         <strong>アクセス。</strong> 具体的には、普段は実習に参加できない生徒が参加したかどうかです。出席に困難を抱える生徒、医療上の配慮が必要な生徒、実験室環境に不安を感じる生徒、特別な教育的支援を必要とする生徒。仮想実験室がデータに表れる効果を最も生みやすいのは、この層です。
       </li>
     </ul>
+
+    {labFigure('log', 'ja')}
 
     <h2>調達は中央集約か、各校委任か</h2>
 

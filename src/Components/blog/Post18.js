@@ -22,7 +22,7 @@ const ContactCTA = () => {
   const language = getCurrentLanguage();
   return (
     <p>
-      Ready to see physics-first virtual labs that work on any device? <a href={getLocalizedPath("/contact", language)}>Get in touch</a> to schedule a demonstration.
+      Want to try a virtual lab on your school computers? <a href={getLocalizedPath("/contact", language)}>Get in touch</a> to schedule a demonstration.
     </p>
   );
 };
@@ -117,7 +117,7 @@ export const content = (
         <tr>
           <td style={{ padding: '0.75rem', borderBottom: '1px solid #ddd' }}>Homework access</td>
           <td style={{ padding: '0.75rem', borderBottom: '1px solid #ddd' }}>Not possible</td>
-          <td style={{ padding: '0.75rem', borderBottom: '1px solid #ddd' }}>Any home device</td>
+          <td style={{ padding: '0.75rem', borderBottom: '1px solid #ddd' }}>Desktop computer or laptop</td>
         </tr>
         <tr>
           <td style={{ padding: '0.75rem', borderBottom: '1px solid #ddd' }}>Technology obsolescence risk</td>
@@ -141,7 +141,7 @@ export const content = (
     </p>
     <ul>
       <li><strong>If VR thrives:</strong> Our platform already supports it. Add headsets whenever it makes sense for your context.</li>
-      <li><strong>If VR stalls:</strong> Your investment in WhimsyLabs continues to deliver value through web and mobile access</li>
+      <li><strong>If VR stalls:</strong> Pupils can still run practicals in a desktop browser.</li>
       <li><strong>If something new emerges:</strong> Our platform-agnostic approach means we can adapt to whatever comes next</li>
     </ul>
 

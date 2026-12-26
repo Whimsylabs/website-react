@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 import React from "react";
 export const title = "Laboratorios virtuales para escuelas online: ciencia a distancia";
 export const description =
@@ -29,6 +30,8 @@ export const content = (
     <p>
       Estas escuelas hacen casi todo al menos tan bien como un centro presencial, y algunas cosas mejor. La enseñanza en directo en grupos reducidos, los horarios flexibles y una accesibilidad real para el alumnado que no puede acudir a un edificio son fortalezas auténticas. Luego llegan las ciencias, y el modelo choca con un muro que ninguna cantidad de buena docencia permite salvar: en algún momento, el estudiante tiene que manipular el material de laboratorio.
     </p>
+
+    {labFigure('bench', 'es')}
 
     <h2>¿Por qué las prácticas de ciencias son la parte más difícil de la escolarización online?</h2>
 
@@ -84,6 +87,8 @@ export const content = (
     <p>
       <strong>Tiene que funcionar de forma asíncrona.</strong> Una escuela que combina horarios del Reino Unido, Oriente Medio y el Sudeste Asiático tiene alumnos trabajando a cualquier hora. El trabajo práctico que exige un profesor presente en tiempo real es trabajo práctico al que una parte de la cohorte no puede acceder.
     </p>
+
+    {labFigure('flasks', 'es')}
 
     <h2>¿Satisface el trabajo práctico simulado a las juntas examinadoras?</h2>
 

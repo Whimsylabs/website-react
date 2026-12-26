@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 // German - post5: Lernen Sie WhimsyCat kennen: Der revolutionäre KI-Tutor, der die wissenschaftliche Bildung transformiert
 import React from "react";
 
@@ -43,15 +44,7 @@ export const content = (
       und liefert kontextuelle Anleitung mit branchenführender Präzision.
     </p>
 
-    <img
-      src="/images/logo.png"
-      alt="whimsycat!"
-      className="rounded shadow center limited-size"
-    />
-    <p className="caption">
-      WhimsyCat basiert auf unserem Logo, unserem Symbol für die Verkörperung 
-      wissenschaftlicher Neugier und Verspieltheit.
-    </p>
+    {labFigure('cat', 'de')}
 
     <h3>Proaktive Lernunterstützung: Über abfragebasierte Hilfe hinaus</h3>
 
@@ -179,6 +172,8 @@ export const content = (
       </a>
       ).
     </p>
+
+    {labFigure('coach', 'de')}
 
     <h3>Ethisches KI-Design: Transparenz und Lehrerunterstützung und -verbesserung</h3>
 

@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 import React from "react";
 export const title = "教師の76%がAIを使用。66%が批判的思考の低下を実感";
 export const description =
@@ -64,6 +65,8 @@ export const content = (
       ）。
     </p>
 
+    {labFigure('practice', 'ja')}
+
     <h2>なぜ教員は自分にはAIを歓迎し、生徒には警戒するのか</h2>
 
     <p>
@@ -116,6 +119,8 @@ export const content = (
       その結果生まれるのは、NEUの組合員が引いた線の正しい側で動くAIです。批判的思考を育てる格闘は外部委託されずに守られ、生徒がWhimsyCatに思考を丸投げしようとしてもできません。さらに、私たちの評価は最終的な答えではなくプロセスを採点するため、生徒の推論は、本人のものかどうか分からない体裁の整った成果物の陰に隠れるのではなく、教員に見える形になります。教員がNEUに伝えたのは、専門職を置き換えるのではなく、高度な専門性を支えるAIが欲しいということでした。それは一つの仕様書であり、私たちが作り上げてきたものはまさにその仕様に沿っています。
     </p>
 
+    {labFigure('trial', 'ja')}
+
     <h2>方針のない49%は何をすべきか</h2>
 
     <p>
@@ -141,7 +146,7 @@ export const content = (
       <ul>
         <li>
           <a href="/jp/blog/oecd-ai-learning-paradox-virtual-labs/">
-            AIが成績を127%押し上げた。その後、生徒は考えられなくなった。
+            AIのヒントがなくても自力で解けるか
           </a>
         </li>
         <li>
@@ -156,7 +161,7 @@ export const content = (
         </li>
         <li>
           <a href="/blog/dfe-ai-safety-standards-tutor-checklist/">
-            WhimsyCatがチャット画面なしでDfEのAI安全基準を満たす方法
+            理科の授業で使うAIの確認項目
           </a>
         </li>
       </ul>

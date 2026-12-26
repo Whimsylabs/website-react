@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 // English - Post 33: EdTech Critics Response
 import React from "react";
 
@@ -81,6 +82,8 @@ export const content = (
       reinforces this point: <em>"without a human-centered strategy, even the best technology will fail."</em> Many schools purchased the technology without purchasing the strategy to implement it effectively.
     </p>
 
+    {labFigure('wire', 'en')}
+
     <h2>What Makes Active Learning Different?</h2>
 
     <p>
@@ -144,6 +147,8 @@ export const content = (
     <p>
       Our sandbox approach extends this further. Rather than following predetermined recipes, students design their own experiments. Given a problem such as "determine the concentration of this unknown acid," they must select appropriate equipment, plan their procedure, execute the techniques, analyse their results, and iterate when things don't work as expected. This is what scientists actually do. It requires active engagement at every step.
     </p>
+
+    {labFigure('pink', 'en')}
 
     <h2>Can AI Assessment Be Meaningful Rather Than Threatening?</h2>
 
@@ -210,7 +215,7 @@ export const content = (
     <h2>What Evidence Supports This Approach?</h2>
 
     <p>
-      We do not ask anyone to accept these claims on faith. At BETT 2025, students themselves voted for WhimsyLabs in the <strong>Kids' Choice Awards</strong>, recognising the platform for making science engaging and accessible. At BETT 2026, <strong>Tech & Learning named us Best of BETT</strong>. These are not marketing awards. They represent recognition from educators and students who actually used the product and found it valuable.
+      Pupils chose WhimsyLabs for a Kids Judge Bett award in 2025. In 2026, Tech &amp; Learning featured our virtual science lab in its coverage of the show.
     </p>
 
     <p>
@@ -243,7 +248,7 @@ export const content = (
     <ul>
       <li>
         <a href="/blog/oecd-ai-learning-paradox-virtual-labs/">
-          The OECD AI Learning Paradox: Why GenAI Fails Students (And How Virtual Labs Succeed)
+          What Can Pupils Do After the AI Hints Stop?
         </a>
       </li>
       <li>
@@ -253,7 +258,7 @@ export const content = (
       </li>
       <li>
         <a href="/blog/pearson-webinar-vr-assessment-ai-age/">
-          Assessment in the Age of AI: Join Our Pearson Webinar
+          Practical assessment in the age of AI | Pearson webinar
         </a>
       </li>
     </ul>

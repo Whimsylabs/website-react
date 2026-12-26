@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 import React from "react";
 export const title = "Your School's VR Headsets Just Lost Their Roadmap";
 export const description =
@@ -56,6 +57,8 @@ export const content = (
       None of this switches anyone's headsets off. Devices already deployed keep working, existing enrolment keeps functioning, and the management layer is now free, which is a genuine short-term saving. But in procurement terms, the platform now has a published support horizon and no published successor. That combination has a name in IT planning: a support cliff.
     </p>
 
+    {labFigure('manual', 'en')}
+
     <h2>Why Does This Matter for Schools in Particular?</h2>
 
     <p>
@@ -97,6 +100,8 @@ export const content = (
     <p>
       Third, and most importantly, audit your software, not just your hardware. For every VR application your teachers rely on, ask one question: <strong>if these headsets disappeared tomorrow, would the learning survive?</strong> If an application only exists on one platform, the answer is no, and every lesson plan built on it inherits the hardware's expiry date. If the application runs on the devices you already own in quantity, the answer is yes, and the headsets become what they always should have been: an enhancement, not a dependency.
     </p>
+
+    {labFigure('sandbox', 'en')}
 
     <h2>How Do You Choose Lab Software That Outlives the Headset?</h2>
 

@@ -1,3 +1,4 @@
+import { labFigure } from '../../i18n/labFigure';
 import React from "react";
 
 export const title = "When AI Misreads 'At Least One': Why Text-Based Grading Fails";
@@ -71,6 +72,8 @@ export const content = (
       Research on automated essay scoring has documented these failures extensively. AI systems penalise unconventional sentence structures even when the scientific content is accurate. They reward verbose, confident-sounding prose over concise, accurate responses. They show consistent bias patterns that disadvantage certain writing styles regardless of the knowledge being demonstrated.
     </p>
 
+    {labFigure('tools', 'en')}
+
     <h2>The Hidden Costs of AI Grading Errors</h2>
 
     <p>
@@ -125,6 +128,8 @@ export const content = (
     <p>
       A student from Germany, Japan, or Spain performs the same pipetting motion. A student who speaks English as a second language demonstrates the same understanding by swirling a flask at the right moment. The universal language of scientific procedure transcends the ambiguities that plague text-based AI grading.
     </p>
+
+    {labFigure('record', 'en')}
 
     <h2>What About Written Communication Skills?</h2>
 

@@ -127,7 +127,8 @@
 .post-header-image img {
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    object-fit: contain;
+    background: #efedfa;
     object-position: center;
     transition: transform 0.3s ease;
 }
@@ -1152,3 +1153,28 @@
         padding: 12px;
     }
 }
+
+.single-post .lab-figure {
+    margin: 2rem auto;
+    max-width: 700px;
+    text-align: center;
+}
+.single-post .lab-figure img {
+    width: 100%;
+    height: auto;
+    margin: 0 auto;
+}
+.single-post .lab-figure figcaption {
+    margin: .9rem auto 0;
+    max-width: 60ch;
+    color: #48446d;
+    font-size: 1rem;
+    line-height: 1.55;
+}
+.single-post .lab-figure--kidney img,
+.single-post .lab-figure--cat img {
+    background: #20194c;
+}
+.single-post .lab-figure--cat { max-width: 310px; }
+.single-post .lab-figure--kidney,
+.single-post .lab-figure--displacement { max-width: 490px; }

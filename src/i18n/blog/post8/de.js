@@ -1,8 +1,9 @@
+import { labFigure } from '../../labFigure';
 // German - post8: Wie virtuelle Labore die MINT-Lehrkräftemangel-Krise lösen: Eine britische und globale Perspektive
 import React from "react";
 
-export const title = "Virtuelle Labore lösen MINT-Lehrermangel: UK & Global";
-export const description = "Erfahren Sie, wie WhimsyLabs' KI-Labore den MINT-Lehrkräftemangel durch 24/7-Nachhilfe und automatisierte Bewertung lösen.";
+export const title = "Virtuelle Labore bei Lehrkräftemangel";
+export const description = "Wie Lehrkräfte mit virtuellen Versuchen und Aufzeichnungen gezielt Zeit für die Beobachtung praktischer Fertigkeiten einplanen können.";
 export const keywords = [
   "STEM-Lehrkräftemangel",
   "virtuelle Labore für Schulen",
@@ -48,15 +49,7 @@ export const content = (
     </p>
 
     <p>
-      Der Mangel resultiert aus mehreren miteinander verbundenen Faktoren. Etwa 50% der Lehrkräfte, die planen, den Beruf 2024/25 zu verlassen, nannten hohe Stressbelastung und Erschöpfung als Hauptgrund. Laborbasierte Fächer stehen vor zusätzlichen Belastungen: das Management gefährlicher Chemikalien, die Wartung teurer Ausrüstung, die Beaufsichtigung komplexer praktischer Arbeiten und die Bereitstellung individualisierter Rückmeldungen zur Technik, all dies bei Klassengrößen, die oft 30:1 überschreiten. Forschung zeigt, dass MINT-Lehrkräfte signifikant höheren Arbeitsstress im Vergleich zu anderen Fächern berichten, wobei Laborvorbereitung und Benotung durchschnittlich 3,5 zusätzliche Stunden pro Woche in Anspruch nehmen (
-      <a
-        href="https://www.employment-studies.co.uk/news/why-recruitment-and-retainment-teachers-so-challenging"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        Institute for Employment Studies, 2024
-      </a>
-      ).
+      Wie Lehrkräfte mit virtuellen Versuchen und Aufzeichnungen gezielt Zeit für die Beobachtung praktischer Fertigkeiten einplanen können.
     </p>
 
     <p>
@@ -71,6 +64,8 @@ export const content = (
       ). Die Auswirkungen sind in Gebieten mit hohem Bedarf und ländlichen Gebieten am stärksten und schaffen Bildungswüsten, wo Schüler minimalen Zugang zu qualifizierten MINT-Lehrkräften haben.
     </p>
 
+    {labFigure('bench', 'de')}
+
     <h2>Wie reduzieren virtuelle Labore die Arbeitsbelastung von Lehrkräften?</h2>
 
     <p>
@@ -84,15 +79,7 @@ export const content = (
     </p>
 
     <p>
-      Unser System reduziert die Benotungszeit um geschätzte 3,5 Stunden pro Woche pro Lehrkraft und bietet gleichzeitig umfassendere Rückmeldungen, als menschlich im großen Maßstab möglich wäre. Forschung zur KI-unterstützten Bewertung zeigt, dass intelligente Nachhilfesysteme die menschliche Benotungsgenauigkeit erreichen oder übertreffen können, während sie sofortiges Feedback bieten, das die Lernergebnisse verbessert (
-      <a
-        href="https://slejournal.springeropen.com/articles/10.1186/s40561-025-00389-y"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        Zhang et al., 2025
-      </a>
-      ).
+      Vergleichen Sie, wie zwei Lernende den Endpunkt einer Titration bestimmt haben. Prüfen Sie ihre Messwerte und entscheiden Sie, was die Klasse weiter üben soll.
     </p>
 
     <p>
@@ -161,6 +148,8 @@ export const content = (
     <p>
       Für Schulen, die mit Lehrkräftemangel konfrontiert sind, bedeutet dies, dass Schüler keine reduzierte praktische Arbeit oder eliminierte Laborerfahrungen mehr haben. Stattdessen erhalten sie unbegrenzten Zugang zu hochwertiger, beaufsichtigter (durch KI) praktischer Bildung, die authentische Fähigkeiten entwickelt, während Lehrkräfte sich auf hochwertige pädagogische Aktivitäten wie Lehrplandesign, individuelle Schülerbetreuung und die Behandlung komplexer konzeptioneller Schwierigkeiten konzentrieren können.
     </p>
+
+    {labFigure('replay', 'de')}
 
     <h2>Welche Auswirkungen hat dies auf die britische und globale Bildung?</h2>
 

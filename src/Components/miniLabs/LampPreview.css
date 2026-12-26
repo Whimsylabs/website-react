@@ -1,0 +1,5 @@
+.lamp-preview { padding: .75rem 1.25rem; border-radius: 1.25rem; background: #231953; }
+.lamp-preview .lesson-choice { justify-content: center; margin: .5rem 0; }
+.lamp-preview .lesson-choice button[aria-pressed=true] { background: #ffdf83; color: #24184b; }
+.lamp-preview svg { display: block; max-height: 235px; width: 100%; }
+.lab-page .lamp-preview p { text-align: center; color: #e6eeff; margin: 1rem auto; font-size: 1.05rem; }

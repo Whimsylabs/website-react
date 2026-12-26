@@ -1,0 +1,110 @@
+.school-guide {
+  background: white;
+  color: #1f1968;
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+.school-guide :is(h1, h2, h3, p) { margin: 0; color: inherit; text-align: start; }
+.school-guide :is(h1, h2, h3) { text-wrap: balance; font-weight: 800; line-height: 1.12; }
+.school-guide h1 { font-size: clamp(2.35rem, 4.5vw, 4.25rem); letter-spacing: -.035em; margin-block: 1.2rem; }
+.school-guide h2 { font-size: clamp(1.85rem, 3vw, 2.65rem); letter-spacing: -.025em; }
+.school-guide h3 { font-size: clamp(1.22rem, 1.8vw, 1.55rem); }
+.school-guide p { line-height: 1.65; color: #2c2753; }
+.school-guide a { color: #37248a; font-weight: 700; text-underline-offset: .2em; }
+.school-guide a:hover { text-decoration: underline; }
+.school-guide :is(a, input):focus-visible { outline: 3px solid #991c62; outline-offset: 4px; }
+.school-spread {
+  max-width: 1170px;
+  margin-inline: auto;
+  padding: clamp(2rem, 5vw, 4.5rem) clamp(1.25rem, 5vw, 3.5rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: clamp(1.8rem, 5vw, 5rem);
+  align-items: center;
+}
+.school-guide .gradient-section { padding: 0; }
+.school-hero p { font-size: clamp(1.05rem, 1.6vw, 1.22rem); }
+.school-hero .school-included { margin-top: .75rem; }
+.school-hero .school-action { margin-top: 1.5rem; }
+.school-guide .school-action {
+  display: inline-block;
+  background: linear-gradient(100deg, #562783, #1f4b96);
+  color: white;
+  padding: .95rem 1.85rem;
+  border-radius: 2em 0 2em 0;
+  text-decoration: none;
+  box-shadow: 0 4px 0 #1f1968;
+}
+.school-guide .school-action:hover { box-shadow: 0 6px 0 #1f1968; text-decoration: underline; }
+.school-shot, .school-quote {
+  background: white;
+  border-radius: 1.2rem;
+  box-shadow: 0 12px 25px #1f19682e;
+  margin: 0;
+}
+.school-shot { padding: .6rem; }
+.school-shot img { display: block; width: 100%; height: auto; border-radius: .8rem; }
+.school-shot figcaption { padding: .9rem .7rem .35rem; line-height: 1.5; }
+.school-shot figcaption strong {
+  display: inline-block;
+  background: #ffe374;
+  padding-inline: .35rem;
+  border-radius: .2rem;
+  transform: rotate(-2deg);
+  margin-inline-end: .25rem;
+}
+.school-quote { padding: clamp(1.2rem, 3vw, 2.25rem); }
+.school-quote label { font-weight: 700; font-size: 1.15rem; }
+.school-quote input {
+  display: block;
+  width: 100%;
+  background: #fcfbff;
+  color: #1f1968;
+  font-size: 1.3rem;
+  padding: .55rem .8rem;
+  border: 1px solid #5c46a3;
+  border-radius: .45rem;
+  margin-block: .7rem 1.25rem;
+}
+.school-quote p { font-size: .95rem; }
+.school-quote input { box-sizing: border-box; }
+.school-quote button { border: 0; font: inherit; font-weight: 700; }
+.school-quote button:focus-visible { outline: 3px solid #991c62; outline-offset: 4px; }
+.school-lesson, .school-feedback { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); align-items: start; }
+.school-feedback { border-bottom: 2px solid #ddd4fa; scroll-margin-top: 6rem; }
+.school-feedback p { margin-top: 1rem; }
+.school-feedback blockquote { margin: .7rem 0 1.55rem; color: #292449; line-height: 1.65; }
+.school-feedback blockquote:last-child {
+  background: #f3edff;
+  padding: 1rem 1.2rem;
+  border-inline-start: .3rem solid #a47de4;
+  margin-bottom: 0;
+}
+.school-question img {
+  object-fit: contain;
+  margin-bottom: .7rem;
+  filter: brightness(0) saturate(100%) invert(15%) sepia(45%) saturate(2600%) hue-rotate(227deg);
+}
+.school-question p { margin-top: 1rem; font-size: 1.08rem; }
+.school-evidence section { margin-bottom: 1.55rem; }
+.school-evidence section:last-child { margin-bottom: 0; }
+.school-evidence p { margin-block: .45rem; }
+.school-evidence .school-rubric-intro { font-size: 1.08rem; margin-block: 0 1.3rem; }
+.school-evidence .school-note { border-inline-start: .3rem solid #bea1fa; padding-inline-start: 1.1rem; }
+.school-modes { border-block: 1px solid #d8d3f6; scroll-margin-top: 6rem; }
+.school-modes h3 { margin-top: 1.25rem; }
+.school-modes p { margin-top: .8rem; }
+.school-notes { margin-top: 1.5rem; scroll-margin-top: 6rem; }
+.school-guide ul { margin: .8rem 0 0; padding: 0; list-style: none; }
+.school-guide li + li { margin-top: .6rem; }
+.school-more { background: #f2edff; }
+.school-more .school-spread { padding-block: 2.2rem; }
+.school-more .school-action { justify-self: end; }
+@media (max-width: 780px) {
+  .school-spread { grid-template-columns: minmax(0, 1fr); }
+  .school-shot { width: min(100%, 460px); justify-self: center; }
+  .school-more .school-action { justify-self: start; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .school-guide .bubble { visibility: hidden; }
+}

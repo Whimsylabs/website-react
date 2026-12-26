@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 import React from "react";
 
 export const title = "Les Enseignants Sont les Experts. Nous Créons les Outils.";
@@ -11,7 +12,7 @@ export const content = (
     <figure className="blog-image">
       <img
         src="/images/custom.jpg"
-        alt="Enseignante de sciences utilisant le concepteur d'expériences WhimsyLabs sur tablette"
+        alt="L’éditeur affiche le matériel et les réactifs d’un titrage."
         style={{ width: '100%', maxWidth: '700px', margin: '0 auto 1.5rem', display: 'block', borderRadius: '8px' }}
       />
       <figcaption style={{ textAlign: 'center', fontStyle: 'italic', color: '#666', marginBottom: '1.5rem' }}>
@@ -72,6 +73,8 @@ export const content = (
     <p>
       Le moteur physique fait le reste. Quel que soit l'équipement et les réactifs que vous spécifiez, le laboratoire virtuel les simule avec précision. Les élèves obtiennent des mesures réalistes, un retour approprié sur la technique et la sensation authentique du travail de laboratoire.
     </p>
+
+    {labFigure('goggles', 'fr')}
 
     <h2>Pourquoi le contrôle de l'enseignant est important</h2>
     <p>
@@ -149,7 +152,7 @@ export const content = (
       Nous avons donc construit WhimsyLabs sur une prémisse différente : les enseignants sont les experts de l'enseignement. Nous sommes juste des experts dans la construction de laboratoires virtuels. Quand nous restons dans notre domaine et vous donnons le contrôle, les élèves obtiennent le meilleur des deux mondes.
     </p>
     <p>
-      Si vous êtes un enseignant qui veut des laboratoires virtuels qui fonctionnent comme vous, nous serions ravis de vous montrer à quoi cela ressemble. <a href="/contact/">Contactez-nous</a> et nous organiserons une démonstration.
+      Si vous êtes un enseignant qui veut des laboratoires virtuels qui fonctionnent comme vous, nous serions ravis de vous montrer à quoi cela ressemble. <a href="/fr/contact/">Contactez-nous</a> et nous organiserons une démonstration.
     </p>
 
     <div className="references-section">
@@ -198,7 +201,7 @@ export const content = (
       <li><a href="/fr/blog/sandbox-learning-revolution-stem-education/">La révolution de l'apprentissage bac à sable : Pourquoi la liberté d'échouer est essentielle</a></li>
       <li><a href="/fr/blog/whimsycat-ai-tutor-transforming-science-education/">Découvrez WhimsyCat : L'IA qui soutient, pas qui remplace</a></li>
       <li><a href="/fr/blog/edtech-vendor-security-questions-powerschool/">10 questions à poser aux fournisseurs EdTech après la faille PowerSchool</a></li>
-      <li><a href="/blog/royal-society-partnership-grants-vr-science-labs/">Écoles britanniques : Obtenez £3 000 pour des laboratoires scientifiques VR</a></li>
+      <li><a href="/blog/royal-society-partnership-grants-vr-science-labs/">Aides de la Royal Society pour les écoles en 2027</a></li>
     </ul>
   </>
 );

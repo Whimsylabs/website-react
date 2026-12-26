@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 // French - post3: Apprentissage pratique : La dissection virtuelle de rein améliore l'engagement des étudiants SEND
 import React from "react";
 
@@ -26,6 +27,8 @@ export const content = (
       une technologie de simulation de microscope sophistiquée inégalée sur le
       marché éducatif.
     </p>
+
+    {labFigure('kidney', 'fr')}
 
     <p>
       Contrairement aux laboratoires VR conventionnels qui guident les étudiants

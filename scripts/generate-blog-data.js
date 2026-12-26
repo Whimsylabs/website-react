@@ -9,6 +9,29 @@ const path = require('path');
 // and only published in the given languages; posts not listed are published in all.
 const blogPostLanguageRestrictions = require('../src/i18n/blogPostLanguageRestrictions.json');
 
+// Keyword exports can use single or double quotes, comments and multiple
+// strings on one line. Parse the array without executing the post module.
+function readKeywords(match, source) {
+  try {
+    return parseKeywords(match);
+  } catch (error) {
+    // A malformed optional field must never remove a published article.
+    console.warn('Ignoring keywords for ' + source + ': ' + error.message);
+    return null;
+  }
+}
+
+function parseKeywords(match) {
+  if (!match) return null;
+  const ast = require('@babel/core').parseSync('[' + match[1] + ']', {
+    babelrc: false, configFile: false,
+  });
+  return ast.program.body[0].expression.elements.map(item => {
+    if (item?.type !== 'StringLiteral') throw new Error('Expected a string keyword');
+    return item.value;
+  });
+}
+
 const blogPosts = [
   'post1', 'post2', 'post3', 'post4', 'post5', 'post6',
   'post7', 'post8', 'post9', 'post10', 'post11', 'post12',
@@ -16,7 +39,7 @@ const blogPosts = [
   'post21', 'post22', 'post23', 'post24', 'post25', 'post26', 'post27', 'post28', 'post29', 'post30',
   'post31', 'post32', 'post33', 'post34', 'post35', 'post36', 'post37', 'post38', 'post39', 'post40',
   'post41', 'post42', 'post43', 'post44', 'post45', 'post46', 'post47', 'post48', 'post49', 'post50',
-  'post51', 'post52', 'post53', 'post54', 'post55'
+  'post51', 'post52', 'post53', 'post54', 'post55', 'post56', 'post57', 'post58', 'post59'
 ];
 const supportedLanguages = ['en', 'de', 'fr', 'es', 'ja'];
 
@@ -24,69 +47,19 @@ const supportedLanguages = ['en', 'de', 'fr', 'es', 'ja'];
 // src/Components/Blog.js and src/Components/BlogPost.js. Add new posts HERE only.
 const postIdToSlug = require('../src/i18n/blogPostSlugs.json');
 
-// Dates from the original blog components
-const postDates = {
-  post1: "2025-01-27",
-  post2: "2025-02-03",
-  post3: "2025-03-19",
-  post4: "2025-04-15",
-  post5: "2025-05-10",
-  post6: "2025-06-05",
-  post7: "2025-07-01",
-  post8: "2025-07-15",
-  post9: "2025-08-01",
-  post10: "2025-08-15",
-  post11: "2025-09-01",
-  post12: "2025-09-15",
-  post13: "2025-10-01",
-  post14: "2025-10-15",
-  post15: "2025-12-05",
-  post16: "2026-01-12",
-  post17: "2026-01-22",
-  post18: "2026-01-24",
-  post19: "2026-01-26",
-  post20: "2026-01-28",
-  post21: "2026-01-30",
-  post22: "2026-02-01",
-  post23: "2026-02-03",
-  post24: "2026-02-05",
-  post25: "2026-02-07",
-  post26: "2026-02-09",
-  post27: "2026-02-11",
-  post28: "2026-02-12",
-  post29: "2026-02-13",
-  post30: "2026-02-14",
-  post31: "2026-02-15",
-  post32: "2026-02-17",
-  post33: "2026-02-18",
-  post34: "2026-02-25",
-  post35: "2026-03-11",
-  post36: "2026-03-11",
-  post37: "2026-03-11",
-  post38: "2026-03-11",
-  post39: "2026-03-19",
-  post40: "2026-03-19",
-  post41: "2026-06-15",
-  post42: "2026-06-25",
-  post43: "2026-06-27",
-  post44: "2026-07-15",
-  post45: "2026-07-16",
-  post46: "2026-07-16",
-  post47: "2026-07-16",
-  post48: "2026-07-16",
-  post49: "2026-07-16",
-  post50: "2026-07-17",
-  post51: "2026-07-29",
-  post52: "2026-07-30",
-  post53: "2026-07-31",
-  post54: "2026-08-03",
-  post55: "2026-08-04",
-};
+// Keep the publication date consistent in the catalogue, static HTML and client.
+const postDates = require('../src/i18n/blogDates.json');
 
 async function generateBlogData() {
   console.log('🔄 Generating static blog data...');
   
   const blogData = {};
+  for (const id of blogPosts) {
+    const date = postDates[id];
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || new Date(date).toISOString().slice(0,10) !== date) {
+      throw new Error('Missing or invalid publication date for ' + id);
+    }
+  }
   
   for (const language of supportedLanguages) {
     blogData[language] = [];
@@ -118,21 +91,7 @@ async function generateBlogData() {
           const description = descriptionMatch ? descriptionMatch[1] : 'Blog post description';
           const hasContent = !!contentMatch;
 
-          // Parse keywords array if it exists
-          let keywords = null;
-          if (keywordsMatch) {
-            try {
-              const keywordsString = keywordsMatch[1]
-                .split('\n')
-                .map(line => line.trim())
-                .filter(line => line && !line.startsWith('//'))
-                .map(line => line.replace(/^["']|["'],?$/g, ''))
-                .filter(k => k);
-              keywords = keywordsString;
-            } catch (e) {
-              console.warn(`Could not parse keywords for ${postId} in ${language}`);
-            }
-          }
+          const keywords = readKeywords(keywordsMatch, postId + '/' + language);
           
           // For now, we'll mark that content exists but won't try to render it here
           // The BlogPost component will handle the actual content rendering
@@ -165,21 +124,7 @@ async function generateBlogData() {
               const title = titleMatch ? titleMatch[1] : `Blog Post ${postId}`;
               const description = descriptionMatch ? descriptionMatch[1] : 'Blog post description';
 
-              // Parse keywords array if it exists
-              let keywords = null;
-              if (keywordsMatch) {
-                try {
-                  const keywordsString = keywordsMatch[1]
-                    .split('\n')
-                    .map(line => line.trim())
-                    .filter(line => line && !line.startsWith('//'))
-                    .map(line => line.replace(/^["']|["'],?$/g, ''))
-                    .filter(k => k);
-                  keywords = keywordsString;
-                } catch (e) {
-                  console.warn(`Could not parse keywords for ${postId} in English fallback`);
-                }
-              }
+              const keywords = readKeywords(keywordsMatch, postId + '/' + language);
 
               blogData[language].push({
                 id: postId,
@@ -228,4 +173,4 @@ if (require.main === module) {
   generateBlogData().catch(console.error);
 }
 
-module.exports = { generateBlogData };
+module.exports = { generateBlogData, readKeywords };

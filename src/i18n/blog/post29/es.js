@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 import React from "react";
 
 export const title = "Laboratorio Virtual de Física: Simulaciones que Realmente Enseñan";
@@ -12,6 +13,8 @@ export const content = (
     <p>
       El problema es que la mayoría de las simulaciones de física no lo hacen bien. Y cuando lo hacen mal, los estudiantes aprenden intuiciones incorrectas. Eso es peor que no usar simulaciones en absoluto.
     </p>
+
+    {labFigure('lamps', 'es')}
 
     <h2>Por qué la física es única para la simulación</h2>
     <p>
@@ -63,6 +66,8 @@ export const content = (
     <p>
       La investigación confirma estos beneficios. Una revisión exhaustiva de las simulaciones de física encontró que la precisión del modelo subyacente fue el predictor más fuerte de los resultados de aprendizaje (<a href="https://doi.org/10.1103/PhysRevPhysEducRes.13.010124" target="_blank" rel="noopener noreferrer">de Jong et al., 2013</a>). La fidelidad importa.
     </p>
+
+    {labFigure('wire', 'es')}
 
     <h2>Ejemplos prácticos: Experimentos de física que funcionan</h2>
     <p>
@@ -121,6 +126,8 @@ export const content = (
       La investigación sobre el aprendizaje en laboratorio enfatiza el análisis de datos como una habilidad central que a menudo recibe atención insuficiente en los laboratorios tradicionales (<a href="https://doi.org/10.1119/1.4902381" target="_blank" rel="noopener noreferrer">Holmes et al., 2015</a>). Los laboratorios virtuales con capacidades adecuadas de exportación de datos abordan esta brecha directamente.
     </p>
 
+    {labFigure('terminal', 'es')}
+
     <h2>Lo que dice la investigación</h2>
     <p>
       La evidencia para simulaciones de física bien diseñadas es sólida. Un estudio a gran escala comparó estudiantes que aprendían de simulaciones PhET versus equipamiento práctico para circuitos eléctricos. El grupo de simulación se desempeñó significativamente mejor en evaluaciones conceptuales y mostró una comprensión más profunda de los principios subyacentes (<a href="https://doi.org/10.1119/1.2885199" target="_blank" rel="noopener noreferrer">Finkelstein et al., 2010</a>).
@@ -151,7 +158,7 @@ export const content = (
       Las palabras solo pueden describir hasta cierto punto. La física se entiende mejor a través de la experiencia.
     </p>
     <p>
-      Si enseñas física y quieres ver lo que puede hacer un motor de simulación de física genuino, <a href="/contact/">solicita una demostración</a>. Te mostraremos experimentos donde la física realmente funciona, donde los errores de los estudiantes producen consecuencias reales, y donde el análisis de datos revela relaciones físicas genuinas.
+      Si enseñas física y quieres ver lo que puede hacer un motor de simulación de física genuino, <a href="/es/contact/">solicita una demostración</a>. Te mostraremos experimentos donde la física realmente funciona, donde los errores de los estudiantes producen consecuencias reales, y donde el análisis de datos revela relaciones físicas genuinas.
     </p>
     <p>
       Tus estudiantes merecen simulaciones que enseñen intuiciones correctas. WhimsyLabs las proporciona.
@@ -196,7 +203,7 @@ export const content = (
     <h2>Lecturas adicionales</h2>
     <ul>
       <li><a href="/es/blog/science-real-time-physics-simulations-virtual-labs/">Física en tiempo real en laboratorios virtuales: Haciendo el aprendizaje divertido</a></li>
-      <li><a href="/es/blog/why-traditional-virtual-labs-fail-physics-engine/">Por qué los laboratorios virtuales tradicionales fallan: El problema del motor de física</a></li>
+      <li><a href="/es/blog/why-traditional-virtual-labs-fail-physics-engine/">Qué cambia un motor físico en el laboratorio virtual</a></li>
       <li><a href="/es/blog/sandbox-learning-revolution-stem-education/">La revolución del aprendizaje sandbox: Por qué la libertad de fallar es esencial</a></li>
       <li><a href="/es/blog/teachers-are-experts-custom-experiment-designer/">Los profesores son los expertos: Diseñador de experimentos personalizados</a></li>
     </ul>

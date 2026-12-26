@@ -56,7 +56,7 @@ export const content = (
     </p>
     <img
       src="/images/handGrabbingSmall.png"
-      alt="Agarre de mano de 360 grados impresionante"
+      alt="Tres vistas de una mano virtual girando un vaso de precipitados."
       className="rounded shadow center limited-size"
     />
     <p className="caption">

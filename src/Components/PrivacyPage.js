@@ -2,19 +2,22 @@ import React from 'react';
 import Header from './Header';
 import Footer from './Footer';
 import './PrivacyPage.css';
-import StaticPageHead from './StaticPageHead';
+import PageHead from './PageHead';
 import withTranslation from './withTranslation';
+import practicalEmails from '../i18n/practicalEmails.json';
+import { leavePracticalsUrl } from '../utils/subscribeToPracticals';
 
 const PrivacyPage = ({ t, currentLang, language }) => {
+  const emailCopy = practicalEmails[language || currentLang] || practicalEmails.en;
   return (
     <main className="container-fluid text-center p-0">
-      <StaticPageHead>
+      <PageHead>
         <title>{t('privacy.title')}</title>
         <meta name="description" content={t('privacy.description')} />
         <meta name="keywords" content="WhimsyLabs privacy policy, data protection, GDPR compliance, COPPA compliance, student data privacy, educational software privacy, DPA" />
-      </StaticPageHead>
+      </PageHead>
       <Header currentLang={language} />
-      <div className="privacy-page">
+      <div id="main-content" className="privacy-page">
         <div className="container py-5">
           <div className="privacy-header">
             <h1 className="privacy-title">{t('privacy.title')}</h1>
@@ -209,6 +212,7 @@ const PrivacyPage = ({ t, currentLang, language }) => {
                 <li>{t('privacy.sections.usage.communication.item2')}</li>
                 <li>{t('privacy.sections.usage.communication.item3')}</li>
                 <li>{t('privacy.sections.usage.communication.item4')}</li>
+                <li id="practical-emails">{emailCopy.notice} <a href={leavePracticalsUrl}>{emailCopy.leave}</a>.</li>
               </ul>
             </section>
 

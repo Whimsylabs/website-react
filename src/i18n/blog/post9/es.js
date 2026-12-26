@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 // Spanish - Post 9: Tutoría de IA 24/7: Cómo las recomendaciones diarias personalizadas evitan que los estudiantes se retrasen
 import React from "react";
 
@@ -136,6 +137,8 @@ export const content = (
       El sistema de puntos crea un bucle de retroalimentación positiva: las áreas de dificultad generan recomendaciones personalizadas, completar recomendaciones desarrolla habilidades y gana puntos, los puntos ganados desbloquean recompensas en nuestra tienda (artículos cosméticos, opciones de personalización de laboratorio, acceso a entornos creativos como nuestro departamento de arte), y el progreso visible a través de puntos y recompensas desbloqueadas mantiene la motivación para continuar mejorando.
     </p>
 
+    {labFigure('practice', 'es')}
+
     <h2>¿Por qué es tan efectiva la práctica de bajo riesgo?</h2>
 
     <p>
@@ -266,7 +269,7 @@ export const content = (
       </li>
       <li>
         <a href="/es/blog/virtual-labs-solve-stem-teacher-shortage-crisis/">
-          Abordando la crisis de escasez de profesores STEM con laboratorios virtuales
+          Laboratorios virtuales ante la escasez de docentes
         </a>
       </li>
       <li>

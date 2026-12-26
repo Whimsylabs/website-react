@@ -6,8 +6,6 @@
  * or cause errors if the CRM is unavailable.
  */
 
-const CRM_WEBHOOK_URL = (process.env.REACT_APP_CRM_WEBHOOK_URL || '').trim();
-
 // Timeout for CRM requests (don't block forms for too long)
 const CRM_TIMEOUT_MS = 5000;
 
@@ -37,9 +35,10 @@ export async function sendToCRM({
   message,
   metadata = {}
 }) {
-  // CRM forwarding is optional. Never send a visitor's data to their own
-  // localhost when no production endpoint was configured at build time.
-  if (!CRM_WEBHOOK_URL) return false;
+  // A static build is served to visitors. An unset destination must never
+  // send their enquiry to a service on their own machine.
+  const webhook = process.env.REACT_APP_CRM_WEBHOOK_URL;
+  if (!webhook || !/^https:\/\//i.test(webhook)) return false;
 
   // Don't send if no email (invalid submission)
   if (!email) {
@@ -56,7 +55,8 @@ export async function sendToCRM({
     job_title,
     phone,
     message,
-    source_url: typeof window !== 'undefined' ? window.location.href : '',
+    // Only send the route. A query string or fragment can contain personal data.
+    source_url: typeof window !== 'undefined' ? window.location.origin + window.location.pathname : '',
     source_page: typeof window !== 'undefined' ? window.location.pathname : '',
     submitted_at: new Date().toISOString(),
     ...metadata
@@ -69,13 +69,13 @@ export async function sendToCRM({
     }
   });
 
-  let timeoutId;
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), CRM_TIMEOUT_MS);
   try {
-    const controller = new AbortController();
-    timeoutId = setTimeout(() => controller.abort(), CRM_TIMEOUT_MS);
 
-    const response = await fetch(CRM_WEBHOOK_URL, {
+    const response = await fetch(webhook, {
       method: 'POST',
+      referrerPolicy: 'no-referrer',
       headers: {
         'Content-Type': 'application/json',
       },
@@ -84,7 +84,10 @@ export async function sendToCRM({
     });
 
     if (response.ok) {
-      console.log('CRM webhook: Form data sent successfully');
+      if (form_type === 'newsletter') {
+        const receipt = await response.json();
+        return receipt.success === true && Boolean(receipt.contact_id);
+      }
       return true;
     } else {
       console.warn('CRM webhook: Server returned', response.status);
@@ -94,7 +97,7 @@ export async function sendToCRM({
     if (error.name === 'AbortError') {
       console.warn('CRM webhook: Request timed out');
     } else {
-      console.warn('CRM webhook: Failed to send', error.message);
+      console.warn('CRM webhook: Failed to confirm delivery');
     }
     // Never throw - CRM errors should not affect the user experience
     return false;

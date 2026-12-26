@@ -1,17 +1,16 @@
 import React, { useEffect, useRef } from 'react';
 import './BubbleContainer.css';
-// Bubble images now served from public directory
+
+export const bubbleImages = [
+  '/images/bubble1.svg',
+  '/images/bubble2.svg',
+  '/images/bubble3.svg',
+  '/images/bubble4.svg'
+];
 
 const BubbleContainer = ({ children, speed = 10, restrictOverflow = false, bubbleCount = 1 }) => {
   const sectionRef = useRef(null);
   const intervalRef = useRef(null);
-  const bubbleImages = useRef([
-    '/images/bubble1.svg',
-    '/images/bubble2.svg',
-    '/images/bubble3.svg',
-    '/images/bubble4.svg'
-  ]);
-
   useEffect(() => {
     // Each instance only spawns bubbles into its own section; querying all
     // .gradient-section elements made every instance feed every section,
@@ -34,7 +33,7 @@ const BubbleContainer = ({ children, speed = 10, restrictOverflow = false, bubbl
         bubble.className = 'bubble';
 
         // Use a cached image URL to reduce HTTP requests
-        const randomBubble = bubbleImages.current[Math.floor(Math.random() * bubbleImages.current.length)];
+        const randomBubble = bubbleImages[Math.floor(Math.random() * bubbleImages.length)];
         bubble.style.backgroundImage = `url(${randomBubble})`;
         bubble.style.left = `${Math.random() * 97}%`;
         bubble.style.animationDuration = `${speed}s`;

@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 import React from "react";
 export const title = "Déployer les laboratoires virtuels dans un groupe scolaire";
 export const description =
@@ -44,6 +45,8 @@ export const content = (
       <strong>Les écarts techniques ont été découverts trop tard.</strong> Le parc informatique d'un réseau n'est jamais homogène, quoi qu'en dise la stratégie numérique. Découvrir en troisième semaine de trimestre que les Chromebooks d'un établissement ont quatre ans de plus que ceux des autres est un problème rattrapable dans une expérimentation et un problème grave à grande échelle.
     </p>
 
+    {labFigure('custom', 'fr')}
+
     <h2>Comment structurer une expérimentation à l'échelle d'un réseau ?</h2>
 
     <p>
@@ -78,6 +81,8 @@ export const content = (
         <strong>L'accès.</strong> Plus précisément : les élèves qui manquent habituellement les travaux pratiques y ont-ils participé ? Les élèves ayant des difficultés d'assiduité, des besoins médicaux, de l'anxiété face aux environnements de laboratoire ou des besoins éducatifs particuliers constituent le groupe pour lequel les laboratoires virtuels produisent le plus souvent un effet visible dans les données.
       </li>
     </ul>
+
+    {labFigure('log', 'fr')}
 
     <h2>L'achat doit-il être centralisé ou délégué ?</h2>
 

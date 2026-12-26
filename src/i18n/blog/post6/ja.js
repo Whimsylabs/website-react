@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 // Japanese - post6: サンドボックス学習革命：STEM教育において失敗する自由がなぜ不可欠なのか
 import React from "react";
 
@@ -94,6 +95,8 @@ export const content = (
       </a>
       ）。
     </p>
+
+    {labFigure('sandbox', 'ja')}
 
     <h3>多様なアプローチ、多様な学習者</h3>
 

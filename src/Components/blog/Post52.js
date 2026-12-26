@@ -1,3 +1,4 @@
+import { labFigure } from '../../i18n/labFigure';
 import React from "react";
 
 export const title = "The Flipped Practical: Arrive at the Bench Competent";
@@ -39,6 +40,8 @@ export const content = (
     <p>
       By the time they enter the laboratory they already know the sequence of operations, which piece of apparatus does what, where the hazards are, what PPE the task requires, and what the experiment looks like when it goes wrong. The briefing has already happened, in a place where getting it wrong cost nothing.
     </p>
+
+    {labFigure('goggles', 'en')}
 
     <h2>Why Does This Change What a Lab Session Can Be?</h2>
 
@@ -92,6 +95,8 @@ export const content = (
       This is the argument we have made at length about{" "}
       <a href="/blog/physicality-in-virtual-labs/">physicality in virtual labs</a>, and the flipped practical is where it pays off most concretely. Muscle memory built in simulation is the entire mechanism by which the model saves time later.
     </p>
+
+    {labFigure('practice', 'en')}
 
     <h2>How Do You Actually Run It?</h2>
 

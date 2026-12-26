@@ -5,12 +5,14 @@
 
 const fs = require('fs');
 const path = require('path');
+const { extractValidPathsFrom404 } = require('./validate-404-redirects');
 
 function validateRedirectsAndMetadata() {
   console.log('🔍 Validating redirects and metadata configuration...');
   
   const buildDir = path.join(__dirname, '..', 'build');
   const redirectsFile = path.join(__dirname, '..', 'public', '_redirects');
+  const pagesRoutes = new Set(extractValidPathsFrom404(path.join(__dirname, '..', 'public', '404.html')));
   const metadataInjectorFile = path.join(__dirname, 'metadata-injector.js');
   
   let errors = [];
@@ -25,9 +27,26 @@ function validateRedirectsAndMetadata() {
   console.log(`🔄 Found ${redirectRules.length} redirect rules`);
   
   // 3. Load metadata routes from metadata-injector.js
-  const metadataRoutes = loadMetadataRoutes(metadataInjectorFile);
+  const metadataRoutes = [
+    ...loadMetadataRoutes(metadataInjectorFile),
+    ...Object.keys(require('../src/i18n/learningPageMetadata')('en'))
+  ];
   console.log(`📋 Found ${metadataRoutes.length} metadata routes`);
   
+  // The old educator pages are redirect documents, with a canonical on the new route.
+  const { isRedirectStub } = require('./is-redirect-stub');
+  const languages = (process.env.BUILD_LANGUAGES || 'en,es,fr,de,jp').split(',');
+  for (const lang of languages) {
+    const prefix = lang === 'en' ? '' : '/' + lang;
+    const oldPath = path.join(buildDir, prefix, 'services/index.html');
+    const newPath = path.join(buildDir, prefix, 'educators/index.html');
+    const target = prefix + '/educators/';
+    const stub = fs.existsSync(oldPath) ? fs.readFileSync(oldPath, 'utf8') : '';
+    if (!isRedirectStub(stub) || !stub.includes('0; url=' + target + '"') ||
+        !stub.includes('rel="canonical" href="https://whimsylabs.ai' + target + '"') || !fs.existsSync(newPath)) {
+      errors.push('Broken educator redirect to ' + target);
+    }
+  }
   // 4. Validate each HTML page
   htmlPages.forEach(pagePath => {
     const route = convertToRoute(pagePath);
@@ -38,14 +57,13 @@ function validateRedirectsAndMetadata() {
     }
     
     // Check for missing redirect rule
-    const hasRedirectRule = redirectRules.some(rule => 
-      rule.from === route || rule.from === route.replace(/\/$/, '')
-    );
+    const hasRedirectRule = pagesRoutes.has(route.replace(/\/$/, ''));
     
     if (!hasRedirectRule) {
       errors.push(`❌ Missing redirect rule for page: ${route}`);
     }
     
+    if (route === '/services/') return; // validated with its target above
     // Check for missing metadata
     const hasMetadata = metadataRoutes.includes(route) || metadataRoutes.includes(route.replace(/\/$/, ''));
     
@@ -88,7 +106,7 @@ function validateRedirectsAndMetadata() {
   
   if (errors.length > 0) {
     console.log('\n💡 To fix these issues:');
-    console.log('1. Add missing redirect rules to public/_redirects');
+    console.log('1. Add missing GitHub Pages routes to public/404.html');
     console.log('2. Add missing metadata to scripts/metadata-injector.js getDefaultMetadata()');
     console.log('3. Run npm run build-static and redeploy');
     

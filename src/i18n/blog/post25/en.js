@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 import React from "react";
 export const title = "Virtual Chemistry Lab: A Teacher's Complete Guide";
 export const date = "2026-02-11";
@@ -14,16 +15,7 @@ export const keywords = [
 
 export const content = (
   <>
-    <figure className="blog-image">
-      <img
-        src="/images/Challenges.jpg"
-        alt="Student performing a virtual titration in WhimsyLabs chemistry simulation"
-        style={{ width: '100%', maxWidth: '700px', margin: '0 auto 1.5rem', display: 'block', borderRadius: '8px' }}
-      />
-      <figcaption style={{ textAlign: 'center', fontStyle: 'italic', color: '#666', marginBottom: '1.5rem' }}>
-        Virtual chemistry labs let students practise techniques unlimited times before touching real equipment.
-      </figcaption>
-    </figure>
+    {labFigure('pink', 'en')}
 
     <p>
       You're a chemistry teacher. You know that practical work is essential for understanding. You also know the reality: limited lab time, expensive consumables, safety concerns, and thirty students who need individual attention you can't always give. Virtual chemistry labs won't solve all of that. But they can help more than you might expect.
@@ -117,6 +109,8 @@ export const content = (
       <li>Build proper technique before any work with concentrated reagents</li>
     </ul>
 
+    {labFigure('tools', 'en')}
+
     <h2>Integrating with Your Existing Curriculum</h2>
     <p>
       Virtual labs work best when they complement physical work, not replace it. Here's how to fit them into what you're already doing.
@@ -177,7 +171,7 @@ export const content = (
       <strong>"What about students without home computer access?"</strong>
     </p>
     <p>
-      This is a genuine concern. Options include: school computer lab time, library access, tablets during registration periods, or paired work where one student has access and shares. Good virtual labs also work on smartphones, which improves accessibility.
+      Give pupils time on a school or library computer before the deadline. For WhimsyLabs homework, pupils need access to the desktop version. A phone alone won’t do yet.
     </p>
     <p>
       <strong>"How do I know students actually did the practice?"</strong>
@@ -185,6 +179,8 @@ export const content = (
     <p>
       Proper virtual lab platforms include tracking. You can see who completed which experiments, how many attempts they made, and where they struggled. This is actually more visibility than you get with physical homework.
     </p>
+
+    {labFigure('record', 'en')}
 
     <h2>WhimsyLabs Chemistry Features</h2>
     <p>
@@ -215,7 +211,7 @@ export const content = (
       Virtual chemistry labs are a tool. Like any tool, they're useful when applied appropriately and unhelpful when misused. The teachers who get the most value are the ones who think carefully about how these tools fit their specific context, students, and curriculum goals.
     </p>
     <p>
-      If you'd like to see how WhimsyLabs chemistry simulations work in practice, <a href="/contact/">get in touch</a> for a demo. We'll walk you through the platform and discuss how it might fit your teaching.
+      <a href="/contact/">Request a virtual chemistry lab trial for your class</a>. Tell us which practical you teach and which devices your students use.
     </p>
 
     <div className="references-section">
@@ -246,7 +242,7 @@ export const content = (
 
     <h2>Further Reading</h2>
     <ul>
-      <li><a href="/blog/why-traditional-virtual-labs-fail-physics-engine/">Why Traditional Virtual Labs Fail: The Physics Engine Difference</a></li>
+      <li><a href="/blog/why-traditional-virtual-labs-fail-physics-engine/">What a Physics Engine Changes in a Virtual Lab</a></li>
       <li><a href="/blog/virtual-labs-vs-physical-labs-cost-benefit-analysis/">Virtual Labs vs Physical Labs: A Cost-Benefit Analysis</a></li>
       <li><a href="/blog/whimsycat-ai-tutor-transforming-science-education/">Meet WhimsyCat: The AI Tutor That Knows When You're Stuck</a></li>
       <li><a href="/blog/teachers-are-experts-custom-experiment-designer/">Teachers Are the Experts. We Just Build the Tools.</a></li>

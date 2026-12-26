@@ -66,21 +66,12 @@ class AssetExtractor {
   getJavaScriptFiles() {
     if (!this.assetManifest) return [];
     
-    const jsFiles = [];
-    
-    // Get main JS file
-    if (this.assetManifest.files['main.js']) {
-      jsFiles.push(this.assetManifest.files['main.js']);
-    }
-    
-    // Get chunk files
-    Object.keys(this.assetManifest.files).forEach(key => {
-      if (key.includes('.chunk.js') && !key.includes('.map')) {
-        jsFiles.push(this.assetManifest.files[key]);
-      }
-    });
-    
-    return jsFiles;
+    // Respect webpack's startup order. Dynamic chunks (e.g. the opt-in lab)
+    // must only be requested when the visitor uses the corresponding feature.
+    const entrypoints = this.assetManifest.entrypoints || [];
+    const scripts = entrypoints.filter(name => name.endsWith('.js'));
+    if (!scripts.length) return [this.assetManifest.files['main.js']].filter(Boolean);
+    return scripts.map(name => name.startsWith('/') ? name : '/' + name);
   }
 
   /**

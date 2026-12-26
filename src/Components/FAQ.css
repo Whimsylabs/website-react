@@ -85,11 +85,16 @@
   transition: max-height 0.5s ease, padding 0.5s ease;
 }
 
+@media (scripting: none) {
+  .faq-answer { max-height: none !important; padding-bottom: 1rem; }
+  .faq-icon { display: none; }
+}
+
 .faq-item.active .faq-answer {
   padding: 0 1.25rem 1.25rem;
 }
 
-.faq-answer p {
+.faq-answer-text {
   margin: 0;
   color: #333;
   line-height: 1.6;
@@ -120,7 +125,7 @@
     padding: 1rem;
   }
   
-  .faq-answer p {
+  .faq-answer-text {
     font-size: 0.95rem;
   }
 }

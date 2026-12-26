@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 import React from "react";
 
 export const title = "Virtuelles Physiklabor: Simulationen, die wirklich lehren";
@@ -12,6 +13,8 @@ export const content = (
     <p>
       Das Problem ist, dass die meisten Physiksimulationen es nicht richtig machen. Und wenn sie es falsch machen, lernen Schüler falsche Intuitionen. Das ist schlimmer, als gar keine Simulationen zu verwenden.
     </p>
+
+    {labFigure('lamps', 'de')}
 
     <h2>Warum Physik einzigartig für Simulation geeignet ist</h2>
     <p>
@@ -63,6 +66,8 @@ export const content = (
     <p>
       Forschung bestätigt diese Vorteile. Eine umfassende Überprüfung von Physiksimulationen ergab, dass die Genauigkeit des zugrunde liegenden Modells der stärkste Prädiktor für Lernergebnisse war (<a href="https://doi.org/10.1103/PhysRevPhysEducRes.13.010124" target="_blank" rel="noopener noreferrer">de Jong et al., 2013</a>). Genauigkeit zählt.
     </p>
+
+    {labFigure('wire', 'de')}
 
     <h2>Praktische Beispiele: Physikexperimente, die funktionieren</h2>
     <p>
@@ -121,6 +126,8 @@ export const content = (
       Forschung zum Laborlernen betont Datenanalyse als Kernkompetenz, die in traditionellen Laboren oft unzureichende Aufmerksamkeit erhält (<a href="https://doi.org/10.1119/1.4902381" target="_blank" rel="noopener noreferrer">Holmes et al., 2015</a>). Virtuelle Labore mit richtigen Datenexport-Fähigkeiten adressieren diese Lücke direkt.
     </p>
 
+    {labFigure('terminal', 'de')}
+
     <h2>Was die Forschung sagt</h2>
     <p>
       Die Evidenz für gut gestaltete Physiksimulationen ist stark. Eine groß angelegte Studie verglich Schüler, die von PhET-Simulationen lernten, mit solchen, die praktische Ausrüstung für elektrische Stromkreise verwendeten. Die Simulationsgruppe schnitt bei konzeptuellen Bewertungen signifikant besser ab und zeigte tieferes Verständnis der zugrunde liegenden Prinzipien (<a href="https://doi.org/10.1119/1.2885199" target="_blank" rel="noopener noreferrer">Finkelstein et al., 2010</a>).
@@ -151,7 +158,7 @@ export const content = (
       Worte können nur so viel beschreiben. Physik versteht man am besten durch Erfahrung.
     </p>
     <p>
-      Wenn Sie Physik unterrichten und sehen möchten, was eine echte Physiksimulations-Engine kann, <a href="/contact/">fordern Sie eine Demo an</a>. Wir zeigen Ihnen Experimente, bei denen die Physik tatsächlich funktioniert, bei denen Schülerfehler echte Konsequenzen haben und bei denen Datenanalyse echte physikalische Beziehungen aufdeckt.
+      Wenn Sie Physik unterrichten und sehen möchten, was eine echte Physiksimulations-Engine kann, <a href="/de/contact/">fordern Sie eine Demo an</a>. Wir zeigen Ihnen Experimente, bei denen die Physik tatsächlich funktioniert, bei denen Schülerfehler echte Konsequenzen haben und bei denen Datenanalyse echte physikalische Beziehungen aufdeckt.
     </p>
     <p>
       Ihre Schüler verdienen Simulationen, die korrekte Intuitionen lehren. WhimsyLabs bietet sie.
@@ -196,7 +203,7 @@ export const content = (
     <h2>Weiterführende Lektüre</h2>
     <ul>
       <li><a href="/de/blog/science-real-time-physics-simulations-virtual-labs/">Echtzeit-Physik in virtuellen Laboren: Lernen macht Spaß</a></li>
-      <li><a href="/de/blog/why-traditional-virtual-labs-fail-physics-engine/">Warum traditionelle virtuelle Labore versagen: Das Physik-Engine-Problem</a></li>
+      <li><a href="/de/blog/why-traditional-virtual-labs-fail-physics-engine/">Was eine Physiksimulation im virtuellen Labor verändert</a></li>
       <li><a href="/de/blog/sandbox-learning-revolution-stem-education/">Die Sandbox-Lernrevolution: Warum Freiheit zum Scheitern essenziell ist</a></li>
       <li><a href="/de/blog/teachers-are-experts-custom-experiment-designer/">Lehrkräfte sind die Experten: Benutzerdefinierter Experimentdesigner</a></li>
     </ul>

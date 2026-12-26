@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 import React from "react";
 export const title = "Cascos VR vs Chromebooks para laboratorios virtuales en 2026";
 export const description =
@@ -56,6 +57,8 @@ export const content = (
       Convirtámoslo en un conjunto para una clase. Treinta cascos Quest 3S cuestan alrededor de $12,000 solo en hardware. Súmese los servicios gestionados de por vida a $100 cada uno y son otros $3,000. Después hay que añadir un carro de carga y almacenamiento, material de limpieza para cascos compartidos, tiempo del personal para mantener los dispositivos actualizados y desinfectados, y un ciclo de reposición, porque los cascos son hardware de consumo que envejece en pocos años. A lo largo de una vida útil realista de tres años, un único conjunto de aula supone un desembolso de capital de cinco cifras, con costes recurrentes encima. Y es un conjunto para una clase: treinta cascos atienden a un grupo cada vez, así que equipar a todo un curso para que trabaje a la vez multiplica la cifra.
     </p>
 
+    {labFigure('quest', 'es')}
+
     <h2>El problema de la edad que casi ningún modelo de coste contempla</h2>
 
     <p>
@@ -110,6 +113,8 @@ export const content = (
       Además aporta justo la pieza que la revisión de Frontiers identifica como el verdadero motor de las mejoras. Nuestro tutor de IA, WhimsyCat, ofrece retroalimentación pedagógica en tiempo real, adaptando la orientación a cada alumno y detectando cuándo tiene dificultades a partir de lo que hace en el laboratorio. En términos de coste por alumno, esto es una suscripción de software por alumno que funciona sobre hardware existente, sin el desembolso de capital, el ciclo de reposición ni la carga de gestión de dispositivos que conlleva una flota de cascos.
     </p>
 
+    {labFigure('wire', 'es')}
+
     <h2>Lo que los cascos siguen haciendo mejor</h2>
 
     <p>
@@ -145,7 +150,7 @@ export const content = (
         </li>
         <li>
           <a href="/es/blog/why-traditional-virtual-labs-fail-physics-engine/">
-            Por qué fallan los laboratorios virtuales sin un motor de física
+            Qué cambia un motor físico en el laboratorio virtual
           </a>
         </li>
         <li>

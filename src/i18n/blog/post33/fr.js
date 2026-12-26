@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 // French - Post 33: EdTech Critics Response
 import React from "react";
 
@@ -83,6 +84,8 @@ export const content = (
       renforce ce constat : <em>« sans une stratégie centrée sur l'humain, même la meilleure technologie échouera. »</em> De nombreuses écoles ont acheté la technologie sans acquérir la stratégie pour la mettre en œuvre efficacement.
     </p>
 
+    {labFigure('wire', 'fr')}
+
     <h2>Qu'est-ce qui distingue l'apprentissage actif ?</h2>
 
     <p>
@@ -146,6 +149,8 @@ export const content = (
     <p>
       Notre approche bac à sable va encore plus loin. Plutôt que de suivre des protocoles prédéterminés, les élèves conçoivent leurs propres expériences. Face à un problème tel que « déterminer la concentration de cet acide inconnu », ils doivent sélectionner l'équipement approprié, planifier leur procédure, exécuter les techniques, analyser leurs résultats et itérer lorsque les choses ne fonctionnent pas comme prévu. C'est ce que font réellement les scientifiques. Cela exige un engagement actif à chaque étape.
     </p>
+
+    {labFigure('pink', 'fr')}
 
     <h2>L'évaluation par IA peut-elle être pertinente plutôt que menaçante ?</h2>
 
@@ -212,7 +217,7 @@ export const content = (
     <h2>Quelles preuves soutiennent cette approche ?</h2>
 
     <p>
-      Nous ne demandons à personne d'accepter ces affirmations sur parole. À BETT 2025, les élèves eux-mêmes ont voté pour WhimsyLabs aux <strong>Kids' Choice Awards</strong>, reconnaissant la plateforme pour rendre la science engageante et accessible. À BETT 2026, <strong>Tech & Learning nous a décerné le prix Best of BETT</strong>. Ce ne sont pas des prix marketing. Ils représentent la reconnaissance d'éducateurs et d'élèves qui ont réellement utilisé le produit et l'ont trouvé précieux.
+      Les élèves nous ont décerné un prix Kids Judge Bett en 2025. En 2026, Tech &amp; Learning a présenté notre laboratoire virtuel dans son reportage sur le salon.
     </p>
 
     <p>
@@ -245,7 +250,7 @@ export const content = (
     <ul>
       <li>
         <a href="/fr/blog/oecd-ai-learning-paradox-virtual-labs/">
-          Le paradoxe de l'IA et de l'apprentissage selon l'OCDE : Pourquoi l'IA générative échoue avec les élèves (et comment les laboratoires virtuels réussissent)
+          Que font les élèves sans les indices de l’IA ?
         </a>
       </li>
       <li>
@@ -255,7 +260,7 @@ export const content = (
       </li>
       <li>
         <a href="/fr/blog/pearson-webinar-vr-assessment-ai-age/">
-          L'évaluation à l'ère de l'IA : Rejoignez notre webinaire Pearson
+          Évaluer les TP à l’ère de l’IA | Webinaire Pearson
         </a>
       </li>
     </ul>

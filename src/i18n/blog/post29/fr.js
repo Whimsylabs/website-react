@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 import React from "react";
 
 export const title = "Labo Virtuel de Physique : Simulations qui Enseignent";
@@ -12,6 +13,8 @@ export const content = (
     <p>
       Le problème est que la plupart des simulations de physique ne le font pas correctement. Et quand elles le font mal, les élèves apprennent de mauvaises intuitions. C'est pire que de ne pas utiliser de simulations du tout.
     </p>
+
+    {labFigure('lamps', 'fr')}
 
     <h2>Pourquoi la physique est unique pour la simulation</h2>
     <p>
@@ -63,6 +66,8 @@ export const content = (
     <p>
       La recherche confirme ces avantages. Une revue exhaustive des simulations de physique a trouvé que la précision du modèle sous-jacent était le prédicteur le plus fort des résultats d'apprentissage (<a href="https://doi.org/10.1103/PhysRevPhysEducRes.13.010124" target="_blank" rel="noopener noreferrer">de Jong et al., 2013</a>). La fidélité compte.
     </p>
+
+    {labFigure('wire', 'fr')}
 
     <h2>Exemples pratiques : Expériences de physique qui fonctionnent</h2>
     <p>
@@ -121,6 +126,8 @@ export const content = (
       La recherche sur l'apprentissage en laboratoire souligne l'analyse de données comme une compétence centrale qui reçoit souvent une attention insuffisante dans les laboratoires traditionnels (<a href="https://doi.org/10.1119/1.4902381" target="_blank" rel="noopener noreferrer">Holmes et al., 2015</a>). Les laboratoires virtuels avec des capacités d'exportation de données appropriées comblent directement cette lacune.
     </p>
 
+    {labFigure('terminal', 'fr')}
+
     <h2>Ce que dit la recherche</h2>
     <p>
       Les preuves pour des simulations de physique bien conçues sont solides. Une étude à grande échelle a comparé des élèves apprenant avec des simulations PhET versus du matériel pratique pour les circuits électriques. Le groupe simulation a significativement mieux performé aux évaluations conceptuelles et a montré une compréhension plus profonde des principes sous-jacents (<a href="https://doi.org/10.1119/1.2885199" target="_blank" rel="noopener noreferrer">Finkelstein et al., 2010</a>).
@@ -151,7 +158,7 @@ export const content = (
       Les mots ne peuvent décrire qu'une partie. La physique se comprend mieux par l'expérience.
     </p>
     <p>
-      Si vous enseignez la physique et voulez voir ce qu'un véritable moteur de simulation physique peut faire, <a href="/contact/">demandez une démo</a>. Nous vous montrerons des expériences où la physique fonctionne vraiment, où les erreurs des élèves produisent de vraies conséquences, et où l'analyse de données révèle de vraies relations physiques.
+      Si vous enseignez la physique et voulez voir ce qu'un véritable moteur de simulation physique peut faire, <a href="/fr/contact/">demandez une démo</a>. Nous vous montrerons des expériences où la physique fonctionne vraiment, où les erreurs des élèves produisent de vraies conséquences, et où l'analyse de données révèle de vraies relations physiques.
     </p>
     <p>
       Vos élèves méritent des simulations qui enseignent les bonnes intuitions. WhimsyLabs les fournit.
@@ -196,7 +203,7 @@ export const content = (
     <h2>Pour aller plus loin</h2>
     <ul>
       <li><a href="/fr/blog/science-real-time-physics-simulations-virtual-labs/">La physique en temps réel dans les laboratoires virtuels : Rendre l'apprentissage amusant</a></li>
-      <li><a href="/fr/blog/why-traditional-virtual-labs-fail-physics-engine/">Pourquoi les laboratoires virtuels traditionnels échouent : Le problème du moteur physique</a></li>
+      <li><a href="/fr/blog/why-traditional-virtual-labs-fail-physics-engine/">Le rôle du moteur physique dans un laboratoire virtuel</a></li>
       <li><a href="/fr/blog/sandbox-learning-revolution-stem-education/">La révolution de l'apprentissage bac à sable : Pourquoi la liberté d'échouer est essentielle</a></li>
       <li><a href="/fr/blog/teachers-are-experts-custom-experiment-designer/">Les enseignants sont les experts : Concepteur d'expériences personnalisées</a></li>
     </ul>

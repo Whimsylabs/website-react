@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 import React from "react";
 export const title = "New VR Research Confirms: Technology Without Pedagogy Falls Flat";
 export const description = "A Frontiers in Virtual Reality study followed semester-long VR use in neuroanatomy. The finding? Instructors understood VR's potential but lacked pedagogical knowledge. Here's what virtual labs need to actually work.";
@@ -57,6 +58,8 @@ export const content = (
       This gap, strong TCK but weak TPK, appears frequently in educational technology adoption. Enthusiastic teachers see the potential of a new tool. They understand its capabilities. But translating those capabilities into effective pedagogy requires a different kind of knowledge, and that knowledge is often missing.
     </p>
 
+    {labFigure('manual', 'en')}
+
     <h2>Students Felt Lost, Frustrated, and Unsure Why They Were Doing This</h2>
 
     <p>
@@ -111,6 +114,8 @@ export const content = (
       We also address the "semester-long" problem the study highlights. WhimsyLabs is designed for sustained use, not one-off demos. Our <strong>process-based assessment</strong> captures how students work across multiple sessions, tracking technique development and experimental thinking over time. Teachers get dashboards showing learning trajectories, not just single-session snapshots.
     </p>
 
+    {labFigure('goggles', 'en')}
+
     <h2>Pedagogy First, Technology Second</h2>
 
     <p>
@@ -155,7 +160,7 @@ export const content = (
       <ul>
         <li>
           <a href="/blog/oecd-ai-learning-paradox-virtual-labs/">
-            The OECD AI Learning Paradox: Why GenAI Fails Students (And How Virtual Labs Succeed)
+            What Can Pupils Do After the AI Hints Stop?
           </a>
         </li>
         <li>

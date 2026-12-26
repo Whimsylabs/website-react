@@ -1,8 +1,6 @@
 // Import separate translation modules
 const { homeTranslations } = require('./homeDataGenerator');
 const { contactTranslations } = require('./contactDataGenerator');
-const { dataSecurityCollectionTranslations } = require('./dataSecurityCollectionTranslations');
-const { blogUiTranslations } = require('./blogUiTranslations');
 
 // Translation strings for all supported languages
 const translations = {
@@ -29,16 +27,15 @@ const translations = {
 
     // Features
     features: {
-      title: "AI Science Tutor & Virtual Lab Features | WhimsyLabs",
-      description:
-        "Explore WhimsyLabs' powerful features including realistic physics simulations, AI-driven assessment, cross-platform accessibility, and immersive STEM experiments.",
+      title: "Virtual Labs for Schools & Audited AI Grading | WhimsyLabs",
+      description: "Build virtual labs for schools, try the WhimsyCat AI science tutor and check automated grading with 3D replays. Try a science practical on desktop or in VR.",
       uniqueFeatures: "AI Science Tutor & Virtual Lab Features",
       realisticSimulations: "Realistic Physics Simulations",
       realisticSimulationsDesc: "Experience true-to-life physics simulations with advanced fluid dynamics, realistic equipment handling, and authentic laboratory procedures that build real muscle memory.",
       aiAssessment: "AI-Driven Assessment",
       aiAssessmentDesc: "Our intelligent assessment system provides personalized feedback, tracks student progress, and adapts to individual learning styles for optimal educational outcomes.",
       crossPlatform: "Cross-Platform Accessibility",
-      crossPlatformDesc: "Access our virtual labs on any device - VR headsets, computers, tablets, or smartphones - ensuring learning continuity across all platforms.",
+      crossPlatformDesc: "Every package includes desktop and VR. Pupils can do homework on desktop now. Tablet support is planned for 2027.",
       immersiveExperiments: "Immersive STEM Experiments",
       seeFullFeatures: "See Full Features PDF",
     },
@@ -48,7 +45,6 @@ const translations = {
 
     // FAQ
     faq: {
-      listenToAnswer: "Listen to answer",
       title: "Virtual Lab FAQ: Pricing, Setup & Free Trials | WhimsyLabs",
       description: "How much does WhimsyLabs cost? Do you need VR headsets? How do free school trials work? Clear answers to dozens of questions about our virtual lab software.",
       subtitle:
@@ -58,15 +54,14 @@ const translations = {
 
     // Blog
     blog: {
-      ui: blogUiTranslations.en,
-      title: "STEM Education & AI in Science Education Blog | WhimsyLabs",
-      description: "Stay updated with the latest in virtual laboratory technology, STEM education trends, AI in science education, and WhimsyLabs platform developments.",
+      title: "Science Teaching Blog | Virtual Labs & AI | WhimsyLabs",
+      description: "Explore practical lesson ideas, virtual science labs and AI assessment guides for biology, chemistry and physics teachers.",
     },
 
     // Services
     services: {
-      title: "Virtual Labs for Schools & K-12 Classrooms | WhimsyLabs",
-      description: "Comprehensive K-12 virtual laboratory software including classroom lab solutions, curriculum integration, teacher training, and technical support for schools.",
+      title: "Virtual Labs for Educators | Build a Science Lesson",
+      description: "Build a custom lab, assign a practical and check the evidence behind an AI mark. Explore biology, chemistry and physics lessons for your school.",
       // Mid-page CTAs
       cta1Title: "See the AI Experiment Builder in Action",
       cta1Text: "Watch how teachers create custom labs in minutes, no coding required.",
@@ -103,7 +98,7 @@ const translations = {
         dpo: "Data Protection Officer",
         dpoDesc: "For privacy inquiries and data protection matters:",
         ico: "ICO Registration",
-        icoDesc: "Whimsylabs Ltd is registered with the UK Information Commissioner's Office under registration number ZB548128.",
+        icoDesc: "Registration with the UK Information Commissioner's Office is pending. Reference number will be published here upon completion.",
         dpa: "Data Processing Agreement",
         dpaDesc: "Schools and institutions can request our standard DPA for procurement and compliance purposes.",
         dpaDownload: "Download DPA (PDF)",
@@ -331,9 +326,9 @@ const translations = {
     },
 
     // Data Security
-    dataSecurity: Object.assign({}, dataSecurityCollectionTranslations.en, {
+    dataSecurity: {
       title: "Student Data Security | WhimsyLabs Virtual Lab Software",
-      description: "How WhimsyLabs protects student data with encryption, MFA, GDPR/FERPA/COPPA compliance, and a commitment to never sell data.",
+      description: "Review how WhimsyLabs handles student data. Check access, security, session records and privacy questions with your school’s data protection lead.",
       badge: "Privacy-First Architecture",
       heroTitle: "Your Students' Data. Your Control.",
       heroSubtitle: "Built with privacy at the core. Your institution's data stays protected, encrypted, and under your control.",
@@ -346,15 +341,15 @@ const translations = {
       sessionDesc: "Multiple layers of session security prevent unauthorised access. Suspicious activity triggers automatic protection measures.",
       noSalesTitle: "No Data Sales",
       noSalesDesc: "We do not sell, rent, or trade student data. Ever. No advertising partners, no data brokers, no exceptions.",
-      aiTitle: "Responsible AI Use",
-      aiDesc: "If we use interaction patterns to improve our AI tutor, data is fully anonymised first. You can opt out entirely.",
+      aiTitle: "Guidance during practice",
+      aiDesc: "WhimsyCat uses pupils’ actions in the lab to offer hints during practice. Pupils have no open chat box. Exam mode switches off coaching.",
       auditTitle: "Full Audit Trail",
       auditDesc: "Administrative actions are logged with timestamps. Full accountability, available for your review on request.",
-      complianceTitle: "Regulatory Compliance",
-      gdprDesc: "Full compliance with UK GDPR and EU General Data Protection Regulation. Your institution is the data controller; we process data only on your behalf.",
-      ferpaDesc: "Compliant with the Family Educational Rights and Privacy Act. Educational records are protected and accessible only to authorised parties.",
-      coppaDesc: "Children's Online Privacy Protection Act compliance for users under 13. Parental/school consent required; enhanced protections for young learners.",
-      pipedaDesc: "Compliant with Canada's Personal Information Protection and Electronic Documents Act for Canadian institutions.",
+      complianceTitle: "Questions for your data protection lead",
+      gdprDesc: "Who controls the data, and which processing activities does the school authorise? Review the agreement together.",
+      ferpaDesc: "Which staff need access to education records? Check who can review and share a pupil’s work.",
+      coppaDesc: "For younger pupils, which notices and permissions does your school need before a trial?",
+      pipedaDesc: "For Canadian schools, which local privacy rules apply to your institution and its service providers?",
       collectTitle: "What We Collect",
       collectIntro: "Transparency matters. Here's what data flows through our systems:",
       learningData: "Learning Data",
@@ -410,28 +405,27 @@ const translations = {
       checkNosale: "Your data is never sold or shared with third parties",
       checkAudit: "Complete audit trail available on request",
       checkController: "You remain the data controller at all times",
-    }),
+    },
 
     // BETT Page
     bett: {
-      title: "Thanks for Visiting Us at BETT 2026 | WhimsyLabs Virtual Lab Software",
-      description: "WhimsyLabs at BETT 2026 was a success! We won Tech&Learning's Best of BETT 2026 award. Missed us? Book a virtual demo to see our award-winning virtual laboratory software.",
-      heroTitle: "Thanks for Visiting Us at BETT 2026!",
-      heroSubtitle: "We had an amazing time showcasing WhimsyLabs at BETT 2026. Couldn't make it? Don't worry, book a virtual demo and experience our award-winning platform from anywhere!",
+      title: "WhimsyLabs at BETT | Virtual Science Lab Demo",
+      description: "Tech & Learning featured WhimsyLabs in Best of BETT 2026. Pupils chose us for a Kids Judge Bett award in 2025. See our virtual science lab in action.",
+      heroTitle: "WhimsyLabs at BETT",
+      heroSubtitle: "Tech & Learning featured WhimsyLabs in Best of BETT 2026. Pupils chose us for a Kids Judge Bett award in 2025.",
       dates: "Event Dates",
       location: "Location",
       award: "Awards",
-      missedCtaButton: "Missed Us? Book a Virtual Demo",
+      missedCtaButton: "Request a virtual demo",
       discoverButton: "Discover WhimsyLabs",
-      contactButton: "Get in Touch",
       videoTitle: "See WhimsyLabs in Action",
       videoDescription: "Watch our virtual laboratory platform transform STEM education through realistic physics simulations and personalized learning.",
-      whyVisitTitle: "What Made BETT 2026 Special",
-      whyVisitDescription: "WhimsyLabs is an award-winning virtual laboratory that replaces linear simulations with a true sandbox environment. We were thrilled to demonstrate our 'Physicality-First' approach and win Tech&Learning's Best of BETT 2026 award!",
+      whyVisitTitle: "What did pupils try at BETT?",
+      whyVisitDescription: "Choose a piece of equipment and try a different method. In our sandbox lab you can see how the result changes, then replay the moment that made a difference.",
       feature1Title: "Dynamic Assessment",
       feature1Desc: "Students generate unique data, leading to personalized data interpretation and analysis.",
       feature2Title: "Automated Grading",
-      feature2Desc: "Real-time evaluation of lab skills, technique, safety, and design. Teachers save 3.5 hours/week on grading.",
+      feature2Desc: "Review the equipment a pupil chose, the steps they took and the feedback on their technique.",
       feature3Title: "Custom Experiments",
       feature3Desc: "Bespoke lab scenarios in minutes, supporting any curriculum or niche need.",
       feature4Title: "Sandbox Freedom",
@@ -446,13 +440,8 @@ const translations = {
       feature8Desc: "Offline capable functionality with weak internet with Lab-Preloading.",
       feature9Title: "Global Reach & Flexibility",
       feature9Desc: "Supports curriculum standards worldwide, with seamless Web (Chromebooks) & VR integration.",
-      bookingTitle: "Missed Us at BETT? Book a Virtual Demo",
-      bookingDescription: "Use the request form below to arrange a virtual demo with our team. Tell us what you would like to explore and we will get back to you.",
-      requestDemoButton: "Request a demo",
-      calendlyFallback: "Calendar not loading?",
-      calendlyFallbackLink: "Book directly on Calendly",
       contactTitle: "Request a Call or Meeting",
-      contactDescription: "Fill out the form below and our team will get back to you to schedule a personalized demonstration of our Tech&Learning Best of BETT 2026 award-winning platform.",
+      contactDescription: "Tell us which practical you teach. We’ll show you what pupils can try and how to review their work.",
       formName: "Your Name",
       formNamePlaceholder: "John Smith",
       formSchool: "School/Organization",
@@ -468,41 +457,39 @@ const translations = {
       formSuccess: "Thank you! We'll be in touch shortly to schedule your meeting.",
       formError: "Sorry, there was an error submitting the form. Please try again or email us directly at contact@whimsylabs.ai",
       ctaTitle: "Ready to Transform Science Education?",
-      ctaText: "Experience WhimsyLabs for yourself with a personalized virtual demo. See why we won Tech&Learning's Best of BETT 2026!",
-      ctaBooking: "Book Virtual Demo",
-      ctaContact: "Request a Call",
+      ctaText: "Try a practical from your own curriculum in a virtual demo.",
       blogButtonText: "Read Our Full BETT 2026 Blog Post",
     },
 
     // Chemistry Page
     aiAssessment: {
-      title: "AI-Proof Assessment for Science Labs | WhimsyLabs",
-      description: "AI can write a lab report but can't do a titration. WhimsyLabs grades technique, decisions and safety in the lab, nothing to fake.",
+      title: "AI Assessment of Practical Science Skills | WhimsyLabs",
+      description: "How does AI assessment work in a science lab? See which actions inform feedback, compare titration attempts and follow the teacher review before approval.",
     },
     chooseVirtualLab: {
       title: "How to Choose Virtual Lab Software: A Buyer's Guide",
-      description: "A 12-point checklist for choosing virtual lab software: physics vs animation, AI assessment, accessibility, data protection and cost.",
+      description: "Try a titration in your browser, then see how to check for pupil freedom, teacher replays and practical marking in a school trial.",
     },
     sendScience: {
       title: "Accessible Science Practicals for SEND | WhimsyLabs",
       description: "Virtual labs built for SEND: control remapping, text-to-speech, self-paced practicals, and evidence for the 2026 SEND White Paper.",
     },
     chemistry: {
-      title: "Virtual Chemistry Lab | Interactive Chemistry Simulations | WhimsyLabs",
-      description: "Explore interactive virtual chemistry experiments with realistic simulations. Safe, unlimited practice for titrations, reactions, and molecular chemistry.",
+      title: "Virtual Chemistry Lab | Free Titration Simulator | WhimsyLabs",
+      description: "Try a free titration in our online chemistry lab. Turn the burette tap, swirl the flask and spot the endpoint. See how teachers assess the technique.",
       hero: {
         title: "Virtual Chemistry Lab for Schools",
-        subtitle: "Safe, engaging chemistry experiments with realistic physics simulations. From titrations to combustion reactions, all without the hazards.",
+        subtitle: "Practise the last few drops of a titration in a free 3D chemistry simulation. Control the burette, swirl the flask and decide when to stop.",
         cta: "Book a Demo",
         ctaSecondary: "See Features",
       },
       intro: {
-        title: "Transform Chemistry Education",
-        text1: "Chemistry is hands-on by nature. But traditional labs face challenges: limited equipment, safety concerns, time constraints, and the impossibility of repeating expensive experiments.",
+        title: "Will a wet flask change the titre?",
+        text1: "Try adding 10 mL of distilled water to the conical flask. Predict what will happen to the volume of alkali needed. What else must stay the same for a fair comparison?",
         text2: "WhimsyLabs virtual chemistry lab solves these problems with physics-accurate simulations that let students practice titrations, observe reactions, and explore molecular structures, safely and as many times as needed.",
       },
       experiments: {
-        title: "Chemistry Experiments Available",
+        title: "Virtual chemistry experiments for the classroom",
         subtitle: "Our growing library covers key curriculum topics across GCSE, A-Level, IB, and beyond",
         titration: {
           title: "Acid-Base Titrations",
@@ -532,8 +519,8 @@ const translations = {
       benefits: {
         title: "Why Virtual Chemistry Labs?",
         safety: {
-          title: "Complete Safety",
-          desc: "No risk from corrosive acids, toxic gases, or open flames. Students can experiment freely without danger.",
+          title: "Rehearse a procedure",
+          desc: "Let pupils identify hazards in a virtual setup before they handle chemicals in a supervised lab.",
         },
         unlimited: {
           title: "Unlimited Repetition",
@@ -550,7 +537,7 @@ const translations = {
       },
       curriculum: {
         title: "Aligned to Your Curriculum",
-        text: "Our chemistry simulations map directly to examination specifications, ensuring every experiment reinforces required practical skills.",
+        text: "Choose an apparatus skill from your specification. Ask us which simulations are ready for your class and where pupils will still need supervised bench work.",
       },
       cta: {
         title: "Ready to Upgrade Your Chemistry Lab?",
@@ -561,8 +548,8 @@ const translations = {
 
     // Biology Page
     biology: {
-      title: "Virtual Biology Lab | Interactive Biology Simulations | WhimsyLabs",
-      description: "Explore interactive virtual biology experiments with realistic simulations. Dissections, microscopy, and cellular biology without ethical concerns.",
+      title: "Virtual Biology Lab | Free 3D Kidney Dissection | WhimsyLabs",
+      description: "Explore a kidney in a free virtual dissection. Trace the path from cortex to ureter, then compare onion and potato cells in our online biology lab.",
       hero: {
         title: "Virtual Biology Lab for Schools",
         subtitle: "Explore life sciences with ethical, engaging experiments. From cell biology to organ dissections, all without harming animals.",
@@ -634,8 +621,8 @@ const translations = {
 
     // Physics Page
     physics: {
-      title: "Virtual Physics Lab | Interactive Physics Simulations | WhimsyLabs",
-      description: "Explore interactive virtual physics experiments with realistic simulations. Mechanics, electricity, waves, and more with real-time data collection.",
+      title: "Virtual Physics Lab | Free 3D Circuit Simulator | WhimsyLabs",
+      description: "Build series and parallel circuits in a free 3D physics lab simulator. Test what keeps a lamp lit, then measure volume by water displacement.",
       hero: {
         title: "Virtual Physics Lab for Schools",
         subtitle: "Master physics concepts with interactive simulations. From circuits to mechanics, precise measurements without equipment limitations.",
@@ -707,13 +694,12 @@ const translations = {
 
     // Landing Demo (Homepage)
     landingDemo: {
-      title: "WhimsyLabs | Award-Winning Virtual Lab Software for Schools",
-      description: "WhimsyLabs virtual laboratory software transforms STEM education with physics-first simulations and AI-driven assessment. Build real lab skills safely.",
+      title: "Virtual Labs for Schools | Biology, Chemistry & Physics",
+      description: "Try free virtual labs, build a practical and review the evidence behind AI grading. WhimsyLabs early bird access for schools begins in February 2027.",
     },
 
     // Common
     common: {
-      listenToSection: "Listen to section",
       readMore: "Read More",
       backToHome: "Back to Home",
       loading: "Loading...",
@@ -723,22 +709,7 @@ const translations = {
 
     // Grants Page
     grants: {
-      heroTitle: "Science Education Grants for Schools",
-      heroSubtitle: "Get funding for virtual labs, WhimsyLabs provides free software, STEM expertise, and application support",
-      introTitle: "WhimsyLabs: Your Partner for Education Grants",
-      introText1: "Applying for education grants? <strong>WhimsyLabs is your ready-made technology partner.</strong> We provide free virtual lab software throughout your grant period, your entire budget goes to hardware and other needs.",
-      introText2: "Our team includes <strong>members with PhDs experienced in grant writing</strong>. We provide application templates, technical documentation, project ideas, and letters of support. Everything you need to submit a compelling application.",
-      introText3: "<strong>Partner with us and get: free software access, application support pack, demo for reviewers, and ongoing technical support.</strong> We've helped schools secure funding for VR headsets, Chromebooks, and other STEM equipment.",
-      gridTitle: "Grants We Support",
-      gridSubtitle: "Apply for these grants with WhimsyLabs as your technology partner",
-      supportTitle: "Ready to Apply?",
-      supportText: "Partner with WhimsyLabs for your grant application. You get free software, application templates, and expert support. Your grant is stronger with us.",
-      ctaContact: "Partner With Us",
-      ctaFeatures: "See Our Platform",
-      learnMore: "Apply With Us",
-      comingSoon: "Coming Soon",
-      moreGrantsTitle: "More Grants Coming Soon",
-      moreGrantsDesc: "We're researching additional funding opportunities. Check back soon or contact us about grants in your region.",
+      heroTitle: "Funding for school science",
     },
 
     // Homepage "explore the labs" internal linking block
@@ -764,7 +735,7 @@ const translations = {
       chooseVirtualLab: "Choosing a Virtual Lab",
       send: "SEND & Accessibility",
       services: "Services",
-      bett: "BETT 2026",
+      bett: "Awards",
       contact: "Contact",
       blog: "Blog",
       faq: "FAQ",
@@ -777,7 +748,7 @@ const translations = {
       chooseVirtualLabLabel: "Read Our Virtual Lab Buyer's Guide",
       sendLabel: "Accessible Science Practicals for SEND",
       servicesLabel: "View Our Services",
-      bettLabel: "Visit Us at BETT 2026",
+      bettLabel: "Our BETT Awards",
       contactLabel: "Contact Us via Email",
       blogLabel: "Visit Our Blog",
       faqLabel: "Frequently Asked Questions",
@@ -812,17 +783,15 @@ const translations = {
 
     // Features
     features: {
-      title:
-        "Tutor de Ciencias con IA y Laboratorio Virtual | WhimsyLabs",
-      description:
-        "Explora las potentes características de WhimsyLabs incluyendo simulaciones físicas realistas, evaluación impulsada por IA, accesibilidad multiplataforma y experimentos STEM inmersivos.",
+      title: "Laboratorio virtual y evaluación con IA | WhimsyLabs",
+      description: "Crea prácticas de ciencias para ordenador y RV. Revisa la evaluación automática con reproducciones 3D, analiza la clase y descubre las pistas de WhimsyCat.",
       uniqueFeatures: "Tutor de Ciencias con IA y Funciones del Laboratorio Virtual",
       realisticSimulations: "Simulaciones Físicas Realistas",
       realisticSimulationsDesc: "Experimenta simulaciones físicas realistas con dinámicas de fluidos avanzadas, manejo realista de equipos y procedimientos de laboratorio auténticos que desarrollan memoria muscular real.",
       aiAssessment: "Evaluación Impulsada por IA",
       aiAssessmentDesc: "Nuestro sistema de evaluación inteligente proporciona retroalimentación personalizada, rastrea el progreso del estudiante y se adapta a estilos de aprendizaje individuales para resultados educativos óptimos.",
       crossPlatform: "Accesibilidad Multiplataforma",
-      crossPlatformDesc: "Accede a nuestros laboratorios virtuales en cualquier dispositivo - cascos VR, computadoras, tabletas o teléfonos inteligentes - asegurando continuidad de aprendizaje en todas las plataformas.",
+      crossPlatformDesc: "Todos los planes incluyen ordenador y realidad virtual. Ya se pueden hacer los deberes en el ordenador. La compatibilidad con tabletas está prevista para 2027.",
       immersiveExperiments: "Experimentos STEM Inmersivos",
       seeFullFeatures: "Ver PDF de Características Completas",
     },
@@ -832,7 +801,6 @@ const translations = {
 
     // FAQ
     faq: {
-      listenToAnswer: "Escuchar la respuesta",
       title: "FAQ del Laboratorio Virtual de Ciencias | WhimsyLabs",
       description: "Obtén respuestas expertas a preguntas comunes sobre el software de laboratorio virtual WhimsyLabs, implementación, precios y cómo nuestras simulaciones STEM mejoran la educación.",
       subtitle:
@@ -842,9 +810,8 @@ const translations = {
 
     // Blog
     blog: {
-      ui: blogUiTranslations.es,
-      title: "Blog de Laboratorio Virtual y Educación STEM | WhimsyLabs",
-      description: "Mantente actualizado con lo último en tecnología de laboratorio virtual, tendencias de educación STEM, estrategias de enseñanza y desarrollos de la plataforma WhimsyLabs.",
+      title: "Blog de ciencias | Laboratorios virtuales e IA | WhimsyLabs",
+      description: "Explora ideas para clases prácticas, laboratorios virtuales y guías de evaluación con IA para docentes de biología, química y física.",
       post10: {
         whimsyrambleAlt: "Tutor de IA WhimsyCat mostrando un mensaje de prueba para demostrar sus capacidades de comunicación"
       }
@@ -853,7 +820,7 @@ const translations = {
     // Services
     services: {
       title: "Laboratorio Virtual para Escuelas | Servicios Educativos WhimsyLabs",
-      description: "Servicios integrales de laboratorio virtual incluyendo desarrollo de laboratorios personalizados, integración curricular, capacitación docente y soporte técnico para escuelas.",
+      description: "Prueba WhimsyLabs en biología, química o física. Explora las prácticas del currículo, revisa las decisiones del alumnado y pide un presupuesto para tu centro.",
       // Mid-page CTAs
       cta1Title: "Vea el Creador de Experimentos IA en Acción",
       cta1Text: "Observe cómo los profesores crean laboratorios personalizados en minutos, sin necesidad de programar.",
@@ -886,7 +853,7 @@ const translations = {
         dpo: "Delegado de Protección de Datos",
         dpoDesc: "Para consultas de privacidad y protección de datos:",
         ico: "Registro ICO",
-        icoDesc: "Whimsylabs Ltd está registrada en la Oficina del Comisionado de Información del Reino Unido (ICO) con el número ZB548128.",
+        icoDesc: "El registro con la Oficina del Comisionado de Información del Reino Unido está pendiente. El número de referencia se publicará aquí una vez completado.",
         dpa: "Acuerdo de Procesamiento de Datos",
         dpaDesc: "Las escuelas e instituciones pueden solicitar nuestro DPA estándar para adquisiciones y cumplimiento.",
         dpaDownload: "Descargar DPA (PDF)",
@@ -1038,9 +1005,9 @@ const translations = {
     },
 
     // Data Security
-    dataSecurity: Object.assign({}, dataSecurityCollectionTranslations.es, {
+    dataSecurity: {
       title: "Seguridad de Datos Estudiantiles | WhimsyLabs Laboratorio Virtual",
-      description: "Descubre cómo WhimsyLabs protege los datos estudiantiles con cifrado por escuela, autenticación multifactor, cumplimiento total de GDPR/FERPA/COPPA, y nuestro compromiso de nunca vender datos.",
+      description: "Consulta cómo gestiona WhimsyLabs los datos del alumnado. Revisa el acceso, los registros de las prácticas y la privacidad con tu centro.",
       badge: "Arquitectura de Privacidad Primero",
       heroTitle: "Los Datos de Tus Estudiantes. Tu Control.",
       heroSubtitle: "Nuestro software de virtual lab está construido con la privacidad en el centro. Los datos de tu institución permanecen protegidos, cifrados y bajo tu control.",
@@ -1053,15 +1020,15 @@ const translations = {
       sessionDesc: "Múltiples capas de seguridad de sesión previenen accesos no autorizados. La actividad sospechosa activa medidas de protección automáticas.",
       noSalesTitle: "Sin Venta de Datos",
       noSalesDesc: "No vendemos, alquilamos ni comerciamos datos estudiantiles. Nunca. Sin socios publicitarios, sin intermediarios de datos, sin excepciones.",
-      aiTitle: "Uso Responsable de IA",
-      aiDesc: "Si usamos patrones de interacción para mejorar nuestro tutor de IA, los datos se anonimizan completamente primero. Puedes optar por no participar.",
+      aiTitle: "Ayuda durante la práctica",
+      aiDesc: "WhimsyCat da pistas según las acciones del alumnado en el laboratorio. No hay chat abierto. El modo examen desactiva las pistas.",
       auditTitle: "Registro de Auditoría Completo",
       auditDesc: "Las acciones administrativas se registran con marcas de tiempo. Responsabilidad total, disponible para tu revisión bajo solicitud.",
-      complianceTitle: "Cumplimiento Regulatorio",
-      gdprDesc: "Cumplimiento total con GDPR del Reino Unido y Reglamento General de Protección de Datos de la UE. Tu institución es el controlador de datos; procesamos datos solo en tu nombre.",
-      ferpaDesc: "Cumplimiento con la Ley de Derechos Educativos y Privacidad de la Familia. Los registros educativos están protegidos y accesibles solo para partes autorizadas.",
-      coppaDesc: "Cumplimiento con la Ley de Protección de Privacidad en Línea para Niños para usuarios menores de 13 años. Se requiere consentimiento parental/escolar.",
-      pipedaDesc: "Cumplimiento con la Ley de Protección de Información Personal de Canadá para instituciones canadienses.",
+      complianceTitle: "Preguntas para el responsable de protección de datos",
+      gdprDesc: "¿Quién controla los datos y qué tratamientos autoriza el centro? Revisad el acuerdo.",
+      ferpaDesc: "¿Qué personal necesita acceder a los expedientes? Comprueba quién puede revisar y compartir una práctica.",
+      coppaDesc: "¿Qué avisos y permisos requiere el centro antes de una prueba con menores?",
+      pipedaDesc: "En Canadá, ¿qué normas de privacidad se aplican al centro y a sus proveedores?",
       collectTitle: "Qué Recopilamos",
       collectIntro: "La transparencia importa. Esto es lo que fluye por nuestros sistemas:",
       learningData: "Datos de Aprendizaje",
@@ -1114,28 +1081,27 @@ const translations = {
       checkNosale: "Tus datos nunca se venden ni comparten con terceros",
       checkAudit: "Registro de auditoría completo disponible bajo solicitud",
       checkController: "Permaneces como controlador de datos en todo momento",
-    }),
+    },
 
     // BETT Page
     bett: {
-      title: "¡Gracias por Visitarnos en BETT 2026! | WhimsyLabs Laboratorio Virtual",
-      description: "¡WhimsyLabs en BETT 2026 fue un éxito! Ganamos el premio Best of BETT 2026 de Tech&Learning. ¿Te lo perdiste? Reserva una demo virtual para ver nuestro premiado software de laboratorio virtual.",
-      heroTitle: "¡Gracias por Visitarnos en BETT 2026!",
-      heroSubtitle: "Tuvimos un tiempo increíble mostrando WhimsyLabs en BETT 2026. ¿No pudiste asistir? ¡No te preocupes, reserva una demo virtual y experimenta nuestra plataforma galardonada desde cualquier lugar!",
+      title: "WhimsyLabs en BETT | Demostración de laboratorio virtual",
+      description: "Tech & Learning destacó WhimsyLabs en Best of BETT 2026. En 2025 el alumnado nos concedió un premio Kids Judge Bett. Descubre el laboratorio virtual.",
+      heroTitle: "WhimsyLabs en BETT",
+      heroSubtitle: "Tech & Learning destacó WhimsyLabs en Best of BETT 2026. En 2025 el alumnado nos concedió un premio Kids Judge Bett.",
       dates: "Fechas del Evento",
       location: "Ubicación",
       award: "Premios",
-      missedCtaButton: "¿Te lo Perdiste? Reserva una Demo Virtual",
+      missedCtaButton: "Solicitar una demostración virtual",
       discoverButton: "Descubre WhimsyLabs",
-      contactButton: "Contáctanos",
       videoTitle: "Ve WhimsyLabs en Acción",
       videoDescription: "Observa cómo nuestra plataforma de laboratorio virtual transforma la educación STEM mediante simulaciones físicas realistas y aprendizaje personalizado.",
-      whyVisitTitle: "Lo Que Hizo Especial a BETT 2026",
-      whyVisitDescription: "WhimsyLabs es un laboratorio virtual galardonado que reemplaza las simulaciones lineales con un verdadero entorno sandbox. ¡Estuvimos encantados de demostrar nuestro enfoque 'Physicality-First' y ganar el premio Best of BETT 2026 de Tech&Learning!",
+      whyVisitTitle: "¿Qué probó el alumnado en BETT?",
+      whyVisitDescription: "Elige el material y prueba otro método. Observa cómo cambia el resultado y vuelve a ver el paso que marcó la diferencia.",
       feature1Title: "Evaluación Dinámica",
       feature1Desc: "Los estudiantes generan datos únicos, lo que lleva a una interpretación y análisis de datos personalizada.",
       feature2Title: "Calificación Automatizada",
-      feature2Desc: "Evaluación en tiempo real de habilidades de laboratorio, técnica, seguridad y diseño. Los profesores ahorran 3.5 horas/semana en calificación.",
+      feature2Desc: "Revisa el material que eligió cada estudiante, sus pasos y los comentarios sobre su técnica.",
       feature3Title: "Experimentos Personalizados",
       feature3Desc: "Escenarios de laboratorio a medida en minutos, compatibles con cualquier plan de estudios o necesidad específica.",
       feature4Title: "Libertad Sandbox",
@@ -1150,13 +1116,8 @@ const translations = {
       feature8Desc: "Funcionalidad completa con internet débil mediante precarga de laboratorio.",
       feature9Title: "Alcance Global y Flexibilidad",
       feature9Desc: "Compatible con estándares curriculares mundiales, con integración perfecta Web (Chromebooks) y VR.",
-      bookingTitle: "¿Te Perdiste BETT? Reserva una Demo Virtual",
-      bookingDescription: "Utiliza el formulario de solicitud de abajo para organizar una demostración virtual con nuestro equipo. Cuéntanos qué te gustaría explorar y nos pondremos en contacto contigo.",
-      requestDemoButton: "Solicitar una demostración",
-      calendlyFallback: "¿El calendario no carga?",
-      calendlyFallbackLink: "Reserva directamente en Calendly",
       contactTitle: "Solicita una Llamada o Reunión",
-      contactDescription: "Completa el formulario a continuación y nuestro equipo se pondrá en contacto contigo para programar una demostración personalizada de nuestra plataforma ganadora del premio Best of BETT 2026 de Tech&Learning.",
+      contactDescription: "Cuéntanos qué práctica enseñas. Te mostraremos cómo trabaja el alumnado y cómo revisar su método.",
       formName: "Tu Nombre",
       formNamePlaceholder: "Juan Pérez",
       formSchool: "Escuela/Organización",
@@ -1172,37 +1133,35 @@ const translations = {
       formSuccess: "¡Gracias! Nos pondremos en contacto contigo pronto para programar tu reunión.",
       formError: "Lo sentimos, hubo un error al enviar el formulario. Por favor, intenta nuevamente o envíanos un correo directamente a contact@whimsylabs.ai",
       ctaTitle: "¿Listo para Transformar la Educación Científica?",
-      ctaText: "Experimenta WhimsyLabs por ti mismo con una demo virtual personalizada. ¡Descubre por qué ganamos el premio Best of BETT 2026 de Tech&Learning!",
-      ctaBooking: "Reservar Demo Virtual",
-      ctaContact: "Solicitar una Llamada",
+      ctaText: "Prueba una práctica de tu programa en una demostración virtual.",
       blogButtonText: "Lee Nuestro Artículo Completo de BETT 2026",
     },
 
     // Chemistry Page
     aiAssessment: {
-      title: "Evaluación a Prueba de IA para Laboratorios | WhimsyLabs",
-      description: "La IA puede escribir un informe, pero no hacer una titulación. WhimsyLabs evalúa técnica, decisiones y seguridad en el laboratorio.",
+      title: "Evaluación de prácticas de ciencias con IA | WhimsyLabs",
+      description: "Revisa cómo se evalúan la técnica y la elección del material. Reproduce una práctica y descubre las preguntas basadas en las acciones de cada alumno.",
     },
     chooseVirtualLab: {
       title: "Cómo Elegir Software de Laboratorio Virtual: Guía de Compra",
-      description: "Una lista de 12 puntos para elegir laboratorio virtual: física o animación, evaluación con IA, accesibilidad, datos y coste.",
+      description: "Prueba una valoración en el navegador y descubre cómo comprobar la libertad de experimentación, las repeticiones y la evaluación en clase.",
     },
     sendScience: {
       title: "Prácticas de Ciencias Accesibles (NEE) | WhimsyLabs",
       description: "Laboratorios virtuales accesibles: controles adaptables, texto a voz, ritmo propio y evidencias para alumnado con necesidades especiales.",
     },
     chemistry: {
-      title: "Laboratorio Virtual de Química | Simulaciones | WhimsyLabs",
-      description: "Explora experimentos virtuales de química interactivos con simulaciones realistas. Práctica segura e ilimitada de titulaciones, reacciones y química molecular.",
+      title: "Laboratorio virtual de química | Titulación gratis en 3D | WhimsyLabs",
+      description: "Prueba el simulador de química gratis y sin registro. Regula la bureta, agita el matraz y detecta el punto final de una titulación ácido-base en 3D.",
       hero: {
-        title: "Laboratorio Virtual de Química para Escuelas",
-        subtitle: "Experimentos de química seguros y atractivos con simulaciones físicas realistas. Desde titulaciones hasta reacciones de combustión, todo sin riesgos.",
+        title: "Laboratorio virtual de química para escuelas",
+        subtitle: "¿En qué gota desaparece el color rosa? Practica una titulación ácido-base, también llamada valoración, en el simulador 3D. Es gratis y no requiere registro.",
         cta: "Solicitar Demo",
         ctaSecondary: "Ver Características",
       },
       intro: {
-        title: "Transforma la Educación en Química",
-        text1: "La química es práctica por naturaleza. Pero los laboratorios tradicionales enfrentan desafíos: equipos limitados, preocupaciones de seguridad, restricciones de tiempo e imposibilidad de repetir experimentos costosos.",
+        title: "¿Cambia el resultado si el matraz está mojado?",
+        text1: "El matraz contiene 25 mL de ácido. Si añades 10 mL de agua destilada, ¿necesitarás más base para neutralizarlo? Haz una predicción y compara las dos lecturas.",
         text2: "El laboratorio virtual de química de WhimsyLabs resuelve estos problemas con simulaciones precisas que permiten a los estudiantes practicar titulaciones, observar reacciones y explorar estructuras moleculares, de forma segura y tantas veces como necesiten.",
       },
       experiments: {
@@ -1265,8 +1224,8 @@ const translations = {
 
     // Biology Page
     biology: {
-      title: "Laboratorio Virtual de Biología | Simulaciones | WhimsyLabs",
-      description: "Explora experimentos virtuales de biología con simulaciones realistas. Disecciones, microscopía y biología celular sin preocupaciones éticas.",
+      title: "Laboratorio virtual de biología | Disección de riñón | WhimsyLabs",
+      description: "Explora un riñón en 3D y sigue el recorrido de la orina hasta el uréter. Usa el microscopio virtual para comparar células de cebolla y patata gratis.",
       hero: {
         title: "Laboratorio Virtual de Biología para Escuelas",
         subtitle: "Explora las ciencias de la vida con experimentos éticos y atractivos. Desde biología celular hasta disecciones, sin dañar animales.",
@@ -1301,8 +1260,8 @@ const translations = {
 
     // Physics Page
     physics: {
-      title: "Laboratorio Virtual de Física | Simulaciones Interactivas | WhimsyLabs",
-      description: "Explora experimentos virtuales de física con simulaciones realistas. Mecánica, electricidad, ondas y más con recopilación de datos en tiempo real.",
+      title: "Laboratorio virtual de física | Circuitos en 3D | WhimsyLabs",
+      description: "Monta circuitos en serie y en paralelo con el simulador gratuito. Retira una bombilla para ver si la otra sigue encendida y mide el volumen de una piedra.",
       hero: {
         title: "Laboratorio Virtual de Física para Escuelas",
         subtitle: "Domina conceptos de física con simulaciones interactivas. Desde circuitos hasta mecánica, mediciones precisas sin limitaciones de equipo.",
@@ -1338,12 +1297,11 @@ const translations = {
     // Landing Demo (Homepage)
     landingDemo: {
       title: "WhimsyLabs Laboratorio Virtual | Software de Educación STEM",
-      description: "Experimenta el motor de laboratorio virtual de WhimsyLabs con evaluación impulsada por IA. Desarrolla memoria muscular real mientras ahorras horas de calificación.",
+      description: "Usa la biblioteca curricular o crea tu laboratorio virtual. Deja que el alumnado experimente, revisa sus pasos y evalúa las prácticas en ordenador o RV.",
     },
 
     // Common
     common: {
-      listenToSection: "Escuchar esta sección",
       readMore: "Leer Más",
       backToHome: "Volver al Inicio",
       loading: "Cargando...",
@@ -1353,22 +1311,7 @@ const translations = {
 
     // Grants Page
     grants: {
-      heroTitle: "Subvenciones para Educación Científica en Escuelas",
-      heroSubtitle: "Obtén financiación para laboratorios virtuales, WhimsyLabs proporciona software gratuito, experiencia STEM y apoyo en la solicitud",
-      introTitle: "WhimsyLabs: Tu Socio para Subvenciones Educativas",
-      introText1: "¿Solicitando subvenciones educativas? <strong>WhimsyLabs es tu socio tecnológico listo para usar.</strong> Proporcionamos software de laboratorio virtual gratuito durante todo el período de tu subvención, tu presupuesto completo va a hardware y otras necesidades.",
-      introText2: "Nuestro equipo incluye <strong>miembros con doctorados con experiencia en redacción de subvenciones</strong>. Proporcionamos plantillas de solicitud, documentación técnica, ideas de proyectos y cartas de apoyo. Todo lo que necesitas para presentar una solicitud convincente.",
-      introText3: "<strong>Asóciate con nosotros y obtén: acceso gratuito al software, paquete de apoyo para la solicitud, demo para los evaluadores y soporte técnico continuo.</strong> Hemos ayudado a escuelas a conseguir financiación para gafas VR, Chromebooks y otros equipos STEM.",
-      gridTitle: "Subvenciones que Apoyamos",
-      gridSubtitle: "Solicita estas subvenciones con WhimsyLabs como tu socio tecnológico",
-      supportTitle: "¿Listo para Solicitar?",
-      supportText: "Asóciate con WhimsyLabs para tu solicitud de subvención. Obtienes software gratuito, plantillas de solicitud y apoyo experto. Tu subvención es más fuerte con nosotros.",
-      ctaContact: "Asóciate Con Nosotros",
-      ctaFeatures: "Ver Nuestra Plataforma",
-      learnMore: "Solicitar Con Nosotros",
-      comingSoon: "Próximamente",
-      moreGrantsTitle: "Más Subvenciones Próximamente",
-      moreGrantsDesc: "Estamos investigando oportunidades de financiación adicionales. Vuelve pronto o contáctanos sobre subvenciones en tu región.",
+      heroTitle: "Financiación para las ciencias en la escuela",
     },
 
     // Footer
@@ -1393,7 +1336,7 @@ const translations = {
       chooseVirtualLab: "Elegir un Laboratorio Virtual",
       send: "Accesibilidad y NEE",
       services: "Servicios",
-      bett: "BETT 2026",
+      bett: "Premios",
       contact: "Contacto",
       blog: "Blog",
       faq: "FAQ",
@@ -1406,7 +1349,7 @@ const translations = {
       chooseVirtualLabLabel: "Lee Nuestra Guía de Compra de Laboratorios Virtuales",
       sendLabel: "Prácticas de Ciencias Accesibles para NEE",
       servicesLabel: "Ver Nuestros Servicios",
-      bettLabel: "Visítanos en BETT 2026",
+      bettLabel: "Nuestros premios BETT",
       contactLabel: "Contáctanos por Email",
       blogLabel: "Visita Nuestro Blog",
       faqLabel: "Preguntas Frecuentes",
@@ -1441,17 +1384,15 @@ const translations = {
 
     // Features
     features: {
-      title:
-        "Laboratoire Virtuel avec Tuteur IA | WhimsyLabs",
-      description:
-        "Explorez les fonctionnalités puissantes de WhimsyLabs incluant des simulations physiques réalistes, une évaluation pilotée par IA, une accessibilité multiplateforme et des expériences STEM immersives.",
+      title: "Laboratoire virtuel et notation par IA | WhimsyLabs",
+      description: "Créez vos TP sur ordinateur et en RV. Analysez les progrès de la classe, revoyez les gestes en 3D et vérifiez les notes proposées par WhimsyCat.",
       uniqueFeatures: "Fonctionnalités du Laboratoire Virtuel WhimsyLabs",
       realisticSimulations: "Simulations Physiques Réalistes",
       realisticSimulationsDesc: "Découvrez des simulations physiques réalistes avec une dynamique des fluides avancée, une manipulation d'équipement réaliste et des procédures de laboratoire authentiques qui développent une vraie mémoire musculaire.",
       aiAssessment: "Évaluation Pilotée par IA",
       aiAssessmentDesc: "Notre système d'évaluation intelligent fournit des commentaires personnalisés, suit les progrès des étudiants et s'adapte aux styles d'apprentissage individuels pour des résultats éducatifs optimaux.",
       crossPlatform: "Accessibilité Multiplateforme",
-      crossPlatformDesc: "Accédez à nos laboratoires virtuels sur n'importe quel appareil - casques VR, ordinateurs, tablettes ou smartphones - assurant la continuité d'apprentissage sur toutes les plateformes.",
+      crossPlatformDesc: "Chaque offre inclut l’ordinateur et la réalité virtuelle. Les devoirs sont déjà disponibles sur ordinateur. La prise en charge des tablettes est prévue pour 2027.",
       immersiveExperiments: "Expériences STEM Immersives",
       seeFullFeatures: "Voir le PDF des Fonctionnalités Complètes",
     },
@@ -1461,7 +1402,6 @@ const translations = {
 
     // FAQ
     faq: {
-      listenToAnswer: "Écouter la réponse",
       title: "FAQ Laboratoire Virtuel & Simulation Physique | WhimsyLabs",
       description: "Obtenez des réponses d'experts aux questions courantes sur le logiciel de laboratoire virtuel WhimsyLabs, l'implémentation, les prix et comment nos simulations STEM améliorent l'éducation.",
       subtitle:
@@ -1471,9 +1411,8 @@ const translations = {
 
     // Blog
     blog: {
-      ui: blogUiTranslations.fr,
-      title: "Blog Laboratoire Virtuel & Éducation STEM | WhimsyLabs",
-      description: "Restez informé des dernières innovations en technologie de laboratoire virtuel, tendances de l'éducation STEM, stratégies pédagogiques et développements de la plateforme WhimsyLabs.",
+      title: "Blog sciences | Laboratoires virtuels et IA | WhimsyLabs",
+      description: "Découvrez des idées de travaux pratiques, des laboratoires virtuels et des guides sur l’évaluation par IA en biologie, chimie et physique.",
       post10: {
         whimsyrambleAlt: "Tuteur IA WhimsyCat affichant un message de test pour démontrer ses capacités de communication"
       }
@@ -1482,7 +1421,7 @@ const translations = {
     // Services
     services: {
       title: "Laboratoire Virtuel pour Écoles | Logiciel Éducatif WhimsyLabs",
-      description: "Services complets de laboratoire virtuel incluant développement de laboratoires personnalisés, intégration curriculaire, formation des enseignants et support technique pour les écoles.",
+      description: "Essayez WhimsyLabs en biologie, chimie ou physique. Découvrez les TP du programme, revoyez les décisions des élèves et demandez un devis à votre mesure.",
       // Mid-page CTAs
       cta1Title: "Découvrez le Créateur d'Expériences IA en Action",
       cta1Text: "Regardez comment les enseignants créent des laboratoires personnalisés en quelques minutes, aucune programmation requise.",
@@ -1515,7 +1454,7 @@ const translations = {
         dpo: "Délégué à la Protection des Données",
         dpoDesc: "Pour les demandes de confidentialité et de protection des données:",
         ico: "Enregistrement ICO",
-        icoDesc: "Whimsylabs Ltd est inscrite auprès du bureau du commissaire à l'information du Royaume-Uni (ICO) sous le numéro ZB548128.",
+        icoDesc: "L'enregistrement auprès du Bureau du Commissaire à l'Information du Royaume-Uni est en cours. Le numéro de référence sera publié ici une fois terminé.",
         dpa: "Accord de Traitement des Données",
         dpaDesc: "Les écoles et institutions peuvent demander notre DPA standard pour l'approvisionnement et la conformité.",
         dpaDownload: "Télécharger le DPA (PDF)",
@@ -1667,9 +1606,9 @@ const translations = {
     },
 
     // Data Security
-    dataSecurity: Object.assign({}, dataSecurityCollectionTranslations.fr, {
+    dataSecurity: {
       title: "Sécurité des Données Étudiantes | WhimsyLabs Laboratoire Virtuel",
-      description: "Découvrez comment WhimsyLabs protège les données étudiantes avec chiffrement par école, authentification multifacteur, conformité RGPD/FERPA/COPPA, et notre engagement à ne jamais vendre de données.",
+      description: "Découvrez comment WhimsyLabs traite les données des élèves. Examinez les accès, les traces de TP et la confidentialité avec votre établissement.",
       badge: "Architecture Confidentialité d'Abord",
       heroTitle: "Les Données de Vos Étudiants. Votre Contrôle.",
       heroSubtitle: "Notre logiciel de virtual lab est conçu avec la confidentialité au cœur. Les données de votre établissement restent protégées, chiffrées et sous votre contrôle.",
@@ -1682,15 +1621,15 @@ const translations = {
       sessionDesc: "Plusieurs couches de sécurité de session empêchent les accès non autorisés. L'activité suspecte déclenche des mesures de protection automatiques.",
       noSalesTitle: "Aucune Vente de Données",
       noSalesDesc: "Nous ne vendons, louons ni échangeons les données étudiantes. Jamais. Aucun partenaire publicitaire, aucun courtier en données, aucune exception.",
-      aiTitle: "Utilisation Responsable de l'IA",
-      aiDesc: "Si nous utilisons des modèles d'interaction pour améliorer notre tuteur IA, les données sont entièrement anonymisées. Vous pouvez vous désinscrire.",
+      aiTitle: "Aide pendant le TP",
+      aiDesc: "WhimsyCat s’appuie sur les gestes des élèves pour proposer des indices pendant le TP. Aucun chat libre. Le mode examen désactive les indices.",
       auditTitle: "Piste d'Audit Complète",
       auditDesc: "Les actions administratives sont enregistrées avec horodatage. Responsabilité totale, disponible pour révision sur demande.",
-      complianceTitle: "Conformité Réglementaire",
-      gdprDesc: "Conformité totale avec le RGPD britannique et européen. Votre établissement est le responsable du traitement; nous traitons les données uniquement en votre nom.",
-      ferpaDesc: "Conforme à la loi FERPA. Les dossiers éducatifs sont protégés et accessibles uniquement aux parties autorisées.",
-      coppaDesc: "Conformité COPPA pour les utilisateurs de moins de 13 ans. Consentement parental/scolaire requis; protections renforcées pour les jeunes apprenants.",
-      pipedaDesc: "Conforme à la loi canadienne PIPEDA pour les établissements canadiens.",
+      complianceTitle: "Questions pour votre délégué à la protection des données",
+      gdprDesc: "Qui est responsable du traitement et quelles opérations l’établissement autorise-t-il ? Examinez le contrat.",
+      ferpaDesc: "Qui doit accéder aux dossiers scolaires ? Vérifiez qui peut consulter et partager les travaux.",
+      coppaDesc: "Quels avis et autorisations faut-il prévoir avant un essai avec les plus jeunes ?",
+      pipedaDesc: "Au Canada, quelles règles de confidentialité concernent votre école et ses prestataires ?",
       collectTitle: "Ce Que Nous Collectons",
       collectIntro: "La transparence compte. Voici les données qui transitent par nos systèmes:",
       learningData: "Données d'Apprentissage",
@@ -1743,28 +1682,27 @@ const translations = {
       checkNosale: "Vos données ne sont jamais vendues ni partagées avec des tiers",
       checkAudit: "Piste d'audit complète disponible sur demande",
       checkController: "Vous restez le responsable du traitement des données en permanence",
-    }),
+    },
 
     // BETT Page
     bett: {
-      title: "Merci pour votre visite au BETT 2026 | WhimsyLabs",
-      description: "WhimsyLabs au BETT 2026 fut un succès ! Nous avons remporté le prix Best of BETT 2026 de Tech&Learning. Vous nous avez manqué ? Réservez une démo virtuelle pour découvrir notre logiciel primé.",
-      heroTitle: "Merci de Nous Avoir Visités au BETT 2026 !",
-      heroSubtitle: "Nous avons passé un moment incroyable à présenter WhimsyLabs au BETT 2026. Vous n'avez pas pu venir ? Pas de souci, réservez une démo virtuelle et découvrez notre plateforme primée de n'importe où !",
+      title: "WhimsyLabs à BETT | Démo du laboratoire virtuel",
+      description: "Tech & Learning a retenu WhimsyLabs dans sa sélection Best of BETT 2026. Les élèves nous ont décerné un prix Kids Judge Bett en 2025.",
+      heroTitle: "WhimsyLabs à BETT",
+      heroSubtitle: "Tech & Learning a retenu WhimsyLabs dans sa sélection Best of BETT 2026. Les élèves nous ont décerné un prix Kids Judge Bett en 2025.",
       dates: "Dates de l'Événement",
       location: "Emplacement",
       award: "Récompenses",
-      missedCtaButton: "Vous Nous Avez Manqués ? Réservez une Démo Virtuelle",
+      missedCtaButton: "Demander une démonstration en ligne",
       discoverButton: "Découvrez WhimsyLabs",
-      contactButton: "Contactez-Nous",
       videoTitle: "Voyez WhimsyLabs en Action",
       videoDescription: "Regardez notre plateforme de laboratoire virtuel transformer l'éducation STEM grâce à des simulations physiques réalistes et un apprentissage personnalisé.",
-      whyVisitTitle: "Ce Qui a Rendu BETT 2026 Spécial",
-      whyVisitDescription: "WhimsyLabs est un laboratoire virtuel primé qui remplace les simulations linéaires par un véritable environnement sandbox. Nous étions ravis de démontrer notre approche 'Physicality-First' et de remporter le prix Best of BETT 2026 de Tech&Learning !",
+      whyVisitTitle: "Que pouvaient tester les élèves à BETT ?",
+      whyVisitDescription: "Choisissez le matériel et testez une autre méthode. Observez le résultat puis revoyez le geste qui a fait la différence.",
       feature1Title: "Évaluation Dynamique",
       feature1Desc: "Les étudiants génèrent des données uniques, conduisant à une interprétation et une analyse de données personnalisées.",
       feature2Title: "Notation Automatisée",
-      feature2Desc: "Évaluation en temps réel des compétences de laboratoire, technique, sécurité et conception. Les enseignants économisent 3,5 heures/semaine sur la notation.",
+      feature2Desc: "Consultez le matériel choisi par chaque élève, les étapes suivies et les commentaires sur sa technique.",
       feature3Title: "Expériences Personnalisées",
       feature3Desc: "Scénarios de laboratoire sur mesure en quelques minutes, supportant n'importe quel programme ou besoin de niche.",
       feature4Title: "Liberté Sandbox",
@@ -1779,13 +1717,8 @@ const translations = {
       feature8Desc: "Fonctionnalité complète avec une connexion Internet faible grâce au préchargement de laboratoire.",
       feature9Title: "Portée Mondiale et Flexibilité",
       feature9Desc: "Prend en charge les normes curriculaires mondiales, avec une intégration transparente Web (Chromebooks) et VR.",
-      bookingTitle: "Vous Nous Avez Manqués au BETT ? Réservez une Démo Virtuelle",
-      bookingDescription: "Utilisez le formulaire ci-dessous pour organiser une démonstration virtuelle avec notre équipe. Indiquez-nous ce que vous souhaitez découvrir et nous vous recontacterons.",
-      requestDemoButton: "Demander une démonstration",
-      calendlyFallback: "Le calendrier ne se charge pas?",
-      calendlyFallbackLink: "Réservez directement sur Calendly",
       contactTitle: "Demander un Appel ou une Réunion",
-      contactDescription: "Remplissez le formulaire ci-dessous et notre équipe vous contactera pour planifier une démonstration personnalisée de notre plateforme lauréate du prix Best of BETT 2026 de Tech&Learning.",
+      contactDescription: "Indiquez-nous le TP que vous enseignez. Découvrez ce que les élèves peuvent essayer et comment revoir leur démarche.",
       formName: "Votre Nom",
       formNamePlaceholder: "Jean Dupont",
       formSchool: "École/Organisation",
@@ -1801,37 +1734,35 @@ const translations = {
       formSuccess: "Merci! Nous vous contacterons bientôt pour planifier votre réunion.",
       formError: "Désolé, une erreur s'est produite lors de l'envoi du formulaire. Veuillez réessayer ou nous envoyer un e-mail directement à contact@whimsylabs.ai",
       ctaTitle: "Prêt à Transformer l'Éducation Scientifique?",
-      ctaText: "Découvrez WhimsyLabs par vous-même avec une démo virtuelle personnalisée. Voyez pourquoi nous avons remporté le prix Best of BETT 2026 de Tech&Learning !",
-      ctaBooking: "Réserver une Démo Virtuelle",
-      ctaContact: "Demander un Appel",
+      ctaText: "Essayez un TP de votre programme lors d’une démonstration.",
       blogButtonText: "Lisez Notre Article Complet sur BETT 2026",
     },
 
     // Chemistry Page
     aiAssessment: {
-      title: "Évaluation à l'Épreuve de l'IA en Sciences | WhimsyLabs",
-      description: "L'IA peut rédiger un compte rendu, pas réaliser un titrage. WhimsyLabs note la technique, les décisions et la sécurité au laboratoire.",
+      title: "Évaluation des TP de sciences par IA | WhimsyLabs",
+      description: "Observez comment sont évalués le geste et le choix du matériel. Revoyez un TP et découvrez une question inspirée des gestes de l’élève.",
     },
     chooseVirtualLab: {
       title: "Choisir un Logiciel de Laboratoire Virtuel : Guide d'Achat",
-      description: "Une liste de 12 critères pour choisir un laboratoire virtuel : physique ou animation, évaluation IA, accessibilité, données et coût.",
+      description: "Essayez un titrage dans le navigateur. Découvrez comment vérifier la liberté de manipulation, la relecture et la notation lors d’un essai en classe.",
     },
     sendScience: {
       title: "TP de Sciences Accessibles | WhimsyLabs",
       description: "Laboratoires virtuels accessibles : commandes adaptables, synthèse vocale, rythme personnalisé et suivi des élèves à besoins particuliers.",
     },
     chemistry: {
-      title: "Laboratoire Virtuel de Chimie | Simulations | WhimsyLabs",
-      description: "Explorez des expériences de chimie virtuelles interactives avec des simulations réalistes. Pratique sûre et illimitée des titrages, réactions et chimie moléculaire.",
+      title: "Laboratoire virtuel de chimie | Titrage en 3D | WhimsyLabs",
+      description: "Essayez gratuitement un titrage en 3D. Réglez le débit de la burette, agitez la fiole et repérez le moment où la couleur rose disparaît.",
       hero: {
-        title: "Laboratoire Virtuel de Chimie pour Écoles",
-        subtitle: "Des expériences de chimie sûres et engageantes avec des simulations physiques réalistes. Des titrages aux réactions de combustion, le tout sans danger.",
+        title: "Laboratoire virtuel de chimie pour la classe",
+        subtitle: "À quelle goutte la couleur rose disparaît-elle ? Réglez la burette et agitez l’erlenmeyer dans cette simulation de titrage en 3D, gratuite et sans inscription.",
         cta: "Réserver une Démo",
         ctaSecondary: "Voir les Fonctionnalités",
       },
       intro: {
-        title: "Transformez l'Enseignement de la Chimie",
-        text1: "La chimie est pratique par nature. Mais les laboratoires traditionnels font face à des défis: équipement limité, préoccupations de sécurité, contraintes de temps et impossibilité de répéter des expériences coûteuses.",
+        title: "Un erlenmeyer mouillé change-t-il le résultat ?",
+        text1: "Ajoutez 10 mL d’eau distillée à 25 mL de solution acide. Faudra-t-il plus de base pour la neutraliser ? Faites une prédiction avant de comparer les deux volumes.",
         text2: "Le laboratoire virtuel de chimie WhimsyLabs résout ces problèmes avec des simulations précises permettant aux étudiants de pratiquer les titrages, observer les réactions et explorer les structures moléculaires, en toute sécurité et autant de fois que nécessaire.",
       },
       experiments: {
@@ -1894,8 +1825,8 @@ const translations = {
 
     // Biology Page
     biology: {
-      title: "Laboratoire Virtuel de Biologie | Simulations Bio | WhimsyLabs",
-      description: "Explorez des expériences virtuelles de biologie avec des simulations réalistes. Dissections, microscopie et biologie cellulaire sans préoccupations éthiques.",
+      title: "Laboratoire virtuel de biologie | Dissection du rein | WhimsyLabs",
+      description: "Disséquez un rein en 3D et suivez le trajet de l’urine jusqu’à l’uretère. Comparez des cellules d’oignon et de pomme de terre au microscope virtuel.",
       hero: {
         title: "Laboratoire Virtuel de Biologie pour Écoles",
         subtitle: "Explorez les sciences de la vie avec des expériences éthiques et engageantes. De la biologie cellulaire aux dissections, sans nuire aux animaux.",
@@ -1930,8 +1861,8 @@ const translations = {
 
     // Physics Page
     physics: {
-      title: "Laboratoire Virtuel de Physique | Simulations Physique | WhimsyLabs",
-      description: "Explorez des expériences virtuelles de physique avec des simulations réalistes. Mécanique, électricité, ondes et plus avec collecte de données en temps réel.",
+      title: "Laboratoire virtuel de physique | Circuits en 3D | WhimsyLabs",
+      description: "Montez des circuits en série et en dérivation dans le simulateur gratuit. Retirez une lampe et observez l’autre. Mesurez aussi le volume d’une pierre.",
       hero: {
         title: "Laboratoire Virtuel de Physique pour Écoles",
         subtitle: "Maîtrisez les concepts de physique avec des simulations interactives. Des circuits à la mécanique, mesures précises sans limitations d'équipement.",
@@ -1967,12 +1898,11 @@ const translations = {
     // Landing Demo (Homepage)
     landingDemo: {
       title: "WhimsyLabs Laboratoire Virtuel | Logiciel d'Éducation STEM",
-      description: "Découvrez le moteur de laboratoire virtuel de WhimsyLabs avec évaluation pilotée par IA. Développez une vraie mémoire musculaire tout en économisant des heures de correction.",
+      description: "Partez des TP du programme ou créez votre laboratoire virtuel. Les élèves expérimentent sur ordinateur ou en RV. Revoyez leurs gestes et évaluez leur méthode.",
     },
 
     // Common
     common: {
-      listenToSection: "Écouter cette section",
       readMore: "Lire Plus",
       backToHome: "Retour à l'Accueil",
       loading: "Chargement...",
@@ -1982,22 +1912,7 @@ const translations = {
 
     // Grants Page
     grants: {
-      heroTitle: "Subventions pour l'Éducation Scientifique au Royaume-Uni",
-      heroSubtitle: "Obtenez un financement pour les laboratoires virtuels, WhimsyLabs fournit logiciel gratuit, expertise STEM et soutien à la demande",
-      introTitle: "WhimsyLabs: Votre Partenaire pour les Subventions Éducatives",
-      introText1: "Vous demandez des subventions éducatives? <strong>WhimsyLabs est votre partenaire technologique clé en main.</strong> Nous fournissons un logiciel de laboratoire virtuel gratuit pendant toute la durée de votre subvention, tout votre budget va au matériel et autres besoins.",
-      introText2: "Notre équipe comprend <strong>des membres titulaires de doctorats expérimentés dans la rédaction de demandes de subventions</strong>. Nous fournissons des modèles de demande, de la documentation technique, des idées de projets et des lettres de soutien. Tout ce dont vous avez besoin pour soumettre une demande convaincante.",
-      introText3: "<strong>Associez-vous avec nous et obtenez: accès gratuit au logiciel, pack de soutien à la demande, démo pour les évaluateurs et support technique continu.</strong> Nous avons aidé des écoles à obtenir des financements pour des casques VR, Chromebooks et autres équipements STEM.",
-      gridTitle: "Subventions que Nous Soutenons",
-      gridSubtitle: "Demandez ces subventions avec WhimsyLabs comme partenaire technologique",
-      supportTitle: "Prêt à Postuler?",
-      supportText: "Associez-vous avec WhimsyLabs pour votre demande de subvention. Vous obtenez un logiciel gratuit, des modèles de demande et un soutien expert. Votre demande est plus solide avec nous.",
-      ctaContact: "Associez-vous Avec Nous",
-      ctaFeatures: "Voir Notre Plateforme",
-      learnMore: "Postuler Avec Nous",
-      comingSoon: "Bientôt Disponible",
-      moreGrantsTitle: "Plus de Subventions Bientôt",
-      moreGrantsDesc: "Nous recherchons des opportunités de financement supplémentaires. Revenez bientôt ou contactez-nous concernant les subventions dans votre région.",
+      heroTitle: "Financer les sciences à l’école",
     },
 
     // Footer
@@ -2022,7 +1937,7 @@ const translations = {
       chooseVirtualLab: "Choisir un Laboratoire Virtuel",
       send: "Accessibilité et Besoins Éducatifs",
       services: "Services",
-      bett: "BETT 2026",
+      bett: "Prix",
       contact: "Contact",
       blog: "Blog",
       faq: "FAQ",
@@ -2035,7 +1950,7 @@ const translations = {
       chooseVirtualLabLabel: "Lire Notre Guide d'Achat de Laboratoires Virtuels",
       sendLabel: "TP de Sciences Accessibles à Tous",
       servicesLabel: "Voir Nos Services",
-      bettLabel: "Visitez-nous au BETT 2026",
+      bettLabel: "Nos prix BETT",
       contactLabel: "Nous Contacter par Email",
       blogLabel: "Visiter Notre Blog",
       faqLabel: "Questions Fréquemment Posées",
@@ -2070,16 +1985,15 @@ const translations = {
 
     // Features
     features: {
-      title: "Virtuelles Labor Funktionen & Physiksimulation | WhimsyLabs",
-      description:
-        "Entdecken Sie WhimsyLabs' leistungsstarke Funktionen einschließlich realistischer Physiksimulationen, KI-gesteuerte Bewertung, plattformübergreifende Zugänglichkeit und immersive STEM-Experimente.",
+      title: "Virtuelles Labor und KI-Bewertung | WhimsyLabs",
+      description: "Erstellen Sie Experimente für PC und VR. Prüfen Sie die automatische Bewertung mit 3D-Aufzeichnungen und verfolgen Sie die Fortschritte Ihrer Klasse.",
       uniqueFeatures: "Virtuelles Labor: Funktionen & Physiksimulation",
       realisticSimulations: "Realistische Physiksimulationen",
       realisticSimulationsDesc: "Erleben Sie lebensechte Physiksimulationen mit fortgeschrittener Fluiddynamik, realistischer Gerätehandhabung und authentischen Laborverfahren, die echtes Muskelgedächtnis aufbauen.",
       aiAssessment: "KI-gesteuerte Bewertung",
       aiAssessmentDesc: "Unser intelligentes Bewertungssystem bietet personalisiertes Feedback, verfolgt den Fortschritt der Studenten und passt sich an individuelle Lernstile für optimale Bildungsergebnisse an.",
       crossPlatform: "Plattformübergreifende Zugänglichkeit",
-      crossPlatformDesc: "Greifen Sie auf unsere virtuellen Labore auf jedem Gerät zu - VR-Headsets, Computer, Tablets oder Smartphones - und gewährleisten Sie Lernkontinuität auf allen Plattformen.",
+      crossPlatformDesc: "Alle Pakete umfassen Desktop und VR. Hausaufgaben sind schon jetzt am Computer möglich. Die Unterstützung für Tablets ist für 2027 geplant.",
       immersiveExperiments: "Immersive STEM-Experimente",
       seeFullFeatures: "Vollständiges Funktionen-PDF ansehen",
     },
@@ -2089,7 +2003,6 @@ const translations = {
 
     // FAQ
     faq: {
-      listenToAnswer: "Antwort anhören",
       title: "Virtuelles Labor FAQ | Fragen & Antworten | WhimsyLabs",
       description: "Erhalten Sie Expertenantworten auf häufige Fragen über WhimsyLabs virtuelle Labor-Software, Implementierung, Preise und wie unsere STEM-Simulationen die Bildung verbessern.",
       subtitle:
@@ -2099,9 +2012,8 @@ const translations = {
 
     // Blog
     blog: {
-      ui: blogUiTranslations.de,
-      title: "Virtuelles Labor & MINT-Bildung Blog | WhimsyLabs",
-      description: "Bleiben Sie auf dem Laufenden mit den neuesten Entwicklungen in der virtuellen Labor-Technologie, STEM-Bildungstrends, Unterrichtsstrategien und WhimsyLabs Plattform-Entwicklungen.",
+      title: "MINT-Blog | Virtuelle Labore und KI | WhimsyLabs",
+      description: "Entdecken Sie Unterrichtsideen, virtuelle Labore und Leitfäden zur KI-gestützten Bewertung für Biologie, Chemie und Physik.",
       post10: {
         whimsyrambleAlt: "WhimsyCat AI-Tutor zeigt eine Testnachricht zur Demonstration seiner Kommunikationsfähigkeiten"
       }
@@ -2110,7 +2022,7 @@ const translations = {
     // Services
     services: {
       title: "Virtuelles Labor für Schulen | Unterrichtssoftware | WhimsyLabs",
-      description: "Umfassende virtuelle Labor-Dienstleistungen einschließlich benutzerdefinierter Labor-Entwicklung, Lehrplan-Integration, Lehrerfortbildung und technischem Support für Schulen.",
+      description: "Testen Sie WhimsyLabs in Biologie, Chemie oder Physik. Entdecken Sie Versuche, prüfen Sie das Vorgehen Ihrer Klasse und fordern Sie ein Schulangebot an.",
       // Mid-page CTAs
       cta1Title: "Sehen Sie den KI-Experiment-Builder in Aktion",
       cta1Text: "Beobachten Sie, wie Lehrer individuelle Labore in wenigen Minuten erstellen, keine Programmierkenntnisse erforderlich.",
@@ -2143,7 +2055,7 @@ const translations = {
         dpo: "Datenschutzbeauftragter",
         dpoDesc: "Für Datenschutzanfragen und Datenschutzangelegenheiten:",
         ico: "ICO-Registrierung",
-        icoDesc: "Whimsylabs Ltd ist beim britischen Information Commissioner's Office (ICO) unter der Registrierungsnummer ZB548128 eingetragen.",
+        icoDesc: "Die Registrierung beim UK Information Commissioner's Office ist ausstehend. Die Referenznummer wird hier nach Abschluss veröffentlicht.",
         dpa: "Datenverarbeitungsvertrag",
         dpaDesc: "Schulen und Institutionen können unseren Standard-DPA für Beschaffung und Compliance anfordern.",
         dpaDownload: "DPA Herunterladen (PDF)",
@@ -2295,9 +2207,9 @@ const translations = {
     },
 
     // Data Security
-    dataSecurity: Object.assign({}, dataSecurityCollectionTranslations.de, {
+    dataSecurity: {
       title: "Schülerdatensicherheit | WhimsyLabs Virtuelles Labor",
-      description: "Erfahren Sie, wie WhimsyLabs Schülerdaten mit schulspezifischer Verschlüsselung, Multi-Faktor-Authentifizierung, DSGVO/FERPA/COPPA-Konformität schützt und niemals Daten verkauft.",
+      description: "Wie WhimsyLabs Schülerdaten verarbeitet und welche Fragen Ihre Schule zu Zugriffsrechten, Sitzungsdaten und Datenschutz klären kann.",
       badge: "Datenschutz-Erste Architektur",
       heroTitle: "Die Daten Ihrer Schüler. Ihre Kontrolle.",
       heroSubtitle: "Unsere virtual lab Software wurde mit Datenschutz im Kern entwickelt. Die Daten Ihrer Institution bleiben geschützt, verschlüsselt und unter Ihrer Kontrolle.",
@@ -2310,15 +2222,15 @@ const translations = {
       sessionDesc: "Mehrere Sicherheitsebenen verhindern unbefugten Zugriff. Verdächtige Aktivitäten lösen automatische Schutzmaßnahmen aus.",
       noSalesTitle: "Kein Datenverkauf",
       noSalesDesc: "Wir verkaufen, vermieten oder handeln keine Schülerdaten. Niemals. Keine Werbepartner, keine Datenhändler, keine Ausnahmen.",
-      aiTitle: "Verantwortungsvoller KI-Einsatz",
-      aiDesc: "Wenn wir Interaktionsmuster zur Verbesserung unseres KI-Tutors verwenden, werden die Daten vollständig anonymisiert. Sie können sich abmelden.",
+      aiTitle: "Hinweise beim Üben",
+      aiDesc: "WhimsyCat gibt beim Üben Hinweise zu den Handlungen im Labor. Es gibt keinen offenen Chat. Im Prüfungsmodus sind die Hinweise aus.",
       auditTitle: "Vollständiger Audit-Trail",
       auditDesc: "Administrative Aktionen werden mit Zeitstempeln protokolliert. Volle Rechenschaftspflicht, auf Anfrage zur Überprüfung verfügbar.",
-      complianceTitle: "Regulatorische Konformität",
-      gdprDesc: "Volle Konformität mit der UK-DSGVO und der EU-Datenschutz-Grundverordnung. Ihre Institution ist der Datenverantwortliche; wir verarbeiten Daten nur in Ihrem Namen.",
-      ferpaDesc: "FERPA-konform. Bildungsunterlagen sind geschützt und nur für autorisierte Parteien zugänglich.",
-      coppaDesc: "COPPA-Konformität für Nutzer unter 13 Jahren. Eltern-/Schuleinwilligung erforderlich; verstärkter Schutz für junge Lernende.",
-      pipedaDesc: "Konform mit dem kanadischen PIPEDA für kanadische Institutionen.",
+      complianceTitle: "Fragen an Ihr Datenschutzteam",
+      gdprDesc: "Wer ist verantwortlich und welche Verarbeitung erlaubt die Schule? Prüfen Sie den Vertrag.",
+      ferpaDesc: "Wer braucht Zugriff auf Schülerakten? Klären Sie, wer Arbeiten ansehen und weitergeben darf.",
+      coppaDesc: "Welche Informationen und Zustimmungen benötigt die Schule vor einem Test mit jüngeren Kindern?",
+      pipedaDesc: "Welche Datenschutzregeln gelten in Kanada für Ihre Schule und ihre Dienstleister?",
       collectTitle: "Was Wir Erfassen",
       collectIntro: "Transparenz zählt. Hier sind die Daten, die durch unsere Systeme fließen:",
       learningData: "Lerndaten",
@@ -2371,28 +2283,27 @@ const translations = {
       checkNosale: "Ihre Daten werden niemals verkauft oder mit Dritten geteilt",
       checkAudit: "Vollständiger Audit-Trail auf Anfrage verfügbar",
       checkController: "Sie bleiben jederzeit der Datenverantwortliche",
-    }),
+    },
 
     // BETT Page
     bett: {
-      title: "Danke für Ihren Besuch auf der BETT 2026 | WhimsyLabs Labor",
-      description: "WhimsyLabs auf der BETT 2026 war ein Erfolg! Wir haben den Best of BETT 2026 Award von Tech&Learning gewonnen. Verpasst? Buchen Sie eine virtuelle Demo, um unsere preisgekrönte Software zu sehen.",
-      heroTitle: "Danke für Ihren Besuch auf der BETT 2026!",
-      heroSubtitle: "Wir hatten eine fantastische Zeit bei der Präsentation von WhimsyLabs auf der BETT 2026. Konnten Sie nicht dabei sein? Kein Problem, buchen Sie eine virtuelle Demo und erleben Sie unsere preisgekrönte Plattform von überall!",
+      title: "WhimsyLabs auf der BETT | Virtuelles Labor erleben",
+      description: "Tech & Learning hat WhimsyLabs in die Auswahl Best of BETT 2026 aufgenommen. 2025 erhielten wir von Kindern den Kids Judge Bett Award.",
+      heroTitle: "WhimsyLabs auf der BETT",
+      heroSubtitle: "Tech & Learning hat WhimsyLabs in die Auswahl Best of BETT 2026 aufgenommen. 2025 erhielten wir von Kindern den Kids Judge Bett Award.",
       dates: "Veranstaltungsdaten",
       location: "Standort",
       award: "Auszeichnungen",
-      missedCtaButton: "Verpasst? Virtuelle Demo Buchen",
+      missedCtaButton: "Online-Demo anfragen",
       discoverButton: "WhimsyLabs Entdecken",
-      contactButton: "Kontaktieren Sie Uns",
       videoTitle: "Sehen Sie WhimsyLabs in Aktion",
       videoDescription: "Sehen Sie, wie unsere virtuelle Laborplattform die STEM-Bildung durch realistische Physiksimulationen und personalisiertes Lernen transformiert.",
-      whyVisitTitle: "Was die BETT 2026 Besonders Machte",
-      whyVisitDescription: "WhimsyLabs ist ein preisgekröntes virtuelles Labor, das lineare Simulationen durch eine echte Sandbox-Umgebung ersetzt. Wir waren begeistert, unseren 'Physicality-First'-Ansatz zu demonstrieren und den Best of BETT 2026 Award von Tech&Learning zu gewinnen!",
+      whyVisitTitle: "Was konnten Kinder auf der BETT ausprobieren?",
+      whyVisitDescription: "Geräte auswählen, eine andere Methode ausprobieren und im Rückblick sehen, welcher Schritt das Ergebnis verändert hat.",
       feature1Title: "Dynamische Bewertung",
       feature1Desc: "Schüler generieren einzigartige Daten, die zu personalisierter Dateninterpretation und -analyse führen.",
       feature2Title: "Automatisierte Benotung",
-      feature2Desc: "Echtzeitbewertung von Laborfähigkeiten, Technik, Sicherheit und Design. Lehrer sparen 3,5 Stunden/Woche bei der Benotung.",
+      feature2Desc: "Sehen Sie, welche Geräte die Lernenden wählen, wie sie vorgehen und welche Rückmeldung sie zu ihrer Technik erhalten.",
       feature3Title: "Benutzerdefinierte Experimente",
       feature3Desc: "Maßgeschneiderte Laborszenarien in Minuten, die jeden Lehrplan oder Nischenbedarf unterstützen.",
       feature4Title: "Sandbox-Freiheit",
@@ -2407,13 +2318,8 @@ const translations = {
       feature8Desc: "Volle Funktionalität bei schwachem Internet durch Labor-Vorladung.",
       feature9Title: "Globale Reichweite & Flexibilität",
       feature9Desc: "Unterstützt weltweite Curriculum-Standards mit nahtloser Web (Chromebooks) & VR-Integration.",
-      bookingTitle: "BETT Verpasst? Virtuelle Demo Buchen",
-      bookingDescription: "Nutzen Sie das Anfrageformular unten, um eine virtuelle Vorführung mit unserem Team zu vereinbaren. Teilen Sie uns Ihre Interessen mit, und wir melden uns bei Ihnen.",
-      requestDemoButton: "Vorführung anfragen",
-      calendlyFallback: "Kalender lädt nicht?",
-      calendlyFallbackLink: "Direkt auf Calendly buchen",
       contactTitle: "Anruf oder Meeting Anfordern",
-      contactDescription: "Füllen Sie das untenstehende Formular aus und unser Team wird sich mit Ihnen in Verbindung setzen, um eine personalisierte Demonstration unserer mit dem Tech&Learning Best of BETT 2026 ausgezeichneten Plattform zu planen.",
+      contactDescription: "Nennen Sie uns einen Schulversuch. Wir zeigen Ihnen, was die Klasse ausprobieren kann und wie Sie die Arbeit auswerten.",
       formName: "Ihr Name",
       formNamePlaceholder: "Max Mustermann",
       formSchool: "Schule/Organisation",
@@ -2429,37 +2335,35 @@ const translations = {
       formSuccess: "Vielen Dank! Wir werden uns in Kürze mit Ihnen in Verbindung setzen, um Ihr Meeting zu planen.",
       formError: "Entschuldigung, beim Absenden des Formulars ist ein Fehler aufgetreten. Bitte versuchen Sie es erneut oder senden Sie uns direkt eine E-Mail an contact@whimsylabs.ai",
       ctaTitle: "Bereit, die Naturwissenschaftliche Bildung zu Transformieren?",
-      ctaText: "Erleben Sie WhimsyLabs selbst mit einer personalisierten virtuellen Demo. Sehen Sie, warum wir den Tech&Learning Best of BETT 2026 Award gewonnen haben!",
-      ctaBooking: "Virtuelle Demo Buchen",
-      ctaContact: "Anruf Anfordern",
+      ctaText: "Testen Sie in einer Demo einen Versuch aus Ihrem Lehrplan.",
       blogButtonText: "Lesen Sie Unseren Vollständigen BETT 2026 Blog-Artikel",
     },
 
     // Chemistry Page
     aiAssessment: {
-      title: "KI-sichere Bewertung für Schullabore | WhimsyLabs",
-      description: "KI kann Berichte schreiben, aber keine Titration durchführen. WhimsyLabs bewertet Technik, Entscheidungen und Sicherheit im Labor.",
+      title: "KI-Bewertung von Schulversuchen | WhimsyLabs",
+      description: "Sehen Sie, wie WhimsyLabs Gerätewahl und Arbeitstechnik bewertet. Spielen Sie Versuche ab und prüfen Sie individuelle Fragen zum Vorgehen.",
     },
     chooseVirtualLab: {
       title: "Virtuelle Labor-Software auswählen: Ein Kaufratgeber",
-      description: "Eine 12-Punkte-Checkliste für virtuelle Labore: Physik oder Animation, KI-Bewertung, Barrierefreiheit, Datenschutz und Kosten.",
+      description: "Probieren Sie eine Titration im Browser aus. Prüfen Sie im Unterricht, wie frei die Klasse experimentieren kann und wie Wiedergabe und Bewertung funktionieren.",
     },
     sendScience: {
       title: "Barrierefreie Experimente für Förderschüler | WhimsyLabs",
       description: "Virtuelle Labore für Lernende mit Förderbedarf: anpassbare Steuerung, Sprachausgabe, eigenes Tempo und lückenlose Lernnachweise.",
     },
     chemistry: {
-      title: "Virtuelles Chemielabor | Chemie-Simulationen | WhimsyLabs",
-      description: "Entdecken Sie interaktive virtuelle Chemieexperimente mit realistischen Simulationen. Sichere, unbegrenzte Übung für Titrationen, Reaktionen und Molekülchemie.",
+      title: "Virtuelles Chemielabor | Titration in 3D | WhimsyLabs",
+      description: "Üben Sie eine Titration kostenlos im Browser. Drehen Sie den Hahn der Bürette, schwenken Sie den Kolben und beobachten Sie, wann die rosa Farbe verschwindet.",
       hero: {
         title: "Virtuelles Chemielabor für Schulen",
-        subtitle: "Sichere, ansprechende Chemieexperimente mit realistischen Physiksimulationen. Von Titrationen bis Verbrennungsreaktionen, alles ohne Gefahren.",
+        subtitle: "Bei welchem Tropfen verschwindet die rosa Farbe? Üben Sie die letzten Tropfen einer Titration in der kostenlosen 3D-Simulation direkt im Browser, ohne Anmeldung.",
         cta: "Demo Buchen",
         ctaSecondary: "Funktionen Ansehen",
       },
       intro: {
-        title: "Chemieunterricht Transformieren",
-        text1: "Chemie ist von Natur aus praktisch. Aber traditionelle Labore stehen vor Herausforderungen: begrenzte Ausrüstung, Sicherheitsbedenken, Zeitbeschränkungen und die Unmöglichkeit, teure Experimente zu wiederholen.",
+        title: "Ändert ein nasser Kolben das Ergebnis?",
+        text1: "Geben Sie zu 25 mL Säurelösung 10 mL destilliertes Wasser. Brauchen Sie jetzt mehr Lauge zur Neutralisation? Stellen Sie eine Vermutung auf und vergleichen Sie die Messwerte.",
         text2: "Das virtuelle Chemielabor von WhimsyLabs löst diese Probleme mit physikalisch genauen Simulationen, die Schülern ermöglichen, Titrationen zu üben, Reaktionen zu beobachten und Molekülstrukturen zu erkunden, sicher und so oft wie nötig.",
       },
       experiments: {
@@ -2522,8 +2426,8 @@ const translations = {
 
     // Biology Page
     biology: {
-      title: "Virtuelles Biologielabor | Interaktive Simulationen | WhimsyLabs",
-      description: "Erkunden Sie virtuelle Biologieexperimente mit realistischen Simulationen. Sezierungen, Mikroskopie und Zellbiologie ohne ethische Bedenken.",
+      title: "Virtuelles Biologielabor | Nierenpräparation in 3D | WhimsyLabs",
+      description: "Öffnen Sie eine Niere in 3D und verfolgen Sie den Weg des Urins zum Harnleiter. Vergleichen Sie Zwiebel- und Kartoffelzellen am virtuellen Mikroskop.",
       hero: {
         title: "Virtuelles Biologielabor für Schulen",
         subtitle: "Erkunden Sie Lebenswissenschaften mit ethischen, ansprechenden Experimenten. Von Zellbiologie bis zu Sezierungen, alles ohne Tiere zu schädigen.",
@@ -2558,8 +2462,8 @@ const translations = {
 
     // Physics Page
     physics: {
-      title: "Virtuelles Physiklabor | Interaktive Simulationen | WhimsyLabs",
-      description: "Erkunden Sie virtuelle Physikexperimente mit realistischen Simulationen. Mechanik, Elektrizität, Wellen und mehr mit Echtzeit-Datenerfassung.",
+      title: "Virtuelles Physiklabor | Stromkreise in 3D | WhimsyLabs",
+      description: "Bauen Sie kostenlos Reihen- und Parallelschaltungen in 3D. Entfernen Sie eine Lampe und prüfen Sie, ob die andere leuchtet. Messen Sie das Volumen eines Steins.",
       hero: {
         title: "Virtuelles Physiklabor für Schulen",
         subtitle: "Meistern Sie Physikkonzepte mit interaktiven Simulationen. Von Schaltkreisen bis zur Mechanik, präzise Messungen ohne Ausrüstungsbeschränkungen.",
@@ -2595,12 +2499,11 @@ const translations = {
     // Landing Demo (Homepage)
     landingDemo: {
       title: "WhimsyLabs Virtuelles Wissenschaftslabor | MINT-Bildungssoftware",
-      description: "Erleben Sie die Physik-basierte virtuelle Labor-Engine von WhimsyLabs mit KI-gesteuerter Bewertung. Entwickeln Sie echtes Muskelgedächtnis und sparen Sie Stunden bei der Benotung.",
+      description: "Wählen Sie einen Lehrplanversuch oder erstellen Sie Ihr eigenes virtuelles Labor. Die Klasse experimentiert am PC oder in VR. Sie prüfen Ablauf und Technik.",
     },
 
     // Common
     common: {
-      listenToSection: "Abschnitt anhören",
       readMore: "Mehr Lesen",
       backToHome: "Zurück zur Startseite",
       loading: "Laden...",
@@ -2610,22 +2513,7 @@ const translations = {
 
     // Grants Page
     grants: {
-      heroTitle: "Fördermittel für naturwissenschaftliche Bildung an Schulen",
-      heroSubtitle: "Finanzierung für virtuelle Labore, WhimsyLabs bietet kostenlose Software, MINT-Expertise und Antragsunterstützung",
-      introTitle: "WhimsyLabs: Ihr Partner für Bildungsförderungen",
-      introText1: "Bewerben Sie sich um Bildungsförderungen? <strong>WhimsyLabs ist Ihr schlüsselfertiger Technologiepartner.</strong> Wir stellen während der gesamten Förderlaufzeit kostenlose virtuelle Laborsoftware bereit, Ihr gesamtes Budget geht an Hardware und andere Bedürfnisse.",
-      introText2: "Unser Team umfasst <strong>Mitglieder mit Doktortiteln, die Erfahrung im Schreiben von Förderanträgen haben</strong>. Wir bieten Antragsvorlagen, technische Dokumentation, Projektideen und Unterstützungsschreiben. Alles, was Sie brauchen, um einen überzeugenden Antrag einzureichen.",
-      introText3: "<strong>Werden Sie unser Partner und erhalten Sie: kostenlosen Softwarezugang, Antragsunterstützungspaket, Demo für Gutachter und laufenden technischen Support.</strong> Wir haben Schulen geholfen, Förderungen für VR-Headsets, Chromebooks und andere MINT-Ausrüstung zu erhalten.",
-      gridTitle: "Förderungen, die wir unterstützen",
-      gridSubtitle: "Bewerben Sie sich für diese Förderungen mit WhimsyLabs als Technologiepartner",
-      supportTitle: "Bereit zur Bewerbung?",
-      supportText: "Werden Sie Partner von WhimsyLabs für Ihren Förderantrag. Sie erhalten kostenlose Software, Antragsvorlagen und Expertenunterstützung. Ihr Antrag ist mit uns stärker.",
-      ctaContact: "Werden Sie unser Partner",
-      ctaFeatures: "Sehen Sie unsere Plattform",
-      learnMore: "Mit uns bewerben",
-      comingSoon: "Demnächst Verfügbar",
-      moreGrantsTitle: "Weitere Förderungen Bald Verfügbar",
-      moreGrantsDesc: "Wir recherchieren zusätzliche Fördermöglichkeiten. Schauen Sie bald wieder vorbei oder kontaktieren Sie uns bezüglich Förderungen in Ihrer Region.",
+      heroTitle: "Förderung für den MINT-Unterricht",
     },
 
     // Footer
@@ -2650,7 +2538,7 @@ const translations = {
       chooseVirtualLab: "Virtuelles Labor auswählen",
       send: "Barrierefreiheit und Förderbedarf",
       services: "Dienstleistungen",
-      bett: "BETT 2026",
+      bett: "Auszeichnungen",
       contact: "Kontakt",
       blog: "Blog",
       faq: "FAQ",
@@ -2663,7 +2551,7 @@ const translations = {
       chooseVirtualLabLabel: "Unseren Kaufratgeber für virtuelle Labore lesen",
       sendLabel: "Barrierefreie Experimente für Förderschüler",
       servicesLabel: "Unsere Dienstleistungen ansehen",
-      bettLabel: "Besuchen Sie uns auf der BETT 2026",
+      bettLabel: "Unsere BETT-Auszeichnungen",
       contactLabel: "Kontaktieren Sie uns per E-Mail",
       blogLabel: "Besuchen Sie unseren Blog",
       faqLabel: "Häufig gestellte Fragen",
@@ -2698,16 +2586,15 @@ const translations = {
 
     // Features
     features: {
-      title: "仮想実験室の機能｜AI科学チューター＆物理シミュレーション | WhimsyLabs",
-      description:
-        "WhimsyLabsの強力な機能をご覧ください。リアルな物理シミュレーション、AI駆動の自動評価システム、VRとウェブ対応のクロスプラットフォームアクセシビリティ、そして生徒の探究心を刺激する没入型STEM実験環境を提供します。教育現場の課題解決に最適な機能を搭載しています。",
+      title: "仮想実験室と教員が検証できるAI採点 | WhimsyLabs",
+      description: "パソコンやVRで使える仮想実験室で独自の理科実験を設計。クラスの進捗を分析し、生徒の操作を3Dで再生して、教員がAIの採点案と根拠を確認できます。",
       uniqueFeatures: "WhimsyLabs仮想実験室の機能",
       realisticSimulations: "リアルな物理シミュレーション",
       realisticSimulationsDesc: "高度な流体力学、リアルな機器操作、本物の実験手順により、実際の実技スキルを習得する実物に近い物理シミュレーションを体験してください。",
       aiAssessment: "AI駆動の評価",
       aiAssessmentDesc: "当社のインテリジェント評価システムは、パーソナライズされたフィードバックを提供し、生徒の進捗を追跡し、最適な教育成果のために個々の学習スタイルに適応します。",
       crossPlatform: "クロスプラットフォームアクセシビリティ",
-      crossPlatformDesc: "VRヘッドセット、コンピューター、タブレット、スマートフォンなど、あらゆるデバイスでシミュレーション教材にアクセスでき、すべてのプラットフォームで学習の継続性を確保します。",
+      crossPlatformDesc: "全プランでパソコンとVRを利用できます。宿題には現在パソコンで取り組めます。タブレットへの対応は2027年を予定しています。",
       immersiveExperiments: "没入型STEM実験",
       seeFullFeatures: "機能紹介PDFを見る",
     },
@@ -2717,7 +2604,6 @@ const translations = {
 
     // FAQ
     faq: {
-      listenToAnswer: "回答を聞く",
       title: "仮想実験室のよくある質問｜オンライン実験シミュレーションFAQ | WhimsyLabs",
       description: "WhimsyLabsバーチャルラボソフトウェアに関するよくある質問への専門的な回答をご覧ください。導入方法、価格プラン、技術要件、カリキュラムへの統合方法、そしてSTEMシミュレーションが学校教育をどのように向上させるかについて詳しくご説明します。",
       subtitle:
@@ -2727,9 +2613,8 @@ const translations = {
 
     // Blog
     blog: {
-      ui: blogUiTranslations.jp,
-      title: "仮想実験室＆STEM教育ブログ | WhimsyLabs",
-      description: "WhimsyLabsの最新情報をご覧ください。バーチャルラボ技術の革新的な開発、STEM教育のトレンド、効果的な教授戦略、プラットフォームの開発状況など、教育者の皆様に役立つ情報を定期的にお届けします。科学教育の未来を一緒に探求しましょう。",
+      title: "理科教育ブログ | バーチャルラボとAI | WhimsyLabs",
+      description: "生物・化学・物理の先生に向けて、実験授業のアイデアやバーチャルラボの活用法、AIを使った評価の手引きを紹介します。腎臓の解剖や顕微鏡観察の授業例もご覧ください。",
       post10: {
         whimsyrambleAlt: "WhimsyCat AIチューターがコミュニケーション能力を示すためのテストメッセージを表示"
       }
@@ -2738,7 +2623,7 @@ const translations = {
     // Services
     services: {
       title: "学校向け仮想実験室ソフトウェア｜教育サービス | WhimsyLabs",
-      description: "学校向けの包括的なバーチャルラボサービスをご提供します。カスタム実験開発、カリキュラムへの統合支援、教師向けトレーニングプログラム、継続的な技術サポートなど、STEM教育の質を向上させるための充実したサービスをご利用いただけます。導入から運用まで、全面的にサポートいたします。",
+      description: "生物、化学、物理の授業でWhimsyLabsを体験できます。カリキュラムに沿った実験を選び、生徒の操作を確認してから学校向けの見積もりを依頼できます。",
       // Mid-page CTAs
       cta1Title: "AI実験ビルダーの実演をご覧ください",
       cta1Text: "教師がプログラミング不要で、数分でカスタムラボを作成する様子をご覧ください。",
@@ -2755,27 +2640,258 @@ const translations = {
 
     // Privacy
     privacy: {
-      companyInfo: {
-        title: "データ管理者の情報",
-        companyName: "会社名",
-        dpo: "データ保護責任者",
-        dpoDesc: "プライバシーやデータ保護に関するお問い合わせ：",
-        ico: "ICO登録",
-        icoDesc: "Whimsylabs Ltdは、登録番号ZB548128で英国情報コミッショナー事務局（ICO）に登録されています。",
-        dpa: "データ処理契約",
-        dpaDesc: "学校や教育機関は、調達やコンプライアンスのために標準のデータ処理契約をご請求いただけます。",
-        dpaDownload: "データ処理契約をダウンロード（PDF）",
-      },
       title: "プライバシーポリシー | WhimsyLabs 個人情報保護",
       subtitle:
         "シミュレーション教材をご利用の際に、お客様の個人情報をどのように収集、使用、保護しているかをご確認ください",
       description: "WhimsyLabsのプライバシーポリシーをお読みいただき、STEM教育向けシミュレーション教材をご利用の際に、お客様の個人情報とデータをどのように収集、使用、保護しているかをご理解ください。個人情報保護に関する当社の取り組みをご確認いただけます。",
+      lastUpdated: "最終更新日",
+
+      // Trust badges
+      badges: {
+        gdpr: "GDPR準拠",
+        studentData: "生徒データを保護",
+        ukBased: "地域拠点でのデータ処理",
+        noSale: "データの販売は一切なし",
+      },
+
+      // Company information section
+      companyInfo: {
+        title: "データ管理者情報",
+        companyName: "会社名",
+        dpo: "データ保護責任者",
+        dpoDesc: "プライバシーに関するお問い合わせおよびデータ保護に関するご相談はこちら:",
+        ico: "ICO登録",
+        icoDesc: "英国情報コミッショナー事務局（ICO）への登録は現在手続き中です。登録完了後、登録番号をこちらに掲載いたします。",
+        dpa: "データ処理契約（DPA）",
+        dpaDesc: "学校および教育機関は、調達およびコンプライアンスの目的で当社の標準DPAをご請求いただけます。",
+        dpaDownload: "DPAをダウンロード（PDF）",
+      },
+
+      // Student privacy commitment
+      studentPrivacy: {
+        title: "生徒データのプライバシーに関する私たちの約束",
+        commitment: "「生徒のデータは生徒とその学校のものであり、決して私たちのものではないと考えています。当社のプラットフォームは、学習者のプライバシーを守ることを前提に一から設計されています。」",
+        principles: {
+          title: "生徒のプライバシーに関する基本原則",
+          minimal: "データの最小化",
+          minimalDesc: "教育目的に必要な情報のみを収集します",
+          purpose: "目的の限定",
+          purposeDesc: "生徒データは学習と評価のためだけに使用します",
+          noAds: "広告への利用なし",
+          noAdsDesc: "生徒データを広告やマーケティングに使用することは一切ありません",
+          noSale: "データの販売なし",
+          noSaleDesc: "生徒データを第三者に販売、貸与、交換することは一切ありません",
+          schoolControl: "学校による管理",
+          schoolControlDesc: "生徒のデータは学校が完全に管理します",
+        },
+        coppa: {
+          title: "COPPAへの準拠（13歳未満の利用者）",
+          intro: "WhimsyLabsは、13歳未満の利用者について、米国の児童オンラインプライバシー保護法（COPPA）を完全に遵守しています:",
+          consent: "13歳未満の児童からデータを収集する前に、保護者または学校による確認可能な同意を必須としています",
+          minimal: "教育目的に必要な最小限のデータのみを収集します",
+          noMarketing: "児童のデータをマーケティング、広告、プロファイリングに使用することは一切ありません",
+          parentRights: "保護者はお子様のデータを確認・ダウンロードできます。削除のご依頼は、学校のデータ保持方針に従って対応いたします",
+          deletion: "教育目的で不要になったデータは自動的に削除されます",
+        },
+      },
+
+      // School deletion requests
+      schoolDeletion: {
+        title: "学校によるデータ削除のご依頼",
+        intro: "学校はいつでも、自校のデータの完全な削除をご依頼いただけます。手続きの流れは以下のとおりです:",
+        step1: {
+          title: "ご依頼の送信",
+          desc: "教育機関の詳細と削除のご依頼内容を privacy@whimsylabs.ai までメールでお送りください",
+        },
+        step2: {
+          title: "本人確認",
+          desc: "ご依頼が権限を持つ管理者からのものであることを確認します（2営業日以内）",
+        },
+        step3: {
+          title: "データのエクスポート（任意）",
+          desc: "ご希望に応じて、削除前にすべてのデータをエクスポートしてお渡しします",
+        },
+        step4: {
+          title: "完全な削除",
+          desc: "すべての生徒データ、学習記録、アカウント情報を30日以内に完全に削除します",
+        },
+        contact: "データ削除のご依頼はこちら",
+      },
+
+      // Main sections
+      sections: {
+        infoCollect: {
+          title: "収集する情報",
+          provided: {
+            title: "お客様からご提供いただく情報",
+            intro: "WhimsyLabsのバーチャルラボソフトウェアをご利用の際、お客様が任意にご提供くださる以下のような情報を収集する場合があります:",
+            account: "アカウント情報",
+            accountDesc: "氏名、メールアドレス、所属する学校・教育機関",
+            educational: "学習データ",
+            educationalDesc: "実験結果、評価スコア、学習の進捗状況",
+            communication: "お問い合わせデータ",
+            communicationDesc: "サポートシステムやお問い合わせフォームから送信されたメッセージ",
+            feedback: "フィードバックデータ",
+            feedbackDesc: "アンケートへの回答、機能のご要望、ユーザーからのご意見",
+          },
+          automatic: {
+            title: "自動的に収集される情報",
+            intro: "サービス向上のため、特定の技術情報を自動的に収集しています:",
+            usage: "利用データ",
+            usageDesc: "バーチャルラボでの滞在時間、完了した実験、操作のパターン",
+            technical: "技術データ",
+            technicalDesc: "デバイスの種類、ブラウザ情報、IPアドレス、オペレーティングシステム",
+            performance: "パフォーマンスデータ",
+            performanceDesc: "読み込み時間、エラーログ、システムのパフォーマンス指標",
+          },
+        },
+        usage: {
+          title: "情報の利用目的",
+          intro: "収集した情報は、以下の目的で利用します:",
+          educational: {
+            title: "教育サービス",
+            item1: "バーチャルラボの実験やシミュレーションへのアクセスを提供する",
+            item2: "AIによるフィードバックと評価を生成する",
+            item3: "学習の進捗を記録し、一人ひとりに合わせたおすすめを提供する",
+            item4: "教員が生徒の学習状況を把握し、サポートできるようにする",
+          },
+          improvement: {
+            title: "サービスの改善",
+            item1: "利用状況のパターンを分析し、バーチャルラボプラットフォームを改善する",
+            item2: "ユーザーのニーズに基づいて新しい機能や実験を開発する",
+            item3: "パフォーマンスを最適化し、技術的な問題を解決する",
+            item4: "学習成果を高めるための教育研究を行う",
+          },
+          communication: {
+            title: "ご連絡",
+            item1: "サポートのご依頼や技術的な問題に対応する",
+            item2: "サービスに関する重要なお知らせを送信する",
+            item3: "教育リソースやベストプラクティスを提供する",
+            item4: "新機能や改善点をお知らせする",
+          },
+        },
+        sharing: {
+          title: "データの共有と開示",
+          intro: "WhimsyLabsは、厳格なデータ最小化の方針に従っています。お客様の個人情報を販売、貸与、交換することはありません。情報を共有するのは、以下の限られた場合のみです:",
+          institution: {
+            title: "教育機関によるアクセス",
+            desc: "学校または教育機関を通じてWhimsyLabsをご利用の場合、通常の教育活動の一環として、権限を持つ教員や管理者がお客様の学習データや進捗レポートにアクセスすることがあります。",
+          },
+          providers: {
+            title: "サービスプロバイダー",
+            desc: "クラウドホスティングサービス、分析サービス、カスタマーサポートツールなど、当社のプラットフォーム運営を支援する信頼できる第三者のサービスプロバイダーと情報を共有する場合があります。これらのプロバイダーは契約により、お客様の情報を保護し、指定された目的にのみ使用する義務を負っています。",
+          },
+          legal: {
+            title: "法的要請",
+            desc: "法律、裁判所の命令、または政府の規制により求められた場合、あるいは当社の権利、お客様の安全、または第三者の安全を守るために開示が必要と判断した場合、情報を開示することがあります。",
+          },
+        },
+        security: {
+          title: "データのセキュリティと保護",
+          intro: "お客様の情報を守るため、包括的なセキュリティ対策を講じています:",
+          encryption: "暗号化",
+          encryptionDesc: "すべてのデータは、業界標準のプロトコルを用いて通信時および保存時に暗号化されます",
+          access: "アクセス制御",
+          accessDesc: "厳格なアクセス制御により、権限を持つ担当者のみがユーザーデータにアクセスできます",
+          audits: "定期的な監査",
+          auditsDesc: "定期的にセキュリティ監査と脆弱性診断を実施しています",
+          backup: "データのバックアップ",
+          backupDesc: "安全なバックアップ体制により、データの消失を防ぎます",
+          incident: "インシデント対応",
+          incidentDesc: "セキュリティインシデントが発生した場合に迅速に対応するための手順を整備しています",
+        },
+        rights: {
+          title: "お客様の権利と選択",
+          intro: "お客様は、ご自身の個人情報に関して以下の権利をお持ちです:",
+          access: {
+            title: "アクセスとデータポータビリティ",
+            desc: "ご自身の個人データへのアクセスを請求し、持ち運び可能な形式でその写しを受け取ることができます。",
+          },
+          correction: {
+            title: "訂正と更新",
+            desc: "アカウント設定から、または当社へのご連絡により、ご自身の個人情報を更新・訂正できます。",
+          },
+          deletion: {
+            title: "削除",
+            desc: "法令上および教育記録の保管上の要件に従うことを条件に、ご自身の個人データの削除を請求できます。",
+          },
+          optout: {
+            title: "オプトアウト",
+            desc: "必須ではないご連絡や、一部のデータ収集を停止するよう選択できます。",
+          },
+        },
+        children: {
+          title: "児童のプライバシー（COPPA/GDPRへの準拠）",
+          intro: "WhimsyLabsは教育用に設計されており、18歳未満の生徒が利用する場合があります。当社は、COPPA（米国児童オンラインプライバシー保護法）およびGDPRの要件を含む、適用される児童のプライバシーに関する法令を遵守しています:",
+          item1: "教育目的に必要な最小限の情報のみを収集します",
+          item2: "13歳未満の利用者については、保護者または学校の同意を必須としています",
+          item3: "児童のデータを広告やマーケティングに使用しません",
+          item4: "生徒データに対して、より強化されたプライバシー保護を提供します",
+          item5: "保護者と学校は児童のデータを確認できます。削除は学校のデータ保持方針に従って行います",
+        },
+        international: {
+          title: "国際的なデータ移転",
+          intro: "WhimsyLabsは世界各国でサービスを提供しており、データを国境を越えて移転する場合があります。国際的なデータ移転にあたっては、以下を含む適切な保護措置を講じています:",
+          item1: "EUからのデータ移転における標準契約条項（SCCs）",
+          item2: "該当する場合は十分性認定",
+          item3: "機微な教育データに対する追加のセキュリティ対策",
+        },
+        retention: {
+          title: "データの保持",
+          intro: "お客様の情報は、教育上および法令上必要な期間に限り保持します:",
+          active: "有効なアカウント",
+          activeDesc: "アカウントが有効な間、データを保持します",
+          educational: "教育記録",
+          educationalDesc: "学習の継続性のため、生徒の進捗データを保持する場合があります",
+          legal: "法的要件",
+          legalDesc: "法的義務を遵守するため、一部のデータを保持する場合があります",
+          deletion: "削除のご依頼",
+          deletionDesc: "教育上および法令上の要件を尊重しつつ、削除のご依頼に対応します",
+        },
+        cookies: {
+          title: "Cookieおよびトラッキング技術",
+          intro: "より快適にご利用いただくため、Cookieおよび類似の技術を使用しています:",
+          essential: "必須Cookie",
+          essentialDesc: "プラットフォームの基本的な機能に必要です",
+          performance: "パフォーマンスCookie",
+          performanceDesc: "ユーザーがプラットフォームをどのように利用しているかを把握するのに役立ちます",
+          preference: "設定Cookie",
+          preferenceDesc: "お客様の設定や好みを記憶します",
+          control: "Cookieの設定はブラウザから管理できます。ただし、一部のCookieを無効にすると、プラットフォームの機能に影響が出る場合があります。",
+        },
+        updates: {
+          title: "本プライバシーポリシーの改定",
+          intro: "当社の取り扱いや法的要件の変更を反映するため、本プライバシーポリシーを定期的に改定する場合があります。重要な変更については、以下の方法でお知らせします:",
+          item1: "登録ユーザーへのメール通知",
+          item2: "当社ウェブサイト上での目立つ掲示",
+          item3: "プラットフォーム内での通知",
+          continued: "ポリシーの改定後もWhimsyLabsを継続してご利用いただいた場合、改定後の内容に同意いただいたものとみなします。",
+        },
+        contact: {
+          title: "お問い合わせ先",
+          intro: "本プライバシーポリシーや当社のデータの取り扱いについてご質問がある場合は、以下までお問い合わせください:",
+          company: "会社名",
+          address: "所在地",
+          general: "一般的なお問い合わせ",
+          privacy: "プライバシーおよびデータ保護",
+        },
+        compliance: {
+          title: "法令の遵守",
+          intro: "WhimsyLabsは、以下を含む適用されるプライバシー関連法令を遵守しています:",
+          gdpr: "一般データ保護規則（EU）",
+          coppa: "児童オンラインプライバシー保護法（米国）",
+          ferpa: "家族の教育上の権利とプライバシーに関する法律（米国）",
+          ukgdpr: "英国データ保護法 2018（UK Data Protection Act 2018）",
+          pipeda: "個人情報保護および電子文書法（カナダ）",
+          review: "変化し続けるプライバシー関連法令への継続的な準拠を確保するため、当社の取り扱いを定期的に見直しています。",
+        },
+      },
     },
 
     // Data Security
-    dataSecurity: Object.assign({}, dataSecurityCollectionTranslations.jp, {
+    dataSecurity: {
       title: "生徒データセキュリティ | WhimsyLabs バーチャルラボ",
-      description: "WhimsyLabsが学校ごとの暗号化、多要素認証、GDPR/FERPA/COPPA完全準拠で生徒データを保護する方法をご紹介。データ販売は一切行いません。",
+      description: "WhimsyLabsの生徒データの取り扱いについて、アクセス権限、実験記録、保存期間など、導入前に学校で確認したいプライバシーの項目を紹介します。",
       badge: "プライバシーファースト設計",
       heroTitle: "生徒のデータ。あなたの管理下に。",
       heroSubtitle: "当社のvirtual labソフトウェアはプライバシーを核に構築。貴校のデータは保護され、暗号化され、あなたの管理下に置かれます。",
@@ -2788,15 +2904,15 @@ const translations = {
       sessionDesc: "複数のセキュリティ層が不正アクセスを防止します。不審な活動は自動的に保護措置を起動します。",
       noSalesTitle: "データ販売なし",
       noSalesDesc: "生徒データを販売、レンタル、取引することはありません。広告パートナーなし、データブローカーなし、例外なし。",
-      aiTitle: "責任あるAI利用",
-      aiDesc: "AIチューターの改善にインタラクションパターンを使用する場合、データは完全に匿名化されます。オプトアウトも可能です。",
+      aiTitle: "練習中のサポート",
+      aiDesc: "WhimsyCatは実験中の操作に応じてヒントを出します。自由入力のチャットはありません。試験モードではヒントが無効になります。",
       auditTitle: "完全な監査証跡",
       auditDesc: "管理アクションはタイムスタンプ付きで記録されます。完全な説明責任、リクエストに応じてレビュー可能。",
-      complianceTitle: "規制遵守",
-      gdprDesc: "英国GDPRおよびEU一般データ保護規則に完全準拠。貴校がデータ管理者であり、当社は貴校に代わってのみデータを処理します。",
-      ferpaDesc: "FERPA準拠。教育記録は保護され、承認された当事者のみがアクセスできます。",
-      coppaDesc: "13歳未満のユーザー向けCOPPA準拠。保護者/学校の同意が必要。若い学習者への保護強化。",
-      pipedaDesc: "カナダの機関向けにカナダPIPEDA準拠。",
+      complianceTitle: "個人情報保護担当者と確認すること",
+      gdprDesc: "データ管理者と、学校が許可する処理の範囲を契約で確認してください。",
+      ferpaDesc: "生徒の学習記録を閲覧・共有できる担当者を確認してください。",
+      coppaDesc: "年少の児童が体験する前に必要な通知や同意を確認してください。",
+      pipedaDesc: "カナダの学校とサービス提供者に適用されるプライバシー規則を確認してください。",
       collectTitle: "収集するデータ",
       collectIntro: "透明性が重要です。システムを通過するデータは以下の通りです：",
       learningData: "学習データ",
@@ -2849,28 +2965,27 @@ const translations = {
       checkNosale: "データは第三者に販売・共有されません",
       checkAudit: "リクエストに応じて完全な監査証跡を提供",
       checkController: "常にデータ管理者はお客様です",
-    }),
+    },
 
     // BETT Page
     bett: {
-      title: "BETT 2026へのご来場ありがとうございました | WhimsyLabs シミュレーション教材",
-      description: "BETT 2026でのWhimsyLabsは大成功でした！Tech&LearningのBest of BETT 2026賞を受賞しました。ご来場いただけなかった方は、バーチャルデモをご予約いただき、受賞プラットフォームをご体験ください。",
-      heroTitle: "BETT 2026へのご来場ありがとうございました！",
-      heroSubtitle: "BETT 2026でWhimsyLabsをご紹介できて素晴らしい時間を過ごしました。ご来場いただけなかった方も、バーチャルデモをご予約いただければ、どこからでも受賞プラットフォームをご体験いただけます！",
+      title: "BETTで紹介されたバーチャル理科実験室 | WhimsyLabs",
+      description: "WhimsyLabsはTech & Learningの「Best of BETT 2026」で紹介されました。2025年には子どもたちが選ぶKids Judge Bett賞を受賞しました。",
+      heroTitle: "BETTのWhimsyLabs",
+      heroSubtitle: "WhimsyLabsはTech & Learningの「Best of BETT 2026」で紹介されました。2025年には子どもたちが選ぶKids Judge Bett賞を受賞しました。",
       dates: "イベント日程",
       location: "場所",
       award: "受賞歴",
-      missedCtaButton: "ご来場いただけなかった方へ：バーチャルデモを予約",
+      missedCtaButton: "オンラインデモを申し込む",
       discoverButton: "WhimsyLabsを発見",
-      contactButton: "お問い合わせ",
       videoTitle: "WhimsyLabsの実際の動作をご覧ください",
       videoDescription: "AI搭載のシミュレーション教材プラットフォームが、リアルな物理シミュレーションとパーソナライズされた学習を通じてSTEM教育をどのように変革するかをご覧ください。",
-      whyVisitTitle: "BETT 2026を特別にしたもの",
-      whyVisitDescription: "WhimsyLabsは、線形シミュレーションを真のサンドボックス環境に置き換える受賞歴のあるシミュレーション教材です。「フィジカリティ・ファースト」アプローチをデモンストレーションし、Tech&LearningのBest of BETT 2026賞を受賞できたことを嬉しく思います！",
+      whyVisitTitle: "BETTで体験できたこと",
+      whyVisitDescription: "器具を選び、別の方法も試せます。結果の違いを観察し、どの操作が影響したかリプレイで確認できます。",
       feature1Title: "動的評価",
       feature1Desc: "学生が独自のデータを生成し、個別化されたデータ解釈と分析につながります。",
       feature2Title: "自動採点",
-      feature2Desc: "実験スキル、技術、安全性、設計のリアルタイム評価。教師は週3.5時間の採点時間を節約できます。",
+      feature2Desc: "生徒が選んだ器具や操作の手順、実験技能に対するフィードバックを確認できます。",
       feature3Title: "カスタム実験",
       feature3Desc: "数分でオーダーメイドの実験シナリオを作成し、あらゆるカリキュラムやニッチなニーズに対応します。",
       feature4Title: "サンドボックスの自由",
@@ -2885,13 +3000,8 @@ const translations = {
       feature8Desc: "実験のプリロードにより、弱いインターネット接続でも完全な機能を提供します。",
       feature9Title: "グローバルリーチと柔軟性",
       feature9Desc: "世界中のカリキュラム基準をサポートし、Web（Chromebook）とVRのシームレスな統合を実現します。",
-      bookingTitle: "BETTにご来場いただけなかった方へ：バーチャルデモを予約",
-      bookingDescription: "下の申込フォームから、チームによるオンラインデモをご相談ください。ご覧になりたい内容をお知らせいただければ、折り返しご連絡します。",
-      requestDemoButton: "デモを申し込む",
-      calendlyFallback: "カレンダーが読み込まれませんか？",
-      calendlyFallbackLink: "Calendlyで直接予約",
       contactTitle: "電話またはミーティングのリクエスト",
-      contactDescription: "以下のフォームにご記入いただければ、Tech&LearningのBest of BETT 2026賞を受賞したプラットフォームのパーソナライズされたデモンストレーションをスケジュールするために当社チームがご連絡いたします。",
+      contactDescription: "授業で扱う実験をお知らせください。生徒が試せることや、実験の進め方を確認する方法をご紹介します。",
       formName: "お名前",
       formNamePlaceholder: "山田太郎",
       formSchool: "学校/組織",
@@ -2907,37 +3017,35 @@ const translations = {
       formSuccess: "ありがとうございます！ミーティングのスケジュールについて、まもなくご連絡いたします。",
       formError: "申し訳ございません、フォームの送信中にエラーが発生しました。もう一度お試しいただくか、contact@whimsylabs.aiまで直接メールでお問い合わせください。",
       ctaTitle: "理科教育をより良くしませんか？",
-      ctaText: "パーソナライズされたバーチャルデモでWhimsyLabsをご自身で体験してください。なぜTech&LearningのBest of BETT 2026賞を受賞したかをご覧ください！",
-      ctaBooking: "バーチャルデモを予約",
-      ctaContact: "電話をリクエスト",
+      ctaText: "オンラインデモで授業に合った実験をお試しください。",
       blogButtonText: "BETT 2026の完全なブログ記事を読む",
     },
 
     // Chemistry Page
     aiAssessment: {
-      title: "AI対策済みの理科実験評価 | WhimsyLabs",
-      description: "AIはレポートは書けても滴定はできません。WhimsyLabsは実験中の技術・判断・安全性をそのまま評価するため、ごまかしがききません。",
+      title: "理科の実験技能をAIで評価 | WhimsyLabs",
+      description: "器具の選択や操作をWhimsyLabsがどのように評価するかをご覧ください。実験を再生し、生徒の行動に応じた質問も確認できます。",
     },
     chooseVirtualLab: {
       title: "バーチャルラボの選び方：学校向け購入ガイド | WhimsyLabs",
-      description: "物理シミュレーションかアニメーションか、AI評価、アクセシビリティ、コストなど、バーチャルラボ選定の12項目チェックリスト。",
+      description: "ブラウザで滴定に挑戦。授業で実験の自由度、リプレイ、技能の評価方法を確かめてみましょう。学校でバーチャル実験室を選ぶためのガイドです。",
     },
     sendScience: {
       title: "特別支援の生徒のための理科実験 | WhimsyLabs",
       description: "操作の再割り当て、音声読み上げ、自分のペースで進められる実習など、特別な支援を要する生徒のために設計されたバーチャル理科実験室です。",
     },
     chemistry: {
-      title: "バーチャル化学実験室 | インタラクティブ化学シミュレーション | WhimsyLabs",
-      description: "リアルなシミュレーションでインタラクティブな仮想化学実験を体験できます。滴定、反応、分子化学の安全で無制限の練習が可能。",
+      title: "バーチャル化学実験室 | 中和滴定の無料シミュレーション | WhimsyLabs",
+      description: "化学実験のシミュレーションで中和滴定を無料体験。ビュレットのコックを調節し、フラスコを振り混ぜながら、ピンク色が消える瞬間を見極めましょう。登録不要でブラウザから試せます。",
       hero: {
         title: "学校向けバーチャル化学実験室",
-        subtitle: "リアルな物理シミュレーションによる安全で魅力的な化学実験。滴定から燃焼反応まで, すべて危険なく。",
+        subtitle: "ピンク色が消えるのは何滴目でしょうか。無料の化学実験シミュレーションで、中和滴定の最後の数滴を練習してみましょう。登録は不要です。",
         cta: "デモを予約",
         ctaSecondary: "機能を見る",
       },
       intro: {
-        title: "化学教育を変革する",
-        text1: "化学は本質的に実践的です。しかし、従来の実験室には課題があります：限られた設備、安全上の懸念、時間的制約、そして高価な実験を繰り返すことの不可能性。",
+        title: "三角フラスコがぬれていると滴定量は変わる？",
+        text1: "酸の水溶液25 mLに蒸留水を10 mL加えると、中和に必要なアルカリの体積は変わるでしょうか。予想を立ててから、乾いたフラスコと水を加えたフラスコの結果を比べてみましょう。",
         text2: "WhimsyLabsのバーチャル化学実験室は、生徒が滴定を練習し、反応を観察し、分子構造を探索できる物理的に正確なシミュレーションでこれらの問題を解決します, 安全に、何度でも。",
       },
       experiments: {
@@ -3000,8 +3108,8 @@ const translations = {
 
     // Biology Page
     biology: {
-      title: "バーチャル生物学実験室 | インタラクティブシミュレーション | WhimsyLabs",
-      description: "リアルなシミュレーションでインタラクティブな仮想生物学実験を体験できます。解剖、顕微鏡、細胞生物学を倫理的に学習が可能。",
+      title: "バーチャル生物学実験室 | 3Dで腎臓を解剖・顕微鏡で細胞を観察 | WhimsyLabs",
+      description: "腎臓の3Dモデルを開き、皮質から尿管まで尿の通り道をたどりましょう。バーチャル顕微鏡のピントを合わせて、タマネギとジャガイモの細胞の違いも無料で観察できます。",
       hero: {
         title: "学校向けバーチャル生物学実験室",
         subtitle: "倫理的で魅力的な実験で生命科学を探求。細胞生物学から解剖まで, 動物を傷つけずに学習。",
@@ -3036,8 +3144,8 @@ const translations = {
 
     // Physics Page
     physics: {
-      title: "バーチャル物理学実験室 | インタラクティブシミュレーション | WhimsyLabs",
-      description: "リアルなシミュレーションでインタラクティブな仮想物理学実験を体験できます。力学、電気、波動など、リアルタイムデータ収集で学習。",
+      title: "バーチャル物理学実験室 | 無料の3D電気回路シミュレーション | WhimsyLabs",
+      description: "直列回路と並列回路を3Dで組み立て、電球を一つ外したとき、もう一つの電球が光り続けるか試してみましょう。水位の変化から石の体積を求める実験もブラウザで無料体験できます。",
       hero: {
         title: "学校向けバーチャル物理学実験室",
         subtitle: "インタラクティブシミュレーションで物理概念を習得。回路から力学まで, 機器の制限なしに正確な測定。",
@@ -3073,12 +3181,11 @@ const translations = {
     // Landing Demo (Homepage)
     landingDemo: {
       title: "WhimsyLabs 仮想科学実験室 | STEM教育ソフトウェア",
-      description: "WhimsyLabsの物理ベースのバーチャルラボエンジンをAI駆動評価で体験。確かな実技スキルを構築しながら、採点時間を節約できます。",
+      description: "カリキュラム対応の実験を選んだり、独自の実験を作成したりできます。生徒がパソコンやVRで行った実験をリプレイし、手順や技能を評価できます。",
     },
 
     // Common
     common: {
-      listenToSection: "このセクションを聞く",
       readMore: "続きを読む",
       backToHome: "ホームに戻る",
       loading: "読み込み中...",
@@ -3088,22 +3195,7 @@ const translations = {
 
     // Grants Page
     grants: {
-      heroTitle: "英国の学校向け科学教育助成金",
-      heroSubtitle: "バーチャルラボの資金を獲得, WhimsyLabsは無料ソフトウェア、STEM専門知識、申請サポートを提供します",
-      introTitle: "WhimsyLabs：教育助成金のパートナー",
-      introText1: "教育助成金を申請中ですか？<strong>WhimsyLabsはあなたのすぐに使えるテクノロジーパートナーです。</strong>助成金期間中は無料でバーチャルラボソフトウェアを提供します。予算全額をハードウェアやその他のニーズに使用できます。",
-      introText2: "当社のチームには<strong>助成金申請書作成の経験を持つ博士号取得者</strong>が含まれています。申請テンプレート、技術文書、プロジェクトアイデア、推薦状を提供します。説得力のある申請書を提出するために必要なすべてが揃っています。",
-      introText3: "<strong>私たちとパートナーになると、無料ソフトウェアアクセス、申請サポートパック、審査員向けデモ、継続的な技術サポートが得られます。</strong>VRヘッドセット、Chromebook、その他のSTEM機器の資金調達を支援してきました。",
-      gridTitle: "私たちがサポートする助成金",
-      gridSubtitle: "WhimsyLabsをテクノロジーパートナーとしてこれらの助成金に申請しましょう",
-      supportTitle: "申請する準備はできましたか？",
-      supportText: "助成金申請でWhimsyLabsとパートナーになりましょう。無料ソフトウェア、申請テンプレート、専門家のサポートが得られます。私たちと一緒なら申請がより強力になります。",
-      ctaContact: "パートナーになる",
-      ctaFeatures: "プラットフォームを見る",
-      learnMore: "私たちと申請する",
-      comingSoon: "近日公開",
-      moreGrantsTitle: "その他の助成金は近日公開",
-      moreGrantsDesc: "追加の助成金機会を調査中です。また来てください、または地域の助成金についてお問い合わせください。",
+      heroTitle: "学校の理科教育を支える助成金と予算",
     },
 
     // Footer
@@ -3128,7 +3220,7 @@ const translations = {
       chooseVirtualLab: "バーチャルラボの選び方",
       send: "特別支援とアクセシビリティ",
       services: "サービス",
-      bett: "BETT 2026",
+      bett: "受賞歴",
       contact: "お問い合わせ",
       blog: "ブログ",
       faq: "よくある質問",
@@ -3141,7 +3233,7 @@ const translations = {
       chooseVirtualLabLabel: "バーチャルラボ購入ガイドを読む",
       sendLabel: "特別支援の生徒のための理科実験",
       servicesLabel: "サービスを見る",
-      bettLabel: "BETT 2026でお会いしましょう",
+      bettLabel: "BETTでの受賞歴",
       contactLabel: "メールでお問い合わせ",
       blogLabel: "ブログを訪問",
       faqLabel: "よくあるご質問",
@@ -3154,25 +3246,21 @@ const translations = {
   },
 };
 
-// Resolve each key independently so a missing translation does not expose
-// internal identifiers to visitors when an English translation is available.
-function getTranslation(dictionary, keys) {
-  let value = dictionary;
-  for (const key of keys) {
-    if (!value || typeof value !== "object" ||
-        !Object.prototype.hasOwnProperty.call(value, key)) {
-      return undefined;
-    }
-    value = value[key];
-  }
-  return value;
-}
-
+// Translation hook
 function useTranslation(lang = "en") {
   const t = (key) => {
     const keys = key.split(".");
-    return getTranslation(translations[lang], keys) ||
-      getTranslation(translations.en, keys) || key;
+    let value = translations[lang];
+    
+    for (const k of keys) {
+      if (value && typeof value === "object") {
+        value = value[k];
+      } else {
+        return key; // Return key if translation not found
+      }
+    }
+    
+    return value || key;
   };
 
   return { t };

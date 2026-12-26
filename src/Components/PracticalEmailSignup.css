@@ -1,0 +1,42 @@
+.practical-emails {
+  background: #f5efff;
+  color: #1f1968;
+  padding: 2rem clamp(1.25rem, 5vw, 4rem);
+  text-align: left;
+}
+.practical-emails-inner {
+  max-width: 68rem;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  align-items: center;
+  gap: clamp(1.5rem, 4vw, 4rem);
+}
+.practical-emails h2 { font-size: clamp(1.45rem, 2.5vw, 2rem); margin: 0 0 .45rem; color: inherit; }
+.practical-emails p { margin: 0; }
+.practical-emails label { display: block; margin-bottom: .35rem; font-weight: 600; }
+.practical-emails-fields, .practical-emails-links { display: flex; flex-wrap: wrap; gap: .5rem; }
+.practical-emails-fields input[type=email] {
+  min-width: 0;
+  flex: 1 1 12rem;
+  padding: .65rem .8rem;
+  color: #201c3c;
+  background: white;
+  border: 1px solid #76668c;
+  border-radius: .4rem;
+}
+.practical-emails button {
+  padding: .65rem 1rem;
+  border: 0;
+  border-radius: .4rem;
+  background: #1f1968;
+  color: white;
+  font-weight: 600;
+}
+.practical-emails button:disabled { opacity: .7; }
+.practical-emails-links { margin-top: .55rem; gap: .4rem 1rem; font-size: .9rem; }
+.practical-emails a { color: #403182; text-decoration: underline; }
+.practical-emails [role=alert] { margin-top: .5rem; }
+@media (max-width: 750px) {
+  .practical-emails-inner { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+}

@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 // Japanese - Post 33: EdTech Critics Response
 import React from "react";
 
@@ -83,6 +84,8 @@ export const content = (
       {" "}もこの点を強調しています。<em>「人間中心の戦略がなければ、最良の技術でさえ失敗する」</em>と。多くの学校は技術を購入しましたが、それを効果的に実装するための戦略は購入しなかったのです。
     </p>
 
+    {labFigure('wire', 'ja')}
+
     <h2>アクティブラーニングの何が違うのか？</h2>
 
     <p>
@@ -146,6 +149,8 @@ export const content = (
     <p>
       私たちのサンドボックスアプローチはこれをさらに拡張します。予め決められたレシピに従うのではなく、生徒は自分自身の実験シミュレーションを設計します。「この未知の酸の濃度を決定せよ」といった問題を与えられると、適切な機器を選択し、手順を計画し、技術を実行し、結果を分析し、期待通りにいかなかったときには反復する必要があります。これが科学者が実際に行うことです。すべてのステップで能動的な関与が必要です。
     </p>
+
+    {labFigure('pink', 'ja')}
 
     <h2>AIによる評価は脅威ではなく意味のあるものになり得るか？</h2>
 
@@ -212,7 +217,7 @@ export const content = (
     <h2>このアプローチを支持する証拠は？</h2>
 
     <p>
-      私たちはこれらの主張を信仰に基づいて受け入れるよう求めてはいません。BETT 2025では、生徒自身が<strong>Kids' Choice Awards</strong>でWhimsyLabsに投票し、理科を魅力的でアクセスしやすいものにしたプラットフォームとして認められました。BETT 2026では、<strong>Tech & LearningがBest of BETTとして私たちを選出</strong>しました。これらはマーケティング賞ではありません。実際に製品を使用し、価値を見出した教育者と生徒からの評価を代表しています。
+      2025年に子どもたちが選ぶKids Judge Bett賞を受賞しました。2026年にはTech &amp; Learningの展示会レポートで紹介されました。
     </p>
 
     <p>
@@ -245,7 +250,7 @@ export const content = (
     <ul>
       <li>
         <a href="/jp/blog/oecd-ai-learning-paradox-virtual-labs/">
-          OECDのAI学習パラドックス：なぜ生成AIは生徒を失敗させるのか（そして仮想実験室はなぜ成功するのか）
+          AIのヒントがなくても自力で解けるか
         </a>
       </li>
       <li>
@@ -255,7 +260,7 @@ export const content = (
       </li>
       <li>
         <a href="/jp/blog/pearson-webinar-vr-assessment-ai-age/">
-          AI時代の評価：Pearsonウェビナーに参加しよう
+          AI時代の実験評価 | Pearsonウェビナー
         </a>
       </li>
     </ul>

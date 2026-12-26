@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 import React from "react";
 export const title = "VR-Brillen oder Chromebooks für virtuelle Labore: Kosten 2026";
 export const description =
@@ -56,6 +57,8 @@ export const content = (
       Rechnen wir das auf einen Klassensatz hoch. Dreißig Quest 3S kosten allein an Hardware rund $12,000. Kommen die dauerhaften Managed Services zu je $100 hinzu, sind das weitere $3,000. Dazu kommen ein Lade- und Aufbewahrungswagen, Reinigungsmaterial für gemeinsam genutzte Brillen, Arbeitszeit des Personals, um die Geräte aktuell und hygienisch zu halten, sowie ein Ersatzzyklus, denn Brillen sind Consumer-Hardware, die binnen weniger Jahre altert. Über eine realistische Nutzungsdauer von drei Jahren bedeutet ein einziger Klassensatz eine fünfstellige Investition plus laufende Kosten. Und es ist eben ein Klassensatz: Dreißig Brillen versorgen jeweils eine Klasse, sodass sich die Zahl vervielfacht, wenn ein ganzer Jahrgang gleichzeitig arbeiten soll.
     </p>
 
+    {labFigure('quest', 'de')}
+
     <h2>Das Altersproblem, das die meisten Kostenmodelle übersehen</h2>
 
     <p>
@@ -110,6 +113,8 @@ export const content = (
       Zugleich liefert dieser Ansatz genau den Teil, den die Frontiers-Übersicht als eigentlichen Treiber der Lernzuwächse benennt. Unser KI-Tutor WhimsyCat gibt pädagogische Rückmeldung in Echtzeit, passt die Hilfestellung an jedes Kind an und erkennt an dessen Handlungen im Labor, wann es nicht weiterkommt. Auf die Kosten pro Kopf gerechnet ist das ein Software-Abonnement je Lernendem auf vorhandener Hardware, ganz ohne Investitionsausgabe, Ersatzzyklus oder Geräteverwaltungsaufwand, den eine Brillenflotte mit sich bringt.
     </p>
 
+    {labFigure('wire', 'de')}
+
     <h2>Was Brillen weiterhin besser können</h2>
 
     <p>
@@ -145,7 +150,7 @@ export const content = (
         </li>
         <li>
           <a href="/de/blog/why-traditional-virtual-labs-fail-physics-engine/">
-            Warum virtuelle Labore ohne Physik-Engine scheitern
+            Was eine Physiksimulation im virtuellen Labor verändert
           </a>
         </li>
         <li>

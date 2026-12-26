@@ -1,0 +1,192 @@
+{
+  "en": {
+    "bench": "A titration setup in WhimsyLabs",
+    "replay": "Replay of a titration with the pupil’s actions alongside the lab view",
+    "flask": "Look at the flask",
+    "dry": "Dry flask",
+    "add": "Add 10 mL of water",
+    "acid": "Acid sample",
+    "total": "Total in flask",
+    "titre": "Expected titre",
+    "explanation": "Worked example with equal concentrations of HCl and NaOH. The water changes the volume in the flask. The amount of acid stays the same, so the same amount of alkali neutralises it.",
+    "compare": "Compare attempts",
+    "prompt": "Both pupils titrate 25 mL of acid using phenolphthalein. Which endpoint would you trust?",
+    "mark": "Endpoint control",
+    "example": "Illustrative records",
+    "reading": "24.8 mL",
+    "teacher": "Teacher view",
+    "reflect": "Question for the pupil",
+    "attempts": [
+      {
+        "pupil": "Pupil A",
+        "observation": "A pale pink persists after swirling.",
+        "equipment": "Transfers the acid with a volumetric pipette.",
+        "action": "Adds alkali from a burette one drop at a time near the endpoint, swirling after each drop.",
+        "score": 2,
+        "feedback": "You waited for the colour to settle before adding more alkali. That let you stop at the first lasting pink.",
+        "question": "The pink disappeared when you swirled after the previous drop. What did that tell you?"
+      },
+      {
+        "pupil": "Pupil B",
+        "observation": "The whole flask turns deep pink after swirling.",
+        "equipment": "Measures the acid in a measuring cylinder.",
+        "action": "Keeps the burette tap open through the colour change. Swirls only after closing it.",
+        "score": 0,
+        "feedback": "Several drops went in before you mixed the solution. Slow down just before the colour changes and swirl after each drop.",
+        "question": "You closed the tap before you swirled. How could you tell whether an earlier drop was enough?"
+      }
+    ]
+  },
+  "es": {
+    "bench": "Montaje de una valoración en WhimsyLabs",
+    "replay": "Repetición de una valoración con el registro de acciones",
+    "flask": "Observa el matraz",
+    "dry": "Matraz seco",
+    "add": "Añadir 10 mL de agua",
+    "acid": "Muestra de ácido",
+    "total": "Volumen total",
+    "titre": "Volumen esperado de base",
+    "explanation": "Ejemplo con HCl y NaOH de igual concentración. El agua cambia el volumen del matraz. La cantidad de ácido se mantiene, así que hace falta la misma cantidad de base para neutralizarlo.",
+    "compare": "Comparar intentos",
+    "prompt": "Ambos valoran 25 mL de ácido con fenolftaleína. ¿En qué punto final confiarías?",
+    "mark": "Control del punto final",
+    "example": "Registros ilustrativos",
+    "reading": "24,8 mL",
+    "teacher": "Vista docente",
+    "reflect": "Pregunta para el alumno",
+    "attempts": [
+      {
+        "pupil": "Alumno A",
+        "observation": "Tras agitar, persiste un rosa pálido.",
+        "equipment": "Transfiere el ácido con una pipeta aforada.",
+        "action": "Cerca del punto final añade la base desde la bureta gota a gota y agita tras cada una.",
+        "score": 2,
+        "feedback": "Esperaste a que el color se estabilizara antes de añadir más base. Así pudiste parar al primer rosa persistente.",
+        "question": "El rosa desapareció al agitar tras la gota anterior. ¿Qué te indicó ese cambio?"
+      },
+      {
+        "pupil": "Alumno B",
+        "observation": "Tras agitar, toda la disolución queda de color rosa intenso.",
+        "equipment": "Mide el ácido con una probeta.",
+        "action": "Deja la llave de la bureta abierta durante el cambio de color. Agita solo después de cerrarla.",
+        "score": 0,
+        "feedback": "Añadiste varias gotas antes de mezclar. Reduce el ritmo justo antes del cambio de color y agita tras cada gota.",
+        "question": "Cerraste la llave antes de agitar. ¿Cómo podrías saber si una de las gotas anteriores ya era suficiente?"
+      }
+    ]
+  },
+  "fr": {
+    "bench": "Montage de titrage dans WhimsyLabs",
+    "replay": "Relecture d’un titrage avec le journal des gestes de l’élève",
+    "flask": "Observez la fiole",
+    "dry": "Fiole sèche",
+    "add": "Ajouter 10 mL d’eau",
+    "acid": "Échantillon d’acide",
+    "total": "Volume total",
+    "titre": "Volume de base prévu",
+    "explanation": "Exemple avec HCl et NaOH de même concentration. L’eau modifie le volume dans la fiole. La quantité d’acide reste la même, donc il faut autant de base pour le neutraliser.",
+    "compare": "Comparer deux essais",
+    "prompt": "Les deux élèves titrent 25 mL d’acide avec de la phénolphtaléine. À quel résultat feriez-vous confiance ?",
+    "mark": "Maîtrise du virage",
+    "example": "Exemples fictifs",
+    "reading": "24,8 mL",
+    "teacher": "Vue enseignant",
+    "reflect": "Question à l’élève",
+    "attempts": [
+      {
+        "pupil": "Élève A",
+        "observation": "Un rose pâle persiste après agitation.",
+        "equipment": "Prélève l’acide à la pipette jaugée.",
+        "action": "Près du virage, verse la base à la burette goutte à goutte en agitant après chaque goutte.",
+        "score": 2,
+        "feedback": "Tu as attendu que la couleur se stabilise avant de rajouter de la base. Tu as ainsi pu t’arrêter dès le premier rose persistant.",
+        "question": "Le rose a disparu quand tu as agité après la goutte précédente. Qu’as-tu pu en déduire ?"
+      },
+      {
+        "pupil": "Élève B",
+        "observation": "Après agitation, toute la solution est rose foncé.",
+        "equipment": "Mesure le volume d’acide à l’éprouvette graduée.",
+        "action": "Laisse le robinet de la burette ouvert pendant le virage. Agite seulement après avoir fermé le robinet.",
+        "score": 0,
+        "feedback": "Tu as versé plusieurs gouttes avant de mélanger. Ralentis juste avant le virage et agite après chaque goutte.",
+        "question": "Tu as fermé le robinet avant d’agiter. Comment pourrais-tu savoir si une goutte précédente suffisait déjà ?"
+      }
+    ]
+  },
+  "de": {
+    "bench": "Titrationsaufbau in WhimsyLabs",
+    "replay": "Wiedergabe einer Titration mit Aktionsprotokoll",
+    "flask": "Blick in den Kolben",
+    "dry": "Trockener Kolben",
+    "add": "10 mL Wasser zugeben",
+    "acid": "Säureprobe",
+    "total": "Gesamtvolumen",
+    "titre": "Erwarteter Verbrauch",
+    "explanation": "Beispiel mit gleich konzentrierter HCl und NaOH. Wasser verändert das Volumen im Kolben. Die Stoffmenge der Säure bleibt gleich, daher wird gleich viel Lauge zur Neutralisation benötigt.",
+    "compare": "Versuche vergleichen",
+    "prompt": "Beide titrieren 25 mL Säure mit Phenolphthalein. Welcher Endpunkt überzeugt Sie?",
+    "mark": "Endpunktbestimmung",
+    "example": "Beispielprotokolle",
+    "reading": "24,8 mL",
+    "teacher": "Lehrkraftansicht",
+    "reflect": "Frage zur Durchführung",
+    "attempts": [
+      {
+        "pupil": "Person A",
+        "observation": "Nach dem Schwenken bleibt ein zartes Rosa.",
+        "equipment": "Misst die Säure mit einer Vollpipette ab.",
+        "action": "Gibt die Lauge kurz vor dem Endpunkt tropfenweise aus der Bürette zu und schwenkt nach jedem Tropfen.",
+        "score": 2,
+        "feedback": "Du hast vor jeder weiteren Zugabe abgewartet, bis die Farbe stabil war. So konntest du beim ersten bleibenden Rosa aufhören.",
+        "question": "Nach dem vorletzten Tropfen verschwand die Farbe beim Schwenken. Was konntest du daraus schließen?"
+      },
+      {
+        "pupil": "Person B",
+        "observation": "Nach dem Schwenken ist die ganze Lösung kräftig pink.",
+        "equipment": "Misst die Säure mit einem Messzylinder ab.",
+        "action": "Lässt den Bürettenhahn während des Farbumschlags offen und schwenkt erst nach dem Schließen.",
+        "score": 0,
+        "feedback": "Du hast mehrere Tropfen vor dem Mischen zugegeben. Werde kurz vor dem Umschlag langsamer und schwenke nach jedem Tropfen.",
+        "question": "Du hast den Hahn vor dem Schwenken geschlossen. Wie könntest du feststellen, ob schon ein früherer Tropfen genügt hätte?"
+      }
+    ]
+  },
+  "jp": {
+    "bench": "WhimsyLabsの滴定装置",
+    "replay": "生徒の操作記録と滴定のリプレイ",
+    "flask": "フラスコに注目",
+    "dry": "乾いたフラスコ",
+    "add": "水を10 mL加える",
+    "acid": "酸の試料",
+    "total": "全体の体積",
+    "titre": "予想される滴定量",
+    "explanation": "HClとNaOHの濃度が同じ場合の例です。水で全体の体積は変わっても、酸の物質量は変わりません。中和に必要なアルカリの量は同じです。",
+    "compare": "操作を比較する",
+    "prompt": "どちらも酸25 mLにフェノールフタレインを加えて滴定しました。どちらの終点を信頼しますか？",
+    "mark": "終点での操作",
+    "example": "架空の実験記録",
+    "reading": "24.8 mL",
+    "teacher": "先生の視点で見る",
+    "reflect": "生徒への質問",
+    "attempts": [
+      {
+        "pupil": "生徒A",
+        "observation": "振り混ぜても薄いピンク色が残りました。",
+        "equipment": "ホールピペットで酸を量り取りました。",
+        "action": "終点近くでビュレットからアルカリを一滴ずつ加え、その都度振り混ぜました。",
+        "score": 2,
+        "feedback": "次の一滴を加える前に色が安定するまで待てました。薄いピンク色が初めて残ったところで止められましたね。",
+        "question": "一つ前の滴を加えて振り混ぜたときはピンク色が消えました。そこから何が分かりましたか？"
+      },
+      {
+        "pupil": "生徒B",
+        "observation": "振り混ぜると溶液全体が濃いピンク色になりました。",
+        "equipment": "メスシリンダーで酸を量り取りました。",
+        "action": "色が変わってもビュレットのコックを開いたままにし、閉じてから振り混ぜました。",
+        "score": 0,
+        "feedback": "混ぜる前に何滴か入りました。色が変わる直前に速度を落とし、一滴ごとに振り混ぜてみましょう。",
+        "question": "コックを閉じてから振り混ぜましたね。もっと前の一滴で十分だったかどうか、どうすれば確かめられますか？"
+      }
+    ]
+  }
+}

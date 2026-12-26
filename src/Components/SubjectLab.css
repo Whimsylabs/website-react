@@ -61,10 +61,10 @@
 .lab-hero {
   position: relative;
   overflow: hidden;
-  min-height: 60vh;
+  box-sizing: border-box;
   display: flex;
   align-items: center;
-  padding: clamp(76px, 7vw, 108px) 0 clamp(80px, 7vw, 112px);
+  padding: clamp(36px, 4vw, 64px) 0 clamp(44px, 5vw, 72px);
   background-image:
     linear-gradient(180deg, rgba(31, 25, 104, 0) -50%, rgba(31, 25, 104, 1) 100%),
     linear-gradient(180deg, rgba(31, 25, 104, 0) -50%, rgba(31, 25, 104, 0.45) 100%),
@@ -77,13 +77,13 @@
 .lab-hero > .container { width: 100%; }
 
 /* Only heroes followed by the liquid divider need room for it to overlap into */
-.lab-hero--liquid { padding-bottom: clamp(155px, 14vw, 205px); }
+.lab-hero--liquid { padding-bottom: 144px; }
 
 .lab-hero .lab-eyebrow { color: var(--lab-accent-lit); }
 
 .lab-hero-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 330px;
+  grid-template-columns: minmax(0, 1fr) minmax(300px, 34%);
   gap: 56px;
   align-items: center;
 }
@@ -106,7 +106,13 @@
   line-height: 1.65;
 }
 
+.lab-hero-art .lab-shot { margin: 0; border-radius: 18px; box-shadow: 0 16px 32px #0d073966; }
+.lab-hero-art .lab-kidney { display: block; width: 100%; height: 285px; object-fit: contain; }
+.lab-page .lab-shot img[src*="/kidney/"] { object-fit: contain; }
 .lab-hero-cta { display: flex; flex-wrap: wrap; gap: 12px; }
+
+/* Keep a wide comparison table inside its own scrolling wrapper. */
+.lab-page .section-grid > * { min-width: 0; }
 
 /* The rack is interactive, so it must accept pointer events */
 .lab-rack { cursor: crosshair; touch-action: none; }
@@ -114,7 +120,11 @@
 
 @media (max-width: 900px) {
   .lab-hero-grid { grid-template-columns: minmax(0, 1fr); gap: 34px; }
-  .lab-rack { max-width: 300px; }
+  .lab-rack { width: 168px; margin: auto; }
+  .lab-hero--liquid .lab-hero-grid { gap: 20px; }
+  .lab-hero--liquid { padding-bottom: 86px; }
+  .lab-hero--liquid + .lab-liquid { height: 74px; margin-top: -74px; }
+  .lab-hero-art { display: none; }
 }
 
 /* --------------------------------------------------------------------------
@@ -123,7 +133,13 @@
 
 .lab-btn,
 .lab-btn-ghost {
-  display: inline-block;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  box-sizing: border-box;
+  max-width: 100%;
+  overflow-wrap: anywhere;
   padding: 14px 30px;
   border-radius: 8px;
   font-size: 1rem;
@@ -133,14 +149,14 @@
 }
 
 .lab-btn {
-  background: var(--lab-accent);
+  background: var(--lab-accent-text);
   color: #ffffff;
   box-shadow: 0 4px 16px rgba(31, 25, 104, 0.25);
 }
 
 .lab-btn:hover {
   transform: translateY(-2px);
-  background: var(--lab-accent-text);
+  background: var(--lab-ink);
   color: #ffffff;
   box-shadow: 0 8px 24px rgba(31, 25, 104, 0.32);
 }

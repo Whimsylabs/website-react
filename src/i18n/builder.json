@@ -1,0 +1,132 @@
+{
+  "en": {
+    "headline": "Build the first step of a titration",
+    "help": "Choose a target, then try the step as a pupil. Can you make the lab advance?",
+    "stages": [
+      "Room",
+      "Equipment",
+      "Chemistry",
+      "Procedure",
+      "Questions",
+      "Options & publish"
+    ],
+    "details": [
+      "Choose the chemistry room for this practical.",
+      "Put a 50 mL burette and conical flask on the bench.",
+      "Select sodium hydroxide solution for the burette.",
+      "Place a “Done when” block under the instruction. Set the minimum volume in the preview.",
+      "Ask pupils why they should read the meniscus at eye level.",
+      "Preview the pupil’s instructions before publishing a version for your class."
+    ],
+    "instruction": "Fill the burette",
+    "rule": "Done when · volume in the burette ≥",
+    "test": "Test fill volume",
+    "passed": "Step complete",
+    "waiting": "Waiting for more liquid",
+    "replay": "Replay"
+  },
+  "es": {
+    "headline": "Crea el primer paso de una valoración",
+    "help": "Elige un objetivo y prueba el paso como estudiante. ¿Puedes avanzar?",
+    "stages": [
+      "Sala",
+      "Material",
+      "Química",
+      "Procedimiento",
+      "Preguntas",
+      "Opciones y publicación"
+    ],
+    "details": [
+      "Elige la sala de química.",
+      "Añade una bureta de 50 mL y un matraz Erlenmeyer.",
+      "Elige hidróxido de sodio para la bureta.",
+      "Añade una condición al paso y ajusta el volumen mínimo.",
+      "Pregunta por qué se lee el menisco a la altura de los ojos.",
+      "Comprueba las instrucciones antes de publicar para tu clase."
+    ],
+    "instruction": "Llena la bureta",
+    "rule": "Se completa con un volumen ≥",
+    "test": "Probar el volumen",
+    "passed": "Paso completado",
+    "waiting": "Falta líquido",
+    "replay": "Repetir"
+  },
+  "fr": {
+    "headline": "Créez la première étape d’un titrage",
+    "help": "Fixez un objectif puis testez la consigne côté élève. Comment passer à la suite ?",
+    "stages": [
+      "Salle",
+      "Matériel",
+      "Chimie",
+      "Protocole",
+      "Questions",
+      "Options et publication"
+    ],
+    "details": [
+      "Choisissez le laboratoire de chimie.",
+      "Ajoutez une burette de 50 mL et un erlenmeyer.",
+      "Choisissez une solution de soude pour la burette.",
+      "Ajoutez une condition sous la consigne et réglez le volume minimal.",
+      "Demandez pourquoi il faut lire le ménisque à hauteur des yeux.",
+      "Vérifiez les consignes avant de publier la version destinée à la classe."
+    ],
+    "instruction": "Remplir la burette",
+    "rule": "Étape terminée si le volume ≥",
+    "test": "Tester le volume",
+    "passed": "Étape terminée",
+    "waiting": "Ajoutez du liquide",
+    "replay": "Rejouer"
+  },
+  "de": {
+    "headline": "Den ersten Schritt einer Titration erstellen",
+    "help": "Wählen Sie einen Zielwert und testen Sie den Schritt aus Schülersicht. Wann geht es weiter?",
+    "stages": [
+      "Raum",
+      "Ausrüstung",
+      "Chemie",
+      "Ablauf",
+      "Fragen",
+      "Optionen & Freigabe"
+    ],
+    "details": [
+      "Wählen Sie den Chemieraum.",
+      "Platzieren Sie eine 50-ml-Bürette und einen Erlenmeyerkolben.",
+      "Wählen Sie Natronlauge für die Bürette.",
+      "Setzen Sie einen Bedingungsblock unter die Anweisung und legen Sie das Mindestvolumen fest.",
+      "Fragen Sie, warum der Meniskus auf Augenhöhe abzulesen ist.",
+      "Prüfen Sie die Anweisungen vor der Freigabe für die Klasse."
+    ],
+    "instruction": "Bürette füllen",
+    "rule": "Fertig bei einem Volumen ≥",
+    "test": "Füllmenge testen",
+    "passed": "Schritt erledigt",
+    "waiting": "Mehr Flüssigkeit nötig",
+    "replay": "Wiederholen"
+  },
+  "jp": {
+    "headline": "滴定の最初の手順を作る",
+    "help": "目標を決めて生徒の立場で試そう。次に進むにはどうする？",
+    "stages": [
+      "実験室",
+      "器具",
+      "試薬",
+      "手順",
+      "設問",
+      "設定と公開"
+    ],
+    "details": [
+      "化学実験室を選びます。",
+      "50 mLのビュレットと三角フラスコを置きます。",
+      "ビュレットに入れる水酸化ナトリウム水溶液を選びます。",
+      "手順の下に完了条件ブロックを置き、最小量を設定します。",
+      "液面と同じ高さから目盛りを読む理由を問いかけます。",
+      "公開前に生徒に表示される手順を確認します。"
+    ],
+    "instruction": "ビュレットに溶液を入れる",
+    "rule": "完了条件 · ビュレット内の液量 ≥",
+    "test": "液量を試す",
+    "passed": "手順完了",
+    "waiting": "さらに液体を加えよう",
+    "replay": "再生"
+  }
+}

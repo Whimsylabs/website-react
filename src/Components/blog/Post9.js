@@ -1,3 +1,4 @@
+import { labFigure } from '../../i18n/labFigure';
 import React from "react";
 import { getLocalizedPath, getCurrentLanguage } from '../../i18n';
 
@@ -96,7 +97,7 @@ export const content = (
       while still respecting the teacher's role in the classroom. Current AI
       systems server as an information dump about theory, but struggle to
       provide meaningful practical support, or bridge links between information
-      and practical application. Whimsycat's ability to understand and respond
+      and practical application. WhimsyCat's ability to understand and respond
       to the practical context of experiments bridges this gap, making it a
       truly effective lab tutor, and letting the Teacher focus on inspiring
       curiosity and facilitating deeper understanding.
@@ -229,6 +230,8 @@ export const content = (
       environments like our art department), and visible progress through points
       and unlocked rewards sustains motivation to continue improving.
     </p>
+    {labFigure('practice', 'en')}
+
     <h2>Why Is Low-Stakes Practice So Effective?</h2>
     <p>
       One of the most powerful aspects of our recommendation system is that it
@@ -330,7 +333,7 @@ export const content = (
       </li>
       <li>
         <a href={getLocalizedPath("/blog/virtual-labs-solve-stem-teacher-shortage-crisis", language)}>
-          Addressing the STEM Teacher Shortage Crisis with Virtual Labs
+          How virtual labs can support short-staffed science teams
         </a>
       </li>
       <li>

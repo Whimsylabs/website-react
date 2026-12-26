@@ -1,3 +1,4 @@
+import { labFigure } from '../../i18n/labFigure';
 import React from "react";
 
 export const title = "The Critics Are Right: Most EdTech Is Useless";
@@ -83,6 +84,8 @@ export const content = (
       is even blunter: <em>"without a human-centered strategy, even the best technology will fail."</em> Schools bought the tech. They didn't buy the strategy.
     </p>
 
+    {labFigure('wire', 'en')}
+
     <h2>Active Learning Actually Works (Who Knew?)</h2>
 
     <p>
@@ -118,6 +121,8 @@ export const content = (
     <p>
       Our sandbox mode takes this even further. Students aren't following recipes. They're designing experiments! Given a problem like "determine the concentration of this unknown acid," they have to choose their own equipment, plan their own procedures, execute the techniques, analyse results, and figure out what went wrong when (not if) things don't work first time. That's what real scientists do. And you simply cannot do that passively.
     </p>
+
+    {labFigure('pink', 'en')}
 
     <h2>AI That Watches What You DO (Not Just What You Write)</h2>
 
@@ -184,7 +189,7 @@ export const content = (
     <h2>But Does It Actually Work?</h2>
 
     <p>
-      We're not asking you to take our word for it. At BETT 2025, students themselves voted for us in the <strong>Kids' Choice Awards</strong>. At BETT 2026, <strong>Tech & Learning named us Best of BETT</strong>. These aren't marketing awards. They're recognition from educators and students who actually used the product.
+      Pupils chose WhimsyLabs for a Kids Judge Bett award in 2025. In 2026, Tech &amp; Learning featured our virtual science lab in its coverage of the show.
     </p>
 
     <p>
@@ -218,7 +223,7 @@ export const content = (
       <ul>
         <li>
           <a href="/blog/oecd-ai-learning-paradox-virtual-labs/">
-            The OECD AI Learning Paradox: Why GenAI Fails Students (And How Virtual Labs Succeed)
+            What Can Pupils Do After the AI Hints Stop?
           </a>
         </li>
         <li>
@@ -228,7 +233,7 @@ export const content = (
         </li>
         <li>
           <a href="/blog/pearson-webinar-vr-assessment-ai-age/">
-            Assessment in the Age of AI: Join Our Pearson Webinar
+            Practical assessment in the age of AI | Pearson webinar
           </a>
         </li>
       </ul>

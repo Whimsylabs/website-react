@@ -1,0 +1,117 @@
+{
+  "en": {
+    "free": "Free virtual labs",
+    "release": "20 January 2027 · Bett UK",
+    "freeIntro": "Try the free browser previews now, ahead of the official launch at Bett UK on 20 January 2027. Open the teacher notes for a prediction, a follow-up question and a worked answer. No sign-in or VR headset needed.",
+    "early": "Early bird access for schools",
+    "promo": "Reduced promotional prices",
+    "start": "February 2027",
+    "launch": "September 2027",
+    "six": "Start with six practicals. Get each new lab as we build it.",
+    "full": "Full release planned with 36 practicals.",
+    "students": "students",
+    "per": "per student at capacity",
+    "perks": [
+      "Give feedback while we develop the labs. Tell us which practical your class needs next.",
+      "Build your own practical in the experiment designer. Request equipment or effects you want to teach with.",
+      "Help shape AI-assisted grading. Check the evidence behind suggested marks and tell us what would make the teacher audit clearer.",
+      "Get help setting up your first class. If demand keeps the whole team busy, our CEO may run your onboarding personally."
+    ],
+    "enquire": "Ask about early bird access",
+    "audit": "How teachers review practical marks",
+    "preview": "Interactive preview",
+    "updated": "Updated"
+  },
+  "es": {
+    "free": "Laboratorios virtuales gratuitos",
+    "release": "20 de enero de 2027 · Bett UK",
+    "freeIntro": "Ya puedes probar los experimentos gratuitos en el navegador antes del lanzamiento oficial en Bett UK el 20 de enero de 2027. Consulta las notas docentes con una predicción, una pregunta y su solución. Sin cuenta ni gafas de RV.",
+    "early": "Acceso anticipado para centros",
+    "promo": "Precios promocionales reducidos",
+    "start": "Febrero de 2027",
+    "launch": "Septiembre de 2027",
+    "six": "Empieza con seis prácticas y recibe cada nuevo laboratorio durante su desarrollo.",
+    "full": "Lanzamiento completo previsto con 36 prácticas.",
+    "students": "estudiantes",
+    "per": "por estudiante con el grupo completo",
+    "perks": [
+      "Opina durante el desarrollo y dinos qué práctica necesita tu clase.",
+      "Crea prácticas en el diseñador y pide nuevos equipos o efectos.",
+      "Revisa las evidencias de las notas sugeridas por IA y propón mejoras en la revisión docente.",
+      "Te ayudamos con tu primera clase. Si hay mucha demanda, nuestra directora general podría encargarse personalmente."
+    ],
+    "enquire": "Consultar el acceso anticipado",
+    "audit": "Cómo revisar las notas de prácticas",
+    "preview": "Vista previa interactiva",
+    "updated": "Actualizado"
+  },
+  "fr": {
+    "free": "Labos virtuels gratuits",
+    "release": "20 janvier 2027 · Bett UK",
+    "freeIntro": "Testez dès maintenant nos expériences gratuites en avant-première dans votre navigateur. Le lancement officiel aura lieu le 20 janvier 2027 à Bett UK. Consultez les fiches pédagogiques avec prédiction, question et corrigé. Sans compte ni casque VR.",
+    "early": "Accès anticipé pour les écoles",
+    "promo": "Tarifs promotionnels réduits",
+    "start": "Février 2027",
+    "launch": "Septembre 2027",
+    "six": "Commencez avec six TP et testez chaque nouveau labo au fil de son développement.",
+    "full": "Lancement complet prévu avec 36 TP.",
+    "students": "élèves",
+    "per": "par élève à effectif complet",
+    "perks": [
+      "Donnez votre avis pendant le développement et proposez les prochains TP.",
+      "Créez vos TP et demandez du matériel ou des effets pour vos cours.",
+      "Vérifiez les éléments qui justifient les notes proposées par l’IA et aidez-nous à améliorer la vérification par les enseignants.",
+      "Nous vous aidons à préparer la première séance. Si la demande est forte, notre directrice générale pourra vous accompagner en personne."
+    ],
+    "enquire": "Demander l’accès anticipé",
+    "audit": "Comment vérifier les notes de travaux pratiques",
+    "preview": "Aperçu interactif",
+    "updated": "Mis à jour"
+  },
+  "de": {
+    "free": "Kostenlose virtuelle Labore",
+    "release": "20. Januar 2027 · Bett UK",
+    "freeIntro": "Testen Sie die kostenlose Vorschau schon jetzt im Browser. Der offizielle Start ist am 20. Januar 2027 auf der Bett UK. Die Hinweise für Lehrkräfte enthalten eine Vorhersage, eine Frage und die Lösung. Ohne Anmeldung oder VR-Brille.",
+    "early": "Frühzugang für Schulen",
+    "promo": "Vergünstigte Aktionspreise",
+    "start": "Februar 2027",
+    "launch": "September 2027",
+    "six": "Starten Sie mit sechs Versuchen und testen Sie weitere Labore während der Entwicklung.",
+    "full": "Vollversion mit 36 Versuchen geplant.",
+    "students": "Lernende",
+    "per": "pro Person bei voller Belegung",
+    "perks": [
+      "Geben Sie während der Entwicklung Feedback und schlagen Sie Versuche vor.",
+      "Erstellen Sie eigene Versuche und wünschen Sie sich neue Geräte oder Effekte.",
+      "Prüfen Sie die Belege für KI-Bewertungsvorschläge und gestalten Sie die Kontrolle durch Lehrkräfte mit.",
+      "Wir unterstützen Sie beim Einstieg. Bei hoher Nachfrage übernimmt unsere Geschäftsführerin eventuell persönlich die Einführung."
+    ],
+    "enquire": "Frühzugang anfragen",
+    "audit": "So prüfen Lehrkräfte die Bewertung",
+    "preview": "Interaktive Vorschau",
+    "updated": "Aktualisiert"
+  },
+  "jp": {
+    "free": "無料のバーチャル実験室",
+    "release": "2027年1月20日 · Bett UK",
+    "freeIntro": "2027年1月20日のBett UKでの正式公開に先立ち、無料の体験版を今すぐブラウザで試せます。教師用ノートで予想や発展問題、解答例を確認できます。登録やVRヘッドセットは不要です。",
+    "early": "学校向け早期アクセス",
+    "promo": "早期割引価格",
+    "start": "2027年2月",
+    "launch": "2027年9月",
+    "six": "6つの実験から開始。新しい実験ができるたびに利用できます。",
+    "full": "36の実験で正式リリース予定。",
+    "students": "人",
+    "per": "定員利用時の1人あたり",
+    "perks": [
+      "開発中の実験にご意見をお寄せください。次に必要な実験を提案できます。",
+      "実験デザイナーで独自の実験を作成し、必要な器具や効果をリクエストできます。",
+      "AIの採点案の根拠を確認し、教師による検証機能の改善に参加できます。",
+      "最初の授業の準備を支援します。お申し込みが集中した場合はCEOが直接ご案内することもあります。"
+    ],
+    "enquire": "早期アクセスについて問い合わせる",
+    "audit": "実験の採点を教員が確認する方法",
+    "preview": "操作できるプレビュー",
+    "updated": "更新日"
+  }
+}

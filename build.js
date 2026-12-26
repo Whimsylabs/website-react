@@ -26,7 +26,6 @@ const blogPostLanguageRestrictions = require("./src/i18n/blogPostLanguageRestric
 const englishOnlyRoutes = require("./src/i18n/englishOnlyRoutes.json");
 // Post ID <-> slug mapping. Single source of truth: src/i18n/blogPostSlugs.json
 const blogPostSlugs = require("./src/i18n/blogPostSlugs.json");
-const blogAudioManifest = require("./public/audio/blog/manifest.json");
 const blogSlugToPostId = Object.fromEntries(
   Object.entries(blogPostSlugs).map(([id, slug]) => [slug, id])
 );
@@ -35,6 +34,37 @@ const blogSlugToPostId = Object.fromEntries(
 const componentRenderer = new ComponentRenderer();
 const assetExtractor = new AssetExtractor("./build");
 const metadataInjector = new MetadataInjector();
+
+// Previews and individual pages must use the same localised article.
+function loadArticle(postId, language) {
+  let postModule;
+  // Map language codes: config uses 'jp', translation files use 'ja'
+  const langCode = language === 'jp' ? 'ja' : language;
+
+  // Try to load translated content first, fall back to English
+  try {
+    if (language !== 'en') {
+      postModule = require(`./src/i18n/blog/${postId}/${langCode}.js`);
+    }
+  } catch (e) {
+    // Distinguish a genuinely missing translation (expected, fall back to
+    // English) from a translation file that EXISTS but failed to load (a real
+    // bug, e.g. a missing `import React`). The latter must be loud, otherwise
+    // the page silently ships English content under a translated URL.
+    if (e.code === 'MODULE_NOT_FOUND') {
+      console.warn(`⚠️ No ${langCode} translation for ${postId}, using English fallback`);
+    } else {
+      console.error(`❌ ${langCode} translation for ${postId} FAILED TO LOAD, serving ENGLISH instead: ${e.message.split('\n')[0]}`);
+    }
+  }
+
+  // Fall back to English if no translation
+  if (!postModule || !postModule.content) {
+    const postNum = postId.replace('post', '');
+    postModule = require(`./src/Components/blog/Post${postNum}.js`);
+  }
+  return postModule;
+}
 
 // Configuration
 const config = {
@@ -54,10 +84,14 @@ const config = {
 const toHreflangCode = (lang) => (lang === 'jp' ? 'ja' : lang);
 
 // Import translations for metadata
+const studentCopy = require("./src/i18n/students.json");
+const cookieCopy = require("./src/i18n/cookieBanner.json");
+const learningPageMetadata = require("./src/i18n/learningPageMetadata");
 const { translations } = require('./src/i18n/translations.js');
 
 // Page metadata for SEO (multilingual)
 const getPageMetadata = (lang = 'en') => ({
+  ...learningPageMetadata(lang),
   "/": {
     title: translations[lang]?.landingDemo?.title || "WhimsyLabs: The Practical Solution for Science | Virtual Lab Software",
     description: translations[lang]?.landingDemo?.description || "Experience WhimsyLabs' physics-first virtual lab engine with AI-driven assessment. Build true muscle memory while saving teachers hours of grading time.",
@@ -68,7 +102,8 @@ const getPageMetadata = (lang = 'en') => ({
     description: translations[lang]?.blog?.description || "Stay updated with WhimsyLabs' latest developments in virtual laboratory technology, teaching strategies, and STEM education resources for educators.",
     keywords: "virtual laboratory technology, STEM education resources, science teaching tools, online lab teaching",
   },
-  "/services": {
+  "/students": { title: studentCopy[lang].title, description: studentCopy[lang].description },
+  "/educators": {
     title: translations[lang]?.services?.title || "WhimsyLabs Services - Custom Virtual Lab Solutions for Education",
     description: translations[lang]?.services?.description || "Discover WhimsyLabs' customizable virtual lab solutions for enhancing science education through AI-driven simulations, remote learning, and interactive experiments.",
     keywords: "custom virtual labs, educational simulations, STEM lab development, virtual lab consulting",
@@ -83,10 +118,11 @@ const getPageMetadata = (lang = 'en') => ({
     description: translations[lang]?.faq?.description || "Get answers to common questions about WhimsyLabs virtual lab software, online lab simulations, and how our STEM virtual labs help students and educators.",
     keywords: "virtual lab FAQ, lab software questions, STEM education help",
   },
-  "/bett": {
-    title: translations[lang]?.bett?.title || "Meet Us at BETT 2026 | WhimsyLabs Virtual Lab Software",
-    description: translations[lang]?.bett?.description || "Visit WhimsyLabs at BETT 2026 (ExCeL London, Jan 21-23). Book a demo at Booth FS10 and discover our award-winning virtual laboratory software.",
-    keywords: "BETT 2026, WhimsyLabs exhibition, virtual lab demo, education technology show, ExCeL London",
+  "/bett": require("./src/i18n/bettTour.json")[lang].meta,
+  "/bett-2026": {
+    title: translations[lang]?.bett?.title || "WhimsyLabs at BETT | Virtual Science Labs",
+    description: translations[lang]?.bett?.description || "WhimsyLabs was featured in Tech & Learning’s Best of BETT 2026 and won the 2025 Kids Judge Bett award for Best Science Lab (Start Up).",
+    keywords: "Tech & Learning Best of BETT 2026, Kids Judge Bett, virtual science lab, science education technology",
   },
   "/grants": getGrantMetadata("/grants", lang),
   "/grants/royal-society": getGrantMetadata("/grants/royal-society", lang),
@@ -106,25 +142,25 @@ const getPageMetadata = (lang = 'en') => ({
   "/privacy": {
     title: translations[lang]?.privacy?.title || "Privacy Policy | WhimsyLabs Virtual Lab Software",
     description: translations[lang]?.privacy?.description || "Read WhimsyLabs privacy policy to understand how we collect, use, and protect your data when using our virtual laboratory software for STEM education.",
-    keywords: "WhimsyLabs privacy policy, data protection, GDPR compliance, virtual lab privacy, educational software privacy",
+    keywords: "WhimsyLabs privacy policy, data protection, virtual lab privacy, educational software privacy",
   },
   "/industrial": {
     // English-only route (see src/i18n/englishOnlyRoutes.json): no translation lookup.
-    title: "Virtual Process & Safety Training for Industry | WhimsyLabs",
-    description: "SafeLab by WhimsyLabs: simulation training where process and lab staff practise COSHH handling, spill response and quality procedures repeatedly, on standard PCs or VR. Ufi VocTech funded. Free pilot places open.",
+    title: "SafeLab by WhimsyLabs | Industrial Safety Training",
+    description: "SafeLab is a UK pilot for process operators and lab technicians. Rehearse safety and quality procedures on desktop or in VR, then review the session with a supervisor.",
     keywords: "industrial safety training simulation, COSHH training, spill response training, VR safety training, process operator training, lab technician training, competency assessment",
   },
   "/industrial-v2": {
     // Internal design concept, English-only, noindex. Delete this block, the
     // routeComponentMap entry and the englishOnlyRoutes entry to remove v2.
-    title: "Industrial v2 concept | WhimsyLabs",
-    description: "Internal design concept for the industrial page. Not for public indexing. Blah Blah Blah Blah Blah Blah Blah Blah Blah Blah .",
+    title: "Industrial Safety Training Simulation (Preview) | WhimsyLabs",
+    description: "Preview of the redesigned SafeLab page: simulation training for process and lab staff covering COSHH handling, spill response and quality procedures, on standard PCs or VR.",
     keywords: "",
   },
   "/data-security": {
     title: translations[lang]?.dataSecurity?.title || "Student Data Security | WhimsyLabs Virtual Lab Software",
-    description: translations[lang]?.dataSecurity?.description || "How WhimsyLabs protects student data with per-school encryption keys, no AI training on student data, full GDPR/FERPA/COPPA compliance.",
-    keywords: "student data privacy, EdTech security, FERPA compliance, GDPR education, virtual lab data protection, school data security",
+    description: translations[lang]?.dataSecurity?.description || "Find out how WhimsyLabs handles student data, what schools can review and who to contact with security questions.",
+    keywords: "student data privacy, EdTech security, virtual lab data protection, school data security",
   },
   "/chemistry": {
     title: translations[lang]?.chemistry?.title || "Virtual Chemistry Lab | Interactive Chemistry Simulations | WhimsyLabs",
@@ -142,13 +178,13 @@ const getPageMetadata = (lang = 'en') => ({
     keywords: "virtual physics lab, physics simulations, online physics experiments, circuit simulation, mechanics simulation, GCSE physics, A-level physics",
   },
   "/ai-assessment": {
-    title: translations[lang]?.aiAssessment?.title || "AI-Proof Assessment for Science Labs | WhimsyLabs",
-    description: translations[lang]?.aiAssessment?.description || "AI can write a lab report but can't do a titration. WhimsyLabs grades technique, decisions and safety in the lab, nothing to fake.",
-    keywords: "AI-proof assessment, process-based assessment, AI detection alternative, practical skills assessment, science lab grading, AI assessment schools",
+    title: translations[lang]?.aiAssessment?.title || "AI Assessment of Practical Science Skills | WhimsyLabs",
+    description: translations[lang]?.aiAssessment?.description || "Review how WhimsyLabs assesses pupils’ technique and equipment choices. Replay a practical and see how a question can follow from the pupil’s own actions.",
+    keywords: "Practical assessment, process-based assessment, teacher review, practical skills assessment, science lab grading, AI assessment schools",
   },
   "/choose-virtual-lab": {
     title: translations[lang]?.chooseVirtualLab?.title || "How to Choose Virtual Lab Software: A Buyer's Guide",
-    description: translations[lang]?.chooseVirtualLab?.description || "A 12-point checklist for choosing virtual lab software: physics vs animation, AI assessment, accessibility, data protection and cost.",
+    description: translations[lang]?.chooseVirtualLab?.description || "Try a titration in your browser, then see how to check for pupil freedom, teacher replays and practical marking in a school trial.",
     keywords: "choose virtual lab software, virtual lab comparison, best virtual lab software, virtual lab buyer's guide, Labster alternatives, virtual lab checklist",
   },
   "/send": {
@@ -163,7 +199,20 @@ const getPageMetadata = (lang = 'en') => ({
 const routeComponentMap = {
   "/": "LandingDemo",
   "/blog": "Blog",
-  "/services": "Services",
+  "/students": "StudentsPage",
+  "/experiment-builder": "ExperimentBuilderPage",
+  "/practical-skills-assessment": "PracticalSkillsAssessmentPage",
+  "/gcse-required-practicals": "GCSERequiredPracticalsPage",
+  "/school-pricing": "SchoolPricingPage",
+  "/school-trial": "SchoolTrialPage",
+  "/free-labs": "FreeLabDirectory",
+  "/free-virtual-labs": "FreeLabsPage",
+  "/ai-grading": "GradingPage",
+  "/students/water-displacement": "WaterDisplacementPage",
+  "/students/circuits": "CircuitsChallengePage",
+  "/students/titration": "TitrationChallengePage",
+  "/students/microscopy": "MicroscopyChallengePage",
+  "/educators": "Services",
   "/features": "Features",
   "/faq": "FAQPage",
   "/contact": "ContactPage",
@@ -171,7 +220,8 @@ const routeComponentMap = {
   "/data-security": "DataSecurityPage",
   "/industrial": "IndustrialPage",
   "/industrial-v2": "IndustrialPageV2",
-  "/bett": "BettPage",
+  "/bett": "BettTourPage",
+  "/bett-2026": "BettPage",
   "/grants": "GrantsPage",
   "/grants/royal-society": "RoyalSocietyGrantPage",
   "/grants/science-community": "ScienceCommunityGrantPage",
@@ -255,7 +305,7 @@ async function generateRouteConfigs() {
     // Add dynamic blog post routes for this language
     try {
       const posts = await getBlogPosts(lang);
-      posts.forEach((post, postIndex) => {
+      posts.forEach((post) => {
         const localizedPath = `${langPrefix}/blog/${post.id}`;
         
         routes.push({
@@ -270,10 +320,6 @@ async function generateRouteConfigs() {
           data: {
             ...post,
             slug: post.id, // Pass the slug for the BlogPost component
-            navigation: {
-              newer: postIndex > 0 ? { slug: posts[postIndex - 1].id } : null,
-              older: postIndex < posts.length - 1 ? { slug: posts[postIndex + 1].id } : null,
-            },
           },
           language: lang,
         });
@@ -301,6 +347,13 @@ async function loadReactComponents() {
     ReactComponents.Blog = require("./src/Components/Blog.js").default;
     console.log("✅ Loaded Blog");
 
+    const studentPages = require("./src/Components/StudentsPage.js");
+    const schoolPages = require("./src/Components/SchoolGuidePage.js");
+    ReactComponents.StudentsPage = studentPages.default;
+    for (const path of Object.keys(learningPageMetadata("en"))) {
+      const name = routeComponentMap[path];
+      ReactComponents[name] = path.startsWith("/students/") ? studentPages[name] : schoolPages[name];
+    }
     ReactComponents.Services = require("./src/Components/Services.js").default;
     console.log("✅ Loaded Services");
 
@@ -334,6 +387,7 @@ async function loadReactComponents() {
       require("./src/Components/IndustrialPageV2.js").default;
     console.log("✅ Loaded IndustrialPageV2");
 
+    ReactComponents.BettTourPage = require("./src/Components/BettTourPage.js").default;
     ReactComponents.BettPage = require("./src/Components/BettPage.js").default;
     console.log("✅ Loaded BettPage");
 
@@ -398,7 +452,7 @@ async function setupDist() {
     // Only clean generated files, not the entire public directory
     const filesToClean = [
       `${config.distDir}/blog`,
-      `${config.distDir}/services`,
+      `${config.distDir}/educators`,
       `${config.distDir}/features`,
       `${config.distDir}/faq`,
       `${config.distDir}/contact`,
@@ -546,8 +600,12 @@ async function getBlogPosts(language = 'en') {
     const Post33 = require("./src/Components/blog/Post33.js");
     const Post34 = require("./src/Components/blog/Post34.js");
     const Post38 = require("./src/Components/blog/Post38.js");
+    const Post56 = require("./src/Components/blog/Post56.js");
+    const Post57 = require("./src/Components/blog/Post57.js");
+    const Post58 = require("./src/Components/blog/Post58.js");
+    const Post59 = require("./src/Components/blog/Post59.js");
 
-    const fallbackPosts = [Post1, Post2, Post3, Post4, Post5, Post6, Post7, Post8, Post9, Post10, Post11, Post12, Post13, Post14, Post15, Post16, Post17, Post18, Post19, Post20, Post21, Post22, Post23, Post24, Post25, Post26, Post27, Post28, Post29, Post30, Post31, Post32, Post33, Post34, Post38];
+    const fallbackPosts = [Post1, Post2, Post3, Post4, Post5, Post6, Post7, Post8, Post9, Post10, Post11, Post12, Post13, Post14, Post15, Post16, Post17, Post18, Post19, Post20, Post21, Post22, Post23, Post24, Post25, Post26, Post27, Post28, Post29, Post30, Post31, Post32, Post33, Post34, Post38, Post56, Post57, Post58, Post59];
     
     // Build the blog posts array with translated content
     for (const translatedPost of translatedPosts) {
@@ -555,6 +613,7 @@ async function getBlogPosts(language = 'en') {
         id: translatedPost.slug, // Use the slug as ID for URL generation
         title: translatedPost.title,
         date: translatedPost.date,
+        dateModified: translatedPost.dateModified,
         description: translatedPost.description,
         keywords: translatedPost.keywords,
         content: null, // Content will be loaded by the BlogPost component
@@ -605,6 +664,10 @@ async function getBlogPosts(language = 'en') {
       const Post33 = require("./src/Components/blog/Post33.js");
       const Post34 = require("./src/Components/blog/Post34.js");
       const Post38 = require("./src/Components/blog/Post38.js");
+      const Post56 = require("./src/Components/blog/Post56.js");
+      const Post57 = require("./src/Components/blog/Post57.js");
+      const Post58 = require("./src/Components/blog/Post58.js");
+      const Post59 = require("./src/Components/blog/Post59.js");
 
       const fallbackPosts = [
         {
@@ -956,7 +1019,14 @@ async function getBlogPosts(language = 'en') {
           path: `/blog/${Post38.slug}`,
           language: 'en',
           hasFullTranslation: true
-        }
+        },
+        ...[Post56, Post57, Post58, Post59].map(post => ({
+          ...post,
+          id: post.slug,
+          path: `/blog/${post.slug}`,
+          language: 'en',
+          hasFullTranslation: true
+        }))
       ];
 
       return fallbackPosts.sort((a, b) => new Date(b.date) - new Date(a.date));
@@ -981,12 +1051,8 @@ async function getBlogPosts(language = 'en') {
  * everything else, and either side fills a gap the other leaves. Two concrete
  * reasons the curated set is NOT ceded to Helmet:
  *
- *   - Components hardcode English. Blog.js declares an English <title> while the
- *     injector ships a translated one, so letting Helmet win would replace the
- *     localised title on /es/blog/, /fr/blog/, /de/blog/ and /jp/blog/ with English.
- *   - Components duplicate each other. IndustrialPageV2's Helmet title is
- *     byte-identical to the title /industrial/ already ships, so letting Helmet
- *     win would put the same <title> on two live pages.
+ *   - Article titles may be shortened to fit the search result.
+ *   - Some components provide development defaults instead of localized tags.
  *
  * Canonical stays with the injector for a third reason: it is emitted as one
  * consistent cluster with the hreflang alternates (generateCanonicalAndHreflangTags),
@@ -1065,8 +1131,7 @@ function splitHeadTags(html) {
  * `/<meta property="og:([^"]+)" content="([^"]+)">/`, so a Helmet-shaped tag
  * reads to them as a missing tag. Dropping the marker attribute and the XHTML
  * self-closing slash keeps the whole head in one convention and leaves those
- * validators working. It also matches how Helmet already behaves on the client
- * today, where it appends its tags rather than adopting the pre-rendered ones.
+ * validators working. PageHead leaves these merged tags alone during hydration.
  *
  * @param {string} tag - A single head tag emitted by react-helmet-async
  * @returns {string}
@@ -1202,19 +1267,20 @@ async function generatePageHTML(route, data = {}) {
         const language = data.language || 'en';
         const allPosts = await getBlogPosts(language);
 
+        const { firstBlogImage } = require('./src/utils/firstBlogImage');
         // Format posts for the Blog component
         props.posts = allPosts.map(post => ({
           id: post.id,
           title: post.title,
           date: post.date,
+          dateModified: post.dateModified,
           description: post.description,
-          content: null // Content loaded on individual post pages
+          previewImage: firstBlogImage(loadArticle(blogSlugToPostId[post.id], language).content)
         })).sort((a, b) => new Date(b.date) - new Date(a.date));
 
         console.log(`✅ Loaded ${props.posts.length} posts for blog listing in ${language}`);
       } catch (postsError) {
-        console.warn(`⚠️ Could not load posts for blog listing:`, postsError.message);
-        props.posts = [];
+        throw new Error(`Cannot render ${route}: ${postsError.message}`);
       }
     }
 
@@ -1224,79 +1290,28 @@ async function generatePageHTML(route, data = {}) {
       props.title = data.title;
       props.description = data.description;
       props.date = data.date;
+      props.dateModified = data.dateModified;
       
       // SSR: Render blog content to HTML string
-      try {
-        const ReactDOMServer = require('react-dom/server');
-        const language = data.language || 'en';
-        
-        // Map slug to post ID (post1, post2, etc.)
-        const slugToPostId = blogSlugToPostId;
-        
-        const postId = slugToPostId[data.slug];
-        let postModule = null;
-        
-        if (postId) {
-          // The manifest predates some recordings, so also check the established
-          // asset path. Never offer playback unless the local MP3 exists.
-          const audioPath = blogAudioManifest.posts[postId]?.audio?.[language]
-            || `/audio/blog/${language}/${postId}.mp3`;
-          props.audioSrc = await fs.pathExists(path.join(config.publicDir, audioPath.slice(1)))
-            ? audioPath
-            : null;
+      const ReactDOMServer = require('react-dom/server');
+      const language = data.language || 'en';
+      const postId = blogSlugToPostId[data.slug];
+      const article = postId && loadArticle(postId, language);
+      if (!article?.content) throw new Error(`Missing article for ${route}`);
 
-          // Map language codes: config uses 'jp', translation files use 'ja'
-          const langCode = language === 'jp' ? 'ja' : language;
-          
-          // Try to load translated content first, fall back to English
-          try {
-            if (language !== 'en') {
-              postModule = require(`./src/i18n/blog/${postId}/${langCode}.js`);
-            }
-          } catch (e) {
-            // Distinguish a genuinely missing translation (expected, fall back to
-            // English) from a translation file that EXISTS but failed to load (a real
-            // bug, e.g. a missing `import React`). The latter must be loud, otherwise
-            // the page silently ships English content under a translated URL.
-            if (e.code === 'MODULE_NOT_FOUND') {
-              console.warn(`⚠️ No ${langCode} translation for ${postId}, using English fallback`);
-            } else {
-              console.error(`❌ ${langCode} translation for ${postId} FAILED TO LOAD, serving ENGLISH instead: ${e.message.split('\n')[0]}`);
-            }
-          }
-          
-          // Fall back to English if no translation
-          if (!postModule || !postModule.content) {
-            const postNum = postId.replace('post', '');
-            postModule = require(`./src/Components/blog/Post${postNum}.js`);
-          }
-          
-          if (postModule && postModule.content) {
-            // Render JSX content to HTML string
-            const contentHtml = ReactDOMServer.renderToStaticMarkup(postModule.content);
-            props.content = contentHtml;
-            // Expose the rendered article to the metadata injector so the
-            // BlogPosting schema can report a real wordCount/reading time
-            data.contentHtml = contentHtml;
-
-            // Also use translated title if available
-            if (postModule.title) {
-              props.title = postModule.title;
-            }
-            
-            console.log(`✅ SSR rendered ${language} content for ${data.slug}`);
-          }
-        }
-      } catch (ssrError) {
-        console.warn(`⚠️ Could not SSR blog content for ${data.slug}:`, ssrError.message);
-      }
+      // The rendered body supplies both the initial view and schema word count.
+      // Fail here instead of publishing a permanent loading message.
+      props.content = ReactDOMServer.renderToString(article.content);
+      if (!props.content.trim()) throw new Error(`Empty article for ${route}`);
+      data.contentHtml = props.content;
+      if (article.title) props.title = article.title;
     }
 
     // Generate complete metadata (after blog content SSR so schema markup can
     // use the rendered article via data.contentHtml)
     const completeMetadata = metadataInjector.generateCompleteMetadata(
       route,
-      data
+      props.posts ? { ...data, archive: props.posts } : data
     );
 
     // Render component to string
@@ -1306,28 +1321,18 @@ async function generatePageHTML(route, data = {}) {
       route
     );
 
+    // The renderer catches component errors and returns a "temporarily
+    // unavailable" placeholder. Never ship that: fail the build instead.
+    if (renderResult.error) {
+      throw new Error(`SSR failed for ${route}: ${renderResult.error}`);
+    }
+
     // Fold the component's <Helmet> declarations into the injector's head tags.
     // See mergeHelmetHead above for the precedence rule.
     const head = mergeHelmetHead(renderResult.helmet, completeMetadata.meta);
 
     const currentLang = data.language || config.defaultLanguage;
-    const initialBlogPost = data.slug && typeof props.content === 'string' ? {
-      slug: props.slug,
-      title: props.title,
-      description: props.description,
-      keywords: props.keywords,
-      date: props.date,
-      content: props.content,
-      language: currentLang,
-      navigation: props.navigation,
-      audioSrc: props.audioSrc || null,
-    } : null;
-
-    // JSON is embedded in an inline script: article HTML must not close it.
-    const serializePageData = (value) => JSON.stringify(value)
-      .replace(/</g, '\\u003c')
-      .replace(/\u2028/g, '\\u2028')
-      .replace(/\u2029/g, '\\u2029');
+    const cookie = cookieCopy[currentLang];
 
     // Generate complete HTML document
     const html = `<!DOCTYPE html>
@@ -1371,8 +1376,7 @@ async function generatePageHTML(route, data = {}) {
         // Set initial route and language for React Router
         window.__INITIAL_ROUTE__ = "${route}";
         window.__INITIAL_LANGUAGE__ = "${currentLang}";
-        ${props.posts ? `window.__INITIAL_POSTS__ = ${serializePageData(props.posts)};` : ''}
-        ${initialBlogPost ? `window.__INITIAL_BLOG_POST__ = ${serializePageData(initialBlogPost)};` : ''}
+        ${props.posts ? `window.__INITIAL_POSTS__ = ${JSON.stringify(props.posts).replace(/</g, '\\u003c')};` : ''}
     </script>
 </head>
 <body>
@@ -1382,10 +1386,9 @@ async function generatePageHTML(route, data = {}) {
             <p style="font-size: 1.5rem; font-weight: bold;">WhimsyLabs - Virtual Laboratory Software</p>
             <p>Please enable JavaScript to use this website.</p>
             <nav style="margin-top: 20px;">
-                <a href="/" style="margin: 0 10px;">Home</a>
-                <a href="/blog/" style="margin: 0 10px;">Blog</a>
-                <a href="/contact/" style="margin: 0 10px;">Contact</a>
-                <a href="/faq/" style="margin: 0 10px;">FAQ</a>
+                <a href="${currentLang === 'en' ? '' : '/' + currentLang}/educators/" style="margin: 0 10px;">${studentCopy[currentLang].educators}</a>
+                <a href="${currentLang === 'en' ? '' : '/' + currentLang}/students/" style="margin: 0 10px;">${studentCopy[currentLang].students}</a>
+                <a href="/industrial/" style="margin: 0 10px;">${studentCopy[currentLang].industry}</a>
             </nav>
         </div>
     </noscript>
@@ -1395,12 +1398,12 @@ async function generatePageHTML(route, data = {}) {
     <div id="cookie-banner" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#1f1968;color:#fff;padding:16px 20px;z-index:9999;box-shadow:0 -2px 10px rgba(0,0,0,0.2);">
       <div style="max-width:1200px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
         <p style="margin:0;flex:1;min-width:200px;font-size:14px;line-height:1.5;">
-          We use cookies to analyse site traffic and improve your experience.
-          <a href="/privacy/" style="color:#dabeff;text-decoration:underline;">Learn more</a>
+          ${cookie.message}
+          <a href="${currentLang === 'en' ? '' : '/' + currentLang}/privacy/" style="color:#dabeff;text-decoration:underline;">${cookie.learnMore}</a>
         </p>
         <div style="display:flex;gap:10px;flex-shrink:0;">
-          <button onclick="acceptCookies()" style="background:#dabeff;color:#1f1968;border:none;padding:10px 20px;border-radius:6px;cursor:pointer;font-weight:600;font-size:14px;">Accept</button>
-          <button onclick="rejectCookies()" style="background:transparent;color:#dabeff;border:2px solid #dabeff;padding:10px 20px;border-radius:6px;cursor:pointer;font-weight:600;font-size:14px;">Reject</button>
+          <button onclick="acceptCookies()" style="background:#dabeff;color:#1f1968;border:none;padding:10px 20px;border-radius:6px;cursor:pointer;font-weight:600;font-size:14px;">${cookie.accept}</button>
+          <button onclick="rejectCookies()" style="background:transparent;color:#dabeff;border:2px solid #dabeff;padding:10px 20px;border-radius:6px;cursor:pointer;font-weight:600;font-size:14px;">${cookie.reject}</button>
         </div>
       </div>
     </div>
@@ -1493,40 +1496,30 @@ async function generatePages() {
 async function generateSitemap() {
   try {
     const posts = await getBlogPosts('en'); // Use English posts for sitemap structure
-    const currentDate = new Date().toISOString().split("T")[0];
-
-    // Stable lastmod per static page from the component's last git commit.
-    // Using the build date here made every deploy look like a site-wide update,
-    // burning the Google Indexing API quota on unchanged pages.
-    const { execSync } = require('child_process');
-    const getStaticLastmod = (routePath) => {
-      const key = routePath === '/' ? '/' : routePath.replace(/\/$/, '');
-      const componentName = routeComponentMap[key];
-      if (!componentName) return currentDate;
-      try {
-        const out = execSync(`git log -1 --format=%cs -- "src/Components/${componentName}.js"`, {
-          encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore']
-        }).trim();
-        return /^\d{4}-\d{2}-\d{2}$/.test(out) ? out : currentDate;
-      } catch (e) {
-        return currentDate;
-      }
-    };
+    const { readSourceDates, lastmodTag, pageFiles } = require('./scripts/seo-static-content');
+    const sourceDates = readSourceDates();
+    const schoolRoutes = learningPageMetadata('en');
+    const postKeys = new Map(Object.entries(blogPostSlugs).map(([id, slug]) => [slug, id]));
 
     let sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">`;
 
     // Generate URLs for each language with intelligent priority and changefreq
     const staticPages = [
+      ...Object.keys(learningPageMetadata('en')).map(path => ({
+        path: path + '/', priority: '0.8', changefreq: 'monthly'
+      })),
+      { path: '/students/', priority: '0.8', changefreq: 'monthly' },
       { path: '/', priority: '1.0', changefreq: 'daily' },
       { path: '/blog/', priority: '0.9', changefreq: 'daily' },
-      { path: '/services/', priority: '0.6', changefreq: 'weekly' },
+      { path: '/educators/', priority: '0.6', changefreq: 'weekly' },
       { path: '/features/', priority: '0.8', changefreq: 'weekly' },
-      { path: '/bett/', priority: '0.9', changefreq: 'weekly' }, // High priority for event page
+      { path: '/bett/', priority: '0.5', changefreq: 'monthly' },
+      { path: '/bett-2026/', priority: '0.3', changefreq: 'yearly' },
       { path: '/grants/', priority: '0.7', changefreq: 'weekly' }, // Grants index
       { path: '/grants/royal-society/', priority: '0.8', changefreq: 'weekly' }, // Royal Society Partnership Grants
       { path: '/grants/science-community/', priority: '0.7', changefreq: 'weekly' }, // Royal Society Science Community Grant
-      { path: '/grants/british-science-week/', priority: '0.8', changefreq: 'weekly' }, // British Science Week Kick Start
+      { path: '/grants/british-science-week/', priority: '0.8', changefreq: 'weekly' },
       { path: '/grants/japan-education/', priority: '0.8', changefreq: 'weekly' }, // Japan MEXT/GIGA + foundation grants
       { path: '/grants/erasmus-plus/', priority: '0.9', changefreq: 'weekly' }, // Erasmus+ KA220 EU grants
       { path: '/grants/armourers/', priority: '0.7', changefreq: 'weekly' }, // Armourers & Brasiers science grants
@@ -1553,15 +1546,14 @@ async function generateSitemap() {
       const isEnglishOnly = englishOnlyRoutes.includes(page.path.replace(/\/$/, ''));
       const pageLangs = isEnglishOnly ? [config.defaultLanguage] : config.supportedLanguages;
 
-      const pageLastmod = getStaticLastmod(page.path);
+      const route = page.path.replace(/\/$/, '') || '/';
       for (const lang of pageLangs) {
         const langPrefix = lang === config.defaultLanguage ? '' : `/${lang}`;
         const url = `${config.siteUrl}${langPrefix}${page.path}`;
 
         sitemap += `
     <url>
-        <loc>${url}</loc>
-        <lastmod>${pageLastmod}</lastmod>
+        <loc>${url}</loc>${lastmodTag(sourceDates, pageFiles(route, lang, routeComponentMap[route], schoolRoutes))}
         <changefreq>${page.changefreq}</changefreq>
         <priority>${page.priority}</priority>`;
 
@@ -1587,7 +1579,7 @@ async function generateSitemap() {
     <!-- Blog posts (${sortedPosts.length} total, ${config.supportedLanguages.length} languages each) -->`;
     
     for (const post of sortedPosts) {
-      const lastmod = new Date(post.date).toISOString().split("T")[0];
+      const key = postKeys.get(post.id);
       const allowedLangs = blogPostLanguageRestrictions[post.id]; // post.id is the slug
 
       for (const lang of config.supportedLanguages) {
@@ -1597,8 +1589,9 @@ async function generateSitemap() {
 
         sitemap += `
     <url>
-        <loc>${url}</loc>
-        <lastmod>${lastmod}</lastmod>
+        <loc>${url}</loc>${lastmodTag(sourceDates, key ? [lang === 'en'
+          ? 'src/Components/blog/Post' + key.slice(4) + '.js'
+          : 'src/i18n/blog/' + key + '/' + toHreflangCode(lang) + '.js'] : [])}
         <changefreq>monthly</changefreq>
         <priority>0.7</priority>`;
 
@@ -1646,8 +1639,9 @@ async function generateRobotsTxt() {
   }
 }
 
-// Generate llms.txt, the emerging convention AI assistants and crawlers use
-// to discover a site's key content (https://llmstxt.org/)
+const { schoolGuide } = require('./scripts/school-product');
+
+// Optional public Markdown indexes for readers and retrieval tools.
 async function generateLlmsTxt() {
   try {
     const posts = await getBlogPosts('en');
@@ -1655,26 +1649,33 @@ async function generateLlmsTxt() {
 
     let llmsTxt = `# WhimsyLabs
 
-> WhimsyLabs is award-winning virtual laboratory software for science education. Students conduct realistic Biology, Chemistry, and Physics experiments in a fully simulated sandbox lab, on desktop, mobile, or VR, while WhimsyCat, the built-in AI tutor, assesses their practical skills. WhimsyCat has no student chat window: it infers everything from students' actions in the lab, so pupils never type prompts or receive generated text. Winner of the BETT 2025 Kids Judge Award (Best Science Lab, Start Up).
+> WhimsyLabs develops virtual science labs for schools and SafeLab for industrial training.
+
+${schoolGuide(config.siteUrl)}
 
 The site is available in English (default, no URL prefix), Spanish (/es/), French (/fr/), German (/de/), and Japanese (/jp/).
 
 Full text of every key page and blog post: ${config.siteUrl}/llms-full.txt
 
-## Key pages
+## Education
+
+- [Free science challenges for students](${config.siteUrl}/students/) offers four browser activities with printable classroom extensions.
+${Object.entries(learningPageMetadata('en')).map(([route, meta]) =>
+  `- [${meta.heading || meta.title}](${config.siteUrl}${route}/): ${meta.description}`
+).join('\n')}
 
 - [Home](${config.siteUrl}/): What WhimsyLabs is, how the physics-first simulation and AI assessment work
-- [Features](${config.siteUrl}/features/): Full feature set, realistic simulations, AI assessment, cross-platform access
-- [Services](${config.siteUrl}/services/): Solutions for schools and K-12 classrooms, trials, and onboarding
-- [AI-Proof Assessment](${config.siteUrl}/ai-assessment/): Why process-based assessment beats AI detection, and how WhimsyLabs grades technique
-- [How to Choose Virtual Lab Software](${config.siteUrl}/choose-virtual-lab/): A 12-point buyer's checklist for schools comparing virtual lab platforms
+- [For educators](${config.siteUrl}/educators/): Solutions for schools and K-12 classrooms, trials, and onboarding
+- [WhimsyLabs at Bett UK 2027](${config.siteUrl}/bett/) — Find stand SM72 at ExCeL London, 20–22 January 2027. Explore the stand and request a meeting.
+- [How WhimsyLabs assesses practical skills](${config.siteUrl}/ai-assessment/): How teachers review technique, equipment choices and reflection questions
+- [How to Choose Virtual Lab Software](${config.siteUrl}/choose-virtual-lab/): Try a titration challenge and see what to ask about replays, marking and custom labs
 - [SEND Science Practicals](${config.siteUrl}/send/): Accessible practicals, control remapping, text-to-speech, self-paced modes
 - [Virtual Chemistry Lab](${config.siteUrl}/chemistry/): Titrations, reactions, electrolysis with simulated chemistry
 - [Virtual Biology Lab](${config.siteUrl}/biology/): Dissections, microscopy, and physiology
 - [Virtual Physics Lab](${config.siteUrl}/physics/): Mechanics, circuits, waves on a real-time physics engine
 - [FAQ](${config.siteUrl}/faq/): dozens of answered questions on pricing, setup, VR requirements, and curriculum fit
-- [Grants](${config.siteUrl}/grants/): Funding routes schools can use to pay for WhimsyLabs
-- [Data Security](${config.siteUrl}/data-security/): Student data protection, GDPR/FERPA/COPPA compliance
+- [Grants](${config.siteUrl}/grants/): Funding options, eligibility and exclusions for school science projects
+- [Data Security](${config.siteUrl}/data-security/): How student data is handled and what schools can review
 - [Contact](${config.siteUrl}/contact/): Book a demo or request a school trial
 
 ## Blog
@@ -1692,42 +1693,29 @@ Full text of every key page and blog post: ${config.siteUrl}/llms-full.txt
     await generateLlmsFullTxt(sortedPosts);
   } catch (error) {
     console.error("❌ Error generating llms.txt:", error);
+    throw error;
   }
 }
 
 // llms-full.txt: the full-text companion to llms.txt, so AI assistants can
 // ingest the whole English site's content in one fetch (https://llmstxt.org/)
 async function generateLlmsFullTxt(sortedPosts) {
-  const decodeEntities = (s) => s
-    .replace(/&nbsp;/g, ' ')
-    .replace(/&quot;/g, '"')
-    .replace(/&#x27;|&#39;/g, "'")
-    .replace(/&lt;/g, '<')
-    .replace(/&gt;/g, '>')
-    .replace(/&amp;/g, '&');
-
-  const extractPageText = async (routePath) => {
-    const dir = routePath === '/' ? '' : routePath.replace(/\/$/, '');
-    const filePath = `${config.distDir}${dir}/index.html`;
-    if (!await fs.pathExists(filePath)) return null;
-    let html = await fs.readFile(filePath, 'utf8');
-    // Prefer the article body; fall back to the whole page
-    const articleMatch = html.match(/<article[\s\S]*?<\/article>/);
-    const mainMatch = html.match(/<main[\s\S]*?<\/main>/);
-    let content = articleMatch ? articleMatch[0] : (mainMatch ? mainMatch[0] : html);
-    content = content
-      .replace(/<script[\s\S]*?<\/script>/g, ' ')
-      .replace(/<style[\s\S]*?<\/style>/g, ' ')
-      .replace(/<noscript[\s\S]*?<\/noscript>/g, ' ')
-      .replace(/<[^>]+>/g, ' ');
-    return decodeEntities(content).replace(/\s+/g, ' ').trim();
+  const { extractPageText } = require('./scripts/seo-static-content');
+  const readPage = async (routePath) => {
+    const filePath = path.join(config.distDir, routePath, 'index.html');
+    return extractPageText(await fs.readFile(filePath, 'utf8'), routePath);
   };
 
   const keyPages = [
+    ...Object.entries(learningPageMetadata('en')).map(([route, meta]) => ({
+      path: route + '/', title: meta.heading || meta.title
+    })),
+    { path: '/industrial/', title: 'SafeLab for industry' },
+    { path: '/students/', title: 'Virtual labs for students' },
     { path: '/', title: 'Home' },
     { path: '/features/', title: 'Features' },
-    { path: '/services/', title: 'Services' },
-    { path: '/ai-assessment/', title: 'AI-Proof Assessment' },
+    { path: '/educators/', title: 'For educators' },
+    { path: '/ai-assessment/', title: 'Assessing technique and practical skills' },
     { path: '/choose-virtual-lab/', title: 'How to Choose Virtual Lab Software' },
     { path: '/send/', title: 'SEND Science Practicals' },
     { path: '/chemistry/', title: 'Virtual Chemistry Lab' },
@@ -1740,13 +1728,15 @@ async function generateLlmsFullTxt(sortedPosts) {
 
   let fullTxt = `# WhimsyLabs (full content)
 
-> Full-text version of https://whimsylabs.ai/ for AI assistants. See ${config.siteUrl}/llms.txt for the index. All URLs below are canonical.
+> Full-text version of https://whimsylabs.ai/ for AI assistants. See ${config.siteUrl}/llms.txt for the index. The school guide summarises the launch plan. Dated blog posts may describe earlier releases.
+
+${schoolGuide(config.siteUrl)}
 
 `;
 
   let included = 0;
   for (const page of keyPages) {
-    const text = await extractPageText(page.path);
+    const text = await readPage(page.path);
     if (!text) continue;
     fullTxt += `## ${page.title}\nURL: ${config.siteUrl}${page.path}\n\n${text}\n\n`;
     included++;
@@ -1754,7 +1744,7 @@ async function generateLlmsFullTxt(sortedPosts) {
 
   fullTxt += `# Blog posts\n\n`;
   for (const post of sortedPosts) {
-    const text = await extractPageText(`/blog/${post.id}/`);
+    const text = await readPage(`/blog/${post.id}/`);
     if (!text) continue;
     fullTxt += `## ${post.title}\nURL: ${config.siteUrl}/blog/${post.id}/\nDate: ${post.date}\n\n${text}\n\n`;
     included++;
@@ -1891,12 +1881,28 @@ async function build() {
     await loadReactComponents();
     await setupDist();
     await copyAssets();
+    require('./scripts/exclude-tts').excludeNarration();
     await convertBlogPosts();
     await generatePages();
     await generateRestrictedRedirects();
+    // Keep bookmarks, campaign parameters and fragments from the old educator URLs.
+    for (const lang of config.supportedLanguages) {
+      const prefix = lang === config.defaultLanguage ? '' : '/' + lang;
+      const target = prefix + '/educators/';
+      const dir = config.distDir + prefix + '/services';
+      await fs.ensureDir(dir);
+      await fs.writeFile(dir + '/index.html', `<!doctype html>
+<html lang="${lang === 'jp' ? 'ja' : lang}"><head><meta charset="utf-8">
+<title>${studentCopy[lang].educators} | WhimsyLabs</title>
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="${config.siteUrl}${target}">
+<script>location.replace("${target}" + location.search + location.hash)</script>
+<meta http-equiv="refresh" content="0; url=${target}"></head>
+<body><a href="${target}">${studentCopy[lang].educators}</a></body></html>`);
+    }
     await generateSitemap();
     await generateRobotsTxt();
-    await generateLlmsTxt();
+    if (config.supportedLanguages.includes('en')) await generateLlmsTxt();
     await generateLanguageDetection();
     
     // Final validation step

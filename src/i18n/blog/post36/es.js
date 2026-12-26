@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 import React from "react";
 
 export const title = "La IA malinterpreta 'al menos uno': la evaluación textual falla";
@@ -69,6 +70,8 @@ export const content = (
       La investigación sobre la calificación automatizada de ensayos ha documentado estos fallos extensamente. Los sistemas de IA penalizan estructuras de oraciones no convencionales incluso cuando el contenido científico es preciso. Recompensan la prosa verbosa y de sonido confiado sobre las respuestas concisas y precisas. Muestran patrones de sesgo consistentes que perjudican ciertos estilos de escritura independientemente del conocimiento demostrado.
     </p>
 
+    {labFigure('tools', 'es')}
+
     <h2>Los costos ocultos de los errores de calificación por IA</h2>
 
     <p>
@@ -123,6 +126,8 @@ export const content = (
     <p>
       Un estudiante de Alemania, Japón o España realiza el mismo movimiento de pipeteo. Un estudiante que habla inglés como segundo idioma demuestra la misma comprensión al agitar un matraz en el momento correcto. El lenguaje universal del procedimiento científico trasciende las ambigüedades que afectan a la calificación por IA basada en texto.
     </p>
+
+    {labFigure('record', 'es')}
 
     <h2>¿Qué pasa con las habilidades de comunicación escrita?</h2>
 

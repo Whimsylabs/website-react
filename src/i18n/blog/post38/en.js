@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 import React from "react";
 export const title = "UK Schools Get £50M+ for AI Education: The BETT 2026 Signal";
 export const description = "The UK government's £23M EdTech Testbeds expansion, £45M connectivity fund, and upcoming AI Education Summit signal a major shift. Here's what schools should prepare for.";
@@ -76,6 +77,8 @@ export const content = (
     <p>
       <strong>Fifth, reliable infrastructure.</strong> High-speed internet in every school, with the £45 million connectivity fund as an initial step toward this goal.
     </p>
+
+    {labFigure('coach', 'en')}
 
     <h2>The AI Education Summit 2026</h2>
 
@@ -161,6 +164,8 @@ export const content = (
       <strong>Invest in staff training.</strong> The government's commitment to new skills pathways for teachers signals that AI competence will become an expected professional capability. Schools that begin building this expertise now will adapt more smoothly than those that wait.
     </p>
 
+    {labFigure('replay', 'en')}
+
     <h2>Where WhimsyLabs Fits</h2>
 
     <p>
@@ -184,12 +189,12 @@ export const content = (
       <ul>
         <li>
           <a href="/blog/uk-government-ai-education-funding-2026/">
-            UK Invests £49m in AI Education: What This Means for Schools
+            UK school AI funding and the £49m figure
           </a>
         </li>
         <li>
           <a href="/blog/whimsylabs-wins-techlearning-best-of-bett-2026/">
-            WhimsyLabs Wins Tech&amp;Learning Best of BETT 2026 Award
+            WhimsyLabs in Tech &amp; Learning’s Best of BETT 2026
           </a>
         </li>
         <li>

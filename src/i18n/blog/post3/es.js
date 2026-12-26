@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 // Spanish - post3: Aprendizaje práctico: La disección virtual de riñón mejora el compromiso de estudiantes SEND
 import React from "react";
 
@@ -25,6 +26,8 @@ export const content = (
       herramientas de disección físicamente interactivas avanzadas y tecnología
       de simulación de microscopio sofisticada sin igual en el mercado educativo.
     </p>
+
+    {labFigure('kidney', 'es')}
 
     <p>
       A diferencia de los laboratorios VR convencionales que guían a los

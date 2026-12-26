@@ -350,7 +350,7 @@
    padding rather than let the labels crowd one another.
    -------------------------------------------------------------------------- */
 
-@media (max-width: 1120px) and (min-width: 901px) {
+@media (max-width: 1280px) and (min-width: 1141px) {
   .site-nav-list { gap: 2px; }
   .site-nav-link { padding: 9px 10px; font-size: 0.85rem; }
   .site-logo .logo { height: 52px; }
@@ -358,10 +358,10 @@
 }
 
 /* --------------------------------------------------------------------------
-   Panel layout (below 900px)
+   Panel layout (up to 1140px)
    -------------------------------------------------------------------------- */
 
-@media (max-width: 900px) {
+@media (max-width: 1140px) {
   .site-header { --hdr-h: 66px; }
 
   .site-header-inner,
@@ -415,6 +415,7 @@
   .site-nav-link {
     display: flex;
     justify-content: space-between;
+    box-sizing: border-box;
     width: 100%;
     padding: 15px 18px;
     border: 1px solid rgba(255, 255, 255, 0.1);
@@ -497,3 +498,8 @@ body, html {
   margin: 0;
   padding: 0;
 }
+
+.home-audiences { display: flex; flex-wrap: wrap; gap: .7rem; justify-content: center; }
+.home-audiences a { padding: .7rem 1.2rem; border-radius: .65rem; text-decoration: none; background: #e3d3ff; color: #251756; font-weight: 700; }
+.home-audiences a:last-child { color: #fff; background: #20283b; box-shadow: inset 0 0 0 1px #9ca6bc; }
+.home-audiences a:hover { text-decoration: underline; }

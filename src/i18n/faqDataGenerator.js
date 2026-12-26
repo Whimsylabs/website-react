@@ -4,6 +4,11 @@
 import faqTranslations from './faq/index.js';
 import { faqCategories as originalFaqCategories } from '../data/faqData.js';
 
+export const faqTranslationKey = question => question.toLowerCase()
+  .replace(/[^a-z0-9\s]/g, '')
+  .replace(/\s+/g, '-')
+  .substring(0, 50);
+
 // Generate FAQ categories structure for a specific language
 export const generateFAQCategories = (language = 'en') => {
   const translations = faqTranslations[language] || faqTranslations.en;
@@ -22,11 +27,7 @@ export const generateFAQCategories = (language = 'en') => {
     
     originalFaqCategories[originalCategoryName].forEach(originalFaq => {
       // Generate the same key that was used in the translation files
-      const faqKey = originalFaq.question
-        .toLowerCase()
-        .replace(/[^a-z0-9\s]/g, '')
-        .replace(/\s+/g, '-')
-        .substring(0, 50);
+      const faqKey = faqTranslationKey(originalFaq.question);
       
       const translatedFaq = translations.faqs[faqKey];
       

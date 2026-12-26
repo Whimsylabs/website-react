@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 import React from "react";
 export const title = "Virtual Labs for Online Schools: Science at a Distance";
 export const description =
@@ -29,6 +30,8 @@ export const content = (
     <p>
       These schools do most things at least as well as a physical school, and some things better. Live small-group teaching, flexible timetabling, and genuine accessibility for pupils who cannot attend a building are real strengths. Then you reach science, and the model runs into a wall that no amount of good teaching gets you over: at some point, a student has to handle apparatus.
     </p>
+
+    {labFigure('bench', 'en')}
 
     <h2>Why Is Practical Science the Hardest Part of Online Schooling?</h2>
 
@@ -84,6 +87,8 @@ export const content = (
     <p>
       <strong>It has to work asynchronously.</strong> A school running UK, Middle East and South-East Asian timetables has pupils working at every hour. Practical work that requires a teacher present in real time is practical work that some cohort cannot access.
     </p>
+
+    {labFigure('flasks', 'en')}
 
     <h2>Does Simulated Practical Work Satisfy the Exam Boards?</h2>
 

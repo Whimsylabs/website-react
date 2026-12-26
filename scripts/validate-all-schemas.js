@@ -12,12 +12,12 @@ const BUILD_DIR = path.join(__dirname, '../build');
 
 // Expected schemas by page type
 const SCHEMA_REQUIREMENTS = {
-  home: ['Organization', 'SoftwareApplication', 'Course', 'Review'],
+  home: ['Organization', 'SoftwareApplication'],
   faq: ['Organization', 'FAQPage', 'BreadcrumbList'],
   features: ['Organization', 'BreadcrumbList'],
   services: ['Organization', 'BreadcrumbList'],
   contact: ['Organization', 'BreadcrumbList'],
-  bett: ['Organization', 'Event', 'BreadcrumbList'],
+  bett: ['Organization', 'BreadcrumbList'],
   blog: ['Organization', 'BreadcrumbList'],  // Blog index
   blogPost: ['Organization', 'BlogPosting', 'LearningResource', 'BreadcrumbList'],
   demo: ['Organization', 'BreadcrumbList'],
@@ -71,7 +71,7 @@ function getPageType(relativePath) {
   }
   
   // Other known pages
-  const knownPages = ['features', 'services', 'contact', 'bett', 'demo', 'privacy'];
+  const knownPages = ['features', 'educators', 'contact', 'bett', 'demo', 'privacy'];
   for (const page of knownPages) {
     if (withoutLang === page || withoutLang.startsWith(page + '/')) {
       return page;

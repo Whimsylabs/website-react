@@ -69,7 +69,12 @@
 }
 
 .contact-header-container {
-  margin-bottom: 2.5rem;
+  margin-bottom: 1.4rem;
+}
+
+.contact-header-container .contact-main-heading {
+  text-align: center;
+  text-wrap: balance;
 }
 
 .contact-main-heading {
@@ -110,7 +115,7 @@
 }
 
 .form-selector-button.active {
-  background-color: #6172B3;
+  background-color: #342581;
   color: white;
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
 }
@@ -121,11 +126,56 @@
   box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
   padding: 2rem;
   max-width: 800px;
-  margin: 2.5rem auto 0;
+  margin: 0 auto;
+}
+
+.contact-form-container[hidden] {
+  display: none;
 }
 
 .contact-form {
   text-align: left;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem 1.25rem;
+}
+
+.contact-form .form-group {
+  min-width: 0;
+  margin: 0;
+}
+
+.contact-form .contact-wide,
+.contact-form .form-privacy-notice,
+.contact-form .form-error-message,
+.contact-form .submit-button {
+  grid-column: 1 / -1;
+}
+
+.contact-form .form-control {
+  height: auto;
+  box-sizing: border-box;
+  min-height: 44px;
+  color: #1f1968;
+  border-color: #8581a5;
+}
+
+.contact-form .form-control:focus {
+  outline: 2px solid #342581;
+  outline-offset: 1px;
+}
+
+.contact-form .submit-button:enabled {
+  background-color: #342581;
+}
+
+.contact-form .submit-button:enabled:hover {
+  background-color: #1f1968;
+}
+
+.contact-form .form-privacy-notice a,
+.contact-form .form-error-message {
+  color: #1f1968;
 }
 
 .form-group {
@@ -285,25 +335,30 @@ fieldset.form-group legend {
   text-align: center;
 }
 
-.contact-alternative h3 {
+.contact-alternative h2 {
+  font-size: 1.35rem;
   font-weight: 600;
   margin-bottom: 0.5rem;
 }
 
 .contact-alternative a {
-  color: #14b7ff;
+  color: #1f1968;
   font-weight: 600;
-  text-decoration: none;
+  text-decoration: underline;
   transition: color 0.3s ease;
 }
 
 .contact-alternative a:hover {
-  color: #0da1e0;
+  color: #342581;
   text-decoration: underline;
 }
 
 /* Responsive adjustments */
 @media (max-width: 768px) {
+  .contact-form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   .contact-form-selector {
     flex-direction: column;
     align-items: center;

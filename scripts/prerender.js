@@ -54,7 +54,7 @@ function getComponentForRoute(route) {
   const routeMap = {
     '/': MainContent,
     '/blog': Blog,
-    '/services': Services,
+    '/educators': Services,
     '/features': Features,
     '/faq': FAQPage,
     '/contact': ContactPage

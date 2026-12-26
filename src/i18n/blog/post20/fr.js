@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 // French - Post 20: AI Assessment
 import React from "react";
 
@@ -82,6 +83,8 @@ export const content = (
       Pearson appelle cela « des formes plus riches de preuves ». Les évaluations traditionnelles ne peuvent tout simplement pas capturer ce type de données. Plus important encore pour le problème de l'IA, ces preuves exigent que l'étudiant ait réellement effectué le travail.
     </p>
 
+    {labFigure('log', 'fr')}
+
     <h2>L'IA qui aide les enseignants, pas les étudiants à tricher</h2>
     <p>
       Notre solution au problème d'évaluation par IA implique effectivement l'IA, mais dans un rôle différent. Au lieu d'aider les étudiants à sauter l'apprentissage, nous utilisons l'IA pour aider les enseignants à évaluer l'apprentissage.
@@ -142,7 +145,7 @@ export const content = (
     </p>
 
     <p>
-      Intéressé à voir cela en action ? <a href="/contact/">Contactez-nous</a> pour découvrir comment WhimsyLabs peut améliorer l'évaluation pratique des sciences dans votre école.
+      Intéressé à voir cela en action ? <a href="/fr/contact/">Contactez-nous</a> pour découvrir comment WhimsyLabs peut améliorer l'évaluation pratique des sciences dans votre école.
     </p>
 
     <hr style={{ margin: '2rem 0', border: 'none', borderTop: '1px solid #ddd' }} />

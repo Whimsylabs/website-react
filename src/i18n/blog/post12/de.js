@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 // German - post12: Wie Virtual Reality Studierende auf reale MINT-Karrieren vorbereitet: Die einzige Plattform, die physische Laborfähigkeiten lehrt
 import React from "react";
 
@@ -34,6 +35,8 @@ export const content = (
       Design bietet—Fähigkeiten, die direkt auf professionelle MINT-Karrieren
       übertragbar sind.
     </p>
+
+    {labFigure('probe', 'de')}
 
     <h2>Warum fehlt Absolventen das reale Labor-Know-how?</h2>
 
@@ -317,6 +320,8 @@ export const content = (
       unabhängig denken und einzigartige Einblicke beitragen, anstatt mechanisch
       etablierte Verfahren zu befolgen.
     </p>
+
+    {labFigure('flasks', 'de')}
 
     <h2>Wie schneidet dieser Ansatz im Vergleich zu Wettbewerbern ab?</h2>
 

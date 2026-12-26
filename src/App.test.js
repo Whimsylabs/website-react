@@ -1,31 +1,38 @@
-import React from 'react';
-import { render, screen } from '@testing-library/react';
+import { render, screen, fireEvent } from '@testing-library/react';
 import App from './App';
+import guides from './i18n/schoolGuides/metadata.json';
 
-// These smoke tests exercise the real route components and static links. The
-// decorative DOM enhancements are checked independently from page selection.
-jest.mock('./Components/subjectLab', () => ({
-  __esModule: true,
-  ...jest.requireActual('./Components/subjectLab'),
-  default: jest.fn(() => () => {})
-}));
-// This legacy development component uses Webpack's require.context, which Jest
-// does not implement. Static MPA pages should never mount it.
+// The standalone schema fallback imports Webpack's require.context. The MPA uses build-time schema.
 jest.mock('./Components/SchemaMarkup', () => () => null);
 
 afterEach(() => {
-  delete window.__INITIAL_ROUTE__;
   window.history.replaceState({}, '', '/');
+  window.localStorage.clear();
+  delete window.dataLayer;
 });
 
-test.each([
-  ['biology', 'Virtual Biology Lab for Schools'],
-  ['chemistry', 'Virtual Chemistry Lab for Schools'],
-  ['physics', 'Virtual Physics Lab for Schools']
-])('the /%s/ static route renders its subject page with a direct contact link', (route, heading) => {
-  window.history.replaceState({}, '', `/${route}/`);
-  window.__INITIAL_ROUTE__ = `/${route}`;
-  const { container } = render(<App />);
-  expect(screen.getByRole('heading', { level: 1, name: heading })).toBeInTheDocument();
-  expect(container.querySelector('.lab-hero-cta a')).toHaveAttribute('href', '/contact/');
+test.each(['en', 'es', 'fr', 'de', 'jp'])('early bird prices and private quote journey in %s', language => {
+  const prefix = language === 'en' ? '' : '/' + language;
+  window.history.replaceState({}, '', prefix + '/school-pricing/');
+  render(<App language={language} />);
+  const content = screen.getByRole('main');
+  expect(content).toHaveTextContent(guides['school-pricing'][language].heading);
+  const offer = content.querySelector('#early-bird');
+  expect(offer).toHaveTextContent('£600');
+  const middle = screen.getByText('£1,000').closest('a');
+  expect(middle).toHaveTextContent('£10 ');
+  expect(middle).toHaveAttribute('href', prefix + '/contact/?from=school-pricing&pupils=100');
+  expect(offer).toHaveTextContent('£1,500');
+  expect(content.textContent.replace(offer.textContent, '')).not.toMatch(/[£$€¥]\s*\d|\d\s*(?:£|GBP|ポンド)/i);
+  const field = screen.getByRole('spinbutton');
+  const form = field.form;
+  expect(form.getAttribute('action')).toBe(prefix + '/contact/');
+  expect(field.required).toBe(false);
+  fireEvent.change(field, { target: { value: '60' } });
+  expect([...new FormData(form)]).toEqual([['from', 'school-pricing'], ['pupils', '60']]);
+  fireEvent.submit(form);
+  expect(window.dataLayer).toBeUndefined();
+  window.localStorage.setItem('cookie_consent', 'granted');
+  fireEvent.submit(form);
+  expect(window.dataLayer).toEqual([{ event: 'school_quote_start', audience_source: 'school-pricing' }]);
 });

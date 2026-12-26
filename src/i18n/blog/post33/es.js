@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 // Spanish - Post 33: EdTech Critics Response
 import React from "react";
 
@@ -83,6 +84,8 @@ export const content = (
       refuerza este punto: <em>"sin una estrategia centrada en el ser humano, incluso la mejor tecnología fracasará."</em> Muchas escuelas compraron la tecnología sin comprar la estrategia para implementarla eficazmente.
     </p>
 
+    {labFigure('wire', 'es')}
+
     <h2>¿Qué Hace Diferente al Aprendizaje Activo?</h2>
 
     <p>
@@ -146,6 +149,8 @@ export const content = (
     <p>
       Nuestro enfoque sandbox lleva esto más allá. En lugar de seguir recetas predeterminadas, los estudiantes diseñan sus propios experimentos. Dado un problema como "determinar la concentración de este ácido desconocido," deben seleccionar el equipo apropiado, planificar su procedimiento, ejecutar las técnicas, analizar sus resultados, e iterar cuando las cosas no funcionan como se esperaba. Esto es lo que realmente hacen los científicos. Requiere participación activa en cada paso de la <strong>simulación de laboratorio</strong>.
     </p>
+
+    {labFigure('pink', 'es')}
 
     <h2>¿Puede la Evaluación con IA Ser Significativa en Lugar de Amenazante?</h2>
 
@@ -212,7 +217,7 @@ export const content = (
     <h2>¿Qué Evidencia Respalda Este Enfoque?</h2>
 
     <p>
-      No pedimos a nadie que acepte estas afirmaciones por fe. En BETT 2025, los propios estudiantes votaron por WhimsyLabs en los <strong>Kids' Choice Awards</strong>, reconociendo la plataforma por hacer la ciencia atractiva y accesible. En BETT 2026, <strong>Tech & Learning nos nombró Best of BETT</strong>. Estos no son premios de marketing. Representan reconocimiento de educadores y estudiantes que realmente usaron el producto y lo encontraron valioso.
+      En 2025 el alumnado nos concedió un premio Kids Judge Bett. En 2026 Tech &amp; Learning destacó nuestro laboratorio virtual en su crónica de la feria.
     </p>
 
     <p>
@@ -245,7 +250,7 @@ export const content = (
     <ul>
       <li>
         <a href="/es/blog/oecd-ai-learning-paradox-virtual-labs/">
-          La Paradoja del Aprendizaje con IA de la OCDE: Por Qué la IA Generativa Falla a los Estudiantes (Y Cómo los Laboratorios Virtuales Tienen Éxito)
+          ¿Qué hace el alumnado cuando la IA deja de dar pistas?
         </a>
       </li>
       <li>
@@ -255,7 +260,7 @@ export const content = (
       </li>
       <li>
         <a href="/es/blog/pearson-webinar-vr-assessment-ai-age/">
-          La Evaluación en la Era de la IA: Únete a Nuestro Webinar con Pearson
+          Evaluación práctica e IA | Seminario de Pearson
         </a>
       </li>
     </ul>

@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 import React from "react";
 
 export const title = "Lehrkräfte sind die Experten. Wir bauen nur die Werkzeuge.";
@@ -11,7 +12,7 @@ export const content = (
     <figure className="blog-image">
       <img
         src="/images/custom.jpg"
-        alt="Naturwissenschaftslehrerin nutzt den WhimsyLabs Experimentdesigner auf einem Tablet"
+        alt="Der Editor zeigt Geräte und Reagenzien für eine Titration."
         style={{ width: '100%', maxWidth: '700px', margin: '0 auto 1.5rem', display: 'block', borderRadius: '8px' }}
       />
       <figcaption style={{ textAlign: 'center', fontStyle: 'italic', color: '#666', marginBottom: '1.5rem' }}>
@@ -72,6 +73,8 @@ export const content = (
     <p>
       Die Physik-Engine erledigt den Rest. Welche Geräte und Reagenzien Sie auch angeben, das virtuelle Labor simuliert sie genau. Schüler erhalten realistische Messungen, angemessenes Feedback zur Technik und das authentische Gefühl von Laborarbeit.
     </p>
+
+    {labFigure('goggles', 'de')}
 
     <h2>Warum Lehrerkontrolle wichtig ist</h2>
     <p>
@@ -149,7 +152,7 @@ export const content = (
       Also haben wir WhimsyLabs auf einer anderen Prämisse aufgebaut: Lehrkräfte sind die Experten für das Unterrichten. Wir sind nur Experten für den Bau virtueller Labore. Wenn wir in unserem Bereich bleiben und Ihnen die Kontrolle geben, bekommen Schüler das Beste aus beiden Welten.
     </p>
     <p>
-      Wenn Sie eine Lehrkraft sind, die virtuelle Labore möchte, die so funktionieren wie Sie, würden wir Ihnen gerne zeigen, wie das aussieht. <a href="/contact/">Kontaktieren Sie uns</a> und wir vereinbaren eine Demo.
+      Wenn Sie eine Lehrkraft sind, die virtuelle Labore möchte, die so funktionieren wie Sie, würden wir Ihnen gerne zeigen, wie das aussieht. <a href="/de/contact/">Kontaktieren Sie uns</a> und wir vereinbaren eine Demo.
     </p>
 
     <div className="references-section">
@@ -198,7 +201,7 @@ export const content = (
       <li><a href="/de/blog/sandbox-learning-revolution-stem-education/">Die Sandbox-Lernrevolution: Warum die Freiheit zu scheitern wesentlich ist</a></li>
       <li><a href="/de/blog/whimsycat-ai-tutor-transforming-science-education/">Lernen Sie WhimsyCat kennen: KI, die unterstützt, nicht ersetzt</a></li>
       <li><a href="/de/blog/edtech-vendor-security-questions-powerschool/">10 Fragen an EdTech-Anbieter nach dem PowerSchool-Datenleck</a></li>
-      <li><a href="/blog/royal-society-partnership-grants-vr-science-labs/">Britische Schulen: £3.000 für VR-Wissenschaftslabore erhalten</a></li>
+      <li><a href="/blog/royal-society-partnership-grants-vr-science-labs/">Royal Society Partnership Grants für Schulen 2027</a></li>
     </ul>
   </>
 );

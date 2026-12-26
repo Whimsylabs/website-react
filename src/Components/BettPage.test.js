@@ -41,11 +41,12 @@ function prepareForm() {
 
 test.each([
   { ok: false, success: true },
-  { ok: true, success: false }
+  { ok: true, success: false },
+  { ok: true, success: "false" }
 ])('rejected BETT request %j preserves the draft and does not reach CRM', async ({ ok, success }) => {
   global.fetch.mockResolvedValue({ ok, json: async () => ({ success }) });
   fireEvent.submit(prepareForm());
-  expect(await screen.findByText('bett.formError')).toBeInTheDocument();
+  expect(await screen.findByRole('alert')).toBeInTheDocument();
   expect(sendToCRM).not.toHaveBeenCalled();
   expect(screen.getByLabelText('bett.formMessage')).toHaveValue('Please arrange a demo.');
   expect(screen.getByLabelText('bett.formPhone')).toHaveValue('01234567890');
@@ -68,11 +69,31 @@ test('pending BETT submissions freeze the draft and only accepted delivery reach
   }));
 
   await act(async () => resolveSubmission({ ok: true, json: async () => ({ success: true }) }));
-  expect(await screen.findByText('bett.formSuccess')).toBeInTheDocument();
+  expect(await screen.findByRole('status')).toBeInTheDocument();
   expect(sendToCRM).toHaveBeenCalledTimes(1);
   expect(sendToCRM).toHaveBeenCalledWith(expect.objectContaining({
     email: 'ada@example.test', phone: '01234567890', message: 'Please arrange a demo.'
   }));
   expect(screen.getByLabelText('bett.formPhone')).toHaveValue('');
   expect(screen.getByLabelText('bett.formMessage')).toHaveValue('');
+});
+
+test('a timeout unlocks the form, announces the failure and preserves the request', async () => {
+  jest.useFakeTimers();
+  try {
+    global.fetch.mockImplementation((url, { signal }) => new Promise((resolve, reject) => {
+      signal.addEventListener('abort', () => reject(new Error('timeout')));
+    }));
+    const form = prepareForm();
+    fireEvent.submit(form);
+    await act(async () => { jest.advanceTimersByTime(15000); });
+    expect(screen.getByRole('alert')).toHaveTextContent('bett.formError');
+    expect(screen.getByLabelText('bett.formPhone')).toHaveValue('01234567890');
+    expect(form.querySelector('button')).toBeEnabled();
+    expect(sendToCRM).not.toHaveBeenCalled();
+    expect(document.querySelectorAll('a[href="#contact"]')).toHaveLength(2);
+    expect(document.getElementById('booking')).toContainElement(form);
+  } finally {
+    jest.useRealTimers();
+  }
 });

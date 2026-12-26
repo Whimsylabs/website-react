@@ -1,3 +1,4 @@
+import { labFigure } from '../../i18n/labFigure';
 import React from "react";
 import { getLocalizedPath, getCurrentLanguage } from '../../i18n';
 
@@ -45,15 +46,7 @@ export const content = (
       guidance with industry-leading precision.
     </p>
 
-    <img
-      src="/images/logo.png"
-      alt="whimsycat!"
-      className="rounded shadow center limited-size"
-    />
-    <p className="caption">
-      WhimsyCat is based off our logo, our icon for embodying scientific
-      curiosity and playfulness.
-    </p>
+    {labFigure('cat', 'en')}
 
     <h2>Proactive Learning Support: Beyond Query-Based Assistance</h2>
 
@@ -153,7 +146,7 @@ export const content = (
       style={{ margin: "20px 0", textAlign: "center" }}
     >
       <bsky-embed
-        search="The Whimsycat is now here to help you learn science!!"
+        search="The WhimsyCat is now here to help you learn science!!"
         limit="1"
         link-target="_blank"
         custom-styles=".border-slate-300 { border-color: #e1e8ed; border-radius: 12px; max-width: 600px; margin: 0 auto; }"
@@ -180,6 +173,8 @@ export const content = (
       </a>
       ).
     </p>
+
+    {labFigure('coach', 'en')}
 
     <h2>Ethical AI Design: Transparency and Teacher Support and Enhancement</h2>
 

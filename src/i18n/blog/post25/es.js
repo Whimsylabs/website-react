@@ -1,7 +1,9 @@
+import { labFigure } from '../../labFigure';
 import React from "react";
 
 export const title = "Laboratorio Virtual de Química: Guía Completa para Profesores";
 export const date = "2026-02-11";
+export const updatedDate = "2026-12-26";
 export const slug = "virtual-chemistry-lab-teachers-guide";
 export const description = "Una guía práctica para profesores de química sobre cómo integrar laboratorios virtuales en su currículo. Cubre titulaciones, reacciones peligrosas y cómo familiarizar a los estudiantes con las simulaciones.";
 export const keywords = [
@@ -15,16 +17,7 @@ export const keywords = [
 
 export const content = (
   <>
-    <figure className="blog-image">
-      <img
-        src="/images/Challenges.jpg"
-        alt="Estudiante realizando una titulación virtual en la simulación de química de WhimsyLabs"
-        style={{ width: '100%', maxWidth: '700px', margin: '0 auto 1.5rem', display: 'block', borderRadius: '8px' }}
-      />
-      <figcaption style={{ textAlign: 'center', fontStyle: 'italic', color: '#666', marginBottom: '1.5rem' }}>
-        Los laboratorios virtuales de química permiten a los estudiantes practicar técnicas de forma ilimitada antes de tocar equipos reales.
-      </figcaption>
-    </figure>
+    {labFigure('pink', 'es')}
 
     <p>
       Eres profesor de química. Sabes que el trabajo práctico es esencial para la comprensión. También conoces la realidad: tiempo de laboratorio limitado, consumibles caros, preocupaciones de seguridad y treinta estudiantes que necesitan atención individual que no siempre puedes dar. Los laboratorios virtuales de química no resolverán todo eso. Pero pueden ayudar más de lo que podrías esperar.
@@ -69,22 +62,13 @@ export const content = (
       Aquí están los escenarios específicos donde los laboratorios virtuales de química agregan más valor.
     </p>
 
-    <h3>Titulaciones</h3>
+    <h3>Titulación ácido-base</h3>
     <p>
-      Las titulaciones son perfectas para la práctica virtual. La técnica es genuinamente difícil. Los estudiantes necesitan coordinar el movimiento circular, la adición gota a gota y el reconocimiento del punto final simultáneamente. La mayoría de los estudiantes fallan en sus primeros intentos.
+      En el <a href="/es/chemistry/">laboratorio virtual de química</a>, muestra a la clase cómo desaparece el color rosa al agitar el matraz. Pide al grupo que decida cuándo cerraría la llave de la bureta.
     </p>
     <p>
-      En un laboratorio físico, esto significa reactivos desperdiciados y estudiantes frustrados que se quedan sin tiempo. En un laboratorio virtual, los estudiantes pueden practicar hasta que la coordinación se vuelva automática. Cuando pasan al equipo real, ya saben lo que están haciendo.
+      Después, cada estudiante puede <a href="/es/students/titration/#mini-lab">practicar gratis las últimas gotas de la titulación en 3D</a>. En este ejercicio, cada gota equivale a 0,05 mL. Si dos lecturas difieren en 0,10 mL, ¿cuántas gotas las separan?
     </p>
-    <p>
-      Integración práctica:
-    </p>
-    <ul>
-      <li>Asigna práctica de titulación virtual como tarea antes de la práctica real</li>
-      <li>Establece una precisión objetivo (por ejemplo, dentro de 0.5 ml del punto final esperado) que los estudiantes deben alcanzar antes de su sesión de laboratorio</li>
-      <li>Usa la versión virtual para demostrar la técnica al inicio de la clase</li>
-      <li>Haz que los estudiantes que terminen temprano en laboratorios reales hagan variaciones virtuales más desafiantes</li>
-    </ul>
 
     <h3>Prácticas de reacciones</h3>
     <p>
@@ -117,6 +101,8 @@ export const content = (
       <li>Deja que los estudiantes "experimenten" reacciones de demostración clásicas que son demasiado peligrosas para realizar</li>
       <li>Desarrolla la técnica adecuada antes de cualquier trabajo con reactivos concentrados</li>
     </ul>
+
+    {labFigure('tools', 'es')}
 
     <h2>Integración con tu currículo existente</h2>
     <p>
@@ -178,7 +164,7 @@ export const content = (
       <strong>"¿Qué pasa con los estudiantes sin acceso a computadora en casa?"</strong>
     </p>
     <p>
-      Esta es una preocupación genuina. Las opciones incluyen: tiempo en la sala de computadoras de la escuela, acceso a la biblioteca, tabletas durante los períodos de registro, o trabajo en parejas donde un estudiante tiene acceso y comparte. Los buenos laboratorios virtuales también funcionan en smartphones, lo que mejora la accesibilidad.
+      Reserva tiempo en un ordenador del centro o de la biblioteca antes de la fecha de entrega. Las tareas de WhimsyLabs requieren la versión de escritorio. Por ahora, un teléfono no basta.
     </p>
     <p>
       <strong>"¿Cómo sé que los estudiantes realmente hicieron la práctica?"</strong>
@@ -186,6 +172,8 @@ export const content = (
     <p>
       Las plataformas de laboratorio virtual adecuadas incluyen seguimiento. Puedes ver quién completó qué experimentos, cuántos intentos hicieron y dónde tuvieron dificultades. Esto es en realidad más visibilidad de la que obtienes con las tareas físicas.
     </p>
+
+    {labFigure('record', 'es')}
 
     <h2>Características de química de WhimsyLabs</h2>
     <p>
@@ -216,7 +204,7 @@ export const content = (
       Los laboratorios virtuales de química son una herramienta. Como cualquier herramienta, son útiles cuando se aplican apropiadamente e inútiles cuando se mal utilizan. Los profesores que obtienen más valor son los que piensan cuidadosamente sobre cómo estas herramientas encajan en su contexto específico, estudiantes y objetivos curriculares.
     </p>
     <p>
-      Si te gustaría ver cómo funcionan las simulaciones de química de WhimsyLabs en la práctica, <a href="/contact/">contáctanos</a> para una demo. Te guiaremos a través de la plataforma y discutiremos cómo podría encajar en tu enseñanza.
+      <a href="/es/contact/">Solicita una prueba del laboratorio de química para tu clase.</a>
     </p>
 
     <div className="references-section">
@@ -247,7 +235,7 @@ export const content = (
 
     <h2>Lectura adicional</h2>
     <ul>
-      <li><a href="/es/blog/why-traditional-virtual-labs-fail-physics-engine/">Por qué fallan los laboratorios virtuales tradicionales: La diferencia del motor de física</a></li>
+      <li><a href="/es/blog/why-traditional-virtual-labs-fail-physics-engine/">Qué cambia un motor físico en el laboratorio virtual</a></li>
       <li><a href="/es/blog/virtual-labs-vs-physical-labs-cost-benefit-analysis/">Laboratorios virtuales vs. laboratorios físicos: Un análisis de costo-beneficio</a></li>
       <li><a href="/es/blog/whimsycat-ai-tutor-transforming-science-education/">Conoce a WhimsyCat: El tutor de IA que sabe cuándo estás atascado</a></li>
       <li><a href="/es/blog/teachers-are-experts-custom-experiment-designer/">Los profesores son los expertos. Nosotros solo construimos las herramientas.</a></li>

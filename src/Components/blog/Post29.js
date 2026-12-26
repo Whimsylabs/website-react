@@ -1,3 +1,4 @@
+import { labFigure } from '../../i18n/labFigure';
 import React from "react";
 import { getLocalizedPath, getCurrentLanguage } from '../../i18n';
 
@@ -26,6 +27,8 @@ export const content = (
     <p>
       The problem is that most physics simulations don't get it right. And when they get it wrong, students learn the wrong intuitions. That's worse than not using simulations at all.
     </p>
+
+    {labFigure('lamps', 'en')}
 
     <h2>Why Physics Is Uniquely Suited to Simulation</h2>
     <p>
@@ -77,6 +80,8 @@ export const content = (
     <p>
       Research confirms these benefits. A comprehensive review of physics simulations found that accuracy of the underlying model was the strongest predictor of learning outcomes (<a href="https://doi.org/10.1103/PhysRevPhysEducRes.13.010124" target="_blank" rel="noopener noreferrer">de Jong et al., 2013</a>). Fidelity matters.
     </p>
+
+    {labFigure('wire', 'en')}
 
     <h2>Practical Examples: Physics Experiments That Work</h2>
     <p>
@@ -134,6 +139,8 @@ export const content = (
     <p>
       Research on laboratory learning emphasises data analysis as a core skill that often receives insufficient attention in traditional labs (<a href="https://doi.org/10.1119/1.4902381" target="_blank" rel="noopener noreferrer">Holmes et al., 2015</a>). Virtual labs with proper data export capabilities address this gap directly.
     </p>
+
+    {labFigure('terminal', 'en')}
 
     <h2>What the Research Says</h2>
     <p>
@@ -210,7 +217,7 @@ export const content = (
     <h2>Further Reading</h2>
     <ul>
       <li><a href={getLocalizedPath("/blog/science-real-time-physics-simulations-virtual-labs", language)}>Real-Time Physics in Virtual Labs: Making Learning Fun</a></li>
-      <li><a href={getLocalizedPath("/blog/why-traditional-virtual-labs-fail-physics-engine", language)}>Why Traditional Virtual Labs Fail: The Physics Engine Problem</a></li>
+      <li><a href={getLocalizedPath("/blog/why-traditional-virtual-labs-fail-physics-engine", language)}>What a Physics Engine Changes in a Virtual Lab</a></li>
       <li><a href={getLocalizedPath("/blog/sandbox-learning-revolution-stem-education", language)}>The Sandbox Learning Revolution: Why Freedom to Fail is Essential</a></li>
       <li><a href={getLocalizedPath("/blog/teachers-are-experts-custom-experiment-designer", language)}>Teachers Are the Experts: Custom Experiment Designer</a></li>
     </ul>

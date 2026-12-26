@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 import React from "react";
 
 export const title = "Laboratoire Virtuel de Chimie : Guide Complet pour les Enseignants";
@@ -15,16 +16,7 @@ export const keywords = [
 
 export const content = (
   <>
-    <figure className="blog-image">
-      <img
-        src="/images/Challenges.jpg"
-        alt="Élève effectuant un titrage virtuel dans la simulation de chimie WhimsyLabs"
-        style={{ width: '100%', maxWidth: '700px', margin: '0 auto 1.5rem', display: 'block', borderRadius: '8px' }}
-      />
-      <figcaption style={{ textAlign: 'center', fontStyle: 'italic', color: '#666', marginBottom: '1.5rem' }}>
-        Les laboratoires virtuels de chimie permettent aux élèves de pratiquer les techniques de manière illimitée avant de toucher l'équipement réel.
-      </figcaption>
-    </figure>
+    {labFigure('pink', 'fr')}
 
     <p>
       Vous êtes professeur de chimie. Vous savez que le travail pratique est essentiel pour la compréhension. Vous connaissez aussi la réalité : temps de laboratoire limité, consommables coûteux, préoccupations de sécurité et trente élèves qui ont besoin d'une attention individuelle que vous ne pouvez pas toujours donner. Les laboratoires virtuels de chimie ne résoudront pas tout cela. Mais ils peuvent aider plus que vous ne le pensez.
@@ -118,6 +110,8 @@ export const content = (
       <li>Développez la bonne technique avant tout travail avec des réactifs concentrés</li>
     </ul>
 
+    {labFigure('tools', 'fr')}
+
     <h2>Intégration avec votre programme existant</h2>
     <p>
       Les laboratoires virtuels fonctionnent mieux quand ils complètent le travail physique, pas quand ils le remplacent. Voici comment les intégrer dans ce que vous faites déjà.
@@ -178,7 +172,7 @@ export const content = (
       <strong>« Qu'en est-il des élèves sans accès à un ordinateur à la maison ? »</strong>
     </p>
     <p>
-      C'est une préoccupation légitime. Les options incluent : du temps dans la salle informatique de l'école, l'accès à la bibliothèque, des tablettes pendant les périodes d'appel, ou du travail en binôme où un élève a accès et partage. Les bons laboratoires virtuels fonctionnent aussi sur smartphones, ce qui améliore l'accessibilité.
+      Réservez un créneau en salle informatique ou à la bibliothèque avant la date de remise. Les devoirs sur WhimsyLabs nécessitent la version sur ordinateur. Un téléphone seul ne suffit pas pour le moment.
     </p>
     <p>
       <strong>« Comment savoir si les élèves ont vraiment fait la pratique ? »</strong>
@@ -186,6 +180,8 @@ export const content = (
     <p>
       Les bonnes plateformes de laboratoire virtuel incluent un suivi. Vous pouvez voir qui a terminé quels expériences, combien de tentatives ils ont fait et où ils ont eu des difficultés. C'est en fait plus de visibilité que ce que vous obtenez avec les devoirs physiques.
     </p>
+
+    {labFigure('record', 'fr')}
 
     <h2>Fonctionnalités de chimie WhimsyLabs</h2>
     <p>
@@ -216,7 +212,7 @@ export const content = (
       Les laboratoires virtuels de chimie sont un outil. Comme tout outil, ils sont utiles quand ils sont appliqués de manière appropriée et inutiles quand ils sont mal utilisés. Les enseignants qui en tirent le plus de valeur sont ceux qui réfléchissent soigneusement à la façon dont ces outils s'intègrent à leur contexte spécifique, à leurs élèves et à leurs objectifs curriculaires.
     </p>
     <p>
-      Si vous souhaitez voir comment les simulations de chimie WhimsyLabs fonctionnent en pratique, <a href="/contact/">contactez-nous</a> pour une démo. Nous vous guiderons à travers la plateforme et discuterons de la façon dont elle pourrait s'intégrer à votre enseignement.
+      <a href="/fr/contact/">Demandez un essai du laboratoire de chimie pour votre classe.</a>
     </p>
 
     <div className="references-section">
@@ -247,7 +243,7 @@ export const content = (
 
     <h2>Lectures complémentaires</h2>
     <ul>
-      <li><a href="/fr/blog/why-traditional-virtual-labs-fail-physics-engine/">Pourquoi les laboratoires virtuels traditionnels échouent : La différence du moteur physique</a></li>
+      <li><a href="/fr/blog/why-traditional-virtual-labs-fail-physics-engine/">Le rôle du moteur physique dans un laboratoire virtuel</a></li>
       <li><a href="/fr/blog/virtual-labs-vs-physical-labs-cost-benefit-analysis/">Laboratoires virtuels vs. laboratoires physiques : Une analyse coût-bénéfice</a></li>
       <li><a href="/fr/blog/whimsycat-ai-tutor-transforming-science-education/">Découvrez WhimsyCat : Le tuteur IA qui sait quand vous êtes bloqué</a></li>
       <li><a href="/fr/blog/teachers-are-experts-custom-experiment-designer/">Les enseignants sont les experts. Nous construisons juste les outils.</a></li>

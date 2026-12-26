@@ -1,0 +1,24 @@
+.lab-walkthrough {
+  display: grid;
+  width: min(1170px, 91%);
+  margin-inline: auto;
+  padding-block: clamp(2.25rem, 5vw, 4rem);
+  grid-template-columns: minmax(0, 38fr) minmax(0, 57fr);
+  align-items: center;
+  gap: 5%;
+  text-align: start;
+}
+.lab-walkthrough, .lab-film { scroll-margin-top: 84px; overflow-wrap: anywhere; }
+.lab-walkthrough h2 { font-size: clamp(1.6rem, 3vw, 2.5rem); line-height: 1.15; margin: 0; }
+.lab-walkthrough p { line-height: 1.6; font-size: 1.08rem; }
+.lab-film { min-width: 0; margin: 0; text-align: start; }
+.lab-film video { display: block; width: 100%; height: auto; background: #191834; }
+.lab-film figcaption { font-size: 14px; margin-top: 10px; line-height: 1.5; }
+.lab-film figcaption strong { display: block; font-size: 1.05rem; }
+:is(.lab-walkthrough, .lab-film) details { margin-top: 1rem; }
+:is(.lab-walkthrough, .lab-film) summary { cursor: pointer; font-weight: 650; color: var(--link, #352380); }
+:is(.lab-walkthrough, .lab-film) ol { padding-inline-start: 22px; line-height: 1.55; }
+:is(.lab-walkthrough, .lab-film) li { margin-block: 6px; }
+@media (max-width: 940px) {
+  .lab-walkthrough { grid-template-columns: minmax(0, 1fr); gap: 22px; max-width: 660px; }
+}

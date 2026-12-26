@@ -1,0 +1,57 @@
+{
+  "en": {
+    "title": "What colour would your class see?",
+    "intro": "In the beta reagent editor, a teacher can preview the colour of a solution before setting a practical. Ask pupils to predict what a tenfold dilution will do to the colour of potassium manganate(VII).",
+    "caption": "Beta editor · sample data",
+    "compare": "Compare concentrations",
+    "dark": "Deep purple solution",
+    "light": "Paler purple solution",
+    "sources": "Where do reagent properties come from?",
+    "pubchem": "Teachers can use the reagent library or enter their own values. For some substances, WhimsyLabs can look up published properties through PubChem. Review each source and choose whether to fill empty fields.",
+    "lookup": "PubChem lookup for ethanol showing the sources for each property"
+  },
+  "es": {
+    "title": "¿Qué color verá tu clase?",
+    "intro": "En el editor beta de reactivos puedes previsualizar el color de una disolución. Pide a la clase que prediga qué ocurrirá con el color del permanganato de potasio al diluirlo diez veces.",
+    "caption": "Editor beta · datos de ejemplo",
+    "compare": "Comparar concentraciones",
+    "dark": "Disolución morada intensa",
+    "light": "Disolución morada más clara",
+    "sources": "¿De dónde proceden las propiedades de los reactivos?",
+    "pubchem": "Puedes usar la biblioteca de reactivos o introducir tus valores. Para algunas sustancias WhimsyLabs consulta propiedades publicadas en PubChem. Revisa las fuentes y decide si quieres rellenar los campos vacíos.",
+    "lookup": "Consulta de etanol en PubChem con las fuentes de cada propiedad"
+  },
+  "fr": {
+    "title": "Quelle couleur la classe verra-t-elle ?",
+    "intro": "Dans l’éditeur de réactifs en bêta, vous pouvez prévisualiser la couleur d’une solution. Demandez aux élèves de prévoir la couleur du permanganate de potassium après une dilution au dixième.",
+    "caption": "Éditeur bêta · données fictives",
+    "compare": "Comparer les concentrations",
+    "dark": "Solution violet foncé",
+    "light": "Solution violet clair",
+    "sources": "D’où viennent les propriétés des réactifs ?",
+    "pubchem": "Utilisez la bibliothèque de réactifs ou saisissez vos valeurs. Pour certaines substances, WhimsyLabs peut consulter les données publiées via PubChem. Vérifiez les sources et choisissez de remplir les champs vides.",
+    "lookup": "Recherche sur l’éthanol dans PubChem et sources des propriétés"
+  },
+  "de": {
+    "title": "Welche Farbe sieht die Klasse?",
+    "intro": "Im Beta-Editor für Reagenzien können Sie die Farbe einer Lösung vorab ansehen. Welche Farbe erwarten die Lernenden, wenn eine Kaliumpermanganatlösung auf ein Zehntel der Konzentration verdünnt wird?",
+    "caption": "Beta-Editor · Beispieldaten",
+    "compare": "Konzentrationen vergleichen",
+    "dark": "Dunkelviolette Lösung",
+    "light": "Hellere violette Lösung",
+    "sources": "Woher stammen die Stoffeigenschaften?",
+    "pubchem": "Verwenden Sie die Bibliothek oder tragen Sie eigene Werte ein. Für manche Stoffe kann WhimsyLabs veröffentlichte Daten über PubChem abrufen. Prüfen Sie die Quellen und entscheiden Sie, ob Sie leere Felder ausfüllen möchten.",
+    "lookup": "PubChem-Abfrage zu Ethanol mit Quellen der Eigenschaften"
+  },
+  "jp": {
+    "title": "生徒には何色に見える？",
+    "intro": "ベータ版の試薬エディターで溶液の色を確認できます。過マンガン酸カリウム水溶液を10倍に薄めると色がどうなるか、生徒に予想してもらいましょう。",
+    "caption": "ベータ版の画面・サンプルデータ",
+    "compare": "濃度を比べる",
+    "dark": "濃い紫色の溶液",
+    "light": "薄い紫色の溶液",
+    "sources": "試薬の物性値はどこから取得しますか？",
+    "pubchem": "試薬ライブラリを使うことも、独自の値を入力することもできます。物質によってはPubChem経由で公開データを参照できます。先生が出典を確認し、空欄を埋めるかどうかを選べます。",
+    "lookup": "PubChemで調べたエタノールの物性値と出典"
+  }
+}

@@ -2,12 +2,10 @@ import React from "react";
 import ScrollingMap from "../ScrollingMap";
 import { getLocalizedPath, getCurrentLanguage } from '../../i18n';
 
-export const title =
-  "We're Exhibiting at Bett 2026: Join Us in London";
+export const title = "From the archive · Our plans for Bett 2026";
 export const date = "2026-01-02";
 export const slug = "whimsylabs-bett-2026-exhibition-announcement";
-export const description =
-  "WhimsyLabs returns to Bett UK 2026 in the Startup Zone to showcase our award-winning virtual laboratory platform. Come see what's new at stand FS10.";
+export const description = "Our original invitation to Bett 2026 in London. The exhibition has ended. Read what we showed or try a classroom practical with your department.";
 export const keywords = [
   "Bett 2026",
   "education technology exhibition",
@@ -50,6 +48,7 @@ const RelatedArticles = () => {
 
 export const content = (
   <div>
+    <p><strong>Our original invitation to Bett 2026 in London. The exhibition has ended. Read what we showed or try a classroom practical with your department.</strong>{" "}<a href="/blog/whimsylabs-wins-techlearning-best-of-bett-2026/">WhimsyLabs in Tech &amp; Learning’s Best of BETT 2026</a></p>
     <p>
       I'm thrilled to announce that WhimsyLabs will be returning to Bett UK in
       January 2026! After our incredible experience at Bett 2025 where we won
@@ -193,21 +192,7 @@ export const content = (
       and analyze their own data, they end up learning the material anyway!
     </p>
     <p>
-      Our automated grading system has evolved significantly too. Teachers
-      consistently tell us that marking lab reports is one of their most
-      time-consuming responsibilities, with some spending upwards of 4-5 hours
-      weekly on this task alone. Our system evaluates lab technique and
-      experimental approach in real-time, providing immediate feedback to
-      students while saving educators an average of 3.5 hours per week (
-      <a
-        href="https://uk.bettshow.com/exhibitors/whimsylabs-1"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        WhimsyLabs, 2025
-      </a>
-      ). That's time teachers can reinvest in teaching rather than
-      administrative tasks.
+      A replay gives a teacher a place to start. Compare how two pupils approached the end point of a titration, check their readings against the steps they took and decide which technique to practise next.
     </p>
 
     <p>

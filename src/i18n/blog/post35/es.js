@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 import React from "react";
 import { getLocalizedPath } from '../../index';
 
@@ -36,6 +37,8 @@ export const content = (
     <p>
       La IA educativa especializada, por el contrario, está diseñada desde cero en torno a principios de ciencias del aprendizaje. En lugar de simplemente proporcionar respuestas, estos sistemas incitan a los estudiantes a cuestionar, predecir y probar su propia comprensión. Gestionan la carga cognitiva, facilitan la participación activa y saben cuándo retener información para que los estudiantes puedan descubrirla por sí mismos. La diferencia es análoga a la diferencia entre una calculadora que te da la respuesta y un tutor que pregunta: "¿Qué crees que sucede si cambiamos esta variable?"
     </p>
+
+    {labFigure('quiz', 'es')}
 
     <h2>¿Qué muestra realmente la investigación?</h2>
     <p>
@@ -96,6 +99,8 @@ export const content = (
       Los investigadores principales del estudio enfatizaron que su tutor de IA funcionó porque fue diseñado para "imitar la experiencia de aprendizaje que se obtendría de un tutor humano experto" al abordar las necesidades individuales a través de retroalimentación oportuna mientras aplica la ciencia de cómo los estudiantes aprenden mejor. Trabajar con un tutor personal experto se ha considerado durante mucho tiempo la forma más eficiente de educación, pero este modelo no puede escalar para satisfacer las necesidades de millones de estudiantes. La IA especializada ofrece un camino para democratizar esa experiencia.
     </p>
 
+    {labFigure('cat', 'es')}
+
     <h2>¿Qué hace diferente a WhimsyCat?</h2>
     <p>
       En WhimsyLabs, construimos WhimsyCat como un tutor de ciencias de IA especializado, no como un chatbot de propósito general que casualmente responde preguntas de ciencias. La distinción da forma a cada interacción. Cuando un estudiante tiene dificultades con un experimento en nuestro laboratorio virtual, WhimsyCat no simplemente explica lo que debería suceder; hace preguntas que guían a los estudiantes hacia descubrir la respuesta por sí mismos. Detecta la frustración y ajusta su enfoque. Proporciona pistas en lugar de soluciones cuando es apropiado.
@@ -145,7 +150,7 @@ export const content = (
       </li>
       <li>
         <a href={getLocalizedPath("/blog/oecd-ai-learning-paradox-virtual-labs", language)}>
-          La paradoja del aprendizaje con IA de la OCDE: Lo que los laboratorios virtuales resuelven
+          ¿Qué hace el alumnado cuando la IA deja de dar pistas?
         </a>
       </li>
       <li>

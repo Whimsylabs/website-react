@@ -1,3 +1,4 @@
+import { labFigure } from '../../i18n/labFigure';
 import React from "react";
 import { getLocalizedPath, getCurrentLanguage } from '../../i18n';
 
@@ -36,6 +37,8 @@ export const content = (
       featuring advanced physically interactive dissection tools and sophisticated
       microscope simulation technology unmatched in the educational market.
     </p>
+
+    {labFigure('kidney', 'en')}
 
     <h2>How Does Virtual Kidney Dissection Work?</h2>
     <p>

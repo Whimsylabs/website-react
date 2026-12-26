@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 // Japanese - Post 9: 24時間対応AIチューター:個別化された日次推薦が生徒の遅れを防ぐ方法
 import React from "react";
 
@@ -148,6 +149,8 @@ export const content = (
       ポイントシステムは、ポジティブなフィードバックループを作成します。苦手な領域が個別化された推薦を生成し、推薦を完了することでスキルが構築されポイントが獲得され、獲得されたポイントがショップで報酬をアンロックし(化粧品アイテム、実験カスタマイズオプション、アート部門などのクリエイティブ環境へのアクセス)、ポイントとアンロックされた報酬を通じた目に見える進歩が、継続的な改善への動機付けを維持します。
     </p>
 
+    {labFigure('practice', 'ja')}
+
     <h2>なぜ低リスクの練習はそれほど効果的なのでしょうか?</h2>
 
     <p>
@@ -278,7 +281,7 @@ export const content = (
       </li>
       <li>
         <a href="/jp/blog/virtual-labs-solve-stem-teacher-shortage-crisis/">
-          シミュレーション教材でSTEM教師不足危機に対処する
+          理科教員の不足とバーチャル実験室の活用
         </a>
       </li>
       <li>

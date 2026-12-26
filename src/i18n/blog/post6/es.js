@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 // Spanish - post6: La revolución del aprendizaje sandbox: Por qué la libertad de fallar es esencial para la educación STEM
 import React from "react";
 
@@ -174,6 +175,8 @@ export const content = (
       </a>
       ).
     </p>
+
+    {labFigure('sandbox', 'es')}
 
     <h3>Enfoques Diversos, Aprendices Diversos</h3>
 

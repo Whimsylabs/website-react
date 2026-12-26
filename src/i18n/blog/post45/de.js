@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 import React from "react";
 export const title = "Ihre VR-Brillen an der Schule haben keine Roadmap mehr";
 export const description =
@@ -56,6 +57,8 @@ export const content = (
       Nichts davon schaltet irgendjemandem die Brillen ab. Bereits ausgerollte Geräte funktionieren weiter, bestehende Registrierungen bleiben aktiv, und die Verwaltungsebene ist jetzt kostenlos, was kurzfristig eine echte Ersparnis bedeutet. Beschaffungstechnisch hat die Plattform jedoch nun einen veröffentlichten Support-Horizont und keinen angekündigten Nachfolger. Für diese Kombination gibt es in der IT-Planung einen Begriff: eine Support-Klippe.
     </p>
 
+    {labFigure('manual', 'de')}
+
     <h2>Warum betrifft das Schulen besonders?</h2>
 
     <p>
@@ -97,6 +100,8 @@ export const content = (
     <p>
       Drittens, und am wichtigsten: Prüfen Sie Ihre Software, nicht nur Ihre Hardware. Stellen Sie zu jeder VR-Anwendung, auf die sich Ihre Lehrkräfte stützen, eine einzige Frage: <strong>Würde das Lernen überleben, wenn diese Brillen morgen verschwänden?</strong> Existiert eine Anwendung nur auf einer Plattform, lautet die Antwort Nein, und jede darauf aufgebaute Unterrichtsplanung erbt das Ablaufdatum der Hardware. Läuft die Anwendung auf den Geräten, die Sie ohnehin in großer Zahl besitzen, lautet die Antwort Ja, und die Brillen werden zu dem, was sie immer hätten sein sollen: eine Bereicherung, keine Abhängigkeit.
     </p>
+
+    {labFigure('sandbox', 'de')}
 
     <h2>Wie wählt man Laborsoftware, die die Brille überdauert?</h2>
 

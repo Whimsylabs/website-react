@@ -98,7 +98,7 @@ export const content = (
         <tr>
           <td style={{ padding: '0.75rem', borderBottom: '1px solid #ddd' }}>宿題へのアクセス</td>
           <td style={{ padding: '0.75rem', borderBottom: '1px solid #ddd' }}>不可能</td>
-          <td style={{ padding: '0.75rem', borderBottom: '1px solid #ddd' }}>自宅の任意のデバイス</td>
+          <td style={{ padding: '0.75rem', borderBottom: '1px solid #ddd' }}>デスクトップパソコンまたはノートパソコン</td>
         </tr>
         <tr>
           <td style={{ padding: '0.75rem', borderBottom: '1px solid #ddd' }}>技術陳腐化リスク</td>
@@ -122,7 +122,7 @@ export const content = (
     </p>
     <ul>
       <li><strong>VRが繁栄すれば：</strong>私たちのプラットフォームはすでにサポートしています。あなたの状況に合った時にヘッドセットを追加してください。</li>
-      <li><strong>VRが停滞すれば：</strong>WhimsyLabsへの投資はウェブとモバイルアクセスを通じて価値を提供し続けます</li>
+      <li><strong>VRが停滞すれば：</strong> 引き続きパソコンのブラウザで実験ができます。</li>
       <li><strong>新しいものが登場すれば：</strong>私たちのプラットフォーム非依存アプローチは、次に来るものに適応できることを意味します</li>
     </ul>
 
@@ -148,7 +148,7 @@ export const content = (
       WhimsyLabsはあなたの学校がすでに持っているデバイスで動作し、ニーズに合わせてスケールし、VR市場で何が起ころうと価値を維持します。これは妥協ではありません。賢明な教育テクノロジー調達です。
     </p>
     <p>
-      あらゆるデバイスで動作する物理ベースの仮想実験室をご覧になりますか？<a href="/jp/contact/">お問い合わせ</a>いただき、デモンストレーションをご予約ください。
+      学校のパソコンでバーチャルラボを試してみませんか？ <a href="/jp/contact/">お問い合わせ</a>いただき、デモンストレーションをご予約ください。
     </p>
   </div>
 );

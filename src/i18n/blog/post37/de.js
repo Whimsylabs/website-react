@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 import React from "react";
 export const title = "Den Prozess bewerten, nicht die Antwort: Zukunft der Laborbewertung";
 export const description = "Die Arizona State University bewertet Studierende jetzt nach ihrem Denkprozess in virtuellen Laboren, nicht nur nach den Endergebnissen. Diese Verlagerung zur prozessbasierten Bewertung spiegelt wider, was WhimsyLabs von Anfang an entwickelt hat.";
@@ -50,6 +51,8 @@ export const content = (
       ).
     </p>
 
+    {labFigure('log', 'de')}
+
     <h2>Was ist prozessbasierte Bewertung?</h2>
 
     <p>
@@ -100,6 +103,8 @@ export const content = (
       Prozessbasierte Bewertung bietet eine Lösung. Wenn man bewertet, wie Studierende denken, anstatt was sie schlussfolgern, werden KI-generierte Antworten irrelevant. Ein Student kann ChatGPT nicht verwenden, um virtuelle Experimente durchzuführen. Der Denkprozess muss sein eigener sein. Dies macht prozessbasierte Bewertung nicht nur pädagogisch überlegen, sondern <strong>authentisch KI-resistent</strong>.
     </p>
 
+    {labFigure('trial', 'de')}
+
     <h2>Wie WhimsyLabs dies schon immer getan hat</h2>
 
     <p>
@@ -138,7 +143,7 @@ export const content = (
     </p>
 
     <p>
-      Genau deshalb haben wir WhimsyLabs so gebaut, dass es in Standard-Webbrowsern läuft. Schulen müssen keine VR-Headsets kaufen oder spezialisierte Einrichtungen bauen. Studierende können physikalisch genaue Experimente auf ihren vorhandenen Chromebooks, Tablets oder Computern durchführen. Die Prozessdaten werden automatisch erfasst.
+      WhimsyLabs zeichnet die Arbeitsschritte im Browser am Computer auf. So können Lehrkräfte die Labortechnik beurteilen, ohne VR-Brillen anschaffen zu müssen. Alle Pakete umfassen Desktop und VR. Hausaufgaben sind schon jetzt am Computer möglich. Die Unterstützung für Tablets ist für 2027 geplant. Hausaufgaben mit privaten VR-Brillen oder Smartphones sind noch nicht verfügbar.
     </p>
 
     <p>

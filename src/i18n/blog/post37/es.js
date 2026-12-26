@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 import React from "react";
 export const title = "Evaluar el Proceso, No la Respuesta: el Futuro del Laboratorio";
 export const description = "La Universidad Estatal de Arizona ahora califica a los estudiantes por su proceso de razonamiento en laboratorios virtuales, no solo por las respuestas finales. Este cambio hacia la evaluación basada en procesos refleja lo que WhimsyLabs ha construido desde el principio.";
@@ -50,6 +51,8 @@ export const content = (
       ).
     </p>
 
+    {labFigure('log', 'es')}
+
     <h2>¿Qué Es la Evaluación Basada en Procesos?</h2>
 
     <p>
@@ -100,6 +103,8 @@ export const content = (
       La evaluación basada en procesos ofrece una solución. Cuando evalúas cómo razonan los estudiantes en lugar de qué concluyen, las respuestas generadas por IA se vuelven irrelevantes. Un estudiante no puede usar ChatGPT para realizar experimentos virtuales en su nombre. El proceso de razonamiento debe ser suyo. Esto hace que la evaluación basada en procesos sea no solo pedagógicamente superior sino <strong>auténticamente resistente a la IA</strong>.
     </p>
 
+    {labFigure('trial', 'es')}
+
     <h2>Cómo WhimsyLabs Siempre Ha Hecho Esto</h2>
 
     <p>
@@ -138,7 +143,7 @@ export const content = (
     </p>
 
     <p>
-      Por eso construimos WhimsyLabs para que funcione en navegadores web estándar. Las escuelas no necesitan comprar auriculares de RV ni construir instalaciones especializadas. Los estudiantes pueden realizar experimentos con física precisa en sus Chromebooks, tablets o computadoras existentes. Los datos de proceso se capturan automáticamente.
+      WhimsyLabs registra los pasos que sigue el alumnado en el navegador del ordenador. Así, el centro puede evaluar la técnica de laboratorio sin comprar visores. Todos los planes incluyen ordenador y realidad virtual. Ya se pueden hacer los deberes en el ordenador. La compatibilidad con tabletas está prevista para 2027. Los deberes con visores personales y teléfonos aún no están disponibles.
     </p>
 
     <p>

@@ -174,3 +174,5 @@ if (require.main === module) {
 }
 
 module.exports = validate404Redirects;
+
+module.exports.extractValidPathsFrom404 = extractValidPathsFrom404;

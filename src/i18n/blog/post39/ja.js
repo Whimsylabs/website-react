@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 import React from "react";
 export const title = "OECDが推奨：成果物ではなくプロセスを評価する, 理科教育への意味";
 export const description = "OECD Digital Education Outlook 2026はAI時代の「プロセス指向評価」を公式に推奨しています。この国際的な検証は、WhimsyLabsが最初から構築してきたアプローチを確認するものです。";
@@ -75,6 +76,8 @@ export const content = (
       OECDの報告書は、検出が解決策ではないことを明確にしています。AI生成コンテンツはますます識別が困難になり、検出の軍拡競争は教育エネルギーを学習から監視に転用します。解決策は不正行為者を捕まえることではなく、評価するものを変えることです。成果物ではなくプロセスを評価すれば、AIは脅威ではなくツールになります。
     </p>
 
+    {labFigure('trial', 'ja')}
+
     <h2>なぜ科学実験室が完璧なケーススタディなのか</h2>
 
     <p>
@@ -106,6 +109,8 @@ export const content = (
     <p>
       <strong>専門家経路との比較</strong>は学生の行動を文脈に置きます。専門の科学者が一般的な実験にどのようにアプローチするかをマッピングし、熟練した科学的思考を特徴づける決定木と問題解決パターンを特定しました。学生のアプローチが専門家の経路から大きく逸脱すると、的を絞った指導の機会を示します。
     </p>
+
+    {labFigure('log', 'ja')}
 
     <h2>研究が支持するもの</h2>
 
@@ -178,7 +183,7 @@ export const content = (
         </li>
         <li>
           <a href="/jp/blog/oecd-ai-learning-paradox-virtual-labs/">
-            OECD AI学習パラドックスと仮想実験室への意味
+            AIのヒントがなくても自力で解けるか
           </a>
         </li>
       </ul>

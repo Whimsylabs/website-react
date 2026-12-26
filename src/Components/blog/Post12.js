@@ -1,3 +1,4 @@
+import { labFigure } from '../../i18n/labFigure';
 import React from "react";
 import { getLocalizedPath, getCurrentLanguage } from '../../i18n';
 
@@ -19,7 +20,9 @@ const RelatedArticles = () => {
   const language = getCurrentLanguage();
   return (
     <>
-      <h2>Related Articles</h2>
+      {labFigure('probe', 'en')}
+
+    <h2>Related Articles</h2>
       <ul>
         <li>
           <a href={getLocalizedPath("/blog/science-real-time-physics-simulations-virtual-labs", language)}>
@@ -182,7 +185,7 @@ export const content = (
       style={{ margin: "20px 0", textAlign: "center" }}
     >
       <bsky-embed
-        search="Not only am I a scientist thanks to Whimsylabs, I'm also a professional beaker inspector!"
+        search="Not only am I a scientist thanks to WhimsyLabs, I'm also a professional beaker inspector!"
         limit="1"
         link-target="_blank"
         custom-styles=".border-slate-300 { border-color: #e1e8ed; border-radius: 12px; max-width: 600px; margin: 0 auto; }"
@@ -207,6 +210,8 @@ export const content = (
       (Quest 2+, Pico4+, etc). In addition, our desktop mode provides the same
       experience on a standard computer or chromebook.
     </p>
+
+    {labFigure('flasks', 'en')}
 
     <h2>Why Is Complete Sandbox Freedom Essential for Career Preparation?</h2>
 

@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 import React from "react";
 
 export const title = "AI Science Tutors in the Classroom: What Actually Works";
@@ -8,16 +9,7 @@ export const keywords = "AI tutor science, AI science education, AI in science c
 
 export const content = (
   <>
-    <figure className="blog-image">
-      <img
-        src="/images/logo.png"
-        alt="WhimsyCat AI tutor helping a student in a virtual science lab"
-        style={{ width: '100%', maxWidth: '500px', margin: '0 auto 1.5rem', display: 'block', borderRadius: '8px' }}
-      />
-      <figcaption style={{ textAlign: 'center', fontStyle: 'italic', color: '#666', marginBottom: '1.5rem' }}>
-        WhimsyCat provides real-time guidance while students work in the virtual lab.
-      </figcaption>
-    </figure>
+    {labFigure('coach', 'en')}
 
     <p>
       If you've been to any education conference in the past two years, you've heard the pitch. AI tutors will revolutionise learning. Every student will have a personal tutor. Achievement gaps will close. Teachers will be freed from drudgery to focus on what matters.
@@ -115,13 +107,13 @@ export const content = (
 
     <h3>Handle Truly Novel Situations</h3>
     <p>
-      AI tutors work well when student behaviour falls within expected patterns. They're trained on data from previous students, and they respond based on what's worked before.
+      A repeated mistake gives a tutor a reason to offer a hint. It leaves room for a teacher to ask why the pupil made that choice.
     </p>
     <p>
       But students are creative. They make errors no one anticipated. They ask questions that reveal misconceptions the system wasn't designed to address. They find ways to break things that the developers never imagined.
     </p>
     <p>
-      When a situation falls outside the training data, AI tutors can give responses that range from unhelpful to actively confusing. A human teacher can think on their feet. AI cannot.
+      A pupil may be testing an idea deliberately. The teacher can ask what they expected and decide whether to step in.
     </p>
 
     <h2>The WhimsyCat Approach</h2>
@@ -172,6 +164,8 @@ export const content = (
     <p>
       Technology should augment human expertise, not bypass it.
     </p>
+
+    {labFigure('quiz', 'en')}
 
     <h2>Research on Intelligent Tutoring Systems</h2>
     <p>

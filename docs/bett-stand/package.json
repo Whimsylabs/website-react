@@ -1,0 +1,19 @@
+{
+  "name": "whimsylabs-bett-stand",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test layout.test.js tour/camera.test.js",
+    "build:tour": "node tour/build.mjs",
+    "preview:tour": "node tour/serve.mjs"
+  },
+  "dependencies": {
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "@napi-rs/canvas": "0.1.80",
+    "esbuild": "0.25.12",
+    "qrcode": "1.5.4"
+  }
+}

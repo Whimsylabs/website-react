@@ -1,13 +1,13 @@
 import React, { useState, useRef } from "react";
+import CampaignEnquiryForm from "./CampaignEnquiryForm";
 import "./BettPage.css";
 import Header from "./Header";
 import Footer from "./Footer";
 import BubbleContainer from "./BubbleContainer";
 import AnimatedTitle from "./AnimatedTitle";
 import withTranslation from "./withTranslation";
-import SplashSection from "./SplashSection";
-import { sendToCRM, parseFullName } from "../utils/crmWebhook";
 import { getLocalizedPath } from "../i18n";
+import { sendToCRM, parseFullName } from "../utils/crmWebhook";
 
 const BettPage = ({ t, language }) => {
   const [formData, setFormData] = useState({
@@ -35,16 +35,18 @@ const BettPage = ({ t, language }) => {
     setFormStatus("sending");
     const submittedFormData = { ...formData };
 
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 15000);
     try {
-      // Using Web3Forms - you'll need to replace this with your actual access key
       const response = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
+        signal: controller.signal,
         headers: {
           "Content-Type": "application/json",
           Accept: "application/json",
         },
         body: JSON.stringify({
-          access_key: "56f94211-0d3e-48a1-a2e0-2d174b945080", // Replace with actual key
+          access_key: "56f94211-0d3e-48a1-a2e0-2d174b945080",
           name: submittedFormData.name,
           school: submittedFormData.school,
           email: submittedFormData.email,
@@ -55,7 +57,7 @@ const BettPage = ({ t, language }) => {
       });
 
       const result = await response.json();
-      if (response.ok && result.success) {
+      if (response.ok && result.success === true) {
         // Mirror only accepted requests, using the same submitted values.
         const { first_name, last_name } = parseFullName(submittedFormData.name);
         sendToCRM({
@@ -78,6 +80,7 @@ const BettPage = ({ t, language }) => {
     } catch (error) {
       setFormStatus("error");
     } finally {
+      clearTimeout(timeout);
       submissionInFlight.current = false;
     }
   };
@@ -86,7 +89,7 @@ const BettPage = ({ t, language }) => {
     <main className="container-fluid text-center p-0">
       <Header language={language} />
 
-      <section className="bett-hero-section">
+      <section id="main-content" className="bett-hero-section">
         <div
           className="bett-map-section-bg"
           style={{ backgroundImage: "url(/images/tiled.png)" }}
@@ -106,22 +109,17 @@ const BettPage = ({ t, language }) => {
                 🏆 BETT 2025 Kids Judge Award Winner
               </div>
               <div className="bett-award-badge techlearning">
-                🥇 Tech&Learning Best of BETT 2026 Winner
+                {t('home.demo.mockups.techLearningAward')}
               </div>
-              <div className="bett-date-badge">21-23 January 2026</div>
-              <div className="bett-date-badge">Stand FS10</div>
             </div>
           </div>
 
           <div className="bett-hero-ctas">
-            <a href="#booking" className="bett-cta-button bett-cta-primary">
+            <a href="#contact" className="bett-cta-button bett-cta-primary">
               {t("bett.missedCtaButton")}
             </a>
             <a href="#video" className="bett-cta-button bett-cta-secondary">
               {t("bett.discoverButton")}
-            </a>
-            <a href="#contact" className="bett-cta-button bett-cta-secondary">
-              {t("bett.contactButton")}
             </a>
           </div>
         </div>
@@ -210,27 +208,14 @@ const BettPage = ({ t, language }) => {
         </section>
       </BubbleContainer>
 
-      <SplashSection bottomColor="#F7F8F9">
-        <section id="booking" className="bett-booking-section">
-          <h2>{t("bett.bookingTitle")}</h2>
-          <p className="bett-booking-description">
-            {t("bett.bookingDescription")}
-          </p>
-
-          <a href="#contact" className="bett-cta-button bett-cta-primary">
-            {t("bett.requestDemoButton")}
-          </a>
-        </section>
-      </SplashSection>
-
       <section id="contact" className="bett-contact-section">
-        <div className="container">
+        <div className="container" id="booking">
           <h2>{t("bett.contactTitle")}</h2>
           <p className="bett-contact-description">
             {t("bett.contactDescription")}
           </p>
 
-          <form className="bett-contact-form" onSubmit={handleSubmit}>
+          <CampaignEnquiryForm className="bett-contact-form" onSubmit={handleSubmit}>
             <div className="bett-form-row">
               <div className="bett-form-group">
                 <label htmlFor="name">{t("bett.formName")} *</label>
@@ -312,13 +297,13 @@ const BettPage = ({ t, language }) => {
             </button>
 
             {formStatus === "success" && (
-              <div className="bett-form-success">{t("bett.formSuccess")}</div>
+              <div role="status" className="bett-form-success">{t("bett.formSuccess")}</div>
             )}
 
             {formStatus === "error" && (
-              <div className="bett-form-error">{t("bett.formError")}</div>
+              <div role="alert" className="bett-form-error">{t("bett.formError")}</div>
             )}
-          </form>
+          </CampaignEnquiryForm>
         </div>
       </section>
 
@@ -327,11 +312,8 @@ const BettPage = ({ t, language }) => {
           <h2>{t("bett.ctaTitle")}</h2>
           <p>{t("bett.ctaText")}</p>
           <div className="bett-cta-buttons">
-            <a href="#booking" className="btn bett-cta-primary">
-              {t("bett.ctaBooking")}
-            </a>
-            <a href="#contact" className="btn bett-cta-secondary">
-              {t("bett.ctaContact")}
+            <a href="#contact" className="btn bett-cta-primary">
+              {t("bett.missedCtaButton")}
             </a>
           </div>
         </section>

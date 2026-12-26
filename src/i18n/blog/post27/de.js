@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 import React from "react";
 
 export const title = "KI-Tutoren im Naturwissenschaftsunterricht: Was Funktioniert";
@@ -8,16 +9,7 @@ export const keywords = "KI-Tutor Naturwissenschaften, KI Wissenschaftsunterrich
 
 export const content = (
   <>
-    <figure className="blog-image">
-      <img
-        src="/images/logo.png"
-        alt="WhimsyCat KI-Tutor hilft einem Schüler im virtuellen Naturwissenschaftslabor"
-        style={{ width: '100%', maxWidth: '500px', margin: '0 auto 1.5rem', display: 'block', borderRadius: '8px' }}
-      />
-      <figcaption style={{ textAlign: 'center', fontStyle: 'italic', color: '#666', marginBottom: '1.5rem' }}>
-        WhimsyCat bietet Echtzeit-Anleitung, während Schüler im virtuellen Labor arbeiten.
-      </figcaption>
-    </figure>
+    {labFigure('coach', 'de')}
 
     <p>
       Wenn Sie in den letzten zwei Jahren auf irgendeiner Bildungskonferenz waren, haben Sie den Pitch gehört. KI-Tutoren werden das Lernen revolutionieren. Jeder Schüler wird einen persönlichen Tutor haben. Leistungslücken werden sich schließen. Lehrkräfte werden von Routinearbeit befreit, um sich auf das Wesentliche zu konzentrieren.
@@ -115,13 +107,13 @@ export const content = (
 
     <h3>Wirklich neuartige Situationen bewältigen</h3>
     <p>
-      KI-Tutoren funktionieren gut, wenn das Schülerverhalten in erwartete Muster fällt. Sie sind auf Daten von früheren Schülern trainiert und reagieren basierend auf dem, was vorher funktioniert hat.
+      Ein wiederholter Fehler kann einen Hinweis auslösen. Die Lehrkraft kann nach den Gründen für die Entscheidung fragen.
     </p>
     <p>
       Aber Schüler sind kreativ. Sie machen Fehler, die niemand erwartet hat. Sie stellen Fragen, die Missverständnisse offenbaren, für die das System nicht konzipiert wurde. Sie finden Wege, Dinge zu kaputt zu machen, die sich die Entwickler nie vorgestellt haben.
     </p>
     <p>
-      Wenn eine Situation außerhalb der Trainingsdaten liegt, können KI-Tutoren Antworten geben, die von unhilfreich bis aktiv verwirrend reichen. Eine menschliche Lehrkraft kann improvisieren. KI kann das nicht.
+      Vielleicht probiert jemand gerade eine Idee aus. Die Lehrkraft kann nach der Erwartung fragen und entscheiden, ob sie eingreift.
     </p>
 
     <h2>Der WhimsyCat-Ansatz</h2>
@@ -173,6 +165,8 @@ export const content = (
       Technologie sollte menschliche Expertise erweitern, nicht umgehen.
     </p>
 
+    {labFigure('quiz', 'de')}
+
     <h2>Forschung zu Intelligenten Tutorsystemen</h2>
     <p>
       Die Evidenzbasis für intelligentes Tutoring ist substanziell, aber nuanciert. Hier ist, was wir wissen:
@@ -210,7 +204,7 @@ export const content = (
       Das ist die Zukunft, die wir mit WhimsyCat aufbauen. Keine KI, die Lehrerexpertise ersetzt, sondern eine KI, die sie erweitert. Technologie, die das tut, was KI gut kann, während sie sich fest an ihre Grenzen hält bei Dingen, die nur Menschen können.
     </p>
     <p>
-      Wenn Sie sehen möchten, wie das in der Praxis aussieht, <a href="/contact/">nehmen Sie Kontakt auf</a>. Wir zeigen Ihnen WhimsyCat in Aktion und lassen Sie selbst beurteilen, was er kann und was nicht.
+      Wenn Sie sehen möchten, wie das in der Praxis aussieht, <a href="/de/contact/">nehmen Sie Kontakt auf</a>. Wir zeigen Ihnen WhimsyCat in Aktion und lassen Sie selbst beurteilen, was er kann und was nicht.
     </p>
 
     <div className="references-section">

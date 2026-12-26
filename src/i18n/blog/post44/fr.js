@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 import React from "react";
 export const title = "Casques VR ou Chromebooks pour laboratoires virtuels en 2026";
 export const description =
@@ -56,6 +57,8 @@ export const content = (
       Traduisons cela en une dotation pour une classe. Trente casques Quest 3S représentent environ $12,000 de matériel à eux seuls. Ajoutez les services gérés à vie à $100 pièce, soit $3,000 de plus. Ajoutez ensuite un chariot de charge et de rangement, les consommables de nettoyage pour des casques partagés, le temps de personnel nécessaire pour maintenir les appareils à jour et désinfectés, ainsi qu'un cycle de renouvellement, car les casques sont du matériel grand public qui vieillit en quelques années. Sur une durée de vie réaliste de trois ans, une seule dotation de classe représente un investissement à cinq chiffres, auquel s'ajoutent des coûts récurrents. Et il s'agit bien d'une dotation de classe : trente casques servent un groupe à la fois, si bien qu'équiper tout un niveau pour travailler simultanément multiplie la facture.
     </p>
 
+    {labFigure('quest', 'fr')}
+
     <h2>Le problème de l'âge que la plupart des modèles de coût oublient</h2>
 
     <p>
@@ -110,6 +113,8 @@ export const content = (
       L'approche apporte aussi précisément l'élément que la revue de Frontiers identifie comme le véritable moteur des gains. Notre tuteur IA, WhimsyCat, fournit une rétroaction pédagogique en temps réel, adapte ses conseils à chaque élève et repère les difficultés à partir de ce que l'élève fait dans le laboratoire. Rapporté au coût par élève, il s'agit d'un abonnement logiciel par élève fonctionnant sur du matériel existant, sans investissement initial, sans cycle de renouvellement et sans la charge de gestion de parc qu'impose une flotte de casques.
     </p>
 
+    {labFigure('wire', 'fr')}
+
     <h2>Ce que les casques font encore mieux</h2>
 
     <p>
@@ -145,7 +150,7 @@ export const content = (
         </li>
         <li>
           <a href="/fr/blog/why-traditional-virtual-labs-fail-physics-engine/">
-            Pourquoi les labos virtuels échouent sans moteur physique
+            Le rôle du moteur physique dans un laboratoire virtuel
           </a>
         </li>
         <li>

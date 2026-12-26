@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 // Japanese - Post 20: AI Assessment
 import React from "react";
 
@@ -82,6 +83,8 @@ export const content = (
       Pearsonはこれを「より豊富な形式の証拠」と呼んでいます。従来の評価ではこの種のデータを収集することはできません。AI問題にとってさらに重要なのは、この証拠は学生が実際に作業を行ったことを必要とするということです。
     </p>
 
+    {labFigure('log', 'ja')}
+
     <h2>学生の不正ではなく、教師を助けるAI</h2>
     <p>
       AI評価問題に対する私たちの解決策は実際にAIを含みますが、異なる役割で。学生が学習をスキップするのを助けるのではなく、教師が学習を評価するのを助けるためにAIを使用します。
@@ -142,7 +145,7 @@ export const content = (
     </p>
 
     <p>
-      これを実際に見ることに興味がありますか？<a href="/contact/">お問い合わせください</a>、WhimsyLabsがあなたの学校の実践的な科学評価をどのように改善できるかを学んでください。
+      これを実際に見ることに興味がありますか？<a href="/jp/contact/">お問い合わせください</a>、WhimsyLabsがあなたの学校の実践的な科学評価をどのように改善できるかを学んでください。
     </p>
 
     <hr style={{ margin: '2rem 0', border: 'none', borderTop: '1px solid #ddd' }} />

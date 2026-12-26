@@ -1,0 +1,32 @@
+{
+  "en": {
+    "message": "We use cookies to analyse site traffic and improve your experience.",
+    "learnMore": "Learn more",
+    "accept": "Accept",
+    "reject": "Reject"
+  },
+  "es": {
+    "message": "Usamos cookies para analizar el tráfico del sitio y mejorar tu experiencia.",
+    "learnMore": "Más información",
+    "accept": "Aceptar",
+    "reject": "Rechazar"
+  },
+  "fr": {
+    "message": "Nous utilisons des cookies pour analyser la fréquentation du site et améliorer votre expérience.",
+    "learnMore": "En savoir plus",
+    "accept": "Accepter",
+    "reject": "Refuser"
+  },
+  "de": {
+    "message": "Wir verwenden Cookies, um die Nutzung unserer Website zu analysieren und die Website für Sie zu verbessern.",
+    "learnMore": "Mehr erfahren",
+    "accept": "Akzeptieren",
+    "reject": "Ablehnen"
+  },
+  "jp": {
+    "message": "当サイトでは、アクセス状況の分析と利便性の向上のためにCookieを使用しています。",
+    "learnMore": "詳しく見る",
+    "accept": "同意する",
+    "reject": "拒否する"
+  }
+}

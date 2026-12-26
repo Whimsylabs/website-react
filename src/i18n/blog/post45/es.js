@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 import React from "react";
 export const title = "Los visores VR de tu centro se han quedado sin hoja de ruta";
 export const description =
@@ -56,6 +57,8 @@ export const content = (
       Nada de esto apaga los visores de nadie. Los dispositivos ya desplegados siguen funcionando, el registro existente sigue operativo y la capa de gestión ahora es gratuita, lo que supone un ahorro real a corto plazo. Pero, en términos de compras, la plataforma tiene ya un horizonte de soporte publicado y ningún sucesor anunciado. Esa combinación tiene nombre propio en la planificación de TI: un precipicio de soporte.
     </p>
 
+    {labFigure('manual', 'es')}
+
     <h2>¿Por qué afecta especialmente a los centros educativos?</h2>
 
     <p>
@@ -97,6 +100,8 @@ export const content = (
     <p>
       Lo tercero, y lo más importante, audita tu software, no solo tu hardware. Por cada aplicación de VR de la que dependan tus docentes, hazte una pregunta: <strong>si estos visores desaparecieran mañana, ¿sobreviviría el aprendizaje?</strong> Si una aplicación solo existe en una plataforma, la respuesta es no, y toda programación de aula construida sobre ella hereda la fecha de caducidad del hardware. Si la aplicación funciona en los dispositivos que ya tienes en cantidad, la respuesta es sí, y los visores pasan a ser lo que siempre debieron ser: una mejora, no una dependencia.
     </p>
+
+    {labFigure('sandbox', 'es')}
 
     <h2>¿Cómo elegir software de laboratorio que sobreviva al visor?</h2>
 

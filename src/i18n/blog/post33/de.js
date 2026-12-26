@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 // German - Post 33: EdTech Critics Response
 import React from "react";
 
@@ -84,6 +85,8 @@ export const content = (
       unterstreicht diesen Punkt: <em>„Ohne eine menschenzentrierte Strategie wird selbst die beste Technologie scheitern."</em> Viele Schulen kauften die Technologie, ohne die Strategie für eine effektive Implementierung mitzukaufen.
     </p>
 
+    {labFigure('wire', 'de')}
+
     <h2>Was macht aktives Lernen anders?</h2>
 
     <p>
@@ -147,6 +150,8 @@ export const content = (
     <p>
       Unser Sandbox-Ansatz erweitert dies weiter. Anstatt vorgegebenen Rezepten zu folgen, entwerfen Schüler ihre eigenen Experimente. Bei einem Problem wie „Bestimmen Sie die Konzentration dieser unbekannten Säure" müssen sie geeignete Geräte auswählen, ihr Verfahren planen, die Techniken ausführen, ihre Ergebnisse analysieren und iterieren, wenn die Dinge nicht wie erwartet funktionieren. Das ist es, was Wissenschaftler tatsächlich tun. Es erfordert aktives Engagement bei jedem Schritt.
     </p>
+
+    {labFigure('pink', 'de')}
 
     <h2>Kann KI-Bewertung aussagekräftig statt bedrohlich sein?</h2>
 
@@ -213,7 +218,7 @@ export const content = (
     <h2>Welche Belege unterstützen diesen Ansatz?</h2>
 
     <p>
-      Wir bitten niemanden, diese Behauptungen blind zu glauben. Bei BETT 2025 stimmten die Schüler selbst für WhimsyLabs bei den <strong>Kids' Choice Awards</strong> und würdigten die Plattform dafür, Wissenschaft fesselnd und zugänglich zu machen. Bei BETT 2026 wurden wir von <strong>Tech & Learning als Best of BETT</strong> ausgezeichnet. Dies sind keine Marketing-Auszeichnungen. Sie repräsentieren die Anerkennung von Pädagogen und Schülern, die das Produkt tatsächlich genutzt und als wertvoll empfunden haben.
+      2025 erhielten wir von Kindern den Kids Judge Bett Award. 2026 stellte Tech &amp; Learning unser virtuelles Labor im Messebericht vor.
     </p>
 
     <p>
@@ -246,7 +251,7 @@ export const content = (
     <ul>
       <li>
         <a href="/de/blog/oecd-ai-learning-paradox-virtual-labs/">
-          Das OECD-KI-Lernparadoxon: Warum GenAI bei Schülern versagt (und wie virtuelle Labore erfolgreich sind)
+          Was gelingt der Klasse ohne Hinweise der KI?
         </a>
       </li>
       <li>
@@ -256,7 +261,7 @@ export const content = (
       </li>
       <li>
         <a href="/de/blog/pearson-webinar-vr-assessment-ai-age/">
-          Bewertung im Zeitalter der KI: Nehmen Sie an unserem Pearson-Webinar teil
+          Praktische Prüfungen im KI-Zeitalter | Pearson-Webinar
         </a>
       </li>
     </ul>

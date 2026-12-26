@@ -13,6 +13,7 @@
 
 const fs = require('fs');
 const path = require('path');
+const englishOnlyRoutes = require('../src/i18n/englishOnlyRoutes.json');
 const { isRedirectStub } = require('./is-redirect-stub');
 
 const BUILD_DIR = path.join(__dirname, '..', 'build');
@@ -21,49 +22,8 @@ const BUILD_DIR = path.join(__dirname, '..', 'build');
 // Structure: blogPostsMetadata[slug][lang] = { title, contentSnippet }
 let blogPostsMetadata = {};
 
-// Map slugs to post IDs
-const slugToPostId = {
-  'whimsylabs-education-revolution': 'post1',
-  'physicality-in-virtual-labs': 'post2',
-  'virtual-kidney-dissection-send-engagement': 'post3',
-  'ai-powered-virtual-labs-solving-education-crisis': 'post4',
-  'whimsycat-ai-tutor-transforming-science-education': 'post5',
-  'sandbox-learning-revolution-stem-education': 'post6',
-  'green-labs-sustainability-virtual-stem-education': 'post7',
-  'virtual-labs-solve-stem-teacher-shortage-crisis': 'post8',
-  '24-7-ai-tutoring-personalized-daily-recommendations': 'post9',
-  'emotional-intelligence-ai-tutors-whimsycat-frustration-detection': 'post10',
-  'virtual-labs-vs-physical-labs-cost-benefit-analysis': 'post11',
-  'virtual-reality-prepares-students-real-world-stem-careers': 'post12',
-  'science-real-time-physics-simulations-virtual-labs': 'post13',
-  'gamification-science-education-points-rewards-engagement': 'post14',
-  'whimsylabs-bett-2026-exhibition-announcement': 'post15',
-  'why-traditional-virtual-labs-fail-physics-engine': 'post16',
-  'whimsylabs-wins-techlearning-best-of-bett-2026': 'post17',
-  'vr-winter-web-first-virtual-labs': 'post18',
-  'oecd-ai-learning-paradox-virtual-labs': 'post19',
-  'ai-assessment-crisis-solution': 'post20',
-  'royal-society-partnership-grants-vr-science-labs': 'post21',
-  'edtech-vendor-security-questions-powerschool': 'post22',
-  'teachers-are-experts-custom-experiment-designer': 'post23',
-  'how-to-choose-virtual-lab-software-school': 'post24',
-  'virtual-chemistry-lab-teachers-guide': 'post25',
-  'virtual-lab-software-guide-2026': 'post26',
-  'ai-science-tutor-classroom-what-works': 'post27',
-  'virtual-biology-lab-dissections-microscopy': 'post28',
-  'virtual-physics-lab-simulations-teach': 'post29',
-  'premium-science-education-accessible-grants': 'post30',
-  'uk-government-ai-education-funding-2026': 'post31',
-  'pearson-webinar-vr-assessment-ai-age': 'post32',
-  'edtech-critics-right-passive-learning-vs-active-labs': 'post33',
-  'vr-stem-education-research-pedagogical-scaffolding': 'post34',
-  'purpose-built-ai-education-difference': 'post35',
-  'ai-text-grading-fails-process-assessment-works': 'post36',
-  'process-based-lab-assessment-future': 'post37',
-  'uk-edtech-testbeds-bett-2026-ai-policy': 'post38',
-  'oecd-process-oriented-assessment-validation': 'post39',
-  'student-ai-use-assessment-crisis-solution': 'post40',
-};
+// Use the same post IDs as the build, including newly translated posts.
+const postSlugs = require('../src/i18n/blogPostSlugs.json');
 
 // Languages to check (jp maps to ja in translation files)
 const LANGUAGES = { 'en': 'en', 'de': 'de', 'es': 'es', 'fr': 'fr', 'jp': 'ja' };
@@ -120,9 +80,9 @@ try {
   const i18nBlogDir = path.join(__dirname, '..', 'src', 'i18n', 'blog');
   
   for (const [lang, langCode] of Object.entries(LANGUAGES)) {
-    if (lang === 'en') continue; // Already loaded
-    
-    for (const [slug, postId] of Object.entries(slugToPostId)) {
+    for (const [postId, slug] of Object.entries(postSlugs)) {
+      // Newer Post modules re-export their English content from i18n.
+      if (lang === 'en' && blogPostsMetadata[slug]?.en?.contentSnippet) continue;
       try {
         const transPath = path.join(i18nBlogDir, postId, `${langCode}.js`);
         if (fs.existsSync(transPath)) {
@@ -208,8 +168,47 @@ const PAGE_EXPECTATIONS = {
     forbiddenText: ['undefined'],
     minLength: 2000,
   },
-  '/services': {
-    requiredText: ['service', 'WhimsyLabs'],
+  ...Object.fromEntries(Object.keys(require('../src/i18n/learningPageMetadata')('en')).map(route => [route, {
+    requiredText: ['WhimsyLabs'],
+    requiredElements: route.startsWith('/students/')
+      ? ['nav', 'footer', 'student-notes', 'textarea',
+        ...(['/students/titration', '/students/microscopy', '/students/circuits'].includes(route) ? ['wl-tour', 'wl-gallery', 'wl-studio', 'wl-cover'] : ['student-play'])]
+      : ['nav', 'footer', 'h1', 'main'],
+    forbiddenText: ['undefined', '[object Object]'],
+    minLength: 1500,
+  }])),
+  ...Object.fromEntries(['/chemistry', '/physics', '/biology'].map(route => [route, {
+    requiredText: ['WhimsyLabs', '/experiment-builder/', '/practical-skills-assessment/'],
+    requiredElements: ['nav', 'footer', 'h1', 'lab-hero', 'lab-band'],
+    forbiddenText: ['undefined', 'NaN', '[object Object]', 'Error:', 'Loading...'],
+    minLength: 5000,
+  }])),
+  '/students': {
+    requiredText: ['WhimsyLabs'],
+    requiredElements: ['nav', 'footer', 'student-challenge-list', 'textarea'],
+    forbiddenText: ['undefined'],
+    minLength: 1500,
+  },
+  '/choose-virtual-lab': {
+    requiredText: ['WhimsyLabs', '/students/titration/', '/experiment-builder/', '/practical-skills-assessment/'],
+    requiredElements: ['nav', 'footer', 'cvl-sheet', 'select', 'textarea'],
+    forbiddenText: ['undefined', '[object Object]'],
+    minLength: 5000,
+  },
+  '/industrial': {
+    requiredText: ['SafeLab', 'pilot enquiry'],
+    requiredElements: ['nav', 'footer', 'form'],
+    forbiddenText: ['undefined'],
+    minLength: 2000,
+  },
+  '/industrial-v2': {
+    requiredText: ['SafeLab', 'pilot'],
+    requiredElements: ['nav', 'footer', 'ind-header'],
+    forbiddenText: ['undefined'],
+    minLength: 2000,
+  },
+  '/educators': {
+    requiredText: ['WhimsyLabs', 'experiment-builder'],
     requiredElements: ['nav', 'footer'],
     forbiddenText: ['undefined'],
     minLength: 2000,
@@ -232,7 +231,19 @@ const PAGE_EXPECTATIONS = {
     forbiddenText: ['undefined'],
     minLength: 1500,
   },
+  '/bett-stand/visit.html': {
+    requiredText: ['SM72', 'WhimsyLabs', 'Free SafeLab pilot', 'Become a founding school', 'Load 3D booth'],
+    requiredElements: ['nav', 'footer', 'dialog', 'form'],
+    forbiddenText: ['undefined', '{{fallback}}', '{{ufi}}'],
+    minLength: 5000,
+  },
   '/bett': {
+    requiredText: ['SM72', 'WhimsyLabs', 'SafeLab', '2027'],
+    requiredElements: ['nav', 'footer'],
+    forbiddenText: ['undefined'],
+    minLength: 1500,
+  },
+  '/bett-2026': {
     requiredText: ['BETT', 'WhimsyLabs'],
     requiredElements: ['nav', 'footer'],
     forbiddenText: ['undefined'],
@@ -244,12 +255,30 @@ const PAGE_EXPECTATIONS = {
     forbiddenText: ['undefined'],
     minLength: 1500,
   },
-  '/grants/royal-society': {
-    requiredText: ['Royal Society', 'WhimsyLabs'],
-    requiredElements: ['nav', 'footer'],
-    forbiddenText: ['undefined'],
+  '/ai-assessment': {
+    requiredText: ['WhimsyCat', '/practical-skills-assessment/#compare-attempts', 'how-it-works'],
+    requiredElements: ['nav', 'footer', 'h1'],
+    forbiddenText: ['undefined', 'never trained on pupils', 'AI-proof assessment'],
     minLength: 2000,
   },
+  // Check the relevant funder's guidance on each detail page in every
+  // language. The English phrase “virtual lab” can't identify a grant.
+  ...Object.fromEntries(Object.entries({
+    'royal-society': 'royalsociety.org',
+    'science-community': 'royalsociety.org',
+    'armourers': 'armourershall.co.uk',
+    'british-science-week': 'britishscienceweek.org',
+    'inclusive-mainstream-fund': 'www.gov.uk',
+    'uk-school-funding': 'www.gov.uk',
+    'us-education': 'www.ed.gov',
+    'erasmus-plus': 'erasmus-plus.ec.europa.eu',
+    'japan-education': 'www.pef.or.jp',
+  }).map(([slug, authority]) => ['/grants/' + slug, {
+    requiredText: [authority, 'WhimsyLabs', 'rsg-hero-title'],
+    requiredElements: ['nav', 'footer', 'h1'],
+    forbiddenText: ['undefined', 'Free software throughout', '2026 Application Deadlines'],
+    minLength: 2000,
+  }])),
 };
 
 // Common forbidden patterns (appear on ANY page = failure)
@@ -363,14 +392,43 @@ function validateFile(filePath, relativePath) {
   const errors = [];
   const warnings = [];
 
-  const html = fs.readFileSync(filePath, 'utf8');
-
-  // Determine page type from path
   const pageType = getPageType(relativePath);
+  // The embedded tour is a standalone document with a bundled module, outside React.
+  const embedded = pageType === '/bett-stand/visit.html';
+  const source = fs.readFileSync(filePath, 'utf8');
+  const html = embedded ? source.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '') : source;
   const expectations = PAGE_EXPECTATIONS[pageType] || PAGE_EXPECTATIONS['/'];
 
   // Extract root content (what React rendered)
-  const rootContent = extractRootContent(html);
+  const rootContent = embedded ? html.match(/<body>([\s\S]*)<\/body>/)?.[1] || '' : extractRootContent(html);
+
+  // Block raw translation keys in visible text even when a page renders enough HTML to pass.
+  const rawKey = rootContent.match(/>\s*((?:dataSecurity|faq|home|contact|services|students|common|footer|header|physics|chemistry|biology)(?:\.[\w-]+)+)\s*</);
+  if (rawKey) errors.push('Untranslated text in static HTML: ' + rawKey[1]);
+  if (rootContent.includes('href="#main-content"') && !rootContent.includes('id="main-content"')) {
+    errors.push('The keyboard skip link has no main-content target.');
+  }
+
+  // Standard school quotes stay private. Only the early bird rates are public.
+  const route = relativePath.replace(/\\/g, '/').replace(/^(?:es|fr|de|jp)\//, '');
+  if (route === 'school-pricing/index.html') {
+    const publicRates = ['£600', '£1,000', '£1,500', '£20', '£10', '£5'];
+    const visible = html.replace(/<script(?![^>]*ld\+json)[^>]*>[\s\S]*?<\/script>/gi, '');
+    const amounts = visible.match(/(?:[£$€¥]|&pound;|GBP)\s*\d+(?:[,.]\d+)*|\d+\s*(?:£|GBP\b|ポンド)/gi) || [];
+    if (!publicRates.every(rate => rootContent.includes(rate)) || amounts.some(rate => !publicRates.includes(rate))) {
+      errors.push('School pricing must show the approved early bird rates only.');
+    }
+  }
+  if (route === 'faq/index.html' && /(?:£|&pound;|GBP)\s*\d[^<>]{0,40}(?:pupil|student|alumn|élève|Schüler|生徒)|\d\s*(?:£|GBP\b|ポンド)[^<>]{0,35}(?:élève|生徒|Schüler)/i.test(html)) {
+    errors.push('Check the FAQ and schema for a per-pupil rate.');
+  }
+
+  // Check both JSX links and the single-quoted links in translated FAQ HTML.
+  for (const [, prefix, route] of rootContent.matchAll(/<a\b[^>]*\bhref=["']\/([a-z]{2})(\/[^"'?#]+)["'?#]/gi)) {
+    if (englishOnlyRoutes.includes(route.replace(/\/$/, ''))) {
+      errors.push(`Link /${prefix}${route} points to a non-existent translation. Use ${route}`);
+    }
+  }
 
   // 1. Check page has minimum content length
   if (rootContent.length < expectations.minLength) {
@@ -470,7 +528,8 @@ function validateFile(filePath, relativePath) {
   if (!htmlLangMatch) {
     errors.push('Missing lang attribute on <html> tag');
   } else {
-    const expectedLang = getExpectedLanguage(relativePath);
+    const prefix = getExpectedLanguage(relativePath);
+    const expectedLang = prefix === "jp" ? "ja" : prefix;
     if (htmlLangMatch[1] !== expectedLang) {
       warnings.push(`Language mismatch: expected "${expectedLang}", found "${htmlLangMatch[1]}"`);
     }

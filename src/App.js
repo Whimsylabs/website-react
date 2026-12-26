@@ -1,15 +1,22 @@
 import React from "react";
 import { HelmetProvider } from "react-helmet-async";
+import { isServerRendered } from "./hydration";
 import MetaTags from "./Components/MetaTags";
 import SchemaMarkup from "./Components/SchemaMarkup";
-import MainContent from "./Components/MainContent";
+import { observeSchoolActions } from "./utils/audienceEvents";
+import FreeLabDirectory from "./Components/FreeLabDirectory";
 import Blog from "./Components/Blog";
+import StudentsPage, { WaterDisplacementPage, CircuitsChallengePage, TitrationChallengePage, MicroscopyChallengePage } from "./Components/StudentsPage";
+import {
+  ExperimentBuilderPage, PracticalSkillsAssessmentPage, GCSERequiredPracticalsPage, SchoolPricingPage, SchoolTrialPage, FreeLabsPage, GradingPage
+} from "./Components/SchoolGuidePage";
 import Services from "./Components/Services";
 import Features from "./Components/FeaturesPage";
 import FAQPage from "./Components/FAQPage";
 import ContactPage from "./Components/ContactPage";
 import PrivacyPage from "./Components/PrivacyPage";
 import DataSecurityPage from "./Components/DataSecurityPage";
+import BettTourPage from "./Components/BettTourPage";
 import BettPage from "./Components/BettPage";
 import GrantsPage from "./Components/GrantsPage";
 import RoyalSocietyGrantPage from "./Components/RoyalSocietyGrantPage";
@@ -39,6 +46,21 @@ import "./i18n/i18n"; // Initialize i18next
 // import CashflowProjection from "./Components/CashflowProjection";
 // import PricingPage from "./Components/PricingPage";
 
+const learningPages = {
+  "/experiment-builder": ExperimentBuilderPage,
+  "/practical-skills-assessment": PracticalSkillsAssessmentPage,
+  "/gcse-required-practicals": GCSERequiredPracticalsPage,
+  "/school-pricing": SchoolPricingPage,
+  "/school-trial": SchoolTrialPage,
+  "/free-labs": FreeLabDirectory,
+  "/free-virtual-labs": FreeLabsPage,
+  "/ai-grading": GradingPage,
+  "/students/water-displacement": WaterDisplacementPage,
+  "/students/circuits": CircuitsChallengePage,
+  "/students/titration": TitrationChallengePage,
+  "/students/microscopy": MicroscopyChallengePage,
+};
+
 function App(props = {}) {
   // Get language from props (for SSR) or detect from URL (for client-side)
   const language = props.language || getCurrentLanguage();
@@ -53,10 +75,13 @@ function App(props = {}) {
   const getComponentForPath = (path) => {
     // Remove language prefix to get the base path
     const basePath = path.replace(/^\/[a-z]{2}(?=\/|$)/, "") || "/";
+    const LearningPage = learningPages[basePath.replace(/\/$/, "")];
+    if (LearningPage) return <LearningPage language={language} />;
 
     if (basePath === "/") return <LandingDemo language={language} />;
     if (basePath === "/blog/" || basePath === "/blog") return <Blog language={language} />;
-    if (basePath === "/services/" || basePath === "/services")
+    if (basePath === "/students/" || basePath === "/students") return <StudentsPage language={language} />;
+    if (/^\/(educators|services)\/?$/.test(basePath))
       return <Services language={language} />;
     if (basePath === "/features/" || basePath === "/features")
       return <Features language={language} />;
@@ -68,6 +93,8 @@ function App(props = {}) {
     if (basePath === "/data-security/" || basePath === "/data-security")
       return <DataSecurityPage language={language} />;
     if (basePath === "/bett/" || basePath === "/bett")
+      return <BettTourPage language={language} />;
+    if (basePath === "/bett-2026/" || basePath === "/bett-2026")
       return <BettPage language={language} />;
     if (basePath === "/grants/" || basePath === "/grants")
       return <GrantsPage language={language} />;
@@ -130,27 +157,25 @@ function App(props = {}) {
       if (slug.endsWith("/index.html")) {
         slug = slug.replace("/index.html", "");
       }
-      // Reuse the article that generated this document so hydration starts with
-      // the same content, instead of replacing it with a loading screen.
-      const initialPost = typeof window !== "undefined" ? window.__INITIAL_BLOG_POST__ : null;
-      const matchingPost = initialPost && initialPost.slug === slug && initialPost.language === language
-        ? initialPost
-        : {};
-      return <BlogPost {...matchingPost} slug={slug} language={language} />;
+      return <BlogPost {...props.initialPost} slug={slug} language={language} />;
     }
 
     // Default to LandingDemo (homepage)
     return <LandingDemo language={language} />;
   };
 
-  // The static MPA document already has route-specific metadata and schemas.
-  // The legacy client defaults must not replace that head with homepage data.
-  const hasStaticMetadata = typeof window !== "undefined" && typeof window.__INITIAL_ROUTE__ === "string";
+  React.useEffect(() => {
+    if (isServerRendered()) performance.mark?.("whimsylabs:hydrated");
+    return observeSchoolActions();
+  }, []);
 
   return (
     <HelmetProvider>
-      {!hasStaticMetadata && <MetaTags />}
-      {!hasStaticMetadata && <SchemaMarkup />}
+      {/* Static pages already have route-specific metadata and schema in their HTML. */}
+      {!isServerRendered() && <>
+        <MetaTags />
+        <SchemaMarkup />
+      </>}
       {getComponentForPath(currentPath)}
     </HelmetProvider>
   );

@@ -231,7 +231,7 @@ function validateSitemap() {
   const requiredPages = [
     '/',
     '/features/',
-    '/services/',
+    '/educators/',
     '/faq/',
     '/contact/',
     '/blog/',

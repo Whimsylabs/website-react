@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 import React from "react";
 export const title = "IB-Diplom: Simulation in der wissenschaftlichen Untersuchung";
 export const description =
@@ -40,6 +41,8 @@ export const content = (
       Das entscheidende Wort ist <em>denselben</em>. Der Weg über die Simulation ist kein leichterer Weg und kein Zugeständnis an Schulen ohne Ausstattung. Die Untersuchung muss nach wie vor eine klar umrissene Forschungsfrage zeigen, eine von den Lernenden begründete Methodik, sauber aufbereitete Daten mit ausgewiesenen Unsicherheiten und eine Auswertung, die sich mit den Grenzen des gewählten Ansatzes auseinandersetzt. Wer sich für die Simulation entscheidet, erbt einen bestimmten Satz von Einschränkungen, die zu diskutieren sind, und Prüfende erkennen, ob darüber nachgedacht wurde.
     </p>
 
+    {labFigure('lamps', 'de')}
+
     <h2>Wo ist eine simulationsgestützte IA wirklich überlegen?</h2>
 
     <p>
@@ -79,6 +82,8 @@ export const content = (
     <p>
       Das ist der praktische Test, bevor eine Klasse ihre IA auf irgendeiner Plattform aufbaut: <strong>Erzeugt die Simulation Daten mit realistischer Streuung, und können die Lernenden erklären, woher diese Streuung kommt?</strong> Wenn jeder Durchlauf dieselbe saubere Zahl liefert, ist sie ungeeignet, wie gut sie sonst auch sein mag.
     </p>
+
+    {labFigure('record', 'de')}
 
     <h2>Und das kollaborative Element?</h2>
 
@@ -142,7 +147,7 @@ export const content = (
         </li>
         <li>
           <a href="/de/blog/why-traditional-virtual-labs-fail-physics-engine/">
-            Warum andere virtuelle Labore scheitern: die Physik-Engine als Lösung
+            Was eine Physiksimulation im virtuellen Labor verändert
           </a>
         </li>
         <li>

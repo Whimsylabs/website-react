@@ -2,10 +2,8 @@
 import React from "react";
 import ScrollingMap from "../../../Components/ScrollingMap";
 
-export const title =
-  "Bett 2026: WhimsyLabs lädt Sie nach London ein";
-export const description =
-  "WhimsyLabs kehrt zur Bett UK 2026 in die Startup Zone zurück, um unsere preisgekrönte virtuelle Laborplattform zu präsentieren. Besuchen Sie uns am Stand FS10.";
+export const title = "Archiv · Unsere Pläne für die Bett 2026";
+export const description = "Unsere ursprüngliche Einladung zur Bett 2026 in London. Die Messe ist vorbei. Lesen Sie den Rückblick und testen Sie einen Versuch.";
 export const keywords = [
   "Bett 2026",
   "Bett UK Ausstellung",
@@ -20,6 +18,7 @@ export const keywords = [
 ];
 export const content = (
   <div>
+    <p><strong>Unsere ursprüngliche Einladung zur Bett 2026 in London. Die Messe ist vorbei. Lesen Sie den Rückblick und testen Sie einen Versuch.</strong>{" "}<a href="/de/blog/whimsylabs-wins-techlearning-best-of-bett-2026/">WhimsyLabs in Tech &amp; Learnings Best of BETT 2026</a></p>
     <p>
       Ich freue mich sehr, ankündigen zu können, dass WhimsyLabs im Januar 2026
       wieder zur Bett UK zurückkehrt! Nach unserer fantastischen Erfahrung auf
@@ -154,14 +153,7 @@ export const content = (
       analysiert, lernen sie das Material sowieso!
     </p>
     <p>
-      Unser automatisiertes Bewertungssystem hat sich ebenfalls erheblich
-      weiterentwickelt. Lehrer sagen uns durchweg, dass das Korrigieren von
-      Laborberichten eine ihrer zeitaufwändigsten Aufgaben ist, wobei einige bis
-      zu 4-5 Stunden pro Woche allein für diese Aufgabe aufwenden. Unser System
-      bewertet Labortechnik und experimentellen Ansatz in Echtzeit, bietet den
-      Schülern sofortiges Feedback und spart Pädagogen durchschnittlich 3,5
-      Stunden pro Woche. Das ist Zeit, die Lehrer in den Unterricht statt in
-      Verwaltungsaufgaben reinvestieren können.
+      Vergleichen Sie, wie zwei Lernende den Endpunkt einer Titration bestimmt haben. Prüfen Sie ihre Messwerte und entscheiden Sie, was die Klasse weiter üben soll.
     </p>
 
     <p>

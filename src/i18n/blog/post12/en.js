@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 // English - post12: How Virtual Reality Prepares Students for Real-World STEM Careers: The Only Platform Teaching Physical Laboratory Skills
 import React from "react";
 
@@ -26,6 +27,8 @@ export const content = (
       freedom for experimental design, skills that transfer directly to
       professional STEM careers.
     </p>
+
+    {labFigure('probe', 'en')}
 
     <h2>Why Do Graduates Lack Real-World Laboratory Skills?</h2>
 
@@ -142,7 +145,7 @@ export const content = (
       style={{ margin: "20px 0", textAlign: "center" }}
     >
       <bsky-embed
-        search="Not only am I a scientist thanks to Whimsylabs, I'm also a professional beaker inspector!"
+        search="Not only am I a scientist thanks to WhimsyLabs, I'm also a professional beaker inspector!"
         limit="1"
         link-target="_blank"
         custom-styles=".border-slate-300 { border-color: #e1e8ed; border-radius: 12px; max-width: 600px; margin: 0 auto; }"
@@ -284,6 +287,8 @@ export const content = (
       scientists who think independently and contribute unique insights rather
       than mechanically following established procedures.
     </p>
+
+    {labFigure('flasks', 'en')}
 
     <h2>How Does This Approach Compare to Competitors?</h2>
 

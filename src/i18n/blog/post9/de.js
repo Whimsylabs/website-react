@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 // German - Post 9: 24/7 KI-Nachhilfe: Wie personalisierte tägliche Empfehlungen verhindern, dass Schüler zurückfallen
 import React from "react";
 
@@ -138,6 +139,8 @@ export const content = (
       Das Punktesystem schafft eine positive Rückkopplungsschleife: Schwierigkeitsbereiche generieren personalisierte Empfehlungen, das Abschließen von Empfehlungen baut Fähigkeiten auf und verdient Punkte, verdiente Punkte schalten Belohnungen in unserem Shop frei (kosmetische Gegenstände, Laboranpassungsoptionen, Zugang zu kreativen Umgebungen wie unserer Kunstabteilung), und sichtbarer Fortschritt durch Punkte und freigeschaltete Belohnungen erhält die Motivation aufrecht, sich weiter zu verbessern.
     </p>
 
+    {labFigure('practice', 'de')}
+
     <h2>Warum ist risikoarme Übung so effektiv?</h2>
 
     <p>
@@ -268,7 +271,7 @@ export const content = (
       </li>
       <li>
         <a href="/de/blog/virtual-labs-solve-stem-teacher-shortage-crisis/">
-          Bekämpfung der MINT-Lehrkräftemangel-Krise mit virtuellen Laboren
+          Virtuelle Labore bei Lehrkräftemangel
         </a>
       </li>
       <li>

@@ -1,0 +1,97 @@
+{
+  "en": {
+    "title": "Virtual kidney dissection",
+    "open": "Open the kidney",
+    "close": "Close",
+    "rotate": "Rotate",
+    "question": "Where does urine go next? Open the kidney and follow its path from the cortex to the ureter.",
+    "parts": [
+      "Cortex",
+      "Medulla",
+      "Renal pelvis",
+      "Ureter"
+    ],
+    "notes": [
+      "Look around the outer edge. Blood filtration starts in tiny structures here called glomeruli.",
+      "The striped pyramids contain collecting ducts. Follow the stripes towards the tips.",
+      "The pale funnel collects urine from the calyces and narrows into a tube.",
+      "Trace the pale tube downwards. It carries urine to the bladder."
+    ]
+  },
+  "es": {
+    "title": "Disección virtual de riñón",
+    "open": "Abrir el riñón",
+    "close": "Cerrar",
+    "rotate": "Girar",
+    "question": "¿Adónde va la orina? Abre el riñón y sigue el recorrido desde la corteza hasta el uréter.",
+    "parts": [
+      "Corteza",
+      "Médula",
+      "Pelvis renal",
+      "Uréter"
+    ],
+    "notes": [
+      "La sangre empieza a filtrarse en los glomérulos, en la zona exterior.",
+      "Las pirámides estriadas contienen conductos colectores. Sigue las líneas hasta las puntas.",
+      "El embudo claro recoge la orina de los cálices y se estrecha hasta formar un tubo.",
+      "Sigue el tubo claro hacia abajo. Lleva la orina a la vejiga."
+    ]
+  },
+  "fr": {
+    "title": "Dissection virtuelle du rein",
+    "open": "Ouvrir le rein",
+    "close": "Refermer",
+    "rotate": "Pivoter",
+    "question": "Où va l’urine ? Ouvrez le rein et suivez le trajet du cortex à l’uretère.",
+    "parts": [
+      "Cortex",
+      "Médulla",
+      "Bassinet",
+      "Uretère"
+    ],
+    "notes": [
+      "La filtration du sang commence dans les glomérules, près du bord externe.",
+      "Les pyramides striées contiennent les canaux collecteurs. Suivez les stries vers les pointes.",
+      "L’entonnoir clair recueille l’urine des calices et se rétrécit en un tube.",
+      "Suivez le tube clair vers le bas. Il conduit l’urine à la vessie."
+    ]
+  },
+  "de": {
+    "title": "Virtuelle Nierenpräparation",
+    "open": "Niere öffnen",
+    "close": "Schließen",
+    "rotate": "Drehen",
+    "question": "Wohin fließt der Urin? Öffne die Niere und folge dem Weg von der Rinde zum Harnleiter.",
+    "parts": [
+      "Rinde",
+      "Mark",
+      "Nierenbecken",
+      "Harnleiter"
+    ],
+    "notes": [
+      "Am äußeren Rand beginnt die Blutfiltration in den Nierenkörperchen.",
+      "In den gestreiften Pyramiden liegen Sammelrohre. Folge den Streifen zu den Spitzen.",
+      "Der helle Trichter sammelt Urin aus den Nierenkelchen und verengt sich zu einem Rohr.",
+      "Folge dem hellen Rohr nach unten. Es leitet Urin in die Blase."
+    ]
+  },
+  "jp": {
+    "title": "腎臓のバーチャル解剖",
+    "open": "腎臓を開く",
+    "close": "閉じる",
+    "rotate": "回転",
+    "question": "尿はどこへ流れる？腎臓を開き、皮質から尿管までの経路をたどろう。",
+    "parts": [
+      "腎皮質",
+      "腎髄質",
+      "腎盂",
+      "尿管"
+    ],
+    "notes": [
+      "外側にある糸球体で血液のろ過が始まる。",
+      "縞模様の腎錐体には集合管がある。先端まで縞をたどろう。",
+      "薄い色の漏斗に腎杯から尿が集まり、細い管へと続く。",
+      "薄い色の管を下にたどろう。ここから膀胱へ尿を運ぶ。"
+    ]
+  }
+}

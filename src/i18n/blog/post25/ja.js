@@ -1,7 +1,9 @@
+import { labFigure } from '../../labFigure';
 import React from "react";
 
 export const title = "仮想化学実験室：教師のための完全ガイド";
 export const date = "2026-02-11";
+export const updatedDate = "2026-12-26";
 export const slug = "virtual-chemistry-lab-teachers-guide";
 export const description = "化学教師のための仮想実験室をカリキュラムに統合する実践ガイド。滴定、危険な反応、生徒がシミュレーションに慣れる方法を解説します。";
 export const keywords = [
@@ -15,16 +17,7 @@ export const keywords = [
 
 export const content = (
   <>
-    <figure className="blog-image">
-      <img
-        src="/images/Challenges.jpg"
-        alt="WhimsyLabs化学シミュレーションで仮想滴定を行う生徒"
-        style={{ width: '100%', maxWidth: '700px', margin: '0 auto 1.5rem', display: 'block', borderRadius: '8px' }}
-      />
-      <figcaption style={{ textAlign: 'center', fontStyle: 'italic', color: '#666', marginBottom: '1.5rem' }}>
-        仮想化学実験室では、実際の機器に触れる前に無制限に技術を練習できます。
-      </figcaption>
-    </figure>
+    {labFigure('pink', 'ja')}
 
     <p>
       あなたは化学教師です。実践的な作業が理解に不可欠であることを知っています。現実も知っています：限られた実験室時間、高価な消耗品、安全への懸念、そして常に与えられるわけではない個別の注意を必要とする30人の生徒。仮想化学実験室はそのすべてを解決するわけではありません。しかし、あなたが期待する以上に役立つかもしれません。
@@ -69,22 +62,13 @@ export const content = (
       以下は、仮想化学実験室が最も価値を加える具体的なシナリオです。
     </p>
 
-    <h3>滴定</h3>
+    <h3>中和滴定</h3>
     <p>
-      滴定は仮想練習に最適です。技術は本当に難しいです。生徒は、旋回、滴下添加、終点認識を同時に調整する必要があります。ほとんどの生徒は最初の数回の試行で失敗します。
+      まず、<a href="/jp/chemistry/">バーチャル化学実験室</a>で滴定の動画を見せます。フラスコを振り混ぜると色がどう変わるかに注目させ、どの時点でコックを閉じるかを生徒に考えてもらいましょう。
     </p>
     <p>
-      物理的な実験室では、これは無駄な試薬と時間切れで欲求不満になった生徒を意味します。仮想実験室では、生徒は調整が自動化されるまで練習できます。実際の機器に移行するとき、彼らはすでに何をすべきかを知っています。
+      次に、<a href="/jp/students/titration/#mini-lab">無料の3Dシミュレーションで滴定の最後の数滴を練習します</a>。この課題では1滴は0.05 mLです。隣の人と読み取り値が0.10 mL違ったら、何滴分の差でしょうか。
     </p>
-    <p>
-      実践的な統合：
-    </p>
-    <ul>
-      <li>実際の実習の前の宿題として仮想滴定練習を割り当てる</li>
-      <li>生徒が実験室セッションの前に達成しなければならない目標精度（例：期待される終点から0.5 ml以内）を設定する</li>
-      <li>授業の最初に技術を実演するために仮想バージョンを使用する</li>
-      <li>実際の実験室で早く終わった生徒には、より難しい仮想バリエーションを行わせる</li>
-    </ul>
 
     <h3>反応実習</h3>
     <p>
@@ -117,6 +101,8 @@ export const content = (
       <li>実行するには危険すぎる古典的なデモンストレーション反応を生徒に「体験」させる</li>
       <li>濃縮試薬を使用した作業の前に適切な技術を構築する</li>
     </ul>
+
+    {labFigure('tools', 'ja')}
 
     <h2>既存のカリキュラムとの統合</h2>
     <p>
@@ -178,7 +164,7 @@ export const content = (
       <strong>「自宅にコンピューターがない生徒はどうですか？」</strong>
     </p>
     <p>
-      これは正当な懸念です。オプションには、学校のコンピュータラボの時間、図書館へのアクセス、登録期間中のタブレット、または1人の生徒がアクセスして共有するペア作業が含まれます。良い仮想実験室はスマートフォンでも動作し、アクセシビリティが向上します。
+      提出期限までに学校や図書館のパソコンを使える時間を設けましょう。現在、WhimsyLabsの宿題にはデスクトップ版が必要で、スマートフォンだけでは取り組めません。
     </p>
     <p>
       <strong>「生徒が実際に練習したかどうかをどう知りますか？」</strong>
@@ -186,6 +172,8 @@ export const content = (
     <p>
       適切な仮想実験室プラットフォームには追跡機能が含まれています。誰がどの実験を完了したか、何回試行したか、どこで苦労したかを確認できます。これは実際には、物理的な宿題で得られるよりも多くの可視性です。
     </p>
+
+    {labFigure('record', 'ja')}
 
     <h2>WhimsyLabs化学機能</h2>
     <p>
@@ -216,7 +204,7 @@ export const content = (
       仮想化学実験室はツールです。他のツールと同様に、適切に適用されると役立ち、誤用されると役に立ちません。最も価値を得る教師は、これらのツールが特定のコンテキスト、生徒、カリキュラムの目標にどのように適合するかを慎重に考える人です。
     </p>
     <p>
-      WhimsyLabs化学シミュレーションが実際にどのように機能するかを見たい場合は、デモのために<a href="/contact/">お問い合わせください</a>。プラットフォームを案内し、あなたの教育にどのように適合するかを議論します。
+      <a href="/jp/contact/">クラスで使う化学実験室の体験を申し込む。</a>
     </p>
 
     <div className="references-section">
@@ -247,7 +235,7 @@ export const content = (
 
     <h2>さらに読む</h2>
     <ul>
-      <li><a href="/jp/blog/why-traditional-virtual-labs-fail-physics-engine/">なぜ従来の仮想実験室は失敗するのか：物理エンジンの違い</a></li>
+      <li><a href="/jp/blog/why-traditional-virtual-labs-fail-physics-engine/">仮想実験室で物理シミュレーションを使う意味</a></li>
       <li><a href="/jp/blog/virtual-labs-vs-physical-labs-cost-benefit-analysis/">仮想実験室 vs 物理実験室：費用対効果分析</a></li>
       <li><a href="/jp/blog/whimsycat-ai-tutor-transforming-science-education/">WhimsyCatに会いましょう：行き詰まったときを知るAIチューター</a></li>
       <li><a href="/jp/blog/teachers-are-experts-custom-experiment-designer/">教師がエキスパートです。私たちはツールを作るだけです。</a></li>

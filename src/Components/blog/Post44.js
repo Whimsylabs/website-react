@@ -1,3 +1,4 @@
+import { labFigure } from '../../i18n/labFigure';
 import React from "react";
 
 export const title = "VR Headsets vs Chromebooks for Virtual Labs: A 2026 Cost Guide";
@@ -60,6 +61,8 @@ export const content = (
       Turn that into a class set. Thirty Quest 3S headsets cost around $12,000 in hardware alone. Add lifetime managed services at $100 each, and that is another $3,000. Then add a charging and storage cart, cleaning supplies for shared headsets, staff time to keep devices updated and sanitised, and a replacement cycle, because headsets are consumer hardware that ages in a few years. Across a realistic three-year life, a single class set is a five-figure capital outlay with recurring costs on top. And it is a class set: thirty headsets serve one class at a time, so equipping a whole year group to work at once multiplies the number.
     </p>
 
+    {labFigure('quest', 'en')}
+
     <h2>The Age Problem Most Cost Models Miss</h2>
 
     <p>
@@ -114,6 +117,8 @@ export const content = (
       It also supplies the part the Frontiers review identifies as the actual driver of gains. Our AI tutor, WhimsyCat, provides real-time pedagogical feedback, adapting guidance to each pupil and detecting when they are struggling from what they do in the lab. On a cost-per-student basis, this is a per-pupil software subscription running on existing hardware, with none of the capital outlay, replacement cycle, or device-management overhead that a headset fleet carries.
     </p>
 
+    {labFigure('wire', 'en')}
+
     <h2>What Headsets Still Do Better</h2>
 
     <p>
@@ -149,7 +154,7 @@ export const content = (
         </li>
         <li>
           <a href="/blog/why-traditional-virtual-labs-fail-physics-engine/">
-            Why Traditional Virtual Labs Fail Without a Physics Engine
+            What a Physics Engine Changes in a Virtual Lab
           </a>
         </li>
         <li>

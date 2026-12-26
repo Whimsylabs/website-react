@@ -1,3 +1,4 @@
+import { labFigure } from '../../i18n/labFigure';
 import React from "react";
 
 export const title = "Triple Science for All by 2028: Delivering the Practicals";
@@ -66,6 +67,8 @@ export const content = (
       ). The schools least able to offer Triple Science today are typically those serving disadvantaged communities, which often have the fewest labs, the least technician time and the hardest recruitment. An entitlement on paper does not create a free laboratory or a physics specialist.
     </p>
 
+    {labFigure('scope', 'en')}
+
     <h2>The Quiet Decline of Hands-On Practical Work</h2>
 
     <p>
@@ -100,6 +103,8 @@ export const content = (
       For a school that cannot offer Triple Science today because it lacks laboratory capacity, that is the difference between honouring the entitlement and turning pupils away. And because the labs run on existing devices, the schools with the least practical infrastructure, often those serving disadvantaged communities, are exactly the ones that gain the most. The entitlement was written to narrow an equity gap, and a delivery route that does not depend on a school's existing lab stock is what makes that aim realistic rather than aspirational.
     </p>
 
+    {labFigure('lamps', 'en')}
+
     <h2>But Is Virtual Practical Work "Real"?</h2>
 
     <p>
@@ -130,7 +135,7 @@ export const content = (
         </li>
         <li>
           <a href="/blog/virtual-labs-solve-stem-teacher-shortage-crisis/">
-            How Virtual Labs Help Solve the STEM Teacher Shortage Crisis
+            How virtual labs can support short-staffed science teams
           </a>
         </li>
         <li>

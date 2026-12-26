@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 // German - Post 20: AI Assessment
 import React from "react";
 
@@ -82,6 +83,8 @@ export const content = (
       Pearson nennt dies „reichhaltigere Formen von Beweisen". Traditionelle Bewertungen können diese Art von Daten einfach nicht erfassen. Noch wichtiger für das KI-Problem: Diese Beweise erfordern, dass der Schüler die Arbeit tatsächlich durchgeführt hat.
     </p>
 
+    {labFigure('log', 'de')}
+
     <h2>KI, die Lehrern hilft, nicht Schülern beim Betrügen</h2>
     <p>
       Unsere Lösung für das KI-Bewertungsproblem beinhaltet tatsächlich KI, aber in einer anderen Rolle. Anstatt Schülern zu helfen, das Lernen zu überspringen, nutzen wir KI, um Lehrern bei der Bewertung des Lernens zu helfen.
@@ -142,7 +145,7 @@ export const content = (
     </p>
 
     <p>
-      Interessiert daran, dies in Aktion zu sehen? <a href="/contact/">Kontaktieren Sie uns</a>, um zu erfahren, wie WhimsyLabs die praktische naturwissenschaftliche Bewertung an Ihrer Schule verbessern kann.
+      Interessiert daran, dies in Aktion zu sehen? <a href="/de/contact/">Kontaktieren Sie uns</a>, um zu erfahren, wie WhimsyLabs die praktische naturwissenschaftliche Bewertung an Ihrer Schule verbessern kann.
     </p>
 
     <hr style={{ margin: '2rem 0', border: 'none', borderTop: '1px solid #ddd' }} />

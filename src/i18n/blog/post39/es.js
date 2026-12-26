@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 import React from "react";
 export const title = "OCDE: Evalúa el proceso, no el producto, en ciencias";
 export const description = "El OECD Digital Education Outlook 2026 recomienda oficialmente la 'evaluación orientada al proceso' para la era de la IA. Esta validación internacional confirma lo que WhimsyLabs ha construido desde el principio.";
@@ -74,6 +75,8 @@ export const content = (
       El informe de la OCDE deja claro que la detección no es la solución. El contenido generado por IA solo será más difícil de identificar, y la carrera armamentística de detección desvía la energía educativa del aprendizaje a la vigilancia. La solución no es atrapar a los tramposos sino cambiar lo que evaluamos. Si evaluamos el proceso, no el producto, la IA se convierte en una herramienta en lugar de una amenaza.
     </p>
 
+    {labFigure('trial', 'es')}
+
     <h2>Por qué los laboratorios de ciencias son el caso de estudio perfecto</h2>
 
     <p>
@@ -105,6 +108,8 @@ export const content = (
     <p>
       <strong>La comparación con rutas expertas</strong> coloca el comportamiento del estudiante en contexto. Hemos mapeado cómo los científicos expertos abordan experimentos comunes, identificando los árboles de decisión y patrones de resolución de problemas que caracterizan el pensamiento científico hábil. Cuando el enfoque de un estudiante diverge significativamente de las rutas expertas, señala una oportunidad para orientación específica.
     </p>
+
+    {labFigure('log', 'es')}
 
     <h2>Lo que apoya la investigación</h2>
 
@@ -177,7 +182,7 @@ export const content = (
         </li>
         <li>
           <a href="/es/blog/oecd-ai-learning-paradox-virtual-labs/">
-            La paradoja del aprendizaje con IA de la OCDE y qué significa para los laboratorios virtuales
+            ¿Qué hace el alumnado cuando la IA deja de dar pistas?
           </a>
         </li>
       </ul>

@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://whimsylabs.ai/bett/">
+<meta name="description" content="Explore WhimsyLabs at Bett 2027. See a virtual science practical, follow a pupil’s method and ask about school early access or the free SafeLab pilot.">
+<title>WhimsyLabs at Bett 2027 | Stand SM72 and virtual lab tour</title>
+<style>*{box-sizing:border-box}
+:root{font-family:"Trebuchet MS",Arial,sans-serif;color:#201755;background:#f2f0ff;--ink:#22195b;--violet:#5631b8;--yellow:#ffda47;--bar:64px}
+body,h1,h2,p,figure{margin:0}
+body{overflow-x:hidden}
+a{color:var(--violet);font-weight:700;text-underline-offset:4px}
+button,input{font:inherit}
+button,.button,.join,.start{display:inline-flex;justify-content:center;align-items:center;border:0;border-radius:40px;background:var(--violet);color:white;padding:.82em 1.26em;text-decoration:none;font-weight:700;cursor:pointer;transition:filter .2s}
+button:hover,.button:hover,.join:hover{filter:brightness(1.12)}
+:focus-visible{outline:3px solid #ff50a1;outline-offset:4px}
+[hidden]{display:none!important}
+header,footer{position:fixed;left:0;right:0;display:flex;align-items:center;z-index:4}
+header{height:var(--bar);padding:0 3vw;gap:14px;background:#211858;color:white;box-shadow:0 4px 22px #1a14501c}
+header a{text-decoration:none}
+.word{display:flex;align-items:center;font-size:23px;letter-spacing:-1px;gap:10px;color:white}
+.word img{width:44px;height:44px}
+.event{font-size:16px;border-left:1px solid #918abf;padding-left:18px;margin-left:6px}
+#find{background:#ffffff19;color:#b3edff;font-size:14px}
+.join{background:#ece3ff;color:#28175b;font-size:14px;margin-left:auto}
+.yellow{background:var(--yellow);margin-left:0;color:#201750}
+#scene{position:fixed;inset:var(--bar) 0 0;overflow:hidden;background:linear-gradient(160deg,#c9c5da,#f3f2fb 40%,#c8c7d6 75%,#88889c)}
+#scene canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+#scene canvas{touch-action:pan-y pinch-zoom}
+.desk-card{position:absolute;z-index:1;top:0;left:0;aspect-ratio:.78;object-fit:contain;background:#5939aa;padding:1px;cursor:pointer}
+.welcome{display:none}
+#scene.pointer{cursor:pointer}
+main{position:relative;pointer-events:none}
+section{min-height:100svh;display:flex;align-items:center;justify-content:flex-end;padding:calc(var(--bar) + 20px) 4vw 92px;position:relative}
+section:nth-child(4),section:nth-child(5),section:nth-child(6){justify-content:flex-start}
+article,dialog{color:var(--ink);background:#fffeff;border-radius:24px;padding:clamp(21px,2.25vw,38px);box-shadow:0 14px 54px #1b105a40;pointer-events:auto;font-size:clamp(16px,1.14vw,19px);line-height:1.49}
+article{width:clamp(330px,33vw,500px);border-top:7px solid #8f67ef;position:relative;opacity:var(--fade,1);transform:translateY(var(--lift,0))}
+article>*+*,dialog>*+*{margin-top:16px}
+article>a{display:block;width:fit-content}
+article small,dialog small{display:block;letter-spacing:1.4px;font-weight:bold;text-transform:uppercase;color:#5a39ae;font-size:12px}
+h2{font-size:clamp(30px,3vw,48px);line-height:1.02;letter-spacing:-.045em;text-wrap:balance}
+summary{cursor:pointer;color:var(--violet);font-weight:bold}
+details p{margin-top:9px;font-size:.96em}
+#safe article{border-color:var(--yellow)}
+.ufi{display:block;width:134px}
+#safe button,dialog.pilot button[type=submit]{background:var(--yellow);color:#23194f}
+.note{font-size:14px;color:#564e75}
+.start{position:absolute;bottom:85px;left:50%;transform:translateX(-50%);font-size:15px;gap:11px;pointer-events:auto;background:#221955eb;box-shadow:0 5px 30px #140b4c40;white-space:nowrap}
+.start span{font-size:1.3em;color:#92ecff}
+footer{bottom:0;justify-content:center;gap:12px;padding:12px max(10px,env(safe-area-inset-bottom));pointer-events:none}
+nav,#motion{pointer-events:auto;background:#201750f5;box-shadow:0 5px 25px #1b104e45}
+nav{display:flex;padding:6px;border-radius:28px;gap:3px;overflow:auto;scrollbar-width:none}
+nav a{font-size:14px;color:white;text-decoration:none;padding:10px 15px;white-space:nowrap;line-height:1.25;border-radius:24px}
+nav a:hover{background:#ffffff29}
+nav a[aria-current]{background:#d5c4ff;color:#1d1553}
+nav a[href="#safe"][aria-current]{background:var(--yellow)}
+#motion{font-size:15px;width:46px;height:46px;flex:none;padding:0}
+#meter{position:absolute;bottom:0;left:0;height:4px;background:#6cdcf6;width:0}
+dialog{width:min(94vw,510px);max-height:92dvh;border:0;overscroll-behavior:contain}
+dialog::backdrop{background:#160d47a8;backdrop-filter:blur(5px)}
+body:has(dialog[open]){overflow:hidden}
+dialog h2{font-size:32px;margin-right:23px}
+dialog p{font-size:16px}
+.close{position:absolute;top:11px;right:11px;padding:0;width:36px;height:36px;font-size:24px;background:#eeeaff;color:#201755}
+label{display:block;font-weight:bold;font-size:15px;margin-bottom:12px}
+input{display:block;width:100%;margin-top:4px;background:#faf9ff;border:1px solid #beb5da;border-radius:10px;padding:11px}
+button[type=submit]{margin-top:15px}
+button:disabled{opacity:.6}
+#receipt:empty{display:none}
+#map,#cinema{width:min(94vw,890px)}
+#map{width:min(94vw,890px,max(520px,76dvh))}
+#map h2{font-size:clamp(22px,3vw,30px)}
+figure{position:relative}
+figure img,video{width:100%;display:block}
+figure b{position:absolute;left:51.42%;top:49%;width:6.6%;height:5%;outline:4px solid #ff226e;background:#ff418528;transform:translate(-50%,-50%)}
+figure b:after{content:"SM72";position:absolute;bottom:calc(100% + 11px);left:50%;transform:translateX(-50%);color:white;background:#ce1454;border-radius:6px;padding:3px 10px;font-size:15px}
+figure.whole b{left:58.59%;top:81.17%;width:2.2%;height:1.8%}
+#cinema video{max-height:61dvh;background:#131029}
+@media(min-width:851px){
+ .live section{height:120vh;min-height:760px}
+ .live section:last-child{height:100vh;min-height:0}
+ .live article{position:fixed;right:4vw;top:calc(50% - 7px);transform:translateY(calc(-50% + var(--lift,0px)));max-height:calc(100dvh - 164px);overflow:auto}
+ .live section:nth-child(n+4):nth-child(-n+6) article{left:4vw;right:auto}
+ .live .start{position:fixed}
+}
+@media(max-width:850px){
+ :root{--bar:56px}
+ header{padding:0 12px;gap:8px}
+ .word{font-size:0;gap:0}
+ .word img{width:38px;height:38px}
+ .event{font-size:14px;margin-left:0;padding-left:0;border:0}
+ #find,.join{font-size:12px;padding:10px}
+ #find span{display:none}
+ nav a{padding:9px 11px;font-size:13px}
+ footer{gap:5px}
+ #motion{height:39px;width:39px}
+ section{min-height:100svh;padding:42svh 12px 86px;align-items:flex-start}
+ article{width:min(96vw,535px);margin:0 auto;border-radius:19px}
+ article>*+*{margin-top:11px}
+ .live section{padding-top:43svh}
+ #start{min-height:100svh}
+ .start{bottom:112px}
+}
+@media(max-width:540px){
+ .welcome{display:block;position:absolute;top:15svh;text-align:center;font-size:26px;width:100%;left:0;font-weight:bold}
+ .welcome span{display:block;font-size:15px;margin-top:6px}
+ .event{display:none}
+ .join{font-size:11.5px;padding:10px 8px}
+ nav{padding:4px;gap:0}
+ nav a{padding:9px 8px;font-size:12px}
+}
+@media(max-height:680px){.welcome{display:none}}
+@media(max-width:375px){header{gap:4px}.word img{width:30px;height:30px}.join,#find{font-size:10.5px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+#scene{--halo:#35eaff}
+#scene[data-over=safe]{--halo:#ffbf00}
+#scene[data-over=schools],#scene[data-over=cat]{--halo:#ff63cb}
+#scene svg,.peek{position:absolute;z-index:2;pointer-events:none}
+#scene svg{inset:0;width:100%;height:100%}
+#scene polygon{stroke:white;stroke-width:3px;stroke-linejoin:round;fill:color-mix(in srgb,var(--halo) 13%,transparent);filter:drop-shadow(0 0 3px var(--halo)) drop-shadow(0 0 9px var(--halo))}
+.desk-card:hover{box-shadow:0 0 0 2px white,0 0 16px 7px #ff67ba}
+nav a.lit{background:#94efff;color:#211858}
+nav a.lit[href="#safe"]{background:var(--yellow)}
+.peek{top:50%;right:3vw;transform:translateY(-50%);width:min(290px,27vw);background:#211858f7;color:white;box-shadow:0 12px 40px #14084f55;padding:22px;border-radius:18px;border-top:5px solid var(--halo)}
+#scene[data-over=safe] .peek{left:3vw;right:auto}
+.peek small{color:var(--halo);font-size:12px;letter-spacing:1.3px;font-weight:bold;text-transform:uppercase}
+.peek strong{display:block;font-size:25px;letter-spacing:-.03em;margin:8px 0}
+.peek p{line-height:1.4}
+.peek span{display:block;margin-top:16px;font-size:14px;font-weight:bold;color:var(--halo)}
+@media(max-width:850px),(max-height:550px){.peek{display:none}}
+.live .intro,.live .contact,body:not(.live) :is(#scene,footer,.welcome,.start),
+body:not(.enhanced) :is(#load,#find,[data-apply],[data-film]){display:none}
+#guide{pointer-events:auto;background:#211858;color:white;font-size:14px}
+body:not(.live){background:linear-gradient(163deg,#ebddff 0,#e7f6ff 620px,#f6f4ff 990px);min-height:100vh}
+body:not(.live) main{margin:0 auto;padding:var(--bar) 0 0;pointer-events:auto;width:min(1150px,91vw)}
+body:not(.live) section{display:block;min-height:0;padding:0;scroll-margin-top:calc(var(--bar) + 18px)}
+body:not(.live) #start{min-height:0}
+.intro{padding:clamp(42px,5.5vw,82px) 0;display:grid;grid-template-columns:1fr 1.13fr;align-items:center;gap:5%}
+.intro h1{font-size:clamp(42px,5.4vw,76px);line-height:1.01;letter-spacing:-.062em;margin:16px 0 19px}
+.intro em{font-style:normal;color:var(--violet);display:block}
+.intro p{font-size:clamp(17px,1.45vw,20px);line-height:1.5;max-width:48ch}
+.intro .when{font-size:14px;font-weight:bold;color:#5231ac;text-transform:uppercase;letter-spacing:.075em}
+.preview{width:100%;height:auto;display:block;border:4px solid #211858;border-radius:18px;box-shadow:0 6px #72e3fb,0 12px #ff67ac,0 18px #5934ba,0 26px 42px #30155e33}
+.actions{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center;margin-top:26px}
+#load{gap:12px;font-size:17px;background:#4826ac;padding:.93em 1.38em;box-shadow:0 4px #241858}
+#load:hover{background:#5f36c8}
+#load:disabled{opacity:.65;cursor:wait}
+#status:not(:empty){margin-top:16px;font-size:15px;font-weight:bold}
+body:not(.live) article{width:100%;border:0;border-top:2px solid #c4bee6;border-radius:0;box-shadow:none;background:none;display:grid;grid-template-columns:38% 1fr;column-gap:6%;align-items:start;padding:40px 0;font-size:18px}
+body:not(.live) article>*{grid-column:2;justify-self:start}
+body:not(.live) article small{grid-column:1;grid-row:1;align-self:start;font-size:13px}
+body:not(.live) article h2{grid-column:1;grid-row:2 / span 6;align-self:start;max-width:16ch;font-size:clamp(30px,3.2vw,44px);margin-top:12px}
+body:not(.live) article p:first-of-type{margin-top:0;grid-row:1 / span 2}
+body:not(.live) #safe article{border-color:#e9b314}
+body:not(.live) .ufi{background:white;padding:8px;width:146px;border-radius:6px}
+.contact{padding:26px 5vw;background:#211858;text-align:center;color:white;line-height:1.7}
+.contact a{color:#9cecff;white-space:nowrap}
+@media(max-width:850px){
+ .intro{grid-template-columns:1fr;gap:30px;padding:36px 0 52px}
+ .intro h1{font-size:clamp(38px,8vw,56px)}
+ .intro p{max-width:unset}
+ .intro .when{font-size:12px}
+ .preview{max-width:620px;justify-self:center}
+ body:not(.live) main{width:min(620px,89vw)}
+ body:not(.live) article{display:block;padding:28px 0;font-size:16px}
+ body:not(.live) article h2{max-width:none;margin:8px 0 14px}
+ #guide{font-size:12px;white-space:nowrap;padding:11px 9px;flex:none}
+}
+@media(max-width:425px){
+ .actions{gap:12px 15px;font-size:14px;margin-top:19px}
+ #load{padding:.82em 1em;font-size:15px;gap:7px}
+ .intro h1{margin:12px 0 15px}
+ .intro p{font-size:16px}
+}
+</style>
+</head>
+<body>
+<div id="scene" aria-hidden="true">
+ <svg><polygon/></svg>
+ <div class="peek" hidden><small></small><strong></strong><p></p><span>Select the highlighted area to explore</span></div>
+</div>
+<header>
+ <a class="word" href="https://whimsylabs.ai/"><img src="cat.png" alt="">WhimsyLabs</a>
+ <span class="event">Bett 2027</span>
+ <button id="find" aria-label="Find stand SM72 on the Bett floorplan">⌖ &nbsp;SM72 <span> · Find us</span></button>
+ <a class="join" href="#schools">School early access</a>
+ <a class="join yellow" href="#safe">Free SafeLab pilot</a>
+</header>
+<dialog id="map" aria-labelledby="mapTitle">
+ <button class="close" aria-label="Close">×</button>
+ <small>20–22 January 2027 &nbsp; / &nbsp; Bett UK</small>
+ <h2 id="mapTitle">Find WhimsyLabs at SM72</h2>
+ <p>In Teaching &amp; Learning, look between Madlen.io (SM70) and Pass (SN73), across the aisle from Grupo Etapa Educacional.</p>
+ <figure><img alt="Local floorplan. Stand SM72 faces the aisle below SM62."><b></b></figure>
+ <button id="zoom">Show whole venue</button>
+ <p class="note">Bett UK floorplan dated 14 December 2026. Stand highlight added by WhimsyLabs.</p>
+</dialog>
+<main>
+<section id="start" aria-label="Welcome to the WhimsyLabs stand">
+ <div class="intro">
+  <div>
+   <p class="when">20–22 January 2027 &nbsp; · &nbsp; Stand SM72</p>
+   <h1>WhimsyLabs at <em>Bett 2027</em></h1>
+   <p>WhimsyLabs gives secondary pupils a virtual lab on desktop or in VR. Try a practical your own way, replay your method or explore SafeLab for colleges and apprenticeships.</p>
+   <div class="actions">
+    <button id="load"><svg width="21" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 1 22 6.5V17.5L12 23 2 17.5V6.5Z M2 6.5 12 12 22 6.5M12 12V23"/></svg>Load 3D booth</button>
+    <a href="#vr">Read the guide ↓</a>
+   </div>
+   <p id="status" role="status"></p>
+  </div>
+  <img class="preview" src="stand.webp" width="760" height="486" alt="Stand SM72 with the VR demonstration on the left and separate education and SafeLab laptops on the right.">
+ </div>
+ <div class="welcome">WhimsyLabs at Bett <span>20–22 January 2027 · Stand SM72</span></div>
+ <a class="start" href="#vr"><span aria-hidden="true">↓</span> Scroll to explore</a>
+</section>
+<section id="vr">
+ <article>
+  <small>01 &nbsp; / &nbsp; Virtual reality</small>
+  <h2>One drop too many?</h2>
+  <p>Put on the headset and try a titration. Turn the tap a little too far and watch the colour change. Can you get closer to the endpoint on your next run?</p>
+  <p>The whole class can watch the headset view on a second screen.</p>
+  <button data-film="titration">▶ &nbsp; Watch a titration</button>
+  <a href="https://whimsylabs.ai/chemistry/">Explore chemistry practicals ↗</a>
+ </article>
+</section>
+<section id="cat">
+ <article>
+  <small>02 &nbsp; / &nbsp; Whimsycat</small>
+  <h2>A nudge at the bench</h2>
+  <p>Whimsycat responds to what a pupil actually does. The pupil can act on the hint, change their method and see what happens.</p>
+  <p>There’s no open chat box. You choose when pupils get guidance and when they work independently.</p>
+  <a href="https://whimsylabs.ai/features/">See how the lab works ↗</a>
+ </article>
+</section>
+<section id="desktop">
+ <article>
+  <small>03 &nbsp; / &nbsp; Secondary science</small>
+  <h2>Your practical, their method</h2>
+  <p>Start with a curriculum practical or edit it for your class. Give each pupil a different unknown concentration and ask them to compare results. In the WhimsyLabs sandbox, pupils choose their equipment and can try a different method.</p>
+  <details><summary>How do I change a practical?</summary><p>Open a lab in the beta editor, adjust the sample or the question, then review it before assigning. Optional drafting help is available if you want it.</p></details>
+  <a class="button" href="#schools">Ask about early access</a>
+  <a href="https://whimsylabs.ai/biology/">Explore biology practicals ↗</a>
+ </article>
+</section>
+<section id="replay">
+ <article>
+  <small>04 &nbsp; / &nbsp; Teacher replay</small>
+  <h2>How did they get that result?</h2>
+  <p>Teachers can replay the steps a pupil took. Equipment choices and technique count towards the mark alongside the final answer. One reflection question draws on that pupil’s actions.</p>
+  <details open><summary>Example reflection question</summary><p>You took a pH reading straight after moving the probe. How would you check that it had settled before recording the result?</p></details>
+  <a href="https://whimsylabs.ai/ai-assessment/">Explore practical assessment ↗</a>
+ </article>
+</section>
+<section id="safe">
+ <article>
+  <small>05 &nbsp; / &nbsp; Colleges &amp; apprenticeships</small>
+  <h2>Try SafeLab for free</h2>
+  <p>SafeLab is virtual process training for adult learners. Ufi VocTech Trust funds the free pilot for colleges and training providers. Choose a spindle to measure viscosity or practise responding to a spill. Which procedure would your apprentices like to rehearse?</p>
+  <img class="ufi" src="funded.png" alt="Funded by Ufi VocTech Trust">
+  <button data-apply="safe">Apply for the free pilot</button>
+  <noscript><a href="mailto:inquiries@whimsylabs.ai?subject=Bett%20SM72%20SafeLab%20pilot">Email us about the free SafeLab pilot</a></noscript>
+  <a href="https://ufi.co.uk/voctech-directory/safelab-virtual-process-training-for-chemical-and-manufacturing-industries/">Read about the project at Ufi ↗</a>
+ </article>
+</section>
+<section id="schools">
+ <article>
+  <small>06 &nbsp; / &nbsp; February 2027</small>
+  <h2>Become a founding school</h2>
+  <p>WhimsyLabs is offering paid early access for secondary science departments from February 2027. Tell us how many pupils you’d like to start with. We’ll follow up with the practicals available, what’s coming next and a quote for your school.</p>
+  <button data-apply="schools">Register school interest</button>
+  <noscript><a href="mailto:inquiries@whimsylabs.ai?subject=Bett%20SM72%20Founding%20Schools">Email us about school early access</a></noscript>
+  <p class="note">Registering interest is free and doesn’t commit your school to buying.</p>
+  <a href="#safe">Looking for the free SafeLab pilot?</a>
+ </article>
+</section>
+</main>
+<footer>
+ <button id="guide">Read guide</button>
+ <nav aria-label="Stand tour">
+  <a href="#start" aria-label="Whole stand">⌂</a>
+  <a href="#vr">VR</a><a href="#cat">Whimsycat</a><a href="#desktop">Desktop</a><a href="#replay">Replay</a><a href="#safe">SafeLab</a><a href="#schools">Schools</a>
+ </nav>
+ <button id="motion" aria-label="Pause animations" title="Pause animations">Ⅱ</button>
+ <div id="meter"></div>
+</footer>
+<dialog id="apply" aria-labelledby="title">
+ <button class="close" aria-label="Close">×</button>
+ <small>WhimsyLabs at Bett</small><h2 id="title"></h2>
+ <p id="intro"></p>
+ <form method="dialog">
+  <label>Your name<input name="name" autocomplete="name" required maxlength="110"></label>
+  <label>Work email<input type="email" name="email" autocomplete="email" required maxlength="254"></label>
+  <label>School or organisation<input name="school" autocomplete="organization" maxlength="160" required></label>
+  <label id="numbers">Approximate pupil count (optional)<input name="pupils" type="number" min="1" max="1000000" step="1"></label>
+  <label id="course">Training area (optional)<input name="training" maxlength="240"></label>
+  <input type="checkbox" name="botcheck" hidden tabindex="-1">
+  <p class="note">For staff enquiries only. Please leave out pupil details. We’ll use these details to reply about this programme. <a href="https://whimsylabs.ai/privacy/">Privacy policy</a></p>
+  <button type="submit"></button>
+ </form>
+ <p id="receipt" role="status"></p>
+ <a id="retry" href="mailto:inquiries@whimsylabs.ai" hidden>Email the team instead</a>
+</dialog>
+<dialog id="cinema" aria-label="Practical video"><button class="close" aria-label="Close">×</button>
+ <h2>Titration</h2><video controls muted playsinline></video>
+ <p>Watch the flask as the last drops go in. When would you stop?</p>
+</dialog>
+<div class="contact">Find WhimsyLabs at SM72 in Teaching &amp; Learning, between SM70 and SN73. <a href="mailto:inquiries@whimsylabs.ai">Email the team</a> · <a href="#start">Back to the booth ↑</a></div>
+<script type="application/json" id="data">{"key":"56f94211-0d3e-48a1-a2e0-2d174b945080","hall":"hall.png","detail":"detail.png","lab":"https://res.cloudinary.com/dgrrhld5t/video/upload/q_auto/Whimsylabs_Short_1_ushm4f.webm","labFallback":"https://res.cloudinary.com/dgrrhld5t/video/upload/q_auto,f_auto/Whimsylabs_Short_1_ushm4f","titration":"/labs/titration/tour.mp4"}</script><script type="module">function w(e){let n=document.getElementById("apply"),i=n.querySelector("form"),h=i.querySelector("[type=submit]"),s=document.getElementById("receipt"),p=document.getElementById("retry"),c={schools:{title:"Founding Schools",copy:"Request details of paid school early access from February 2027. There\u2019s no commitment to buy.",action:"Register school interest"},safe:{title:"Free SafeLab pilot",copy:"For colleges and training providers. Apply to help test vocational lab training funded by Ufi VocTech Trust.",action:"Apply for the free pilot"}},l,u=!1;for(let m of document.querySelectorAll("[data-apply]"))m.onclick=()=>{if(u){n.showModal();return}let o=m.dataset.apply;l!==o&&i.reset(),l=o,n.classList.toggle("pilot",o==="safe"),document.getElementById("title").textContent=c[o].title,document.getElementById("intro").textContent=c[o].copy,h.textContent=c[o].action,document.getElementById("numbers").hidden=o!=="schools",document.getElementById("course").hidden=o!=="safe",i.hidden=!1,p.hidden=!0,s.textContent="",p.href="mailto:inquiries@whimsylabs.ai?subject="+encodeURIComponent("Bett SM72 \xB7 "+c[o].title),n.showModal()};i.onsubmit=async m=>{if(m.preventDefault(),u||i.elements.botcheck.checked)return;let o=f=>i.elements[f].value.trim();if(!o("name")||!o("school")){s.textContent="Please enter a name and organisation.";return}let g=c[l],C="Bett SM72 \xB7 "+g.title,v=g.action+" \u2014 "+(l==="safe"?"Training area: "+(o("training")||"unspecified"):"Pupils: "+(o("pupils")||"unspecified"));u=h.disabled=!0,s.textContent="Sending\u2026";try{let f=await fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({access_key:e,name:o("name"),school:o("school"),email:o("email"),subject:C,message:v,programme:l,source:"bett_sm72",botcheck:""}),signal:AbortSignal.timeout(15e3),referrerPolicy:"no-referrer"});if(!f.ok||(await f.json()).success!==!0)throw new Error;i.hidden=p.hidden=!0,i.reset(),s.textContent="Thank you. Your "+g.title+" enquiry has been sent."}catch{s.textContent="We couldn\u2019t confirm delivery. Please try again or email us."}finally{u=h.disabled=!1}}}var t=e=>document.querySelector(e),a=JSON.parse(t("#data").textContent),S=t("#map");t("#find").onclick=()=>{t("figure img").hasAttribute("src")||(t("figure img").src=a.detail),S.showModal()};t("#zoom").onclick=()=>{let e=t("figure").classList.toggle("whole");t("figure img").src=e?a.hall:a.detail,t("figure img").alt=e?"Bett UK. SM72 is in the south halls in Teaching and Learning.":"SM72 between Madlen.io and Pass.",t("#zoom").textContent=e?"Show nearby stands":"Show whole venue"};for(let e of document.querySelectorAll("dialog"))e.querySelector(".close").onclick=()=>e.close(),e.addEventListener("click",n=>{n.target===e&&n.clientX<e.getBoundingClientRect().left&&e.close()});w(a.key);var y=t("#cinema video");t("[data-film]").onclick=()=>{y.src=a.titration,t("#cinema").showModal(),y.play().catch(()=>{})};t("#cinema").onclose=()=>y.pause();var r=t("#load"),b=t("#status"),d;function k(e){d?.close(),console.warn("3D booth unavailable",e),b.textContent="The 3D booth couldn\u2019t open. You can still read the guide, watch the titration and contact us below.",r.hidden=!0}r.onclick=async()=>{r.disabled=!0,b.textContent="Opening the 3D booth\u2026";try{if(!d){let{createTour:e}=await import("./tour.js");d=await e(a,k)}d.open(),b.textContent=""}catch(e){k(e)}finally{r.disabled=!1}};t("#guide").onclick=()=>d.close();document.body.classList.add("enhanced");if(window.frameElement){let e=()=>parent.postMessage("bett-guide",location.origin),n=location.search.slice(1);for(let i of document.querySelectorAll('a[href^="https:"]'))i.target="_top";n==="tour"?(t("#guide").onclick=e,r.click()):["map","safe","schools"].includes(n)&&((n==="map"?S:t("#apply")).addEventListener("close",e),t(n==="map"?"#find":'[data-apply="'+n+'"]').click()),document.addEventListener("keydown",i=>{i.key==="Escape"&&!t("dialog[open]")&&e()})}
+</script>
+</body></html>

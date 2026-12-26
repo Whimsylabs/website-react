@@ -2,14 +2,13 @@
 /**
  * WhimsyLabs GEO MCP Server
  *
- * Provides Claude Code with tools to query and analyze SEO/GEO metrics data.
+ * Read live Google AI reports and review model answers alongside local imports.
  *
  * Tools:
  *   - get_geo_metrics: Query AI visibility data
  *   - get_gsc_performance: Query GSC data for pages/queries
  *   - compare_seo_geo: Find gaps between traditional SEO and AI visibility
  *   - get_recommendations: Get AI-powered optimization suggestions
- *   - import_geo_data: Trigger CSV import from GEO tools
  *   - get_data_status: Check status of available data
  */
 
@@ -22,6 +21,10 @@ const {
 
 const fs = require('fs');
 const path = require('path');
+const tools = require('./tools');
+const { googleAiReport } = require('../../scripts/seo-automation/google-ai-report');
+const { prompts, reviewedChecks, recordObservation } = require('../../scripts/seo-automation/geo-checks');
+const { localEvidence, snapshot } = require('./evidence');
 
 // Data directories
 const DATA_ROOT = path.join(__dirname, '../../data');
@@ -103,9 +106,7 @@ function loadGSCData(type = 'queries') {
 /**
  * Find gaps between SEO and GEO performance
  */
-function findSeoGeoGaps() {
-  const geoMetrics = loadAllGeoMetrics();
-  const gscQueries = loadGSCData('queries');
+function findSeoGeoGaps({ queries: gscQueries, inPeriod: geoMetrics }) {
 
   const gaps = {
     highSeoLowGeo: [],   // Ranking well in Google but not mentioned by AI
@@ -116,7 +117,7 @@ function findSeoGeoGaps() {
   // Build lookup maps
   const geoByQuery = new Map();
   for (const metric of geoMetrics) {
-    const key = metric.query.toLowerCase();
+    const key = metric.query.trim().toLowerCase();
     if (!geoByQuery.has(key)) {
       geoByQuery.set(key, []);
     }
@@ -126,7 +127,7 @@ function findSeoGeoGaps() {
   const seoByQuery = new Map();
   if (gscQueries && gscQueries.rows) {
     for (const row of gscQueries.rows) {
-      const key = row.keys[0].toLowerCase();
+      const key = row.keys[0].trim().toLowerCase();
       seoByQuery.set(key, row);
     }
   }
@@ -136,7 +137,7 @@ function findSeoGeoGaps() {
     const geoData = geoByQuery.get(query) || [];
     const hasMention = geoData.some(g => g.brand_mentioned);
 
-    if (seoData.clicks > 10 && seoData.position < 10 && !hasMention) {
+    if (geoData.length && seoData.clicks > 10 && Number.isFinite(seoData.position) && seoData.position < 10 && !hasMention) {
       gaps.highSeoLowGeo.push({
         query,
         seo: {
@@ -144,7 +145,7 @@ function findSeoGeoGaps() {
           impressions: seoData.impressions,
           position: seoData.position.toFixed(1)
         },
-        geo: { mentions: 0 },
+        geo: { mentions: 0, observations: geoData.length },
         recommendation: 'Create AI-friendly content for this query'
       });
     }
@@ -155,18 +156,18 @@ function findSeoGeoGaps() {
     const mentions = geoData.filter(g => g.brand_mentioned).length;
     const seoData = seoByQuery.get(query);
 
-    if (mentions > 0 && (!seoData || seoData.position > 20)) {
+    if (mentions > 0 && Number.isFinite(seoData?.position) && seoData.position > 20) {
       gaps.highGeoLowSeo.push({
         query,
         geo: {
-          mentions,
+          mentions, observations: geoData.length,
           sources: [...new Set(geoData.map(g => g.source))]
         },
-        seo: seoData ? {
+        seo: {
           clicks: seoData.clicks,
           impressions: seoData.impressions,
           position: seoData.position.toFixed(1)
-        } : { clicks: 0, impressions: 0, position: 'Not ranking' },
+        },
         recommendation: 'Optimize traditional SEO for this AI-visible query'
       });
     }
@@ -178,10 +179,7 @@ function findSeoGeoGaps() {
 /**
  * Generate optimization recommendations
  */
-function generateRecommendations() {
-  const geoMetrics = loadAllGeoMetrics();
-  const gscQueries = loadGSCData('queries');
-  const gscPages = loadGSCData('pages');
+function generateRecommendations({ recent: geoMetrics, queries: gscQueries }) {
 
   const recommendations = [];
 
@@ -351,6 +349,8 @@ function getDataStatus() {
   }
 
   const gscData = loadGSCData('queries');
+  status.seo.snapshot = snapshot(gscData);
+  status.reviewedAnswers = { count: reviewedChecks().checks };
   if (gscData) {
     status.seo.hasData = true;
     status.seo.latestFetch = gscData.fetched_at;
@@ -372,129 +372,33 @@ const server = new Server(
   }
 );
 
-// Define tools
-const tools = [
-  {
-    name: 'get_geo_metrics',
-    description: 'Query AI visibility (GEO) metrics data. Returns metrics about how WhimsyLabs appears in AI responses.',
-    inputSchema: {
-      type: 'object',
-      properties: {
-        startDate: {
-          type: 'string',
-          description: 'Start date in YYYY-MM-DD format'
-        },
-        endDate: {
-          type: 'string',
-          description: 'End date in YYYY-MM-DD format'
-        },
-        source: {
-          type: 'string',
-          enum: ['chatgpt', 'claude', 'perplexity', 'gemini', 'ai_overview', 'copilot', 'other'],
-          description: 'Filter by AI source'
-        },
-        query: {
-          type: 'string',
-          description: 'Filter by query text (partial match)'
-        },
-        limit: {
-          type: 'number',
-          description: 'Maximum number of results (default: 100)'
-        }
-      }
-    }
-  },
-  {
-    name: 'get_gsc_performance',
-    description: 'Query Google Search Console performance data for queries and pages.',
-    inputSchema: {
-      type: 'object',
-      properties: {
-        type: {
-          type: 'string',
-          enum: ['queries', 'pages'],
-          description: 'Type of data to retrieve'
-        },
-        limit: {
-          type: 'number',
-          description: 'Maximum number of results (default: 50)'
-        },
-        sortBy: {
-          type: 'string',
-          enum: ['clicks', 'impressions', 'ctr', 'position'],
-          description: 'Sort results by metric'
-        },
-        minImpressions: {
-          type: 'number',
-          description: 'Minimum impressions filter'
-        }
-      }
-    }
-  },
-  {
-    name: 'compare_seo_geo',
-    description: 'Compare SEO (Google Search) and GEO (AI visibility) performance to find gaps and opportunities.',
-    inputSchema: {
-      type: 'object',
-      properties: {}
-    }
-  },
-  {
-    name: 'get_recommendations',
-    description: 'Get AI-powered recommendations for improving SEO and GEO performance.',
-    inputSchema: {
-      type: 'object',
-      properties: {
-        priority: {
-          type: 'string',
-          enum: ['high', 'medium', 'low', 'all'],
-          description: 'Filter by priority level'
-        }
-      }
-    }
-  },
-  {
-    name: 'get_data_status',
-    description: 'Check the status of available SEO and GEO data, including file counts and latest dates.',
-    inputSchema: {
-      type: 'object',
-      properties: {}
-    }
-  }
-];
 
-// Handle list_tools request
-server.setRequestHandler(ListToolsRequestSchema, async () => {
-  return { tools };
-});
+server.setRequestHandler(ListToolsRequestSchema, async () => ({ tools }));
 
-// Handle tool calls
 server.setRequestHandler(CallToolRequestSchema, async (request) => {
   const { name, arguments: args } = request.params;
 
   try {
     switch (name) {
+      case 'get_google_ai_performance':
+        return asJson(await googleAiReport(args));
+      case 'get_geo_prompts':
+        return asJson(prompts);
+      case 'get_geo_checks':
+        return asJson(reviewedChecks(args));
+      case 'record_geo_check':
+        return asJson(recordObservation(args));
       case 'get_geo_metrics': {
-        const metrics = loadAllGeoMetrics({
-          startDate: args?.startDate,
-          endDate: args?.endDate,
-          source: args?.source,
-          query: args?.query
-        });
+        const metrics = loadAllGeoMetrics(args);
 
         const limit = args?.limit || 100;
         const limited = metrics.slice(0, limit);
 
-        return {
-          content: [{
-            type: 'text',
-            text: JSON.stringify({
-              total: metrics.length,
-              returned: limited.length,
-              metrics: limited
-            }, null, 2)
-          }]
-        };
+        return asJson({
+          total: metrics.length,
+          returned: limited.length,
+          metrics: limited
+        });
       }
 
       case 'get_gsc_performance': {
@@ -502,15 +406,10 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
         const data = loadGSCData(type);
 
         if (!data) {
-          return {
-            content: [{
-              type: 'text',
-              text: JSON.stringify({
-                error: 'No GSC data available',
-                suggestion: 'Run gsc-data-fetcher.js sample to generate test data, or fetch real data via GSC MCP'
-              }, null, 2)
-            }]
-          };
+          return asJson({
+            error: 'No GSC data available',
+            suggestion: 'For live web and AI data use get_google_ai_performance.'
+          });
         }
 
         let rows = data.rows || [];
@@ -523,91 +422,64 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
         const limit = args?.limit || 50;
         rows = rows.slice(0, limit);
 
-        return {
-          content: [{
-            type: 'text',
-            text: JSON.stringify({
-              dateRange: data.date_range,
-              fetchedAt: data.fetched_at,
-              total: data.row_count,
-              returned: rows.length,
-              rows: rows.map(r => ({
-                key: r.keys[0],
-                clicks: r.clicks,
-                impressions: r.impressions,
-                ctr: (r.ctr * 100).toFixed(2) + '%',
-                position: r.position.toFixed(1)
-              }))
-            }, null, 2)
-          }]
-        };
+        return asJson({
+          dateRange: data.date_range,
+          snapshot: snapshot(data),
+          fetchedAt: data.fetched_at,
+          total: data.row_count,
+          returned: rows.length,
+          rows: rows.map(r => ({
+            key: r.keys[0],
+            clicks: r.clicks,
+            impressions: r.impressions,
+            ctr: (r.ctr * 100).toFixed(2) + '%',
+            position: r.position.toFixed(1)
+          }))
+        });
       }
 
       case 'compare_seo_geo': {
-        const gaps = findSeoGeoGaps();
+        const data = localEvidence(loadGSCData('queries'), loadAllGeoMetrics());
+        const gaps = findSeoGeoGaps(data);
 
-        return {
-          content: [{
-            type: 'text',
-            text: JSON.stringify({
-              summary: {
-                highSeoLowGeo: gaps.highSeoLowGeo.length,
-                highGeoLowSeo: gaps.highGeoLowSeo.length
-              },
-              gaps
-            }, null, 2)
-          }]
-        };
+        return asJson({
+          evidence: data.evidence,
+          summary: data.evidence.matchedQueries ? {
+            highSeoLowGeo: gaps.highSeoLowGeo.length,
+            highGeoLowSeo: gaps.highGeoLowSeo.length
+          } : null,
+          gaps
+        });
       }
 
       case 'get_recommendations': {
-        let recommendations = generateRecommendations();
+        const data = localEvidence(loadGSCData('queries'), loadAllGeoMetrics());
+        let recommendations = generateRecommendations(data);
 
         if (args?.priority && args.priority !== 'all') {
           recommendations = recommendations.filter(r => r.priority === args.priority);
         }
 
-        return {
-          content: [{
-            type: 'text',
-            text: JSON.stringify({
-              count: recommendations.length,
-              recommendations
-            }, null, 2)
-          }]
-        };
+        return asJson({
+          evidence: data.evidence,
+          count: recommendations.length,
+          recommendations
+        });
       }
 
-      case 'get_data_status': {
-        const status = getDataStatus();
-
-        return {
-          content: [{
-            type: 'text',
-            text: JSON.stringify(status, null, 2)
-          }]
-        };
-      }
-
+      case 'get_data_status':
+        return asJson(getDataStatus());
       default:
-        return {
-          content: [{
-            type: 'text',
-            text: JSON.stringify({ error: `Unknown tool: ${name}` }, null, 2)
-          }],
-          isError: true
-        };
+        throw new Error(`Unknown tool: ${name}`);
     }
   } catch (error) {
-    return {
-      content: [{
-        type: 'text',
-        text: JSON.stringify({ error: error.message }, null, 2)
-      }],
-      isError: true
-    };
+    return { ...asJson({ error: error.message }), isError: true };
   }
 });
+
+function asJson(value) {
+  return { content: [{ type: 'text', text: JSON.stringify(value) }] };
+}
 
 // Start server
 async function main() {

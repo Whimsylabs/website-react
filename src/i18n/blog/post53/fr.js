@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 import React from "react";
 export const title = "Sciences de l'IB : simulation et investigation scientifique";
 export const description =
@@ -40,6 +41,8 @@ export const content = (
       Le mot important est <em>mêmes</em>. La voie de la simulation n'est pas une voie plus facile, ni une concession accordée aux établissements mal équipés. L'investigation doit toujours présenter une question de recherche précise, une méthodologie justifiée par l'élève, des données traitées correctement avec prise en compte des incertitudes, et une analyse qui affronte les limites de la démarche retenue. L'élève qui choisit la simulation hérite d'un ensemble particulier de limites à discuter, et les examinateurs voient immédiatement s'il y a réfléchi.
     </p>
 
+    {labFigure('lamps', 'fr')}
+
     <h2>Où une EI fondée sur la simulation est-elle réellement supérieure ?</h2>
 
     <p>
@@ -79,6 +82,8 @@ export const content = (
     <p>
       Voici le test pratique à appliquer avant de laisser une classe fonder ses EI sur une plateforme quelconque : <strong>la simulation produit-elle des données présentant une variabilité réaliste, et l'élève peut-il expliquer d'où vient cette variabilité ?</strong> Si chaque exécution renvoie le même chiffre parfaitement net, elle ne convient pas, quelles que soient ses autres qualités.
     </p>
+
+    {labFigure('record', 'fr')}
 
     <h2>Et la composante collaborative ?</h2>
 
@@ -142,7 +147,7 @@ export const content = (
         </li>
         <li>
           <a href="/fr/blog/why-traditional-virtual-labs-fail-physics-engine/">
-            Pourquoi les autres labos virtuels échouent : la solution du moteur physique
+            Le rôle du moteur physique dans un laboratoire virtuel
           </a>
         </li>
         <li>

@@ -1,3 +1,4 @@
+import { labFigure } from '../../labFigure';
 // English - post13: The Science Behind Real-Time Physics Simulations in Virtual Labs: Why Dynamic Simulations Make Learning Fun
 import React from "react";
 
@@ -25,6 +26,8 @@ export const content = (
       virtual laboratory platform available, and critically, one students
       genuinely enjoy using.
     </p>
+
+    {labFigure('move', 'en')}
 
     <h2>Why Do Dynamic Simulations Matter for Education?</h2>
 
@@ -273,6 +276,8 @@ export const content = (
       emerge naturally from student actions, creating authentic cause-and-effect
       understanding that generic feedback cannot match.
     </p>
+
+    {labFigure('terminal', 'en')}
 
     <h2>How Do We Optimize for Both Sophistication and Performance?</h2>
 
