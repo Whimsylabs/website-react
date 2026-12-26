@@ -1,5 +1,5 @@
 // Auto-generated blog data for build script
-// Generated on 2026-12-26T18:28:29.781Z
+// Generated on 2026-12-26T19:07:44.563Z
 
 module.exports = {
   "en": [
@@ -721,7 +721,11 @@ module.exports = {
       "title": "WhimsyLabs in Tech & Learning’s Best of BETT 2026",
       "description": "Tech & Learning included WhimsyLabs in its Best of BETT 2026 picks. Here’s what a teacher can see when two pupils get the same titration result.",
       "keywords": [
-        "BETT 2026\", \"Tech & Learning\", \"virtual science lab\", \"Kids Judge Bett\", \"titration"
+        "BETT 2026",
+        "Tech & Learning",
+        "virtual science lab",
+        "Kids Judge Bett",
+        "titration"
       ],
       "date": "2026-01-22",
       "hasFullTranslation": false,
@@ -1507,7 +1511,11 @@ module.exports = {
       "title": "WhimsyLabs in Tech & Learnings Best of BETT 2026",
       "description": "Tech & Learning hat WhimsyLabs für Best of BETT 2026 ausgewählt. Zwei Lernende erreichen dasselbe Titrationsergebnis auf unterschiedlichen Wegen.",
       "keywords": [
-        "BETT 2026\", \"Tech & Learning\", \"virtual science lab\", \"Kids Judge Bett\", \"titration"
+        "BETT 2026",
+        "Tech & Learning",
+        "virtual science lab",
+        "Kids Judge Bett",
+        "titration"
       ],
       "date": "2026-01-22",
       "hasFullTranslation": false,
@@ -2339,7 +2347,11 @@ module.exports = {
       "title": "WhimsyLabs dans le Best of BETT 2026 de Tech & Learning",
       "description": "Tech & Learning a retenu WhimsyLabs dans son Best of BETT 2026. Découvrez deux démarches qui aboutissent au même résultat de titrage.",
       "keywords": [
-        "BETT 2026\", \"Tech & Learning\", \"virtual science lab\", \"Kids Judge Bett\", \"titration"
+        "BETT 2026",
+        "Tech & Learning",
+        "virtual science lab",
+        "Kids Judge Bett",
+        "titration"
       ],
       "date": "2026-01-22",
       "hasFullTranslation": false,
@@ -3065,6 +3077,7 @@ module.exports = {
         "titulación virtual"
       ],
       "date": "2026-02-07",
+      "dateModified": "2026-12-26",
       "hasFullTranslation": false,
       "language": "es"
     },
@@ -3171,7 +3184,11 @@ module.exports = {
       "title": "WhimsyLabs en Best of BETT 2026 de Tech & Learning",
       "description": "Tech & Learning incluyó a WhimsyLabs en Best of BETT 2026. Descubre cómo revisar el método de dos estudiantes que obtienen el mismo resultado.",
       "keywords": [
-        "BETT 2026\", \"Tech & Learning\", \"virtual science lab\", \"Kids Judge Bett\", \"titration"
+        "BETT 2026",
+        "Tech & Learning",
+        "virtual science lab",
+        "Kids Judge Bett",
+        "titration"
       ],
       "date": "2026-01-22",
       "hasFullTranslation": false,
@@ -3908,6 +3925,7 @@ module.exports = {
         "仮想滴定"
       ],
       "date": "2026-02-07",
+      "dateModified": "2026-12-26",
       "hasFullTranslation": false,
       "language": "ja"
     },
@@ -4014,7 +4032,11 @@ module.exports = {
       "title": "Tech & Learningの「Best of BETT 2026」にWhimsyLabsが登場",
       "description": "Tech & Learningの「Best of BETT 2026」でWhimsyLabsが紹介されました。同じ滴定結果を得た2人の操作を比較してみましょう。",
       "keywords": [
-        "BETT 2026\", \"Tech & Learning\", \"virtual science lab\", \"Kids Judge Bett\", \"titration"
+        "BETT 2026",
+        "Tech & Learning",
+        "virtual science lab",
+        "Kids Judge Bett",
+        "titration"
       ],
       "date": "2026-01-22",
       "hasFullTranslation": false,

@@ -1,8 +1,10 @@
 import React from "react";
 import { HelmetProvider } from "react-helmet-async";
+import { isServerRendered } from "./hydration";
 import MetaTags from "./Components/MetaTags";
 import SchemaMarkup from "./Components/SchemaMarkup";
 import { observeSchoolActions } from "./utils/audienceEvents";
+import FreeLabDirectory from "./Components/FreeLabDirectory";
 import Blog from "./Components/Blog";
 import StudentsPage, { WaterDisplacementPage, CircuitsChallengePage, TitrationChallengePage, MicroscopyChallengePage } from "./Components/StudentsPage";
 import {
@@ -50,6 +52,7 @@ const learningPages = {
   "/gcse-required-practicals": GCSERequiredPracticalsPage,
   "/school-pricing": SchoolPricingPage,
   "/school-trial": SchoolTrialPage,
+  "/free-labs": FreeLabDirectory,
   "/free-virtual-labs": FreeLabsPage,
   "/ai-grading": GradingPage,
   "/students/water-displacement": WaterDisplacementPage,
@@ -161,12 +164,15 @@ function App(props = {}) {
     return <LandingDemo language={language} />;
   };
 
-  React.useEffect(observeSchoolActions, []);
+  React.useEffect(() => {
+    if (isServerRendered()) performance.mark?.("whimsylabs:hydrated");
+    return observeSchoolActions();
+  }, []);
 
   return (
     <HelmetProvider>
       {/* Static pages already have route-specific metadata and schema in their HTML. */}
-      {!(typeof window !== "undefined" && window.__INITIAL_ROUTE__) && <>
+      {!isServerRendered() && <>
         <MetaTags />
         <SchemaMarkup />
       </>}

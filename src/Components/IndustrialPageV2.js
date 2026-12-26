@@ -2,7 +2,7 @@ import PilotDiscussion from "./PilotDiscussion";
 import React from "react";
 import IndustrialHeader from "./IndustrialHeader";
 import IndustrialFooter from "./IndustrialFooter";
-import { Helmet } from "react-helmet-async";
+import PageHead from './PageHead';
 import "./IndustrialPageV2.css";
 
 /* IndustrialPageV2 - /industrial-v2
@@ -97,7 +97,7 @@ const Row = ({ state, name, status }) => {
 const IndustrialPageV2 = () => {
   return (
     <main className="container-fluid p-0 iv2">
-      <Helmet>
+      <PageHead>
         <title>Virtual Process &amp; Safety Training for Industry | WhimsyLabs</title>
         <meta
           name="description"
@@ -111,12 +111,7 @@ const IndustrialPageV2 = () => {
             search until a decision is made, otherwise two near-identical pages
             compete for the same terms. Remove this when v2 replaces v1. */}
         <meta name="robots" content="noindex, nofollow" />
-        {/* Fonts are imported at the top of IndustrialPageV2.css, not here.
-            build.js does not collect Helmet output (metadata is injected by
-            scripts/metadata-injector.js instead), so a stylesheet link in this
-            block would load under `npm start` and silently vanish from the
-            static build. That is the same failure v1 has with Poppins. */}
-      </Helmet>
+      </PageHead>
 
       <IndustrialHeader />
 

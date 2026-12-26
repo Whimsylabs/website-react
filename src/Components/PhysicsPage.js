@@ -1,4 +1,5 @@
 import React, { useEffect, useRef } from "react";
+import SubjectMedia from './miniLabs/SubjectMedia';
 import "./SubjectLab.css";
 import "./PhysicsPage.css";
 import journeys from "../i18n/journeys.json";
@@ -23,7 +24,7 @@ const PhysicsPage = ({ t, currentLang }) => {
   useEffect(() => initSubjectLab(pageRef.current), []);
 
   const featured = [
-    { key: "circuits", shot: "/images/Sandbox.jpg", hue: "#d97706", soft: "rgba(217, 119, 6, 0.14)" },
+    { key: "circuits", shot: "/labs/circuits/preview.webp", hue: "#d97706", soft: "rgba(217, 119, 6, 0.14)" },
     { key: "mechanics", shot: "/images/handGrabbingSmall.png", hue: "#0e8fc7", soft: "rgba(20, 183, 255, 0.14)" },
     { key: "waves", shot: "/images/Challenges.jpg", hue: "#c2107a", soft: "rgba(224, 27, 132, 0.12)" },
     { key: "optics", shot: "/images/finalLab.png", hue: "#6d4ae0", soft: "rgba(109, 74, 224, 0.13)" },
@@ -92,19 +93,21 @@ const PhysicsPage = ({ t, currentLang }) => {
                   <a href={getLocalizedPath("/school-trial/", language) + "?from=physics"} className="lab-btn">
                     {(journeys[language] || journeys.en).trial}
                   </a>
-                  <a href={getLocalizedPath("/students/circuits/", language)} className="lab-btn-ghost">
+                  <a href={getLocalizedPath("/students/circuits/", language) + "#mini-lab"} className="lab-btn-ghost">
                     {extra.action}
                   </a>
                 </div>
               </div>
               <div className="lab-hero-art" aria-hidden="true">
                 <figure className="lab-shot">
-                  <img src="/labs/circuits/preview.webp" alt="" loading="eager" />
+                  <img src="/labs/circuits/preview.webp" alt="" loading="lazy" />
                 </figure>
               </div>
             </div>
           </div>
         </section>
+
+        <SubjectMedia subject="physics" language={language} />
 
         {/* ---- Overview ---- */}
         <section className="lab-band lab-band--light" data-lab-band="light" data-lab-section>
@@ -254,7 +257,7 @@ const PhysicsPage = ({ t, currentLang }) => {
               </div>
               <div className="section-visual animate-on-scroll">
                 <figure className="lab-figure">
-                  <img src="/images/handGrabbingSmall.png" alt={extra.labImageAlt} loading="lazy" />
+                  <img src="/labs/subjects/physics.webp" alt={extra.labImageAlt} loading="lazy" />
                   <figcaption>{extra.featureNote}</figcaption>
                 </figure>
               </div>

@@ -2,7 +2,7 @@ import launch from '../i18n/launch.json';
 import journeys from '../i18n/journeys.json';
 import React, { useEffect, useState } from 'react';
 // Removed React Router - using direct HTML links
-import { Helmet } from 'react-helmet-async';
+import PageHead from './PageHead';
 import './Blog.css';
 import BubbleContainer from './BubbleContainer';
 import Header from './Header';
@@ -130,7 +130,7 @@ function renderBlogPost(post, nextPost, prevPost, formatDate, language) {
   const cta = POST_CTA_TEXT[language] || POST_CTA_TEXT.en;
   return (
     <main className="container-fluid text-center p-0">
-      <Helmet>
+      <PageHead>
         <title>{post.title} | WhimsyLabs Blog</title>
         <meta name="description" content={post.description} />
         {post.keywords && (
@@ -142,7 +142,7 @@ function renderBlogPost(post, nextPost, prevPost, formatDate, language) {
         <meta property="og:type" content="article" />
         <meta property="article:published_time" content={post.date} />
         {post.dateModified && <meta property="article:modified_time" content={post.dateModified} />}
-      </Helmet>
+      </PageHead>
       <Header currentLang={language} />
       <BubbleContainer speed={50} restrictOverflow={true} bubbleCount={3}>
         <div id="main-content" className="blog-container">

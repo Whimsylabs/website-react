@@ -33,7 +33,7 @@ export const content = (
     <p>最後の数滴の前に、予想する変化をペアで説明します。流量を落とし、滴下の合間に色を確認したでしょうか。</p>
     <p>シミュレーションで手順を考え、教師の指導のもとで実際のガラス器具も扱います。別の題材として、回路の電球を一つ外したときの結果も予想してみましょう。</p>
     <ul>
-      <li><a href="/jp/free-virtual-labs/">無料の実験を探す</a></li>
+      <li><a href="/jp/free-labs/">無料の実験を探す</a></li>
       <li><a href="https://pisa-framework.oecd.org/science-2025/">OECDの科学的探究の評価枠組み</a></li>
     </ul>
   </div>

@@ -1,0 +1,202 @@
+{
+  "en": {
+    "open": "Explore in 3D",
+    "loading": "Loading…",
+    "unavailable": "The 3D view could not load. Try again.",
+    "left": "Rotate left",
+    "right": "Rotate right",
+    "drag": "Drag to rotate",
+    "biology": {
+      "title": "Switching microscope objectives",
+      "caption": "Watch the nosepiece turn and the stage move beneath the objective.",
+      "name": "Microscope",
+      "action": "Change lens",
+      "settings": [
+        "2×",
+        "4×",
+        "10×"
+      ]
+    },
+    "chemistry": {
+      "title": "Spot the titration endpoint",
+      "caption": "Watch the pink indicator fade as acid enters the swirling flask. When does the last trace of pink disappear?",
+      "name": "Conical flask",
+      "action": "Compare colours",
+      "settings": [
+        "Before the endpoint",
+        "At the endpoint"
+      ]
+    },
+    "physics": {
+      "title": "What makes the lamp brighter?",
+      "caption": "Follow the wires from the power supply to the lamp, then watch the voltmeter as the lamp brightens.",
+      "name": "6 V lamp",
+      "action": "Change voltage",
+      "settings": [
+        "3 V",
+        "6 V",
+        "0 V"
+      ]
+    }
+  },
+  "es": {
+    "open": "Explorar en 3D",
+    "loading": "Cargando…",
+    "unavailable": "No se pudo cargar la vista 3D. Vuelve a intentarlo.",
+    "left": "Girar a la izquierda",
+    "right": "Girar a la derecha",
+    "drag": "Arrastra para girar",
+    "biology": {
+      "title": "Cambio de objetivo",
+      "caption": "Observa cómo gira el revólver y se mueve la platina bajo el objetivo.",
+      "name": "Microscopio",
+      "action": "Cambiar objetivo",
+      "settings": [
+        "2×",
+        "4×",
+        "10×"
+      ]
+    },
+    "chemistry": {
+      "title": "Identifica el punto final de la valoración",
+      "caption": "El indicador rosa se aclara al añadir ácido mientras se agita el matraz. ¿Cuándo desaparece el último rastro de rosa?",
+      "name": "Matraz Erlenmeyer",
+      "action": "Comparar colores",
+      "settings": [
+        "Antes del punto final",
+        "En el punto final"
+      ]
+    },
+    "physics": {
+      "title": "¿Por qué brilla más la bombilla?",
+      "caption": "Sigue los cables desde la fuente de alimentación hasta la bombilla y observa el voltímetro mientras aumenta el brillo.",
+      "name": "Bombilla de 6 V",
+      "action": "Cambiar tensión",
+      "settings": [
+        "3 V",
+        "6 V",
+        "0 V"
+      ]
+    }
+  },
+  "fr": {
+    "open": "Explorer en 3D",
+    "loading": "Chargement…",
+    "unavailable": "La vue 3D n’a pas pu se charger. Réessayez.",
+    "left": "Tourner à gauche",
+    "right": "Tourner à droite",
+    "drag": "Glissez pour tourner",
+    "biology": {
+      "title": "Changer d’objectif",
+      "caption": "Observez la rotation de la tourelle et le déplacement de la platine sous l’objectif.",
+      "name": "Microscope",
+      "action": "Changer d’objectif",
+      "settings": [
+        "2×",
+        "4×",
+        "10×"
+      ]
+    },
+    "chemistry": {
+      "title": "Repérez la fin du titrage",
+      "caption": "La teinte rose pâlit à mesure que l’acide entre dans la fiole en mouvement. Quand la dernière trace de rose disparaît-elle ?",
+      "name": "Erlenmeyer",
+      "action": "Comparer les couleurs",
+      "settings": [
+        "Avant le virage",
+        "Au virage"
+      ]
+    },
+    "physics": {
+      "title": "Pourquoi la lampe brille-t-elle davantage ?",
+      "caption": "Suivez les fils de l’alimentation à la lampe, puis observez le voltmètre quand la lampe brille davantage.",
+      "name": "Lampe de 6 V",
+      "action": "Changer la tension",
+      "settings": [
+        "3 V",
+        "6 V",
+        "0 V"
+      ]
+    }
+  },
+  "de": {
+    "open": "In 3D erkunden",
+    "loading": "Wird geladen…",
+    "unavailable": "Die 3D-Ansicht konnte nicht geladen werden. Bitte erneut versuchen.",
+    "left": "Nach links drehen",
+    "right": "Nach rechts drehen",
+    "drag": "Zum Drehen ziehen",
+    "biology": {
+      "title": "Objektivwechsel am Mikroskop",
+      "caption": "Beobachte, wie sich der Objektivrevolver dreht und der Objekttisch unter dem Objektiv bewegt.",
+      "name": "Mikroskop",
+      "action": "Objektiv wechseln",
+      "settings": [
+        "2×",
+        "4×",
+        "10×"
+      ]
+    },
+    "chemistry": {
+      "title": "Den Endpunkt der Titration erkennen",
+      "caption": "Beim Schwenken des Kolbens wird die rosa Lösung mit jedem Tropfen Säure heller. Wann verschwindet der letzte Rosaton?",
+      "name": "Erlenmeyerkolben",
+      "action": "Farben vergleichen",
+      "settings": [
+        "Vor dem Endpunkt",
+        "Am Endpunkt"
+      ]
+    },
+    "physics": {
+      "title": "Warum leuchtet die Lampe heller?",
+      "caption": "Folge den Kabeln vom Netzgerät zur Lampe. Beobachte das Voltmeter, während die Lampe heller leuchtet.",
+      "name": "6-V-Lampe",
+      "action": "Spannung ändern",
+      "settings": [
+        "3 V",
+        "6 V",
+        "0 V"
+      ]
+    }
+  },
+  "jp": {
+    "open": "3Dで見る",
+    "loading": "読み込み中…",
+    "unavailable": "3D表示を読み込めませんでした。もう一度お試しください。",
+    "left": "左に回す",
+    "right": "右に回す",
+    "drag": "ドラッグで回転",
+    "biology": {
+      "title": "対物レンズの切り替え",
+      "caption": "レボルバーが回転し、対物レンズの下でステージが動く様子を観察しましょう。",
+      "name": "顕微鏡",
+      "action": "レンズを替える",
+      "settings": [
+        "2倍",
+        "4倍",
+        "10倍"
+      ]
+    },
+    "chemistry": {
+      "title": "滴定の終点を見つけよう",
+      "caption": "フラスコを振り混ぜながら酸を加えると、指示薬のピンク色が薄くなります。色が完全に消えるのはいつでしょうか。",
+      "name": "三角フラスコ",
+      "action": "色を比べる",
+      "settings": [
+        "終点の前",
+        "終点"
+      ]
+    },
+    "physics": {
+      "title": "電球が明るくなるのはなぜ？",
+      "caption": "電源から電球まで配線をたどり、電球が明るくなるにつれて電圧計の値がどう変わるか観察しましょう。",
+      "name": "6 Vの電球",
+      "action": "電圧を変える",
+      "settings": [
+        "3 V",
+        "6 V",
+        "0 V"
+      ]
+    }
+  }
+}

@@ -1,44 +1,14 @@
-import {
-  CircleGeometry, CylinderGeometry, Group, LatheGeometry, Mesh, MeshPhongMaterial,
-  OrthographicCamera, Scene, TorusGeometry, Vector2, WebGLRenderer,
-} from 'three';
+import { Group, OrthographicCamera, Scene, WebGLRenderer } from 'three';
+import { makeFlask } from './flaskObject';
 import { makeMicroscope } from './microscopeObject';
 import { lightBench } from './benchParts';
 import { makeBulb } from './bulbObject';
-import apparatus from './apparatus.json';
 
 // One small drawing buffer shared across all visible models. Each host keeps its
 // last frame in a plain canvas. No scrolling render loop or full-window buffer.
 let renderer;
 let users = 0;
 const size = 256;
-
-function flask(diluted) {
-  const { profile } = apparatus;
-  const group = new Group();
-  group.scale.setScalar(4);
-  function add(geometry, color, y, opacity = 1) {
-    const part = new Mesh(geometry, new MeshPhongMaterial({
-      color, shininess: 54, specular: 0xdddfff, opacity, transparent: opacity < 1,
-      depthWrite: opacity === 1,
-    }));
-    part.position.y = y;
-    group.add(part);
-    return part;
-  }
-  const [r, base] = profile[0];
-  const [rim, top] = profile.at(-1);
-  const liquid = diluted === undefined ? 0xe452ba : diluted ? 0x76ccff : 0x546dee;
-  const height = diluted ? 0.036 : 0.024;
-  const radius = 0.036 - height * 0.39;
-  add(new LatheGeometry(profile.map(p => new Vector2(...p)), 26), 0x99d4ff, 0, 0.36);
-  add(new CylinderGeometry(radius, 0.036, height, 26, 1, true), liquid, base + 0.003 + height / 2);
-  add(new CircleGeometry(radius, 26), liquid, base + height + 0.003).rotation.x = -Math.PI / 2;
-  for (const [radius, y] of [[r, base], [rim, top], [rim, top - 0.006]]) {
-    add(new TorusGeometry(radius, 0.0014, 5, 28), 0x59649c, y).rotation.x = Math.PI / 2;
-  }
-  return group;
-}
 
 export function attach(host, kind, diluted) {
   const canvas = document.createElement('canvas');
@@ -47,7 +17,7 @@ export function attach(host, kind, diluted) {
   if (!context) throw new Error('No display canvas');
   const microscope = kind === 'microscope';
   const lamp = kind === 'lamp' ? makeBulb() : null;
-  const object = microscope ? makeMicroscope().root : lamp ? new Group() : flask(diluted);
+  const object = microscope ? makeMicroscope().root : lamp ? new Group() : makeFlask(diluted).root;
   if (lamp) {
     object.add(lamp.root);
     lamp.root.position.y = -0.16;

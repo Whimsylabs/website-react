@@ -33,7 +33,7 @@ export const content = (
     <p>In the next supervised practical, pause before the last few drops. Let the pupil tell a partner what change to look for, then watch their hands. Did they slow down and check the flask between additions? Can they explain why a plausible number alone will not settle the question?</p>
     <p>A simulation gives another chance to reason about the method. Pupils still need time to handle real glassware and teachers need to see them do it. For another way to practise interpreting evidence, give the class two circuits and ask what happens when one lamp is removed.</p>
     <ul>
-      <li><a href="/free-virtual-labs/">Explore the free virtual labs</a></li>
+      <li><a href="/free-labs/">Explore the free virtual labs</a></li>
       <li><a href="https://pisa-framework.oecd.org/science-2025/">OECD science framework for planning and evaluating investigations</a></li>
     </ul>
   </div>

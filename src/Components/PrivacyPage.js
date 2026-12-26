@@ -2,7 +2,7 @@ import React from 'react';
 import Header from './Header';
 import Footer from './Footer';
 import './PrivacyPage.css';
-import { Helmet } from 'react-helmet-async';
+import PageHead from './PageHead';
 import withTranslation from './withTranslation';
 import practicalEmails from '../i18n/practicalEmails.json';
 import { leavePracticalsUrl } from '../utils/subscribeToPracticals';
@@ -11,11 +11,11 @@ const PrivacyPage = ({ t, currentLang, language }) => {
   const emailCopy = practicalEmails[language || currentLang] || practicalEmails.en;
   return (
     <main className="container-fluid text-center p-0">
-      <Helmet>
+      <PageHead>
         <title>{t('privacy.title')}</title>
         <meta name="description" content={t('privacy.description')} />
         <meta name="keywords" content="WhimsyLabs privacy policy, data protection, GDPR compliance, COPPA compliance, student data privacy, educational software privacy, DPA" />
-      </Helmet>
+      </PageHead>
       <Header currentLang={language} />
       <div id="main-content" className="privacy-page">
         <div className="container py-5">

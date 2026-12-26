@@ -1,4 +1,5 @@
 import React, { useEffect, useRef } from "react";
+import SubjectMedia from './miniLabs/SubjectMedia';
 import "./SubjectLab.css";
 import "./BiologyPage.css";
 import journeys from "../i18n/journeys.json";
@@ -24,8 +25,8 @@ const BiologyPage = ({ t, currentLang }) => {
   useEffect(() => initSubjectLab(pageRef.current), []);
 
   const featured = [
-    { key: "microscopy", shot: "/images/microscope.webp", hue: "#047857", soft: "rgba(14, 159, 110, 0.14)" },
-    { key: "dissection", shot: "/images/kidney_barclays.jpg", hue: "#c2107a", soft: "rgba(224, 27, 132, 0.12)" },
+    { key: "microscopy", shot: "/labs/microscopy/preview.webp", hue: "#047857", soft: "rgba(14, 159, 110, 0.14)" },
+    { key: "dissection", shot: "/labs/kidney/open.webp", hue: "#c2107a", soft: "rgba(224, 27, 132, 0.12)" },
     { key: "dna", shot: "/images/Sandbox.jpg", hue: "#6d4ae0", soft: "rgba(109, 74, 224, 0.13)" },
     { key: "photosynthesis", shot: "/images/potato.jpg", hue: "#b45309", soft: "rgba(245, 158, 11, 0.16)" },
   ];
@@ -83,13 +84,13 @@ const BiologyPage = ({ t, currentLang }) => {
                 </div>
               </div>
               <div className="lab-hero-art" aria-hidden="true">
-                <figure className="lab-shot">
-                  <img src="/images/kidney_barclays.jpg" alt="" loading="eager" />
-                </figure>
+                <img loading="lazy" className="lab-kidney" src="/labs/kidney/open.webp" alt="" width="640" height="564" />
               </div>
             </div>
           </div>
         </section>
+
+        <SubjectMedia subject="biology" language={language} />
 
         <Kidney language={language} />
 
@@ -229,7 +230,7 @@ const BiologyPage = ({ t, currentLang }) => {
               </div>
               <div className="section-visual animate-on-scroll">
                 <figure className="lab-figure">
-                  <img src="/images/kidney_barclays.jpg" alt={extra.dissectionImageAlt} loading="lazy" />
+                  <img src="/labs/kidney/open.webp" alt={kidney[language].title} loading="lazy" />
                   <figcaption>{extra.featureNote}</figcaption>
                 </figure>
               </div>
