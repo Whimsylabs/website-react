@@ -37,8 +37,8 @@ const EXTRA = {
         a: "That is the point: reactions too hazardous or expensive for a school lab, concentrated acids, vigorous combustion, are fully simulated, complete with realistic hazards and consequences, so students build real risk awareness with zero real risk.",
       },
       {
-        q: "Do simulated titrations behave like real ones?",
-        a: "Yes. Reactions run on simulated chemistry over time, determined by molarity, pH, and reactivity, with impurities and sample-to-sample variation, so no two runs are identical, just like a real bench.",
+        q: "What can I practise in the free titration simulator?",
+        a: "Control the last few drops, swirl the flask and record the burette reading when the pink colour disappears. The free challenge uses the same prepared sample and 0.05 mL drops each time. In the school lab, teachers can vary the samples.",
       },
     ],
     guideTitle: "Read the Teacher's Guide",
@@ -82,8 +82,8 @@ const EXTRA = {
         a: "Esa es la idea: las reacciones demasiado peligrosas o costosas para un laboratorio escolar, ácidos concentrados, combustiones vigorosas, están totalmente simuladas, con riesgos y consecuencias realistas, para que el alumnado desarrolle conciencia del riesgo sin riesgo real.",
       },
       {
-        q: "¿Las titulaciones simuladas se comportan como las reales?",
-        a: "Sí. Las reacciones se ejecutan con química simulada en el tiempo, según molaridad, pH y reactividad, con impurezas y variación entre muestras, de modo que no hay dos ensayos idénticos, igual que en un banco real.",
+        q: "¿Qué puedo practicar gratis en el simulador de química?",
+        a: "Puedes practicar el final de una valoración ácido-base. Regula el goteo, agita el matraz y anota la lectura de la bureta cuando desaparezca el color rosa. El reto usa siempre la misma muestra y gotas de 0,05 mL. En el laboratorio para centros educativos, el profesorado puede variar las muestras.",
       },
     ],
     guideTitle: "Lea la guía para docentes",
@@ -125,8 +125,8 @@ const EXTRA = {
         a: "C'est tout l'intérêt : les réactions trop dangereuses ou coûteuses pour un laboratoire scolaire, acides concentrés, combustions vives, sont entièrement simulées, avec des risques et conséquences réalistes, pour développer une vraie conscience du risque sans danger réel.",
       },
       {
-        q: "Les titrages simulés se comportent-ils comme les vrais ?",
-        a: "Oui. Les réactions reposent sur une chimie simulée dans le temps, selon la molarité, le pH et la réactivité, avec impuretés et variations entre échantillons, si bien que deux essais ne sont jamais identiques, comme sur une vraie paillasse.",
+        q: "Que puis-je faire dans le simulateur de titrage gratuit ?",
+        a: "Réglez le débit, agitez l’erlenmeyer et relevez le volume sur la burette quand la couleur rose disparaît. Le défi utilise le même échantillon et des gouttes de 0,05 mL à chaque essai. Dans le laboratoire scolaire, les enseignants peuvent faire varier les échantillons.",
       },
     ],
     guideTitle: "Lire le guide de l'enseignant",
@@ -168,8 +168,8 @@ const EXTRA = {
         a: "Genau darum geht es: Reaktionen, die für ein Schullabor zu gefährlich oder zu teuer sind, konzentrierte Säuren, heftige Verbrennungen, sind vollständig simuliert, mit realistischen Gefahren und Konsequenzen. So entsteht echtes Risikobewusstsein ohne echtes Risiko.",
       },
       {
-        q: "Verhalten sich simulierte Titrationen wie echte?",
-        a: "Ja. Reaktionen laufen auf simulierter Chemie in Echtzeit ab, bestimmt durch Molarität, pH-Wert und Reaktivität, mit Verunreinigungen und Probenstreuung. Keine zwei Durchläufe sind identisch, genau wie an einer echten Laborbank.",
+        q: "Was kann ich im kostenlosen Titrationssimulator üben?",
+        a: "Regulieren Sie den Tropfenfluss, schwenken Sie den Kolben und lesen Sie die Bürette ab, sobald die rosa Farbe verschwindet. Die Übung verwendet immer dieselbe Probe und Tropfen von 0,05 mL. Im virtuellen Schullabor können Lehrkräfte die Proben variieren.",
       },
     ],
     guideTitle: "Lehrkräfte-Leitfaden lesen",
@@ -211,8 +211,8 @@ const EXTRA = {
         a: "それこそが目的です。濃酸や激しい燃焼など、学校の実験室では危険すぎる・高価すぎる反応も完全にシミュレートされ、現実的な危険と結果を再現します。実際のリスクなしに、本物のリスク意識を育てます。",
       },
       {
-        q: "シミュレートされた滴定は実物と同じように振る舞いますか？",
-        a: "はい。反応はモル濃度・pH・反応性に基づく化学シミュレーションで時間経過とともに進行し、不純物や試料間のばらつきも再現されるため、実際の実験台と同様、二つとして同じ結果にはなりません。",
+        q: "無料の化学実験シミュレーションでは何ができますか？",
+        a: "中和滴定の終点を見極める練習ができます。滴下の速さを調節し、三角フラスコを振り混ぜて、ピンク色が消えたらビュレットの目盛りを記録します。無料の課題では試料は毎回同じで、1滴は0.05 mLです。学校向けの実験室では先生が試料の条件を変えられます。",
       },
     ],
     guideTitle: "教師向けガイドを読む",
@@ -269,6 +269,7 @@ const HAZARD_HUES = [
 const ChemistryPage = ({ t, language }) => {
   const locale = language === "ja" ? "jp" : language;
   const guide = journeys[locale];
+  const titrationUrl = getLocalizedPath("/students/titration/", locale) + "#mini-lab";
   const extra = { ...EXTRA[locale], ...labCopy[locale] };
   const eb = extra.eyebrows;
   const pageRef = useRef(null);
@@ -327,7 +328,7 @@ const ChemistryPage = ({ t, language }) => {
                 <a href={getLocalizedPath("/school-trial/", language) + '?from=chemistry'} className="lab-btn">
                   {guide.trial}
                 </a>
-                <a href={getLocalizedPath("/students/titration/", language)} className="lab-btn-ghost">
+                <a href={titrationUrl} className="lab-btn-ghost">
                   {guide.titrate}
                 </a>
               </div>
@@ -497,7 +498,7 @@ const ChemistryPage = ({ t, language }) => {
                   </div>
                 </div>
 
-                <a className="lab-btn" style={{ marginTop: "18px" }} href={getLocalizedPath("/students/titration/", language)}>
+                <a className="lab-btn" style={{ marginTop: "18px" }} href={titrationUrl}>
                   {guide.titrate} →
                 </a>
               </div>
@@ -572,7 +573,7 @@ const ChemistryPage = ({ t, language }) => {
                         </div>
                         <figure className="lab-shot">
                           <img src={f.shot} alt={f.key === "titration" ? guide.titrate : extra.capture} loading="lazy" />
-                          <figcaption>{f.key === "titration" ? <a style={{color: "white"}} href={getLocalizedPath("/students/titration/", language)}>{guide.titrate} →</a> : extra.capture}</figcaption>
+                          <figcaption>{f.key === "titration" ? <a style={{color: "white"}} href={titrationUrl}>{guide.titrate} →</a> : extra.capture}</figcaption>
                         </figure>
                       </div>
                     </div>

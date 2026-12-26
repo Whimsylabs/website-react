@@ -61,22 +61,13 @@ export const content = (
       Aquí están los escenarios específicos donde los laboratorios virtuales de química agregan más valor.
     </p>
 
-    <h3>Titulaciones</h3>
+    <h3>Titulación ácido-base</h3>
     <p>
-      Las titulaciones son perfectas para la práctica virtual. La técnica es genuinamente difícil. Los estudiantes necesitan coordinar el movimiento circular, la adición gota a gota y el reconocimiento del punto final simultáneamente. La mayoría de los estudiantes fallan en sus primeros intentos.
+      En el <a href="/es/chemistry/">laboratorio virtual de química</a>, muestra a la clase cómo desaparece el color rosa al agitar el matraz. Pide al grupo que decida cuándo cerraría la llave de la bureta.
     </p>
     <p>
-      En un laboratorio físico, esto significa reactivos desperdiciados y estudiantes frustrados que se quedan sin tiempo. En un laboratorio virtual, los estudiantes pueden practicar hasta que la coordinación se vuelva automática. Cuando pasan al equipo real, ya saben lo que están haciendo.
+      Después, cada estudiante puede <a href="/es/students/titration/#mini-lab">practicar gratis las últimas gotas de la titulación en 3D</a>. En este ejercicio, cada gota equivale a 0,05 mL. Si dos lecturas difieren en 0,10 mL, ¿cuántas gotas las separan?
     </p>
-    <p>
-      Integración práctica:
-    </p>
-    <ul>
-      <li>Asigna práctica de titulación virtual como tarea antes de la práctica real</li>
-      <li>Establece una precisión objetivo (por ejemplo, dentro de 0.5 ml del punto final esperado) que los estudiantes deben alcanzar antes de su sesión de laboratorio</li>
-      <li>Usa la versión virtual para demostrar la técnica al inicio de la clase</li>
-      <li>Haz que los estudiantes que terminen temprano en laboratorios reales hagan variaciones virtuales más desafiantes</li>
-    </ul>
 
     <h3>Prácticas de reacciones</h3>
     <p>

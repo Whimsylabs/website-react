@@ -1165,17 +1165,17 @@ const translations = {
       description: "Laboratorios virtuales accesibles: controles adaptables, texto a voz, ritmo propio y evidencias para alumnado con necesidades especiales.",
     },
     chemistry: {
-      title: "Laboratorio virtual de química | Valoración en 3D | WhimsyLabs",
-      description: "Prueba el simulador de química gratis. Regula el goteo de la bureta, agita el matraz y observa cuándo desaparece el color rosa en una valoración.",
+      title: "Laboratorio virtual de química | Titulación gratis en 3D | WhimsyLabs",
+      description: "Prueba el simulador de química gratis y sin registro. Regula la bureta, agita el matraz y detecta el punto final de una titulación ácido-base en 3D.",
       hero: {
-        title: "Laboratorio Virtual de Química para Escuelas",
-        subtitle: "Experimentos de química seguros y atractivos con simulaciones físicas realistas. Desde titulaciones hasta reacciones de combustión, todo sin riesgos.",
+        title: "Laboratorio virtual de química para escuelas",
+        subtitle: "¿En qué gota desaparece el color rosa? Practica una titulación ácido-base en el simulador de química 3D. El reto es gratis y no requiere registro.",
         cta: "Solicitar Demo",
         ctaSecondary: "Ver Características",
       },
       intro: {
-        title: "Transforma la Educación en Química",
-        text1: "La química es práctica por naturaleza. Pero los laboratorios tradicionales enfrentan desafíos: equipos limitados, preocupaciones de seguridad, restricciones de tiempo e imposibilidad de repetir experimentos costosos.",
+        title: "¿Cambia el resultado si el matraz está mojado?",
+        text1: "El matraz contiene 25 mL de ácido. Si añades 10 mL de agua destilada, ¿necesitarás más base para neutralizarlo? Haz una predicción y compara las dos lecturas.",
         text2: "El laboratorio virtual de química de WhimsyLabs resuelve estos problemas con simulaciones precisas que permiten a los estudiantes practicar titulaciones, observar reacciones y explorar estructuras moleculares, de forma segura y tantas veces como necesiten.",
       },
       experiments: {
@@ -1776,14 +1776,14 @@ const translations = {
       title: "Laboratoire virtuel de chimie | Titrage en 3D | WhimsyLabs",
       description: "Essayez gratuitement un titrage en 3D. Réglez le débit de la burette, agitez la fiole et repérez le moment où la couleur rose disparaît.",
       hero: {
-        title: "Laboratoire Virtuel de Chimie pour Écoles",
-        subtitle: "Des expériences de chimie sûres et engageantes avec des simulations physiques réalistes. Des titrages aux réactions de combustion, le tout sans danger.",
+        title: "Laboratoire virtuel de chimie pour la classe",
+        subtitle: "À quelle goutte la couleur rose disparaît-elle ? Réglez la burette et agitez l’erlenmeyer dans cette simulation de titrage en 3D, gratuite et sans inscription.",
         cta: "Réserver une Démo",
         ctaSecondary: "Voir les Fonctionnalités",
       },
       intro: {
-        title: "Transformez l'Enseignement de la Chimie",
-        text1: "La chimie est pratique par nature. Mais les laboratoires traditionnels font face à des défis: équipement limité, préoccupations de sécurité, contraintes de temps et impossibilité de répéter des expériences coûteuses.",
+        title: "Un erlenmeyer mouillé change-t-il le résultat ?",
+        text1: "Ajoutez 10 mL d’eau distillée à 25 mL de solution acide. Faudra-t-il plus de base pour la neutraliser ? Faites une prédiction avant de comparer les deux volumes.",
         text2: "Le laboratoire virtuel de chimie WhimsyLabs résout ces problèmes avec des simulations précises permettant aux étudiants de pratiquer les titrages, observer les réactions et explorer les structures moléculaires, en toute sécurité et autant de fois que nécessaire.",
       },
       experiments: {
@@ -2385,13 +2385,13 @@ const translations = {
       description: "Üben Sie eine Titration kostenlos im Browser. Drehen Sie den Hahn der Bürette, schwenken Sie den Kolben und beobachten Sie, wann die rosa Farbe verschwindet.",
       hero: {
         title: "Virtuelles Chemielabor für Schulen",
-        subtitle: "Sichere, ansprechende Chemieexperimente mit realistischen Physiksimulationen. Von Titrationen bis Verbrennungsreaktionen, alles ohne Gefahren.",
+        subtitle: "Bei welchem Tropfen verschwindet die rosa Farbe? Üben Sie die letzten Tropfen einer Titration in der kostenlosen 3D-Simulation direkt im Browser, ohne Anmeldung.",
         cta: "Demo Buchen",
         ctaSecondary: "Funktionen Ansehen",
       },
       intro: {
-        title: "Chemieunterricht Transformieren",
-        text1: "Chemie ist von Natur aus praktisch. Aber traditionelle Labore stehen vor Herausforderungen: begrenzte Ausrüstung, Sicherheitsbedenken, Zeitbeschränkungen und die Unmöglichkeit, teure Experimente zu wiederholen.",
+        title: "Ändert ein nasser Kolben das Ergebnis?",
+        text1: "Geben Sie zu 25 mL Säurelösung 10 mL destilliertes Wasser. Brauchen Sie jetzt mehr Lauge zur Neutralisation? Stellen Sie eine Vermutung auf und vergleichen Sie die Messwerte.",
         text2: "Das virtuelle Chemielabor von WhimsyLabs löst diese Probleme mit physikalisch genauen Simulationen, die Schülern ermöglichen, Titrationen zu üben, Reaktionen zu beobachten und Molekülstrukturen zu erkunden, sicher und so oft wie nötig.",
       },
       experiments: {
@@ -3070,17 +3070,17 @@ const translations = {
       description: "操作の再割り当て、音声読み上げ、自分のペースで進められる実習など、特別な支援を要する生徒のために設計されたバーチャル理科実験室です。",
     },
     chemistry: {
-      title: "バーチャル化学実験室 | 無料の3D滴定シミュレーション | WhimsyLabs",
-      description: "ブラウザで滴定を無料体験。ビュレットのコックを調節し、三角フラスコを振り混ぜながら、最後の一滴でピンク色が消える瞬間を見極めましょう。授業で実験操作を評価する方法も紹介します。",
+      title: "バーチャル化学実験室 | 中和滴定の無料シミュレーション | WhimsyLabs",
+      description: "化学実験のシミュレーションで中和滴定を無料体験。ビュレットのコックを調節し、フラスコを振り混ぜながら、ピンク色が消える瞬間を見極めましょう。登録不要でブラウザから試せます。",
       hero: {
         title: "学校向けバーチャル化学実験室",
-        subtitle: "リアルな物理シミュレーションによる安全で魅力的な化学実験。滴定から燃焼反応まで, すべて危険なく。",
+        subtitle: "ピンク色が消えるのは何滴目でしょうか。無料の化学実験シミュレーションで、中和滴定の最後の数滴を練習してみましょう。登録は不要です。",
         cta: "デモを予約",
         ctaSecondary: "機能を見る",
       },
       intro: {
-        title: "化学教育を変革する",
-        text1: "化学は本質的に実践的です。しかし、従来の実験室には課題があります：限られた設備、安全上の懸念、時間的制約、そして高価な実験を繰り返すことの不可能性。",
+        title: "三角フラスコがぬれていると滴定量は変わる？",
+        text1: "酸の水溶液25 mLに蒸留水を10 mL加えると、中和に必要なアルカリの体積は変わるでしょうか。予想を立ててから、乾いたフラスコと水を加えたフラスコの結果を比べてみましょう。",
         text2: "WhimsyLabsのバーチャル化学実験室は、生徒が滴定を練習し、反応を観察し、分子構造を探索できる物理的に正確なシミュレーションでこれらの問題を解決します, 安全に、何度でも。",
       },
       experiments: {
