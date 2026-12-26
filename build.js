@@ -1881,6 +1881,17 @@ async function build() {
     await loadReactComponents();
     await setupDist();
     await copyAssets();
+
+    // The self-contained BETT guide runs outside React. Use the same public
+    // Apps Script endpoint without committing its deployment URL.
+    const stand = path.join(config.distDir, 'bett-stand', 'visit.html');
+    const standHtml = await fs.readFile(stand, 'utf8');
+    const localForm = fs.existsSync('./src/config.js') && require('./src/config.js').config?.formScriptUrl;
+    const formUrl = localForm || process.env.REACT_APP_FORM_SCRIPT_URL || '';
+    if (!standHtml.includes('"__BETT_SHEET_URL__"')) throw new Error('Rebuild the BETT tour before publishing');
+    await fs.writeFile(stand, standHtml.replace('"__BETT_SHEET_URL__"', () =>
+      JSON.stringify(formUrl).replace(/</g, '\\u003c')
+    ));
     require('./scripts/exclude-tts').excludeNarration();
     await convertBlogPosts();
     await generatePages();

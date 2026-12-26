@@ -36,7 +36,6 @@ const BettPage = ({ t, language }) => {
     try {
       const status = await submitCampaignEnquiry(formData, {
         subject: "Post-BETT 2026 Demo Request from WhimsyLabs Website",
-        formType: "demo_request",
         source: "bett_page"
       });
       setFormStatus(status);

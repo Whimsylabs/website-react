@@ -1,8 +1,8 @@
-import React, { useState } from "react";
+import React from "react";
 import CampaignEnquiryForm from "./CampaignEnquiryForm";
 import "./JapanEducationGrantPage.css";
 import InternationalGrantsPage from "./InternationalGrantsPage";
-import { sendToCRM, parseFullName } from "../utils/crmWebhook";
+import useGrantEnquiry from "./useGrantEnquiry";
 
 // Import translations
 import jaTranslations from "../i18n/grants/japan-education/ja";
@@ -12,75 +12,17 @@ const JapanEducationGrantPage = ({ language = "jp" }) => {
   // Get the appropriate translations based on language
   const t = language === "jp" ? jaTranslations : enTranslations;
 
-  const [formData, setFormData] = useState({
-    name: "",
-    school: "",
-    email: "",
-    role: "",
-    grantType: "",
-    message: ""
-  });
-  const [formStatus, setFormStatus] = useState("");
-
-  const handleInputChange = (e) => {
-    const { name, value } = e.target;
-    setFormData(prev => ({
-      ...prev,
-      [name]: value
-    }));
-  };
-
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    setFormStatus("sending");
-
-    // Send to CRM (fire-and-forget)
-    const { first_name, last_name } = parseFullName(formData.name);
-    sendToCRM({
-      form_type: 'partnership',
-      email: formData.email,
-      first_name,
-      last_name,
-      company: formData.school,
-      job_title: formData.role,
-      message: formData.message,
-      metadata: {
-        source: 'japan_education_grant_page',
-        grant_type: formData.grantType,
-        country: 'Japan'
-      }
-    });
-
-    try {
-      const response = await fetch("https://api.web3forms.com/submit", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
-        body: JSON.stringify({
-          access_key: "56f94211-0d3e-48a1-a2e0-2d174b945080",
-          name: formData.name,
-          school: formData.school,
-          email: formData.email,
-          role: formData.role,
-          grantType: formData.grantType,
-          message: formData.message,
-          subject: "Japan Education Grant Inquiry - WhimsyLabs",
-        }),
-      });
-
-      const result = await response.json();
-      if (result.success) {
-        setFormStatus("success");
-        setFormData({ name: "", school: "", email: "", role: "", grantType: "", message: "" });
-      } else {
-        setFormStatus("error");
-      }
-    } catch (error) {
-      setFormStatus("error");
-    }
-  };
+  const { formData, formStatus, handleInputChange, handleSubmit } = useGrantEnquiry(
+    {
+      name: "",
+      school: "",
+      email: "",
+      role: "",
+      grantType: "",
+      message: ""
+    },
+    { source: 'japan_education_grant_page', subject: "Japan Education Grant Inquiry - WhimsyLabs", language }
+  );
 
   return (
     <InternationalGrantsPage programme="japan" copy={t} language={language}>
@@ -94,6 +36,7 @@ const JapanEducationGrantPage = ({ language = "jp" }) => {
               name="name"
               value={formData.name}
               onChange={handleInputChange}
+              disabled={formStatus === "sending"}
               required
               placeholder={t.apply.form.namePlaceholder}
             />
@@ -107,6 +50,7 @@ const JapanEducationGrantPage = ({ language = "jp" }) => {
               name="school"
               value={formData.school}
               onChange={handleInputChange}
+              disabled={formStatus === "sending"}
               required
               placeholder={t.apply.form.schoolPlaceholder}
             />
@@ -122,6 +66,7 @@ const JapanEducationGrantPage = ({ language = "jp" }) => {
               name="email"
               value={formData.email}
               onChange={handleInputChange}
+              disabled={formStatus === "sending"}
               required
               placeholder={t.apply.form.emailPlaceholder}
             />
@@ -135,6 +80,7 @@ const JapanEducationGrantPage = ({ language = "jp" }) => {
               name="role"
               value={formData.role}
               onChange={handleInputChange}
+              disabled={formStatus === "sending"}
               placeholder={t.apply.form.rolePlaceholder}
             />
           </div>
@@ -147,6 +93,7 @@ const JapanEducationGrantPage = ({ language = "jp" }) => {
             name="grantType"
             value={formData.grantType}
             onChange={handleInputChange}
+            disabled={formStatus === "sending"}
           >
             {Object.entries(t.apply.form.grantTypeOptions).map(([value,label]) => (
               <option key={value} value={value === 'select' ? '' : value}>{label}</option>
@@ -161,6 +108,7 @@ const JapanEducationGrantPage = ({ language = "jp" }) => {
             name="message"
             value={formData.message}
             onChange={handleInputChange}
+            disabled={formStatus === "sending"}
             rows="4"
             placeholder={t.apply.form.messagePlaceholder}
           ></textarea>

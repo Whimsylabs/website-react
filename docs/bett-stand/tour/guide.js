@@ -17,7 +17,7 @@ for(const d of document.querySelectorAll('dialog')){
   d.querySelector('.close').onclick=()=>d.close()
   d.addEventListener('click',e=>{if(e.target===d&&e.clientX<d.getBoundingClientRect().left)d.close()})
 }
-enquiries(assets.key)
+enquiries(assets.sheetUrl)
 const film=$('#cinema video')
 $('[data-film]').onclick=()=>{
   film.src=assets.titration

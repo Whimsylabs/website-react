@@ -1,8 +1,8 @@
-import React, { useState } from "react";
+import React from "react";
 import CampaignEnquiryForm from "./CampaignEnquiryForm";
 import "./EUGrantsPage.css";
 import InternationalGrantsPage from "./InternationalGrantsPage";
-import { sendToCRM, parseFullName } from "../utils/crmWebhook";
+import useGrantEnquiry from "./useGrantEnquiry";
 
 // Import translations
 import enTranslations from "../i18n/grants/eu-education/en";
@@ -11,75 +11,17 @@ const EUGrantsPage = ({ language = "en" }) => {
   // Get the appropriate translations based on language
   const t = enTranslations; // Currently English only
 
-  const [formData, setFormData] = useState({
-    name: "",
-    school: "",
-    email: "",
-    role: "",
-    grantType: "",
-    message: ""
-  });
-  const [formStatus, setFormStatus] = useState("");
-
-  const handleInputChange = (e) => {
-    const { name, value } = e.target;
-    setFormData(prev => ({
-      ...prev,
-      [name]: value
-    }));
-  };
-
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    setFormStatus("sending");
-
-    // Send to CRM (fire-and-forget)
-    const { first_name, last_name } = parseFullName(formData.name);
-    sendToCRM({
-      form_type: 'partnership',
-      email: formData.email,
-      first_name,
-      last_name,
-      company: formData.school,
-      job_title: formData.role,
-      message: formData.message,
-      metadata: {
-        source: 'eu_grants_page',
-        grant_type: formData.grantType,
-        region: 'European Union'
-      }
-    });
-
-    try {
-      const response = await fetch("https://api.web3forms.com/submit", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
-        body: JSON.stringify({
-          access_key: "56f94211-0d3e-48a1-a2e0-2d174b945080",
-          name: formData.name,
-          school: formData.school,
-          email: formData.email,
-          role: formData.role,
-          grantType: formData.grantType,
-          message: formData.message,
-          subject: "EU Education Grant Inquiry - WhimsyLabs",
-        }),
-      });
-
-      const result = await response.json();
-      if (result.success) {
-        setFormStatus("success");
-        setFormData({ name: "", school: "", email: "", role: "", grantType: "", message: "" });
-      } else {
-        setFormStatus("error");
-      }
-    } catch (error) {
-      setFormStatus("error");
-    }
-  };
+  const { formData, formStatus, handleInputChange, handleSubmit } = useGrantEnquiry(
+    {
+      name: "",
+      school: "",
+      email: "",
+      role: "",
+      grantType: "",
+      message: ""
+    },
+    { source: 'eu_grants_page', subject: "EU Education Grant Inquiry - WhimsyLabs", language }
+  );
 
   return (
     <InternationalGrantsPage programme="eu" copy={t} language={language}>
@@ -93,6 +35,7 @@ const EUGrantsPage = ({ language = "en" }) => {
               name="name"
               value={formData.name}
               onChange={handleInputChange}
+              disabled={formStatus === "sending"}
               required
               placeholder={t.apply.form.namePlaceholder}
             />
@@ -106,6 +49,7 @@ const EUGrantsPage = ({ language = "en" }) => {
               name="school"
               value={formData.school}
               onChange={handleInputChange}
+              disabled={formStatus === "sending"}
               required
               placeholder={t.apply.form.schoolPlaceholder}
             />
@@ -121,6 +65,7 @@ const EUGrantsPage = ({ language = "en" }) => {
               name="email"
               value={formData.email}
               onChange={handleInputChange}
+              disabled={formStatus === "sending"}
               required
               placeholder={t.apply.form.emailPlaceholder}
             />
@@ -134,6 +79,7 @@ const EUGrantsPage = ({ language = "en" }) => {
               name="role"
               value={formData.role}
               onChange={handleInputChange}
+              disabled={formStatus === "sending"}
               placeholder={t.apply.form.rolePlaceholder}
             />
           </div>
@@ -146,6 +92,7 @@ const EUGrantsPage = ({ language = "en" }) => {
             name="grantType"
             value={formData.grantType}
             onChange={handleInputChange}
+            disabled={formStatus === "sending"}
           >
             {Object.entries(t.apply.form.grantTypeOptions).map(([value,label]) => (
               <option key={value} value={value === 'select' ? '' : value}>{label}</option>
@@ -160,6 +107,7 @@ const EUGrantsPage = ({ language = "en" }) => {
             name="message"
             value={formData.message}
             onChange={handleInputChange}
+            disabled={formStatus === "sending"}
             rows="4"
             placeholder={t.apply.form.messagePlaceholder}
           ></textarea>
