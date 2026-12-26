@@ -27,9 +27,8 @@ const translations = {
 
     // Features
     features: {
-      title: "AI Science Tutor & Virtual Lab Features | WhimsyLabs",
-      description:
-        "Explore WhimsyLabs' powerful features including realistic physics simulations, AI-driven assessment, cross-platform accessibility, and immersive STEM experiments.",
+      title: "Virtual Lab Features & AI Science Tutor | WhimsyLabs",
+      description: "Try a titration in the WhimsyLabs virtual lab. Build practicals, see how the AI science tutor gives hints and review pupil technique on desktop or in VR.",
       uniqueFeatures: "AI Science Tutor & Virtual Lab Features",
       realisticSimulations: "Realistic Physics Simulations",
       realisticSimulationsDesc: "Experience true-to-life physics simulations with advanced fluid dynamics, realistic equipment handling, and authentic laboratory procedures that build real muscle memory.",
@@ -791,10 +790,8 @@ const translations = {
 
     // Features
     features: {
-      title:
-        "Tutor de Ciencias con IA y Laboratorio Virtual | WhimsyLabs",
-      description:
-        "Explora las potentes características de WhimsyLabs incluyendo simulaciones físicas realistas, evaluación impulsada por IA, accesibilidad multiplataforma y experimentos STEM inmersivos.",
+      title: "Laboratorio virtual para docentes de ciencias | WhimsyLabs",
+      description: "Prueba una valoración, diseña prácticas y revisa las decisiones del alumnado. Explora el tutor IA y la evaluación supervisada en ordenador y realidad virtual.",
       uniqueFeatures: "Tutor de Ciencias con IA y Funciones del Laboratorio Virtual",
       realisticSimulations: "Simulaciones Físicas Realistas",
       realisticSimulationsDesc: "Experimenta simulaciones físicas realistas con dinámicas de fluidos avanzadas, manejo realista de equipos y procedimientos de laboratorio auténticos que desarrollan memoria muscular real.",
@@ -1401,10 +1398,8 @@ const translations = {
 
     // Features
     features: {
-      title:
-        "Laboratoire Virtuel avec Tuteur IA | WhimsyLabs",
-      description:
-        "Explorez les fonctionnalités puissantes de WhimsyLabs incluant des simulations physiques réalistes, une évaluation pilotée par IA, une accessibilité multiplateforme et des expériences STEM immersives.",
+      title: "Laboratoire virtuel pour enseigner les sciences | WhimsyLabs",
+      description: "Testez un titrage, créez des TP et revoyez les gestes des élèves. Découvrez le tuteur IA et la notation supervisée sur ordinateur et en réalité virtuelle.",
       uniqueFeatures: "Fonctionnalités du Laboratoire Virtuel WhimsyLabs",
       realisticSimulations: "Simulations Physiques Réalistes",
       realisticSimulationsDesc: "Découvrez des simulations physiques réalistes avec une dynamique des fluides avancée, une manipulation d'équipement réaliste et des procédures de laboratoire authentiques qui développent une vraie mémoire musculaire.",
@@ -2011,9 +2006,8 @@ const translations = {
 
     // Features
     features: {
-      title: "Virtuelles Labor Funktionen & Physiksimulation | WhimsyLabs",
-      description:
-        "Entdecken Sie WhimsyLabs' leistungsstarke Funktionen einschließlich realistischer Physiksimulationen, KI-gesteuerte Bewertung, plattformübergreifende Zugänglichkeit und immersive STEM-Experimente.",
+      title: "Virtuelles Labor für den MINT-Unterricht | WhimsyLabs",
+      description: "Testen Sie eine Titration, planen Sie Versuche und prüfen Sie die Handgriffe Ihrer Klasse. Entdecken Sie den KI-Tutor und die Bewertung am PC und in VR.",
       uniqueFeatures: "Virtuelles Labor: Funktionen & Physiksimulation",
       realisticSimulations: "Realistische Physiksimulationen",
       realisticSimulationsDesc: "Erleben Sie lebensechte Physiksimulationen mit fortgeschrittener Fluiddynamik, realistischer Gerätehandhabung und authentischen Laborverfahren, die echtes Muskelgedächtnis aufbauen.",
@@ -2620,9 +2614,8 @@ const translations = {
 
     // Features
     features: {
-      title: "仮想実験室の機能｜AI科学チューター＆物理シミュレーション | WhimsyLabs",
-      description:
-        "WhimsyLabsの強力な機能をご覧ください。リアルな物理シミュレーション、AI駆動の自動評価システム、VRとウェブ対応のクロスプラットフォームアクセシビリティ、そして生徒の探究心を刺激する没入型STEM実験環境を提供します。教育現場の課題解決に最適な機能を搭載しています。",
+      title: "理科教員向け仮想実験室の機能 | WhimsyLabs",
+      description: "滴定を体験し、授業に合わせて実験を作り、生徒の操作を再生できます。パソコンとVRで使える仮想実験室で、AIチューターのヒントや教員が採点案を確認する仕組みをご覧ください。",
       uniqueFeatures: "WhimsyLabs仮想実験室の機能",
       realisticSimulations: "リアルな物理シミュレーション",
       realisticSimulationsDesc: "高度な流体力学、リアルな機器操作、本物の実験手順により、実際の実技スキルを習得する実物に近い物理シミュレーションを体験してください。",

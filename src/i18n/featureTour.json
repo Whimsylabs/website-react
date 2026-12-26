@@ -1,0 +1,352 @@
+{
+  "en": {
+    "label": "Virtual lab & AI science tutor",
+    "heading": "See how pupils",
+    "emphasis": "got their answer.",
+    "intro": "In the WhimsyLabs virtual lab, pupils handle equipment and take measurements. Build your own practical, replay their technique and check each suggested mark.",
+    "explore": "Explore the lab",
+    "preview": "Try a titration",
+    "goal": "Add acid until the pink just disappears. The flask swirls after each dose.",
+    "one": "1 drop",
+    "five": "5 drops",
+    "mixing": "Swirling the flask…",
+    "record": "Drops per turn",
+    "inside": "Inside WhimsyLabs",
+    "tourTitle": "What can you do in a virtual lab?",
+    "zoom": "Enlarge screenshot",
+    "close": "Close",
+    "back": "Previous screenshot",
+    "next": "Next screenshot",
+    "compare": "Same reading. Different technique.",
+    "example": "Here, pupils add alkali to acid. Look for the first lasting pink. Replay the last five seconds, then choose the attempt you’d trust.",
+    "subjects": "Try a 3D science practical",
+    "chat": "Can pupils chat with WhimsyCat?",
+    "chatAnswer": "WhimsyCat has no open-ended pupil chat. It uses the pupil’s lab actions and measurements to guide feedback.",
+    "grade": "Who decides the final mark?",
+    "gradeAnswer": "The teacher does. An AI suggestion is a starting point for reviewing the pupil’s actions, their measurements and their explanation.",
+    "when": "When can schools start?",
+    "faq": "Questions from teachers",
+    "tour": [
+      [
+        "Handle real lab tasks",
+        "Pick up a probe, immerse it in a sample and decide when to record the reading. A virtual hand shows exactly where the instrument goes on desktop or in VR.",
+        "Explore chemistry labs"
+      ],
+      [
+        "Change the method",
+        "What happens if you swap the samples or use a different measuring tool? The sandbox lets pupils try another method, take fresh readings and explain the difference.",
+        "Explore practical skills"
+      ],
+      [
+        "Get a hint from WhimsyCat",
+        "The AI science tutor uses actions at the bench to offer hints. A follow-up question asks pupils to explain a result they measured themselves.",
+        "How AI feedback works"
+      ],
+      [
+        "Build your own practical",
+        "Choose apparatus, write the instructions and set a condition for completing a step. Test it before giving the task to your class.",
+        "Open the experiment builder"
+      ],
+      [
+        "Review the evidence",
+        "Choose an action in the timeline to see what happened. Check the suggested mark against the replay, then approve or change it.",
+        "How teachers audit AI marks"
+      ],
+      [
+        "Practise on desktop or in VR",
+        "Use a school computer for a first run and revisit the procedure in a headset. Both options are included for schools.",
+        "Plan a lesson"
+      ]
+    ],
+    "practice": "Practice mode",
+    "practiceText": "WhimsyCat can offer a hint while a pupil is working. Try asking the class what they’d check before putting the probe into a second sample.",
+    "stops": [
+      "Hands-on tools",
+      "Sandbox",
+      "AI tutor",
+      "Lab builder",
+      "Marking",
+      "Desktop & VR"
+    ]
+  },
+  "es": {
+    "label": "Laboratorio virtual y tutor IA",
+    "heading": "Descubre cómo llegan",
+    "emphasis": "al resultado.",
+    "intro": "En el laboratorio virtual de WhimsyLabs, el alumnado maneja el equipo y toma medidas. Diseña la práctica, revisa la técnica y comprueba cada nota sugerida.",
+    "explore": "Explorar el laboratorio",
+    "preview": "Prueba una valoración",
+    "goal": "Añade ácido hasta que desaparezca el rosa. El matraz se agita tras cada dosis.",
+    "one": "1 gota",
+    "five": "5 gotas",
+    "mixing": "Agitando el matraz…",
+    "record": "Gotas por turno",
+    "inside": "Dentro de WhimsyLabs",
+    "tourTitle": "¿Qué se puede hacer en un laboratorio virtual?",
+    "zoom": "Ampliar imagen",
+    "close": "Cerrar",
+    "back": "Imagen anterior",
+    "next": "Imagen siguiente",
+    "compare": "Misma lectura, distinta técnica.",
+    "example": "Ahora se añade una base al ácido. Busca el primer rosa persistente. Reproduce los últimos cinco segundos y elige el intento más fiable.",
+    "subjects": "Prueba una práctica en 3D",
+    "chat": "¿Se puede chatear con WhimsyCat?",
+    "chatAnswer": "WhimsyCat no ofrece chat libre. Se basa en las acciones y mediciones de cada estudiante para orientar sus comentarios.",
+    "grade": "¿Quién decide la nota final?",
+    "gradeAnswer": "El docente. La sugerencia de la IA permite revisar las acciones, las mediciones y la explicación del estudiante.",
+    "when": "¿Cuándo pueden empezar los centros?",
+    "faq": "Preguntas del profesorado",
+    "tour": [
+      [
+        "Manejar el equipo",
+        "Toma una sonda, sumérgela y decide cuándo anotar la medida. Una mano virtual muestra dónde colocas la sonda tanto en ordenador como en realidad virtual.",
+        "Explorar química"
+      ],
+      [
+        "Cambiar el método",
+        "¿Qué pasa si cambias de muestra o de instrumento? El modo libre permite probar otros métodos, repetir mediciones y explicar las diferencias.",
+        "Explorar destrezas prácticas"
+      ],
+      [
+        "Recibir una pista de WhimsyCat",
+        "El tutor IA ofrece pistas según lo que ocurre en la mesa. Una pregunta final invita a explicar un resultado obtenido en la práctica.",
+        "Cómo funciona la ayuda de la IA"
+      ],
+      [
+        "Crear una práctica",
+        "Elige el equipo, escribe las instrucciones y define una condición para completar un paso. Pruébala antes de compartirla con tu clase.",
+        "Abrir el diseñador"
+      ],
+      [
+        "Revisar las pruebas",
+        "Elige una acción en la cronología, compara la nota propuesta con la grabación y apruébala o cámbiala.",
+        "Cómo revisar las notas de la IA"
+      ],
+      [
+        "Practicar en ordenador o con RV",
+        "Empieza en un ordenador del centro y repite el procedimiento con gafas de realidad virtual. Las escuelas disponen de ambas opciones.",
+        "Planificar una clase"
+      ]
+    ],
+    "practice": "Modo práctica",
+    "practiceText": "WhimsyCat puede ofrecer una pista durante la práctica. Pregunta a la clase qué comprobaría antes de introducir la sonda en otra muestra.",
+    "stops": [
+      "Instrumentos",
+      "Modo libre",
+      "Tutor IA",
+      "Diseñador",
+      "Evaluación",
+      "PC y RV"
+    ]
+  },
+  "fr": {
+    "label": "Laboratoire virtuel et tuteur IA",
+    "heading": "Découvrez comment vos élèves",
+    "emphasis": "ont trouvé la réponse.",
+    "intro": "Dans le laboratoire virtuel WhimsyLabs, les élèves manipulent le matériel et font leurs mesures. Créez le TP, revoyez leurs gestes et vérifiez les notes proposées.",
+    "explore": "Explorer le laboratoire",
+    "preview": "Tester un titrage",
+    "goal": "Ajoutez de l’acide jusqu’à disparition du rose. La fiole est agitée après chaque ajout.",
+    "one": "1 goutte",
+    "five": "5 gouttes",
+    "mixing": "Agitation en cours…",
+    "record": "Gouttes par ajout",
+    "inside": "Dans WhimsyLabs",
+    "tourTitle": "Que peut-on faire dans un laboratoire virtuel ?",
+    "zoom": "Agrandir la capture",
+    "close": "Fermer",
+    "back": "Image précédente",
+    "next": "Image suivante",
+    "compare": "Même mesure, gestes différents.",
+    "example": "Ici, les élèves ajoutent une base à un acide. Repérez la première teinte rose persistante. Revoyez les cinq dernières secondes et choisissez l’essai le plus fiable.",
+    "subjects": "Essayer un TP en 3D",
+    "chat": "Les élèves peuvent-ils discuter avec WhimsyCat ?",
+    "chatAnswer": "WhimsyCat ne propose pas de discussion libre. Ses conseils se fondent sur les gestes et les mesures de chaque élève.",
+    "grade": "Qui décide de la note finale ?",
+    "gradeAnswer": "L’enseignant. La suggestion de l’IA sert de point de départ pour vérifier les gestes, les mesures et les explications de l’élève.",
+    "when": "Quand les écoles peuvent-elles commencer ?",
+    "faq": "Questions des enseignants",
+    "tour": [
+      [
+        "Manipuler les instruments",
+        "Saisissez une sonde, plongez-la dans un échantillon et décidez quand relever la mesure. Une main virtuelle montre sa position sur ordinateur et en réalité virtuelle.",
+        "Explorer la chimie"
+      ],
+      [
+        "Changer de méthode",
+        "Que se passe-t-il si on change d’échantillon ou d’instrument ? En mode libre, les élèves peuvent varier le protocole, refaire les mesures et expliquer les écarts.",
+        "Voir les compétences pratiques"
+      ],
+      [
+        "Obtenir un indice de WhimsyCat",
+        "Le tuteur IA propose des indices selon les gestes à la paillasse. Une question invite ensuite chaque élève à expliquer son propre résultat.",
+        "Découvrir les conseils de l’IA"
+      ],
+      [
+        "Créer votre propre TP",
+        "Choisissez le matériel, rédigez les consignes et fixez une condition pour valider une étape. Testez le TP avant de le proposer en classe.",
+        "Ouvrir le concepteur de TP"
+      ],
+      [
+        "Vérifier les gestes",
+        "Choisissez une action dans la chronologie. Comparez la note proposée avec les gestes enregistrés, puis validez-la ou corrigez-la.",
+        "Vérifier les notes de l’IA"
+      ],
+      [
+        "Sur ordinateur ou en réalité virtuelle",
+        "Commencez sur un ordinateur de l’école et reprenez le protocole avec un casque. Les deux options sont incluses.",
+        "Préparer un cours"
+      ]
+    ],
+    "practice": "Entraînement",
+    "practiceText": "WhimsyCat peut donner un indice pendant le TP. Demandez aux élèves ce qu’ils vérifieraient avant de plonger la sonde dans un second échantillon.",
+    "stops": [
+      "Instruments",
+      "Mode libre",
+      "Tuteur IA",
+      "Création de TP",
+      "Notation",
+      "PC et RV"
+    ]
+  },
+  "de": {
+    "label": "Virtuelles Labor mit KI-Tutor",
+    "heading": "Wie kam die Klasse",
+    "emphasis": "zum Ergebnis?",
+    "intro": "Im virtuellen Labor von WhimsyLabs bedient Ihre Klasse Geräte und misst selbst. Sie gestalten den Versuch, verfolgen die Handgriffe und prüfen jeden Bewertungsvorschlag.",
+    "explore": "Labor erkunden",
+    "preview": "Titration testen",
+    "goal": "Gib Säure hinzu, bis das Rosa gerade verschwindet. Nach jeder Zugabe wird geschwenkt.",
+    "one": "1 Tropfen",
+    "five": "5 Tropfen",
+    "mixing": "Kolben wird geschwenkt…",
+    "record": "Tropfen je Zugabe",
+    "inside": "In WhimsyLabs",
+    "tourTitle": "Was bietet das virtuelle Labor?",
+    "zoom": "Bild vergrößern",
+    "close": "Schließen",
+    "back": "Vorheriges Bild",
+    "next": "Nächstes Bild",
+    "compare": "Gleicher Messwert, andere Technik.",
+    "example": "Hier kommt Lauge zur Säure. Achten Sie auf den ersten bleibenden Rosaton. Spielen Sie die letzten fünf Sekunden ab und wählen Sie den zuverlässigeren Versuch.",
+    "subjects": "3D-Versuche ausprobieren",
+    "chat": "Kann die Klasse mit WhimsyCat chatten?",
+    "chatAnswer": "WhimsyCat bietet keinen offenen Chat. Die Rückmeldungen beziehen sich auf Handgriffe und Messwerte.",
+    "grade": "Wer entscheidet über die Note?",
+    "gradeAnswer": "Die Lehrkraft. Der KI-Vorschlag ist ein Ausgangspunkt für die Prüfung der Handgriffe, Messwerte und Erklärungen.",
+    "when": "Wann können Schulen starten?",
+    "faq": "Fragen von Lehrkräften",
+    "tour": [
+      [
+        "Geräte bedienen",
+        "Eine Sonde greifen, in eine Probe tauchen und entscheiden, wann der Messwert abgelesen wird. Die virtuelle Hand zeigt am PC und in VR die genaue Position.",
+        "Chemielabor erkunden"
+      ],
+      [
+        "Vorgehen ändern",
+        "Wie wirkt sich ein anderes Messgerät aus? Im freien Modus kann die Klasse Methoden ausprobieren, Messungen wiederholen und Unterschiede erklären.",
+        "Praktische Fähigkeiten"
+      ],
+      [
+        "Tipps von WhimsyCat erhalten",
+        "Der KI-Tutor gibt Hinweise zu den Handgriffen am Labortisch. Eine Rückfrage regt dazu an, die eigenen Messwerte zu erklären.",
+        "So hilft die KI"
+      ],
+      [
+        "Versuche gestalten",
+        "Wählen Sie Geräte, schreiben Sie Anweisungen und legen Sie fest, wann ein Schritt erfüllt ist. Testen Sie den Versuch vor der Stunde.",
+        "Versuch planen"
+      ],
+      [
+        "Bewertungen prüfen",
+        "Wählen Sie eine Handlung in der Zeitleiste. Vergleichen Sie den Bewertungsvorschlag mit der Aufzeichnung und bestätigen oder ändern Sie ihn.",
+        "KI-Bewertung überprüfen"
+      ],
+      [
+        "Am PC oder in VR üben",
+        "Beginnen Sie am Schulcomputer und wiederholen Sie den Ablauf mit einer VR-Brille. Für Schulen sind beide Optionen enthalten.",
+        "Unterricht planen"
+      ]
+    ],
+    "practice": "Übungsmodus",
+    "practiceText": "WhimsyCat kann während des Versuchs Hinweise geben. Fragen Sie Ihre Klasse, was sie vor dem Eintauchen der Sonde in eine zweite Probe prüfen würde.",
+    "stops": [
+      "Geräte",
+      "Freier Modus",
+      "KI-Tutor",
+      "Versuchsplan",
+      "Bewertung",
+      "PC und VR"
+    ]
+  },
+  "jp": {
+    "label": "仮想実験室とAIチューター",
+    "heading": "答えにたどり着くまでの",
+    "emphasis": "手順が見える。",
+    "intro": "WhimsyLabsの仮想実験室では、生徒が自分で器具を操作して測定します。教員は実験を設計し、生徒の操作を再生して、採点案を一つずつ確認できます。",
+    "explore": "実験室を見る",
+    "preview": "滴定体験",
+    "goal": "ピンク色が消えるまで酸を加えます。加えるたびにフラスコを振って混ぜます。",
+    "one": "1滴",
+    "five": "5滴",
+    "mixing": "混ぜています…",
+    "record": "各回の滴数",
+    "inside": "WhimsyLabsの機能",
+    "tourTitle": "仮想実験室で何ができますか？",
+    "zoom": "画像を拡大",
+    "close": "閉じる",
+    "back": "前の画像",
+    "next": "次の画像",
+    "compare": "同じ測定値でも、操作は違います。",
+    "example": "ここでは酸にアルカリを加えます。初めて薄いピンク色が残る瞬間に注目しましょう。最後の5秒間を再生して、より信頼できる実験を選んでください。",
+    "subjects": "3D実験を体験する",
+    "chat": "WhimsyCatと自由にチャットできますか？",
+    "chatAnswer": "自由なチャット機能はありません。生徒の操作や測定値をもとにアドバイスします。",
+    "grade": "最終的な点数は誰が決めますか？",
+    "gradeAnswer": "教員です。AIの提案をもとに、生徒の操作、測定値、説明を確認します。",
+    "when": "学校でいつから使えますか？",
+    "faq": "教員からのよくある質問",
+    "tour": [
+      [
+        "器具を操作する",
+        "プローブをつかんで試料に浸し、いつ値を記録するか判断します。パソコンでもVRでも仮想の手で器具の位置を確認できます。",
+        "化学実験を見る"
+      ],
+      [
+        "手順を変える",
+        "試料や測定器具を変えるとどうなるでしょうか。自由実験モードで別の方法を試し、測定を繰り返して違いを説明できます。",
+        "実験技能を見る"
+      ],
+      [
+        "WhimsyCatのヒントを受け取る",
+        "AIチューターが実験台での操作に応じてヒントを出します。実験後には、生徒自身が得た結果について説明する問いが出ます。",
+        "AIの支援について"
+      ],
+      [
+        "授業用の実験を作る",
+        "器具を選び、指示を書き、各手順の完了条件を設定します。授業の前に動作を確認できます。",
+        "実験デザイナーを開く"
+      ],
+      [
+        "採点の根拠を確認する",
+        "タイムラインで操作を選び、再生して採点案と照らし合わせ、承認または修正します。",
+        "AI採点の確認方法"
+      ],
+      [
+        "パソコンやVRで練習する",
+        "学校のパソコンで一度試してから、VRヘッドセットで手順を繰り返せます。学校向けプランには両方が含まれます。",
+        "授業を計画する"
+      ]
+    ],
+    "practice": "練習モード",
+    "practiceText": "実験中にWhimsyCatがヒントを出します。プローブを別の試料に浸す前に何を確認するべきか、生徒に聞いてみましょう。",
+    "stops": [
+      "実験器具",
+      "自由実験",
+      "AIチューター",
+      "実験設計",
+      "採点",
+      "PCとVR"
+    ]
+  }
+}

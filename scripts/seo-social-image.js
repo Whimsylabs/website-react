@@ -46,7 +46,7 @@ function socialImage(baseUrl, route) {
   if (page === '/biology' || page === '/blog') {
     return { url: baseUrl + '/labs/kidney/open.webp', width: 640, height: 564, alt: require('../src/i18n/kidney.json')[locale].title };
   }
-  if (page === '/chemistry') {
+  if (page === '/chemistry' || page === '/features') {
     return { url: baseUrl + '/labs/titration/preview.webp', width: 960, height: 720, alt: require('../src/i18n/students.json')[locale].challenges.titration.heading };
   }
   if (page === '/students/microscopy') {
