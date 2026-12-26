@@ -87,3 +87,29 @@ test('the source-linked school guide carries launch and grading context from the
   }
   assert.match(text, /https:\/\/whimsylabs\.ai\/ai-grading\//);
 });
+
+test('walkthrough metadata points to the published video, poster and translated captions', () => {
+  const injector = new MetadataInjector();
+  const { walkthrough } = require('../src/data/walkthroughs.js');
+  const routes = ['/features', '/experiment-builder', '/ai-grading', '/ai-assessment', '/educators', '/school-trial'];
+  for (const route of routes) {
+    for (const lang of ['en', 'de', 'es', 'fr', 'jp']) {
+      const film = walkthrough(route, lang);
+      const url = (lang === 'en' ? '' : '/' + lang) + route + '/';
+      const markup = injector.generateStructuredData(url);
+      const nodes = Array.from(markup.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g),
+        match => JSON.parse(match[1]));
+      const videos = nodes.map(node => node.video || node).filter(node => node['@type'] === 'VideoObject');
+      assert.equal(videos.length, 1, url);
+      const [video] = videos;
+      assert.equal(video.name, film.title);
+      assert.equal(new URL(video.contentUrl).pathname, film.src);
+      assert.equal(new URL(video.thumbnailUrl).pathname, film.poster);
+      for (const asset of [film.src, film.poster, film.captions]) {
+        assert.ok(fs.existsSync(path.join(__dirname, '../public', asset)), asset);
+      }
+      const vtt = fs.readFileSync(path.join(__dirname, '../public', film.captions), 'utf8');
+      assert.deepEqual(vtt.trim().split(/\r?\n\r?\n/).slice(1).map(cue => cue.split(/\r?\n/)[1]), film.steps);
+    }
+  }
+});

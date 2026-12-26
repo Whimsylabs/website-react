@@ -54,15 +54,9 @@
 .ft-mark .ft-buttons { margin: 10px 0; gap: 6px; }
 .ft-mark button { padding: 8px 12px; }
 .ft-hands .ft-trial { color: white; }
-.ft-build { padding-top: 60px; scroll-margin-top: 80px; }
-.ft-build > .ft-wrap { display: grid; grid-template-columns: 38% minmax(0, 1fr); align-items: center; gap: 5%; }
-.ft-build figure { margin: 0; }
-.ft-build video { display: block; width: 100%; height: auto; background: #191834; }
-.ft-build figcaption { color: var(--muted); font-size: 14px; margin-top: 10px; }
-.ft-build details { margin-top: 18px; }
-.ft-build summary { color: var(--link); font-weight: 600; }
-.ft-build details ol { padding-inline-start: 22px; }
-.ft-build details li { margin-block: 6px; }
+.ft-build .lab-walkthrough { padding-bottom: 0; }
+.ft-build .lab-walkthrough a { color: var(--link); font-weight: 650; }
+.ft-build figcaption { color: var(--muted); }
 .ft-build .builder-layout { width: min(1170px,91%); max-width: none; gap: 6%; padding-inline: 0; }
 .ft-modes h3 { font-size: 22px; }
 .ft-life img { display: block; width: 100%; }
@@ -80,7 +74,7 @@
 .ft-form small { color: #e4deff; }
 .ft-form button:disabled { opacity: .65; }
 @media (max-width: 940px) {
-  .ft-evidence .ft-split, .ft-build > .ft-wrap { grid-template-columns: minmax(0,1fr); gap: 22px; }
+  .ft-evidence .ft-split { grid-template-columns: minmax(0,1fr); gap: 22px; }
   .ft-hero .ft-split { max-width: 580px; }
   .ft-evidence h2 { text-align: center; }
 }

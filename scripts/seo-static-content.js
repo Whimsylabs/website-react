@@ -78,15 +78,20 @@ function pageFiles(route, language, component, schoolRoutes) {
   if (route === '/students' || route.startsWith('/students/')) {
     return ['src/Components/StudentsPage.js', 'src/i18n/students.json'];
   }
+  const clip = require('../src/data/walkthroughs.js').walkthrough(route, language);
+  const media = clip ? [
+    'src/Components/Walkthrough.js', 'src/data/walkthroughs.js', 'src/i18n/builderVideo.json',
+    'public' + clip.src, 'public' + clip.captions, 'public' + clip.poster
+  ] : [];
   if (schoolRoutes[route]) {
-    return ['src/Components/SchoolGuidePage.js', 'src/Components/LaunchPages.js',
+    return [...media, 'src/Components/SchoolGuidePage.js', 'src/Components/LaunchPages.js',
       'src/i18n/launch.json', 'src/i18n/grading.json', 'src/i18n/builder.json', 'src/i18n/schoolGuides/metadata.json',
       'src/i18n/schoolGuides/' + language + '.json'];
   }
   if (!component) return [];
-  const files = ['src/Components/' + (component === 'Features' ? 'FeaturesPage' : component) + '.js'];
+  const files = [...media, 'src/Components/' + (component === 'Features' ? 'FeaturesPage' : component) + '.js'];
   if (route === '/') files.push('src/i18n/home/' + locale + '.js');
-  if (route === '/features') files.push('src/i18n/builderVideo.json', 'src/i18n/featureTour.json', 'src/i18n/featureLab.json',
+  if (route === '/features') files.push('src/i18n/featureTour.json', 'src/i18n/featureLab.json',
     'src/Components/FeatureTrial.js', 'src/Components/FeatureAccess.js', 'src/Components/FeatureEvidence.js', 'src/Components/FeatureBench.js');
   if (route === '/educators') files.push('src/i18n/educators.json');
   if (route === '/faq' || route === '/contact') files.push('src/i18n' + route + '/' + locale + '.js');

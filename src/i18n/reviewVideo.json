@@ -1,0 +1,78 @@
+{
+  "src": "/videos/teacher-review/walkthrough.mp4",
+  "poster": "/videos/teacher-review/preview.webp",
+  "duration": "PT24.333S",
+  "runtime": "0:24",
+  "copy": {
+    "en": {
+      "title": "Review an AI mark before releasing it",
+      "description": "Watch a teacher change a score for data collection, explain the decision and approve a grade while keeping it private.",
+      "steps": [
+        "Open the submission. The teacher has yet to approve a grade.",
+        "The AI suggests 62 for data collection and analysis.",
+        "Enter a teacher score of 75.",
+        "Explain why the pupil earned credit and save the change.",
+        "Check the teacher score and the updated version number.",
+        "Write feedback asking the pupil to check the lilac flame.",
+        "Choose “Approve without releasing”.",
+        "The grade is approved. The pupil cannot see it yet."
+      ]
+    },
+    "es": {
+      "title": "Revisar una nota propuesta por la IA",
+      "description": "Observa cómo se cambia una puntuación de recogida de datos, se justifica la decisión y se aprueba la nota sin publicarla.",
+      "steps": [
+        "Abre la entrega. La nota aún no se ha aprobado.",
+        "La IA propone 62 en recogida y análisis de datos.",
+        "Cambia la puntuación a 75.",
+        "Explica el motivo y guarda el cambio.",
+        "Comprueba la puntuación docente y la nueva versión.",
+        "Pide al estudiante que revise la llama lila.",
+        "Elige «Approve without releasing».",
+        "La nota está aprobada, pero el estudiante aún no puede verla."
+      ]
+    },
+    "fr": {
+      "title": "Vérifier une note proposée par l’IA",
+      "description": "Découvrez comment modifier la note de collecte de données, justifier la décision et valider la note sans la publier.",
+      "steps": [
+        "Ouvrez la copie. La note reste à valider.",
+        "L’IA propose 62 pour la collecte et l’analyse des données.",
+        "Saisissez une note de 75.",
+        "Justifiez les points accordés et enregistrez la modification.",
+        "Vérifiez la note de l’enseignant et le nouveau numéro de version.",
+        "Demandez à l’élève de vérifier la flamme lilas.",
+        "Choisissez « Approve without releasing ».",
+        "La note est validée. L’élève ne la voit pas encore."
+      ]
+    },
+    "de": {
+      "title": "Eine KI-Bewertung vor der Freigabe prüfen",
+      "description": "Sehen Sie, wie eine Lehrkraft die Punktzahl für die Datenerfassung ändert, ihre Entscheidung begründet und die Note zunächst für sich behält.",
+      "steps": [
+        "Öffnen Sie die Abgabe. Die Note ist noch nicht bestätigt.",
+        "Die KI schlägt 62 Punkte für Datenerfassung und Analyse vor.",
+        "Tragen Sie 75 Punkte ein.",
+        "Begründen und speichern Sie die Änderung.",
+        "Prüfen Sie die neue Punktzahl und Versionsnummer.",
+        "Bitten Sie darum, die lilafarbene Flamme zu überprüfen.",
+        "Wählen Sie „Approve without releasing“.",
+        "Die Note ist bestätigt und für den Schüler noch nicht sichtbar."
+      ]
+    },
+    "jp": {
+      "title": "AIの採点案を公開前に確認する",
+      "description": "先生がデータ収集の点数を変更し、理由を記録して、生徒にはまだ公開せずに成績を承認する流れを紹介します。",
+      "steps": [
+        "提出物を開きます。成績はまだ承認されていません。",
+        "データ収集と分析のAI採点案は62点です。",
+        "先生の評価として75点を入力します。",
+        "加点の理由を記入し、変更を保存します。",
+        "先生の点数と新しい版番号を確認します。",
+        "薄紫色の炎を見直すよう生徒に伝えます。",
+        "「Approve without releasing」を選びます。",
+        "成績は承認済みですが、生徒にはまだ表示されません。"
+      ]
+    }
+  }
+}

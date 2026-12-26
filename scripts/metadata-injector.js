@@ -3,7 +3,7 @@
  */
 
 // Import translations for multilingual metadata
-const { schoolProduct, featurePage } = require('./school-product');
+const { schoolProduct, featurePage, videoSchema } = require('./school-product');
 const studentCopy = require("../src/i18n/students.json");
 const { socialImage, imageAltTag } = require('./seo-social-image');
 const learningPageMetadata = require("../src/i18n/learningPageMetadata");
@@ -527,6 +527,7 @@ class MetadataInjector {
     const siteLanguage = langCode === 'ja' ? 'jp' : langCode;
     const learningRoute = canonicalRoute.replace(/^\/[a-z]{2}\//, '/').replace(/\/$/, '');
     const learningPage = learningPageMetadata(siteLanguage)[learningRoute];
+    const video = videoSchema(this.baseUrl, canonicalUrl, learningRoute, siteLanguage);
     if (learningPage) {
       const activity = learningRoute.startsWith('/students/');
       const studio = {
@@ -543,6 +544,7 @@ class MetadataInjector {
         "inLanguage": langCode,
         "publisher": { "@id": this.baseUrl + '/#organization' },
         "audience": { "@type": "EducationalAudience", "educationalRole": activity ? "student" : "teacher" },
+        ...(video && { video }),
         ...(activity && { "isAccessibleForFree": true, "learningResourceType": "Interactive exercise" }),
         ...(studio && {
           "interactivityType": "active",
@@ -557,6 +559,8 @@ class MetadataInjector {
 
     if (learningRoute === '/features') {
       schemas.push(featurePage(this.baseUrl, canonicalUrl, siteLanguage));
+    } else if (!learningPage && video) {
+      schemas.push({ '@context': 'https://schema.org', ...video, mainEntityOfPage: canonicalUrl });
     }
 
     if (canonicalRoute === '/industrial/') {
