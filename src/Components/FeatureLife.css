@@ -119,7 +119,7 @@
 }
 .ft-still span { margin-right: 5px; }
 .ft-still:hover { color: white; text-decoration: underline; }
-.ft[data-paused=true] *, .ft[data-paused=true] *::before { animation: none !important; transition: none !important; }
+.ft[data-paused=true] :not(.ft-depth *), .ft[data-paused=true] :not(.ft-depth *)::before { animation: none !important; transition: none !important; }
 .ft .builder-demo { background: transparent; color: inherit; }
 .ft .builder-blocks li { color: #21195b; }
 .ft .builder-layout h2 { font-weight: 700; letter-spacing: normal; }

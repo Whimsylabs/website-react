@@ -38,31 +38,71 @@
   color: #3fafe3;
 }
 .ft-ink .ft-depth { color: #8988dc; }
-.ft-surface { position: absolute; inset: 0 0 auto; height: var(--wave); }
-.ft-surface svg { position: absolute; width: 114%; height: 100%; left: -7%; }
-.ft-surface svg + svg { transform: scaleX(-1); }
-.ft-depth .bubble-strip {
-  overflow: hidden;
+.ft-surface {
   position: absolute;
   inset: 0 0 auto;
-  height: calc(var(--wave) + 60px);
-  --rise: calc(var(--wave) * 1.5 + 90px);
+  height: calc(var(--wave) + clamp(200px, 40vh, 400px));
+  --motion: paused;
 }
-.ft-ink .bubble { filter: brightness(2); }
-.ft-depth .bubble {
-  scale: 1.25;
-  animation-duration: 7s;
-  animation-iteration-count: infinite;
+.ft-front, .ft-back { position: absolute; width: 114%; height: var(--wave); left: -7%; }
+.ft-front svg { display: block; width: 100%; height: 100%; }
+.ft-back { transform: scaleX(-1); }
+
+/* The two sprites share a centre at the waterline. Only the artwork
+   travels up through the liquid. The small spray expands in place. */
+.ft-fizz {
+  position: absolute;
+  left: -100%;
+  width: 28px;
+  height: 24px;
+  margin: -12px 0 0 -14px;
+  --depth: clamp(130px, 21vh, 230px);
 }
-.ft-depth .bubble:nth-child(even) { scale: .85; }
-@media (prefers-reduced-motion: reduce) {
-  .ft-depth .bubble { animation-play-state: paused; }
+.ft-fizz:nth-child(even) { scale: .72; }
+.ft-fizz:nth-child(3n) { --depth: clamp(200px, 40vh, 400px); }
+.ft-fizz::before, .ft-fizz::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+.ft-fizz::before {
+  background: var(--art) center / contain no-repeat;
+  transform: translateY(42px);
+}
+.ft-fizz:nth-child(odd)::before { transform: translateY(76px); }
+.ft-ink .ft-fizz::before { filter: brightness(2); }
+.ft-fizz::after {
+  opacity: 0;
+  background:
+    radial-gradient(circle at 12% 38%, currentColor 1px, transparent 2px),
+    radial-gradient(circle at 42% 8%, white 1px, transparent 2px),
+    radial-gradient(circle at 82% 18%, currentColor 1px, transparent 2px),
+    radial-gradient(circle at 92% 64%, white 1px, transparent 2px),
+    radial-gradient(ellipse, transparent 32%, white 36%, transparent 44%);
 }
 @media (prefers-reduced-motion: no-preference) {
-  .ft-surface svg { animation: ft-slosh 9s ease-in-out infinite alternate; }
-  .ft-surface svg + svg { animation-duration: 6s; animation-direction: alternate-reverse; }
+  .ft[data-paused=false] .ft-visible { --motion: running; }
+  .ft-front { animation: ft-slosh 9s ease-in-out infinite alternate var(--motion); }
+  .ft-back { animation: ft-slosh 6s ease-in-out infinite alternate-reverse var(--motion); }
+  .ft-fizz::before, .ft-fizz::after {
+    animation: ft-rise var(--period) linear var(--phase) infinite var(--motion);
+  }
+  .ft-fizz::after { animation-name: ft-pop; }
   @keyframes ft-slosh {
     from { translate: -5% 0; }
     to { translate: 5% 0; }
+  }
+  @keyframes ft-rise {
+    0% { transform: translateY(var(--depth)) scale(.6); opacity: 0; }
+    25% { transform: translate(-7px, calc(var(--depth) * .7)) scale(.76); opacity: .28; }
+    58% { transform: translate(6px, calc(var(--depth) * .3)) scale(.9); opacity: .65; }
+    83% { transform: translateY(8px); opacity: .95; }
+    85% { transform: translateY(2px) scale(1.08, .86); opacity: 1; }
+    86%, 100% { transform: scale(1.2, .6); opacity: 0; }
+  }
+  @keyframes ft-pop {
+    0%, 85% { transform: scale(.5); opacity: 0; }
+    86% { transform: scale(.95); opacity: 1; }
+    91%, 100% { transform: scale(1.9, 1.35); opacity: 0; }
   }
 }

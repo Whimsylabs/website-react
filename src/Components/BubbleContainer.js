@@ -1,26 +1,12 @@
 import React, { useEffect, useRef } from 'react';
 import './BubbleContainer.css';
 
-const bubbleImages = [
+export const bubbleImages = [
   '/images/bubble1.svg',
   '/images/bubble2.svg',
   '/images/bubble3.svg',
   '/images/bubble4.svg'
 ];
-
-// Short surfaces scroll past too quickly for the regular spawn interval.
-// Stagger the shared animation so bubbles are visible on first paint.
-export function BubbleStrip() {
-  return <div className="bubble-strip" aria-hidden="true">
-    {[6, 9, 14, 29, 32, 55, 73, 75, 89, 94, 97].map((x, i) =>
-      <span key={x} className="bubble" style={{
-        backgroundImage: `url(${bubbleImages[i % bubbleImages.length]})`,
-        left: x + '%',
-        animationDelay: -i * 1.7 + 's',
-      }} />
-    )}
-  </div>;
-}
 
 const BubbleContainer = ({ children, speed = 10, restrictOverflow = false, bubbleCount = 1 }) => {
   const sectionRef = useRef(null);
