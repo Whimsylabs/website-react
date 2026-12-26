@@ -166,7 +166,7 @@ export default {
     },
     "how-does-automated-grading-work-in-whimsylabs": {
       "question": "How does automated grading work in WhimsyLabs?",
-      "answer": "A substantial part of the mark comes from what pupils do and which equipment they choose. WhimsyCat suggests a mark against your criteria. You can replay the work and adjust the mark. <a href='/practical-skills-assessment/#sample-feedback'>See how it recognised a corrected viscometer setting and asked a question about the pupil’s pH readings</a>."
+      "answer": "A substantial part of the mark comes from what pupils do and which equipment they choose. On supported exams, marking rules propose scores and AI can draft feedback. Teachers check the evidence and decide which marks and comments to release. <a href='/practical-skills-assessment/#sample-feedback'>See how it recognised a corrected viscometer setting and asked a question about the pupil’s pH readings</a>."
     },
     "what-features-does-the-teacher-dashboard-offer": {
       "question": "What features does the teacher dashboard offer?",

@@ -23,7 +23,7 @@
     "chat": "Can pupils chat with WhimsyCat?",
     "chatAnswer": "WhimsyCat has no open-ended pupil chat. It uses the pupil’s lab actions and measurements to guide feedback.",
     "grade": "Who decides the final mark?",
-    "gradeAnswer": "The teacher does. An AI suggestion is a starting point for reviewing the pupil’s actions, their measurements and their explanation.",
+    "gradeAnswer": "In supported exam practicals, the lab’s marking rules propose scores from recorded evidence. AI can draft feedback. The teacher checks the evidence, changes marks or comments and decides what pupils see.",
     "when": "When can schools start?",
     "faq": "Questions from teachers",
     "tour": [
@@ -49,8 +49,8 @@
       ],
       [
         "Review the evidence",
-        "Choose an action in the timeline to see what happened. Check the suggested mark against the replay, then approve or change it.",
-        "How teachers audit AI marks"
+        "Check the proposal against the recorded actions and answers. Save a private draft and decide when to release it.",
+        "How teachers review practical marks"
       ],
       [
         "Practise on desktop or in VR",
@@ -93,7 +93,7 @@
     "chat": "¿Se puede chatear con WhimsyCat?",
     "chatAnswer": "WhimsyCat no ofrece chat libre. Se basa en las acciones y mediciones de cada estudiante para orientar sus comentarios.",
     "grade": "¿Quién decide la nota final?",
-    "gradeAnswer": "El docente. La sugerencia de la IA permite revisar las acciones, las mediciones y la explicación del estudiante.",
+    "gradeAnswer": "En las prácticas de examen compatibles, las reglas del laboratorio proponen puntuaciones a partir de las evidencias. La IA puede redactar comentarios. El docente comprueba las evidencias, ajusta la nota y decide qué publicar.",
     "when": "¿Cuándo pueden empezar los centros?",
     "faq": "Preguntas del profesorado",
     "tour": [
@@ -119,8 +119,8 @@
       ],
       [
         "Revisar las pruebas",
-        "Elige una acción en la cronología, compara la nota propuesta con la grabación y apruébala o cámbiala.",
-        "Cómo revisar las notas de la IA"
+        "Compara la propuesta con las acciones y respuestas. Guarda un borrador privado y decide cuándo publicarlo.",
+        "Cómo revisar las notas de prácticas"
       ],
       [
         "Practicar en ordenador o con RV",
@@ -163,7 +163,7 @@
     "chat": "Les élèves peuvent-ils discuter avec WhimsyCat ?",
     "chatAnswer": "WhimsyCat ne propose pas de discussion libre. Ses conseils se fondent sur les gestes et les mesures de chaque élève.",
     "grade": "Qui décide de la note finale ?",
-    "gradeAnswer": "L’enseignant. La suggestion de l’IA sert de point de départ pour vérifier les gestes, les mesures et les explications de l’élève.",
+    "gradeAnswer": "Pour les épreuves compatibles, les règles du laboratoire proposent des notes à partir des traces enregistrées. L’IA peut rédiger des commentaires. Le professeur vérifie les traces, ajuste les notes et décide de la publication.",
     "when": "Quand les écoles peuvent-elles commencer ?",
     "faq": "Questions des enseignants",
     "tour": [
@@ -189,8 +189,8 @@
       ],
       [
         "Vérifier les gestes",
-        "Choisissez une action dans la chronologie. Comparez la note proposée avec les gestes enregistrés, puis validez-la ou corrigez-la.",
-        "Vérifier les notes de l’IA"
+        "Comparez la proposition aux gestes et réponses. Enregistrez un brouillon privé et choisissez quand le publier.",
+        "Comment vérifier les notes de travaux pratiques"
       ],
       [
         "Sur ordinateur ou en réalité virtuelle",
@@ -233,7 +233,7 @@
     "chat": "Kann die Klasse mit WhimsyCat chatten?",
     "chatAnswer": "WhimsyCat bietet keinen offenen Chat. Die Rückmeldungen beziehen sich auf Handgriffe und Messwerte.",
     "grade": "Wer entscheidet über die Note?",
-    "gradeAnswer": "Die Lehrkraft. Der KI-Vorschlag ist ein Ausgangspunkt für die Prüfung der Handgriffe, Messwerte und Erklärungen.",
+    "gradeAnswer": "Bei unterstützten Prüfungen schlagen die Bewertungsregeln anhand der aufgezeichneten Schritte Punkte vor. KI kann Rückmeldungen entwerfen. Die Lehrkraft prüft die Belege, ändert Bewertungen und entscheidet über die Freigabe.",
     "when": "Wann können Schulen starten?",
     "faq": "Fragen von Lehrkräften",
     "tour": [
@@ -259,8 +259,8 @@
       ],
       [
         "Bewertungen prüfen",
-        "Wählen Sie eine Handlung in der Zeitleiste. Vergleichen Sie den Bewertungsvorschlag mit der Aufzeichnung und bestätigen oder ändern Sie ihn.",
-        "KI-Bewertung überprüfen"
+        "Vergleichen Sie den Vorschlag mit Handlungen und Antworten. Speichern Sie einen privaten Entwurf und bestimmen Sie die Freigabe.",
+        "So prüfen Lehrkräfte die Bewertung"
       ],
       [
         "Am PC oder in VR üben",
@@ -303,7 +303,7 @@
     "chat": "WhimsyCatと自由にチャットできますか？",
     "chatAnswer": "自由なチャット機能はありません。生徒の操作や測定値をもとにアドバイスします。",
     "grade": "最終的な点数は誰が決めますか？",
-    "gradeAnswer": "教員です。AIの提案をもとに、生徒の操作、測定値、説明を確認します。",
+    "gradeAnswer": "対応する試験では、実験の採点ルールが記録に基づいて得点を提案します。AIは講評の下書きを作成できます。教員は根拠を確認し、点数と講評を修正して公開を決めます。",
     "when": "学校でいつから使えますか？",
     "faq": "教員からのよくある質問",
     "tour": [
@@ -329,8 +329,8 @@
       ],
       [
         "採点の根拠を確認する",
-        "タイムラインで操作を選び、再生して採点案と照らし合わせ、承認または修正します。",
-        "AI採点の確認方法"
+        "提案と操作記録や回答を照合し、非公開の下書きを保存して公開時期を決めます。",
+        "実験の採点を教員が確認する方法"
       ],
       [
         "パソコンやVRで練習する",

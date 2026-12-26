@@ -260,7 +260,7 @@ export const content = (
       </li>
       <li>
         <a href="/jp/blog/pearson-webinar-vr-assessment-ai-age/">
-          AI時代の評価：Pearsonウェビナーに参加しよう
+          AI時代の実験評価 | Pearsonウェビナー
         </a>
       </li>
     </ul>

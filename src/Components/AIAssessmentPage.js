@@ -119,6 +119,8 @@ const AIAssessmentPage = ({ language = "en" }) => {
             <Walkthrough route="/ai-assessment" language={locale} compact />
             <div className="aia-row-text">
               <h2>{launch[locale].audit}</h2>
+              <p>{grading[locale].clip}</p>
+              <p><a href={path('/blog/pearson-webinar-vr-assessment-ai-age/')}>{grading[locale].pearson} →</a></p>
               <p className="aia-answer">{grading[locale].steps[1][1]}</p>
               <p>{grading[locale].steps[2][1]}</p>
               <a className="aia-btn aia-btn-primary" href={path('/ai-grading/')}>{launch[locale].audit} →</a>

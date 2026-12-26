@@ -260,7 +260,7 @@ export const content = (
       </li>
       <li>
         <a href="/fr/blog/pearson-webinar-vr-assessment-ai-age/">
-          L'évaluation à l'ère de l'IA : Rejoignez notre webinaire Pearson
+          Évaluer les TP à l’ère de l’IA | Webinaire Pearson
         </a>
       </li>
     </ul>

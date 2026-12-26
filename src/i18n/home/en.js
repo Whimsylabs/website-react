@@ -18,7 +18,7 @@ export default {
     muscleMemoryText2: "This \"freedom to fail\" builds resilience and genuine understanding of laboratory risks.",
     assessmentTitle: "What did they do when the reading looked wrong?",
     assessmentText1: "One pupil fitted an RV1 spindle to a viscometer but left the instrument set to RV2. They spotted the mismatch, switched the setting and got a reading close to 300.6 cP.",
-    assessmentText2: "WhimsyCat suggests a mark and picks out that correction in the feedback. Teachers can replay the attempt. One reflection question follows from actions the pupil took in the lab.",
+    assessmentText2: "The teacher can check the recorded correction against the marking rules and edit the AI feedback. One reflection question follows from actions the pupil took in the lab.",
     assessmentCallout: "This pupil also measured pH. Here’s what they were asked.",
     aiSafetyNote: "WhimsyCat only guides pupils in response to their actions in the lab. There’s no open chat box.",
     timeSavingTitle: "Where would you pause the replay?",
