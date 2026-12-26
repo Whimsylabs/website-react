@@ -1,77 +1,97 @@
 {
   "src": "/videos/teacher-review/walkthrough.mp4",
   "poster": "/videos/teacher-review/preview.webp",
-  "duration": "PT24.333S",
-  "runtime": "0:24",
+  "duration": "PT48S",
+  "runtime": "0:48",
   "copy": {
     "en": {
-      "title": "Review an AI mark before releasing it",
-      "description": "Watch a teacher change a score for data collection, explain the decision and approve a grade while keeping it private.",
+      "title": "How teachers audit practical marks",
+      "description": "Follow a flagged measurement from the class list to the pupil’s actions, then see how the teacher saves and releases feedback.",
       "steps": [
-        "Open the submission. The teacher has yet to approve a grade.",
-        "The AI suggests 62 for data collection and analysis.",
-        "Enter a teacher score of 75.",
-        "Explain why the pupil earned credit and save the change.",
-        "Check the teacher score and the updated version number.",
-        "Write feedback asking the pupil to check the lilac flame.",
-        "Choose “Approve without releasing”.",
-        "The grade is approved. The pupil cannot see it yet."
+        "Open the class audit to compare proposed marks.",
+        "Filter for pupils who need attention. Open Oliver’s practical.",
+        "Five marks need a teacher’s judgement.",
+        "Check the target mass of 2.0 g against the evidence.",
+        "The balance reading at 22.5 seconds was 2.6 g.",
+        "Review all four sections. Safety already has a score.",
+        "Enter 40% for data collection and analysis.",
+        "Choose the section scores and write feedback about the balance.",
+        "Save a private draft. The combined grade is 70%.",
+        "Select Amelia’s and Oliver’s drafts for release.",
+        "Check both pupils, attempts and grades before confirming.",
+        "Both reviews are now visible to the selected pupils."
       ]
     },
     "es": {
-      "title": "Revisar una nota propuesta por la IA",
-      "description": "Observa cómo se cambia una puntuación de recogida de datos, se justifica la decisión y se aprueba la nota sin publicarla.",
+      "title": "Cómo revisar las notas de prácticas de una clase",
+      "description": "Comprueba una medición en el registro de acciones y descubre cómo guardar y publicar los comentarios.",
       "steps": [
-        "Abre la entrega. La nota aún no se ha aprobado.",
-        "La IA propone 62 en recogida y análisis de datos.",
-        "Cambia la puntuación a 75.",
-        "Explica el motivo y guarda el cambio.",
-        "Comprueba la puntuación docente y la nueva versión.",
-        "Pide al estudiante que revise la llama lila.",
-        "Elige «Approve without releasing».",
-        "La nota está aprobada, pero el estudiante aún no puede verla."
+        "Abre la revisión de clase para comparar las notas propuestas.",
+        "Filtra por casos pendientes y abre la práctica de Oliver.",
+        "Cinco puntos requieren el criterio del docente.",
+        "Comprueba la masa prevista de 2,0 g en el registro.",
+        "A los 22,5 segundos la balanza marcaba 2,6 g.",
+        "Revisa las cuatro secciones. Seguridad ya tiene puntuación.",
+        "Asigna un 40 % a la recogida y el análisis de datos.",
+        "Elige las secciones y escribe un comentario sobre la balanza.",
+        "Guarda un borrador privado. La nota conjunta es del 70 %.",
+        "Selecciona los borradores de Amelia y Oliver.",
+        "Comprueba los nombres, intentos y notas antes de confirmar.",
+        "Amelia y Oliver ya pueden ver sus evaluaciones."
       ]
     },
     "fr": {
-      "title": "Vérifier une note proposée par l’IA",
-      "description": "Découvrez comment modifier la note de collecte de données, justifier la décision et valider la note sans la publier.",
+      "title": "Comment vérifier les notes de travaux pratiques",
+      "description": "Retrouvez une mesure dans le journal des actions, puis enregistrez et publiez les commentaires.",
       "steps": [
-        "Ouvrez la copie. La note reste à valider.",
-        "L’IA propose 62 pour la collecte et l’analyse des données.",
-        "Saisissez une note de 75.",
-        "Justifiez les points accordés et enregistrez la modification.",
-        "Vérifiez la note de l’enseignant et le nouveau numéro de version.",
-        "Demandez à l’élève de vérifier la flamme lilas.",
-        "Choisissez « Approve without releasing ».",
-        "La note est validée. L’élève ne la voit pas encore."
+        "Ouvrez le bilan de classe pour comparer les notes proposées.",
+        "Filtrez les cas à vérifier et ouvrez le travail d’Oliver.",
+        "Cinq points nécessitent votre jugement.",
+        "Comparez la masse attendue de 2,0 g aux traces du TP.",
+        "À 22,5 secondes, la balance indiquait 2,6 g.",
+        "Vérifiez les quatre rubriques. La sécurité est déjà notée.",
+        "Attribuez 40 % au recueil et à l’analyse des données.",
+        "Choisissez les rubriques et commentez la pesée.",
+        "Gardez le brouillon privé. La note globale atteint 70 %.",
+        "Sélectionnez les brouillons d’Amelia et d’Oliver.",
+        "Vérifiez les noms, essais et notes avant de confirmer.",
+        "Les deux élèves peuvent désormais lire leur évaluation."
       ]
     },
     "de": {
-      "title": "Eine KI-Bewertung vor der Freigabe prüfen",
-      "description": "Sehen Sie, wie eine Lehrkraft die Punktzahl für die Datenerfassung ändert, ihre Entscheidung begründet und die Note zunächst für sich behält.",
+      "title": "So prüfen Lehrkräfte die Noten einer Klasse",
+      "description": "Eine Messung im Protokoll prüfen, Feedback speichern und die ausgewählten Bewertungen freigeben.",
       "steps": [
-        "Öffnen Sie die Abgabe. Die Note ist noch nicht bestätigt.",
-        "Die KI schlägt 62 Punkte für Datenerfassung und Analyse vor.",
-        "Tragen Sie 75 Punkte ein.",
-        "Begründen und speichern Sie die Änderung.",
-        "Prüfen Sie die neue Punktzahl und Versionsnummer.",
-        "Bitten Sie darum, die lilafarbene Flamme zu überprüfen.",
-        "Wählen Sie „Approve without releasing“.",
-        "Die Note ist bestätigt und für den Schüler noch nicht sichtbar."
+        "Vergleichen Sie die Vorschläge in der Klassenübersicht.",
+        "Filtern Sie nach Prüfbedarf und öffnen Sie Olivers Versuch.",
+        "Fünf Punkte erfordern Ihr Urteil.",
+        "Vergleichen Sie den Sollwert von 2,0 g mit der Aufzeichnung.",
+        "Nach 22,5 Sekunden zeigte die Waage 2,6 g an.",
+        "Prüfen Sie alle vier Bereiche. Sicherheit ist schon bewertet.",
+        "Vergeben Sie 40 % für Datenerhebung und Analyse.",
+        "Wählen Sie die Bereiche und kommentieren Sie die Wägung.",
+        "Speichern Sie den Entwurf privat. Die Gesamtnote ist 70 %.",
+        "Wählen Sie die Entwürfe für Amelia und Oliver.",
+        "Prüfen Sie Namen, Versuche und Noten vor der Freigabe.",
+        "Beide können jetzt ihre eigene Bewertung lesen."
       ]
     },
     "jp": {
-      "title": "AIの採点案を公開前に確認する",
-      "description": "先生がデータ収集の点数を変更し、理由を記録して、生徒にはまだ公開せずに成績を承認する流れを紹介します。",
+      "title": "クラスの実験評価を教員が確認する手順",
+      "description": "操作記録で測定値を確認し、講評を保存して公開するまでの流れを紹介します。",
       "steps": [
-        "提出物を開きます。成績はまだ承認されていません。",
-        "データ収集と分析のAI採点案は62点です。",
-        "先生の評価として75点を入力します。",
-        "加点の理由を記入し、変更を保存します。",
-        "先生の点数と新しい版番号を確認します。",
-        "薄紫色の炎を見直すよう生徒に伝えます。",
-        "「Approve without releasing」を選びます。",
-        "成績は承認済みですが、生徒にはまだ表示されません。"
+        "クラス一覧で提案された得点を比較します。",
+        "要確認の生徒に絞り、オリバーの実験を開きます。",
+        "5点分は教員の判断が必要です。",
+        "目標の質量2.0 gと操作記録を照合します。",
+        "22.5秒の時点で天秤の読みは2.6 gでした。",
+        "4項目を確認します。安全の得点は入力済みです。",
+        "データ収集と分析に40%を入力します。",
+        "項目別の採点を選び、計量について講評を書きます。",
+        "非公開の下書きを保存します。総合評価は70%です。",
+        "アメリアとオリバーの下書きを選びます。",
+        "生徒名、試行、得点を確認し、公開を確定します。",
+        "2人はそれぞれ自分の評価を確認できます。"
       ]
     }
   }

@@ -30,7 +30,7 @@
     "answer": "Double marking usually involves two markers assessing the same work. WhimsyLabs uses automated marking with teacher review. The teacher can see the proposal, inspect the evidence and make the final decision.",
     "source": "University of Leicester marking guidance",
     "pearson": "Pearson webinar with Dr Marisa French",
-    "clip": "The video shows an individual score change in the earlier grading screen. In the practical review, teachers can keep a draft private, release comments alone or choose how to calculate the final mark.",
+    "clip": "Preview of the new class audit with fictional data. Teachers decide which saved reviews to release.",
     "ofqual": "Why Ofqual calls for human judgement in high-stakes marking",
     "report": "Pearson’s research on formative assessment and AI"
   },
@@ -65,7 +65,7 @@
     "answer": "En la doble corrección suelen intervenir dos evaluadores. En WhimsyLabs la corrección automática pasa por una revisión docente. El profesor ve la propuesta y decide la nota final.",
     "source": "Guía de evaluación de la Universidad de Leicester",
     "pearson": "Seminario de Pearson con la Dra. Marisa French",
-    "clip": "El vídeo muestra un cambio de nota individual en la pantalla anterior. En la revisión de prácticas puedes guardar un borrador privado, publicar solo comentarios o elegir cómo calcular la nota.",
+    "clip": "Vista previa de la revisión de clase con datos ficticios. El docente decide qué borradores publicar.",
     "ofqual": "Por qué Ofqual exige criterio humano en la evaluación de alto impacto",
     "report": "Investigación de Pearson sobre evaluación formativa e IA"
   },
@@ -100,7 +100,7 @@
     "answer": "La double correction fait généralement intervenir deux correcteurs. WhimsyLabs propose une correction automatique révisée par le professeur. Il voit la proposition et décide de la note finale.",
     "source": "Guide de notation de l’Université de Leicester",
     "pearson": "Webinaire Pearson avec la Dre Marisa French",
-    "clip": "La vidéo montre une correction individuelle dans l’ancien écran. Pour les travaux pratiques, vous pouvez garder un brouillon privé, publier uniquement des commentaires ou choisir le calcul de la note.",
+    "clip": "Aperçu de la vérification par classe avec des données fictives. Le professeur choisit les brouillons à publier.",
     "ofqual": "Pourquoi Ofqual demande un jugement humain pour les examens à forts enjeux",
     "report": "Étude Pearson sur l’évaluation formative et l’IA"
   },
@@ -135,7 +135,7 @@
     "answer": "Bei einer Doppelkorrektur bewerten meist zwei Personen dieselbe Arbeit. Bei WhimsyLabs prüft die Lehrkraft den automatischen Vorschlag und legt die endgültige Note fest.",
     "source": "Bewertungsleitfaden der Universität Leicester",
     "pearson": "Pearson-Webinar mit Dr. Marisa French",
-    "clip": "Das Video zeigt eine Einzelkorrektur in der früheren Ansicht. Bei der Versuchsprüfung können Sie einen privaten Entwurf speichern, nur Kommentare freigeben oder die Berechnung der Note wählen.",
+    "clip": "Vorschau der Klassenprüfung mit Beispieldaten. Die Lehrkraft entscheidet, welche Entwürfe sie freigibt.",
     "ofqual": "Warum Ofqual bei wichtigen Prüfungen menschliches Urteilsvermögen verlangt",
     "report": "Pearsons Studie zu formativer Bewertung und KI"
   },
@@ -170,7 +170,7 @@
     "answer": "二重採点では通常、二人の採点者が同じ答案を評価します。WhimsyLabsでは教員が自動採点の提案と根拠を確認して最終評価を決めます。",
     "source": "レスター大学の採点ガイド",
     "pearson": "マリサ・フレンチ博士のPearsonウェビナー",
-    "clip": "動画は従来の画面での個別の点数変更です。実験評価では非公開の下書きの保存、講評のみの公開、最終評価の算出方法の選択ができます。",
+    "clip": "架空のデータを使ったクラス評価画面のプレビューです。公開する下書きは教員が選びます。",
     "ofqual": "重要な試験の採点で人の判断を求める理由（Ofqual）",
     "report": "形成的評価とAIに関するPearsonの研究"
   }
