@@ -1,4 +1,5 @@
 import React from 'react';
+import { BubbleStrip } from './BubbleContainer';
 import './Liquid.css';
 
 // The curves extend beyond both edges so the surface can drift sideways.
@@ -26,10 +27,7 @@ export default function Liquid({ colour, children }) {
           <path d={wave} fill="none" stroke="currentColor" opacity=".45" />
         </svg>
       </div>
-      {[6, 9, 14, 29, 32, 55, 73, 75, 89, 94, 97].map((x, i) =>
-        <i key={x} style={{ left: x + '%', top: (35 + i * 37 % 110) + 'px',
-          width: (7 + i * 13 % 26) + 'px', animationDelay: -i * 1.7 + 's' }} />
-      )}
+      <BubbleStrip />
     </div>
     {children}
   </div>;
