@@ -1,4 +1,5 @@
 import React, { useEffect, useRef } from "react";
+import SubjectMedia from './miniLabs/SubjectMedia';
 import "./SubjectLab.css";
 import "./PhysicsPage.css";
 import journeys from "../i18n/journeys.json";
@@ -105,6 +106,8 @@ const PhysicsPage = ({ t, currentLang }) => {
             </div>
           </div>
         </section>
+
+        <SubjectMedia subject="physics" language={language} />
 
         {/* ---- Overview ---- */}
         <section className="lab-band lab-band--light" data-lab-band="light" data-lab-section>

@@ -1,4 +1,5 @@
 import React, { useEffect, useRef } from "react";
+import SubjectMedia from './miniLabs/SubjectMedia';
 import "./SubjectLab.css";
 import "./ChemistryPage.css";
 import labCopy from "../i18n/subjectLabs/chemistry.json";
@@ -441,6 +442,8 @@ const ChemistryPage = ({ t, language }) => {
             </div>
           </div>
         </div>
+
+        <SubjectMedia subject="chemistry" language={locale} />
 
         {/* ---- Overview: prose + solution-variability mockup ---- */}
         <section

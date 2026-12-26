@@ -1,4 +1,5 @@
 import React, { useEffect, useRef } from "react";
+import SubjectMedia from './miniLabs/SubjectMedia';
 import "./SubjectLab.css";
 import "./BiologyPage.css";
 import journeys from "../i18n/journeys.json";
@@ -90,6 +91,8 @@ const BiologyPage = ({ t, currentLang }) => {
             </div>
           </div>
         </section>
+
+        <SubjectMedia subject="biology" language={language} />
 
         <Kidney language={language} />
 

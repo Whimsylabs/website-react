@@ -1,0 +1,109 @@
+.subject-media {
+  padding: clamp(36px, 5vw, 68px) 0;
+}
+
+.subject-media .section-title { margin: 0 0 24px; text-wrap: balance; }
+
+.subject-media-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr);
+  gap: clamp(20px, 4vw, 56px);
+  align-items: center;
+}
+
+.subject-media figure { margin: 0; min-width: 0; }
+
+.subject-media video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16/9;
+  border-radius: 18px;
+  background: var(--lab-ink);
+  box-shadow: 0 12px 32px #1f196820;
+}
+
+.subject-media figcaption {
+  margin-top: 16px;
+  color: #39395d;
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+.instrument {
+  text-align: center;
+  color: var(--lab-ink);
+  min-width: 0;
+}
+
+.instrument h3 { margin: 0; font-size: 1.2rem; }
+
+.instrument-stage {
+  position: relative;
+  width: min(100%, clamp(220px, 24vw, 320px));
+  aspect-ratio: 1;
+  margin: 4px auto 12px;
+  background: radial-gradient(circle, white 18%, var(--lab-grid) 64%, transparent 65%);
+}
+
+.instrument-stage::before {
+  content: '';
+  position: absolute;
+  inset: 4%;
+  border-radius: 50%;
+  border: 1px dashed var(--lab-accent);
+  opacity: .45;
+}
+
+.instrument-stage img, .instrument-stage canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 10px 6px #1f196826);
+}
+
+.instrument-stage canvas { cursor: grab; touch-action: pan-y; }
+.instrument-stage canvas:active { cursor: grabbing; }
+
+.instrument-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  min-height: 46px;
+}
+
+.instrument-controls button {
+  flex: none;
+  min-width: 44px;
+  min-height: 44px;
+  background: white;
+  color: var(--lab-accent-text);
+  border: 1px solid var(--lab-accent-text);
+  border-radius: 50%;
+  cursor: pointer;
+  font: 1.45rem/1 sans-serif;
+}
+
+.instrument-controls .instrument-action {
+  flex: 0 1 auto;
+  min-width: 0;
+  padding: 10px 18px;
+  border-radius: 24px;
+  color: white;
+  background: var(--lab-accent-text);
+  font: inherit;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.instrument-controls button:hover { background: var(--lab-ink); color: white; }
+.instrument-controls button:focus-visible { outline: 3px solid var(--lab-ink); outline-offset: 3px; }
+.instrument-reading { display: block; margin-top: 10px; line-height: 1.5; min-height: 1.5em; font-size: .9rem; }
+
+@media (max-width: 760px) {
+  .subject-media-grid { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .instrument-stage { width: min(100%, 260px); }
+  .subject-media { padding-bottom: 16px; }
+}
