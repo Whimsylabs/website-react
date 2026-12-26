@@ -2,6 +2,7 @@ import React, { useRef, useState } from 'react';
 import Header from './Header';
 import Footer from './Footer';
 import LavaLamp from './LavaLamp';
+import Liquid from './Liquid';
 import FeatureBench from './FeatureBench';
 import FeatureAccess from './FeatureAccess';
 import { Evidence, Decision, HandsOn, LabLife } from './FeatureEvidence';
@@ -210,55 +211,65 @@ export default function FeaturesPage({ language = 'en' }) {
         <span>✦ Kids Judge Bett 2025</span>
         <a href={url('/blog/whimsylabs-wins-techlearning-best-of-bett-2026/')}>✦ Tech &amp; Learning Best of Bett 2026 ↗</a>
       </div>
-      <Evidence language={language} copy={copy} />
-      <Review language={language} t={t} />
-      <div className="ft-build">
-        <div className="ft-wrap">
-          <div>
-            <h2>{copy.builder}</h2>
-            <p>{copy.rules}</p>
+      <Liquid colour="lagoon">
+        <Evidence language={language} copy={copy} />
+        <Review language={language} t={t} />
+      </Liquid>
+      <Liquid colour="berry">
+        <div className="ft-build">
+          <div className="ft-wrap">
+            <div>
+              <h2>{copy.builder}</h2>
+              <p>{copy.rules}</p>
+            </div>
+            <a href={url('/experiment-builder/')}><Photo name="custom" language={language} /></a>
           </div>
-          <a href={url('/experiment-builder/')}><Photo name="custom" language={language} /></a>
+          <BuilderDemo language={language} compact numbered={false} />
         </div>
-        <BuilderDemo language={language} compact numbered={false} />
-      </div>
-      <TeachingModes language={language} t={t} />
-      <LabLife language={language} copy={copy} />
-      <HandsOn language={language} copy={copy} t={t} />
-      <Tour language={language} t={t} />
-      <section className="ft-wrap ft-section">
-        <h2>{t.subjects}</h2>
-        <div className="ft-subjects">
-          {experiments.map(([name, key]) => {
-            const challenge = students[language].challenges[key];
-            return <a key={key} href={url('/students/' + key + '/')}>
-              <Photo name={name} language={language} />
-              <h3>{challenge.heading} ↗</h3>
-              <p>{challenge.teaser}</p>
-            </a>;
-          })}
-        </div>
-        <a href={url('/free-virtual-labs/')}>{dates.free} →</a>
-        <aside className="ft-source">{copy.research}{' '}
-          <a href="https://doi.org/10.3102/00346543221079417">The Best of Two Worlds · Review of Educational Research ↗</a>
-        </aside>
-      </section>
-      <section className="ft-wrap ft-bottom">
-        <div>
-          <h2>{t.faq}</h2>
-          <details open><summary>{t.chat}</summary><p>{t.chatAnswer}</p></details>
-          <details><summary>{modes[language].exam}</summary><p>{modes[language].examText}</p></details>
-          <details><summary>{t.grade}</summary><p>{t.gradeAnswer}</p></details>
-          <details><summary>{t.when}</summary><p>{dates.freeIntro}</p><p>{dates.early} · {dates.start}. {dates.six}</p></details>
-          <a href={url('/faq/')}>FAQ →</a>
-        </div>
-        <div className="ft-offer">
-          <h2>{guide.trialHeading}</h2>
-          <p>{guide.trialIntro}</p>
-          <a href={url('/school-trial/') + '?from=features'}>{guide.trial} →</a>
-        </div>
-      </section>
-      <FeatureAccess language={language} copy={copy} plan={plan} select={select} />
+        <TeachingModes language={language} t={t} />
+      </Liquid>
+      <Liquid colour="cobalt">
+        <LabLife language={language} copy={copy} />
+        <HandsOn language={language} copy={copy} t={t} />
+      </Liquid>
+      <Liquid colour="reef">
+        <Tour language={language} t={t} />
+        <section className="ft-wrap ft-section">
+          <h2>{t.subjects}</h2>
+          <div className="ft-subjects">
+            {experiments.map(([name, key]) => {
+              const challenge = students[language].challenges[key];
+              return <a key={key} href={url('/students/' + key + '/')}>
+                <Photo name={name} language={language} />
+                <h3>{challenge.heading} ↗</h3>
+                <p>{challenge.teaser}</p>
+              </a>;
+            })}
+          </div>
+          <a href={url('/free-virtual-labs/')}>{dates.free} →</a>
+          <aside className="ft-source">{copy.research}{' '}
+            <a href="https://doi.org/10.3102/00346543221079417">The Best of Two Worlds · Review of Educational Research ↗</a>
+          </aside>
+        </section>
+      </Liquid>
+      <Liquid colour="violet">
+        <section className="ft-wrap ft-bottom">
+          <div>
+            <h2>{t.faq}</h2>
+            <details open><summary>{t.chat}</summary><p>{t.chatAnswer}</p></details>
+            <details><summary>{modes[language].exam}</summary><p>{modes[language].examText}</p></details>
+            <details><summary>{t.grade}</summary><p>{t.gradeAnswer}</p></details>
+            <details><summary>{t.when}</summary><p>{dates.freeIntro}</p><p>{dates.early} · {dates.start}. {dates.six}</p></details>
+            <a href={url('/faq/')}>FAQ →</a>
+          </div>
+          <div className="ft-offer">
+            <h2>{guide.trialHeading}</h2>
+            <p>{guide.trialIntro}</p>
+            <a href={url('/school-trial/') + '?from=features'}>{guide.trial} →</a>
+          </div>
+        </section>
+        <FeatureAccess language={language} copy={copy} plan={plan} select={select} />
+      </Liquid>
     </main>
     <Footer language={language} />
   </>;

@@ -98,15 +98,15 @@
   @keyframes ft-float { to { transform: translateY(-8px) rotate(5deg); } }
 }
 
-/* A single pool follows the reader, clipped to the page above the footer. */
+/* Translucent wax floats over the coloured liquids. */
 .ft-lava {
   opacity: .89;
   position: sticky; top: 0; z-index: -1; pointer-events: none; display: block;
   width: 100%; height: 100vh; margin-bottom: -100vh;
   height: 100lvh; margin-bottom: -100lvh;
   background:
-    radial-gradient(ellipse at 74% 36%, #4735b992, transparent 45%),
-    radial-gradient(ellipse at 10% 80%, #93428551, transparent 45%);
+    radial-gradient(ellipse at 74% 36%, #7671f22b, transparent 45%),
+    radial-gradient(ellipse at 10% 80%, #ff93cd1a, transparent 45%);
 }
 .ft-hero .ft-wrap { position: relative; }
 .ft-still {

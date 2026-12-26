@@ -1,0 +1,50 @@
+.ft-liquid {
+  position: relative;
+  --wave: clamp(76px, 8vw, 126px);
+  padding-top: calc(var(--wave) * .78);
+}
+.ft-liquid-lagoon { --above: #241b61; --surface: #00606c; --deep: #092e50; }
+.ft-liquid-berry { --above: #092e50; --surface: #802253; --deep: #421547; }
+.ft-liquid-cobalt { --above: #421547; --surface: #204fa0; --deep: #151c58; }
+.ft-liquid-reef { --above: #151c58; --surface: #006052; --deep: #073447; }
+.ft-liquid-violet { --above: #073447; --surface: #56248f; --deep: #23174e; }
+
+.ft-depth {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  overflow: hidden;
+  pointer-events: none;
+  background: linear-gradient(var(--above) calc(var(--wave) - 2px), var(--surface) calc(var(--wave) - 2px),
+    var(--deep) 95%);
+  color: #72fff2;
+}
+.ft-liquid-berry .ft-depth { color: #ff97a9; }
+.ft-liquid-cobalt .ft-depth { color: #7dc6ff; }
+.ft-liquid-violet .ft-depth { color: #ee9aff; }
+.ft-surface { position: absolute; inset: 0 0 auto; height: var(--wave); }
+.ft-surface svg { position: absolute; width: 114%; height: 100%; left: -7%; }
+.ft-surface svg + svg { transform: scaleX(-1); }
+.ft-depth i {
+  position: absolute;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  box-shadow: inset 0 1px 2px currentColor, inset -2px -3px 5px #ffffff40, 0 0 6px #fff2;
+  background: radial-gradient(ellipse at 28% 27%, white 4%, #fff5 10%, transparent 19%);
+  opacity: .65;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ft-surface svg { animation: ft-slosh 9s ease-in-out infinite alternate; }
+  .ft-surface svg + svg { animation-duration: 6s; animation-direction: alternate-reverse; }
+  .ft-depth i { animation: ft-fizz 7s linear infinite; }
+  @keyframes ft-slosh {
+    from { translate: -5% 0; }
+    to { translate: 5% 0; }
+  }
+  @keyframes ft-fizz {
+    0% { transform: translateY(64px) scale(.55); opacity: 0; }
+    35% { transform: translate(-6px, 10px) scale(.78); opacity: .48; }
+    72% { transform: translate(6px, -38px); opacity: .8; }
+    100% { transform: translateY(-70px) scale(1.1); opacity: 0; }
+  }
+}
