@@ -29,6 +29,9 @@ test.each(Object.keys(launch))('exposes localised core content and paths before 
     <FreeLabsPage language={lang} /><GradingPage language={lang} />
   </HelmetProvider>);
   expect(html).toContain(launch[lang].audit);
+  expect(html).toContain('https://ofqual.blog.gov.uk/2026/01/14/using-ai-in-marking-');
+  expect(html).toContain(prefix + '/blog/pearson-webinar-vr-assessment-ai-age/');
+  expect(html).toContain('https://le.ac.uk/policies/regulations/senate-regulations/senate-regulation-7');
   expect(html).toContain(launch[lang].free);
   expect(html).toContain(prefix + '/students/water-displacement/#teacher-notes');
   expect(html).toContain(prefix + '/school-pricing/#early-bird');

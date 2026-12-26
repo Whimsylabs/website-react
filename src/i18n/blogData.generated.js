@@ -1,5 +1,5 @@
 // Auto-generated blog data for build script
-// Generated on 2026-12-26T18:48:10.799Z
+// Generated on 2026-12-26T18:54:19.330Z
 
 module.exports = {
   "en": [
@@ -489,8 +489,8 @@ module.exports = {
     {
       "id": "post32",
       "slug": "pearson-webinar-vr-assessment-ai-age",
-      "title": "Assessment in the Age of AI: Join Our Pearson Webinar",
-      "description": "Dr Marisa French speaks at Pearson's Immersive Practitioners' Community Webinar on 26 February 2026. Learn how VR enables process-driven assessment that makes AI cheating irrelevant.",
+      "title": "Practical assessment in the age of AI | Pearson webinar",
+      "description": "Dr Marisa French spoke at Pearson’s Immersive Practitioners’ Community webinar on 26 February 2026 about assessing practical science in VR.",
       "keywords": [
         "Pearson webinar",
         "VR assessment",
@@ -1313,8 +1313,8 @@ module.exports = {
     {
       "id": "post32",
       "slug": "pearson-webinar-vr-assessment-ai-age",
-      "title": "Bewertung im KI-Zeitalter: Unser Pearson-Webinar",
-      "description": "Dr. Marisa French spricht beim Webinar der Immersive Practitioners' Community von Pearson am 26. Februar 2026. Erfahren Sie, wie VR prozessorientierte Bewertungen ermöglicht, die KI-Betrug irrelevant machen.",
+      "title": "Praktische Prüfungen im KI-Zeitalter | Pearson-Webinar",
+      "description": "Am 26. Februar 2026 sprach Dr. Marisa French im Webinar der Immersive Practitioners’ Community von Pearson über die Bewertung von Laborversuchen in VR.",
       "keywords": [
         "Pearson Webinar",
         "VR-Bewertung",
@@ -2149,8 +2149,8 @@ module.exports = {
     {
       "id": "post32",
       "slug": "pearson-webinar-vr-assessment-ai-age",
-      "title": "L'évaluation à l'ère de l'IA : Rejoignez notre webinaire Pearson",
-      "description": "Dr Marisa French intervient lors du webinaire de la communauté des praticiens de l'immersif de Pearson le 26 février 2026. Découvrez comment la RV permet une évaluation axée sur le processus qui rend la triche par IA obsolète.",
+      "title": "Évaluer les TP à l’ère de l’IA | Webinaire Pearson",
+      "description": "Le 26 février 2026, la Dre Marisa French a présenté l’évaluation des travaux pratiques de sciences en réalité virtuelle lors d’un webinaire Pearson.",
       "keywords": [
         "webinaire Pearson",
         "évaluation RV",
@@ -2985,8 +2985,8 @@ module.exports = {
     {
       "id": "post32",
       "slug": "pearson-webinar-vr-assessment-ai-age",
-      "title": "La evaluación en la era de la IA: Únete a nuestro webinar de Pearson",
-      "description": "La Dra. Marisa French participa en el Webinar de la Comunidad de Profesionales de Inmersión de Pearson el 26 de febrero de 2026. Descubre cómo la RV permite una evaluación basada en procesos que hace irrelevante el engaño con IA.",
+      "title": "Evaluación práctica e IA | Seminario de Pearson",
+      "description": "El 26 de febrero de 2026, la Dra. Marisa French habló sobre evaluación de prácticas de ciencias en realidad virtual en un seminario de Pearson.",
       "keywords": [
         "webinar Pearson",
         "evaluación RV",
@@ -3832,8 +3832,8 @@ module.exports = {
     {
       "id": "post32",
       "slug": "pearson-webinar-vr-assessment-ai-age",
-      "title": "AI時代の評価方法：Pearsonウェビナーにご参加ください",
-      "description": "マリサ・フレンチ博士が2026年2月26日のPearson Immersive Practitioners' Communityウェビナーで講演します。VRがプロセス重視の評価を可能にし、AIによる不正行為を無意味にする方法について学びましょう。",
+      "title": "AI時代の実験評価 | Pearsonウェビナー",
+      "description": "2026年2月26日、マリサ・フレンチ博士はPearsonのImmersive Practitioners’ Communityウェビナーで、VRを使った理科実験の評価について講演しました。同じ滴定量でも異なる操作に注目し、記録から技能を評価する授業例を紹介します。",
       "keywords": [
         "Pearsonウェビナー",
         "VR評価",

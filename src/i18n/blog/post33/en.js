@@ -258,7 +258,7 @@ export const content = (
       </li>
       <li>
         <a href="/blog/pearson-webinar-vr-assessment-ai-age/">
-          Assessment in the Age of AI: Join Our Pearson Webinar
+          Practical assessment in the age of AI | Pearson webinar
         </a>
       </li>
     </ul>

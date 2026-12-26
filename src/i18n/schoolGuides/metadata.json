@@ -163,29 +163,29 @@
   },
   "ai-grading": {
     "en": {
-      "title": "AI Grading in Science Labs | Teacher Audit | WhimsyLabs",
-      "description": "How do teachers audit AI grading? Follow an action log, compare suggested marks against a rubric, override a score and approve feedback in WhimsyLabs.",
-      "heading": "How teachers audit AI grading"
+      "title": "AI-assisted grading and teacher review | WhimsyLabs",
+      "description": "See how practical marking rules propose scores, AI drafts feedback and teachers check evidence before releasing a grade. Includes a worked marking example.",
+      "heading": "How teachers review practical marks"
     },
     "es": {
       "title": "Calificación por IA y revisión docente | WhimsyLabs",
       "description": "¿Cómo se revisa una nota por IA? Sigue las acciones, contrasta la nota con la rúbrica, cambia la puntuación y aprueba el resultado en WhimsyLabs.",
-      "heading": "Cómo revisar la calificación por IA"
+      "heading": "Cómo revisar las notas de prácticas"
     },
     "fr": {
       "title": "Notation par IA et vérification des notes | WhimsyLabs",
       "description": "Comment vérifier une note proposée par l’IA ? Suivez les gestes, comparez les points au barème puis modifiez ou validez le résultat dans WhimsyLabs.",
-      "heading": "Vérifier une note proposée par l’IA"
+      "heading": "Comment vérifier les notes de travaux pratiques"
     },
     "de": {
       "title": "KI-Benotung im Labor mit Kontrolle durch Lehrkräfte | WhimsyLabs",
       "description": "Wie prüfen Lehrkräfte KI-Noten? Verfolgen Sie Handlungen, vergleichen Sie Vorschläge mit den Kriterien und geben Sie die Bewertung in WhimsyLabs frei.",
-      "heading": "KI-Bewertungen überprüfen"
+      "heading": "So prüfen Lehrkräfte die Bewertung"
     },
     "jp": {
       "title": "理科実験のAI採点と教師による検証 | WhimsyLabs",
       "description": "実験のAI採点を教師が確認する方法。WhimsyLabsで操作ログから評価の根拠をたどり、採点基準と比べて点数を修正し、成績を承認する流れを紹介します。",
-      "heading": "AI採点を教師が確認する方法"
+      "heading": "実験の採点を教員が確認する方法"
     }
   }
 }

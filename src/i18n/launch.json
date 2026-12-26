@@ -18,7 +18,7 @@
       "Get help setting up your first class. If demand keeps the whole team busy, our CEO may run your onboarding personally."
     ],
     "enquire": "Ask about early bird access",
-    "audit": "How teachers audit AI grading",
+    "audit": "How teachers review practical marks",
     "preview": "Interactive preview",
     "updated": "Updated"
   },
@@ -41,7 +41,7 @@
       "Te ayudamos con tu primera clase. Si hay mucha demanda, nuestra directora general podría encargarse personalmente."
     ],
     "enquire": "Consultar el acceso anticipado",
-    "audit": "Cómo revisar la calificación por IA",
+    "audit": "Cómo revisar las notas de prácticas",
     "preview": "Vista previa interactiva",
     "updated": "Actualizado"
   },
@@ -64,7 +64,7 @@
       "Nous vous aidons à préparer la première séance. Si la demande est forte, notre directrice générale pourra vous accompagner en personne."
     ],
     "enquire": "Demander l’accès anticipé",
-    "audit": "Vérifier une note proposée par l’IA",
+    "audit": "Comment vérifier les notes de travaux pratiques",
     "preview": "Aperçu interactif",
     "updated": "Mis à jour"
   },
@@ -87,7 +87,7 @@
       "Wir unterstützen Sie beim Einstieg. Bei hoher Nachfrage übernimmt unsere Geschäftsführerin eventuell persönlich die Einführung."
     ],
     "enquire": "Frühzugang anfragen",
-    "audit": "KI-Bewertungen überprüfen",
+    "audit": "So prüfen Lehrkräfte die Bewertung",
     "preview": "Interaktive Vorschau",
     "updated": "Aktualisiert"
   },
@@ -110,7 +110,7 @@
       "最初の授業の準備を支援します。お申し込みが集中した場合はCEOが直接ご案内することもあります。"
     ],
     "enquire": "早期アクセスについて問い合わせる",
-    "audit": "AI採点を教師が確認する方法",
+    "audit": "実験の採点を教員が確認する方法",
     "preview": "操作できるプレビュー",
     "updated": "更新日"
   }

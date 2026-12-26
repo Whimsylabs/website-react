@@ -261,7 +261,7 @@ export const content = (
       </li>
       <li>
         <a href="/de/blog/pearson-webinar-vr-assessment-ai-age/">
-          Bewertung im Zeitalter der KI: Nehmen Sie an unserem Pearson-Webinar teil
+          Praktische Prüfungen im KI-Zeitalter | Pearson-Webinar
         </a>
       </li>
     </ul>
