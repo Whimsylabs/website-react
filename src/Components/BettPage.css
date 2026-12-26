@@ -428,7 +428,7 @@
 /* Contact Form Section */
 .bett-contact-section {
   padding: 4rem 0;
-  background: linear-gradient(to bottom, transparent, #f8f9fa 5rem, #e9ecef 85%, transparent);
+  background: linear-gradient(to bottom, #95CEF6, #f8f9fa 5rem, #e9ecef 85%, #dabeff);
 }
 
 .bett-contact-section h2 {

@@ -1,3 +1,4 @@
+import campaignForm from './campaignForm.json';
 import { parseFullName, sendToCRM } from './crmWebhook';
 
 // A lost receipt does not tell us whether Web3Forms stored the enquiry.
@@ -9,7 +10,7 @@ export async function submitCampaignEnquiry(fields, { subject, source, formType 
       method: 'POST',
       signal: controller.signal,
       headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify({ ...fields, access_key: '56f94211-0d3e-48a1-a2e0-2d174b945080', subject })
+      body: JSON.stringify({ ...fields, access_key: campaignForm.publicAccessKey, subject })
     });
     const receipt = await response.json();
     if (receipt?.success === false) return 'error';

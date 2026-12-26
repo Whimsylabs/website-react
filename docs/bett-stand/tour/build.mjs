@@ -13,7 +13,7 @@ await Promise.all([file,site].map(dir=>mkdir(dir,{recursive:true})))
 const publish=process.argv.includes('--site')
 const target='../../public/bett-stand'
 if(publish)await mkdir(target,{recursive:true})
-const key=(await read('../../src/Components/BettPage.js')).match(/access_key:\s*["']([^"']+)["']/)?.[1]
+const {publicAccessKey:key}=JSON.parse(await read('../../src/utils/campaignForm.json'))
 if(!key)throw new Error('Configure the Bett form before building the tour')
 const encode=async(src,quality,width)=>{
   const img=await loadImage(src)
