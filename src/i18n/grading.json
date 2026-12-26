@@ -1,6 +1,6 @@
 {
   "en": {
-    "intro": "In supported exam practicals, the lab’s marking rules propose scores from recorded evidence. AI can draft feedback. The teacher checks the evidence, changes marks or comments and decides what pupils see.",
+    "intro": "WhimsyLabs suggests a grade for the teacher to review. In supported practicals, AI can score written answers alongside checks on recorded lab actions. Teachers can accept the suggestion, change individual marks or override the final grade before releasing it to the pupil.",
     "steps": [
       [
         "Choose a completed submission",
@@ -16,7 +16,7 @@
       ],
       [
         "Approve the grade",
-        "Check the proposal against the recorded actions and answers. Save a private draft and decide when to release it."
+        "Check the suggested grade against the evidence. Leave the final score blank to use the rubric with your saved changes, or enter your own grade. Approve privately and choose when to release it."
       ]
     ],
     "custom": "What changes in a custom lab?",
@@ -35,7 +35,7 @@
     "report": "Pearson’s research on formative assessment and AI"
   },
   "es": {
-    "intro": "En las prácticas de examen compatibles, las reglas del laboratorio proponen puntuaciones a partir de las evidencias. La IA puede redactar comentarios. El docente comprueba las evidencias, ajusta la nota y decide qué publicar.",
+    "intro": "WhimsyLabs propone una nota para que el docente la revise. En las prácticas compatibles, la IA puede puntuar respuestas escritas junto con las comprobaciones de las acciones registradas. El docente puede aceptar la propuesta, modificar puntuaciones individuales o sustituir la nota final antes de publicarla.",
     "steps": [
       [
         "Elige una entrega terminada",
@@ -51,7 +51,7 @@
       ],
       [
         "Aprueba la nota",
-        "Compara la propuesta con las acciones y respuestas. Guarda un borrador privado y decide cuándo publicarlo."
+        "Contrasta la propuesta con las evidencias. Deja la nota final en blanco para usar la rúbrica con los cambios guardados o introduce tu propia nota. Apruébala en privado y decide cuándo publicarla."
       ]
     ],
     "custom": "¿Y en una práctica personalizada?",
@@ -70,7 +70,7 @@
     "report": "Investigación de Pearson sobre evaluación formativa e IA"
   },
   "fr": {
-    "intro": "Pour les épreuves compatibles, les règles du laboratoire proposent des notes à partir des traces enregistrées. L’IA peut rédiger des commentaires. Le professeur vérifie les traces, ajuste les notes et décide de la publication.",
+    "intro": "WhimsyLabs propose une note à l’enseignant. Pour les TP compatibles, l’IA peut évaluer les réponses écrites en complément des vérifications des gestes enregistrés. L’enseignant peut accepter la proposition, modifier des points ou remplacer la note finale avant de la communiquer à l’élève.",
     "steps": [
       [
         "Sélectionnez un travail terminé",
@@ -86,7 +86,7 @@
       ],
       [
         "Validez la note",
-        "Comparez la proposition aux gestes et réponses. Enregistrez un brouillon privé et choisissez quand le publier."
+        "Comparez la note proposée aux traces de la séance. Laissez le champ de la note finale vide pour appliquer le barème avec vos modifications enregistrées ou saisissez votre propre note. Validez en privé et choisissez quand la communiquer."
       ]
     ],
     "custom": "Et pour un TP personnalisé ?",
@@ -105,7 +105,7 @@
     "report": "Étude Pearson sur l’évaluation formative et l’IA"
   },
   "de": {
-    "intro": "Bei unterstützten Prüfungen schlagen die Bewertungsregeln anhand der aufgezeichneten Schritte Punkte vor. KI kann Rückmeldungen entwerfen. Die Lehrkraft prüft die Belege, ändert Bewertungen und entscheidet über die Freigabe.",
+    "intro": "WhimsyLabs schlägt der Lehrkraft eine Note vor. Bei geeigneten Versuchen kann KI schriftliche Antworten bewerten. Hinzu kommen Prüfungen der aufgezeichneten Handlungen. Lehrkräfte können den Vorschlag übernehmen, einzelne Punkte ändern oder vor der Freigabe eine eigene Gesamtnote festlegen.",
     "steps": [
       [
         "Abgeschlossene Abgabe wählen",
@@ -121,7 +121,7 @@
       ],
       [
         "Note freigeben",
-        "Vergleichen Sie den Vorschlag mit Handlungen und Antworten. Speichern Sie einen privaten Entwurf und bestimmen Sie die Freigabe."
+        "Prüfen Sie den Vorschlag anhand der Aufzeichnungen. Lassen Sie das Feld für die Gesamtpunktzahl leer, um das Bewertungsraster mit Ihren gespeicherten Änderungen zu verwenden, oder geben Sie Ihre eigene Punktzahl ein. Bestätigen Sie die Bewertung und wählen Sie den Zeitpunkt der Freigabe."
       ]
     ],
     "custom": "Was gilt für eigene Versuche?",
@@ -140,7 +140,7 @@
     "report": "Pearsons Studie zu formativer Bewertung und KI"
   },
   "jp": {
-    "intro": "対応する試験では、実験の採点ルールが記録に基づいて得点を提案します。AIは講評の下書きを作成できます。教員は根拠を確認し、点数と講評を修正して公開を決めます。",
+    "intro": "WhimsyLabsは教員に成績案を提示します。対応する実験では、操作記録に基づく判定に加え、AIが記述式の回答を採点することもあります。教員は提案を採用することも、項目別の点数や最終得点を変更してから生徒に公開することもできます。",
     "steps": [
       [
         "提出済みの実験を選ぶ",
@@ -156,7 +156,7 @@
       ],
       [
         "成績を承認する",
-        "提案と操作記録や回答を照合し、非公開の下書きを保存して公開時期を決めます。"
+        "記録と成績案を照らし合わせます。最終得点を空欄にすると、保存した変更を反映した評価基準の得点が使われます。独自の得点を入力することもできます。非公開で承認し、公開時期を決めます。"
       ]
     ],
     "custom": "独自の実験の場合は？",
