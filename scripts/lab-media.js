@@ -1,5 +1,5 @@
 const { freeLabs } = require('../src/data/freeLabs');
-const media = require('../src/i18n/subjectLabs/media.json');
+const { subjectFilm } = require('../src/data/subjectFilms');
 
 function directorySchema(baseUrl, canonicalUrl, lang, page) {
   return {
@@ -32,11 +32,10 @@ function directorySchema(baseUrl, canonicalUrl, lang, page) {
 }
 
 function subjectVideo(baseUrl, canonicalUrl, route, lang) {
-  const subject = route.slice(1);
-  const duration = { biology: 'PT12S', chemistry: 'PT16.5S', physics: 'PT12S' }[subject];
-  if (!duration) return null;
-  const { title, caption } = media[lang][subject];
-  const path = baseUrl + '/labs/subjects/' + subject;
+  const film = subjectFilm(route.slice(1), lang);
+  if (!film) return null;
+  const { item: { title, caption }, duration, uploadDate } = film;
+  const path = baseUrl + film.path;
   return {
     '@type': 'VideoObject',
     '@id': canonicalUrl + '#lab-film',
@@ -45,7 +44,7 @@ function subjectVideo(baseUrl, canonicalUrl, route, lang) {
     thumbnailUrl: path + '.webp',
     contentUrl: path + '.mp4',
     duration,
-    uploadDate: '2026-12-26',
+    uploadDate,
     publisher: { '@id': baseUrl + '/#organization' },
   };
 }

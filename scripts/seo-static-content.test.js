@@ -150,3 +150,17 @@ test('quoted metadata stays inside HTML attributes without changing the underlyi
     assert.ok(page.meta.includes('="' + name + '" content="' + encoded + '"'), name);
   }
 });
+
+test('blog keywords accept comments and mixed quotes, and fail independently of the post', t => {
+  const { readKeywords } = require('./generate-blog-data');
+  const warn = t.mock.method(console, 'warn', () => {});
+  assert.deepEqual(readKeywords([null, "'one', /* note */ \"two\","]), ['one', 'two']);
+  assert.equal(readKeywords(null), null);
+  const warnings = () => warn.mock.calls.filter(call => /^Ignoring keywords for /.test(call.arguments[0]));
+  assert.equal(warnings().length, 0);
+  for (const invalid of ["'ok', dynamicValue", "'unfinished"]) {
+    assert.equal(readKeywords([null, invalid], 'post25/es'), null);
+  }
+  assert.equal(warnings().length, 2);
+  assert.match(warnings()[0].arguments[0], /post25\/es/);
+});

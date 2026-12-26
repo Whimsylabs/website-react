@@ -95,7 +95,7 @@ function pageFiles(route, language, component, schoolRoutes) {
   if (!component) return [];
   const files = [...media, 'src/Components/' + (component === 'Features' ? 'FeaturesPage' : component) + '.js'];
   if (['/biology', '/chemistry', '/physics'].includes(route)) {
-    files.push('src/Components/miniLabs/SubjectMedia.js', 'src/i18n/subjectLabs/media.json');
+    files.push('src/Components/miniLabs/SubjectMedia.js', 'src/data/subjectFilms.js', 'src/i18n/subjectLabs/media.json');
   }
   if (route === '/') files.push('src/i18n/home/' + locale + '.js');
   if (route === '/features') files.push('src/i18n/featureTour.json', 'src/i18n/featureLab.json',

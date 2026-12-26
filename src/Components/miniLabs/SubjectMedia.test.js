@@ -1,5 +1,5 @@
 import React from 'react';
-import { fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen } from '@testing-library/react';
 import SubjectMedia from './SubjectMedia';
 import { loadInstrument, mount } from './instrumentScene';
 import copy from '../../i18n/subjectLabs/media.json';
@@ -54,4 +54,28 @@ test('keeps the image and video when WebGL is unavailable', async () => {
   await screen.findByText(copy.en.unavailable);
   expect(screen.getByRole('img').tagName).toBe('IMG');
   expect(container.querySelector('video').controls).toBe(true);
+});
+
+test('retries a failed download and remounts a lost context without losing keyboard focus', async () => {
+  const renderer = { request: jest.fn(), dispose: jest.fn() };
+  loadInstrument.mockRejectedValueOnce(new Error('Offline')).mockResolvedValue(() => {});
+  mount.mockReturnValue(renderer);
+  const { container } = render(<SubjectMedia language="en" subject="physics" />);
+  const action = screen.getByText(copy.en.open);
+  action.focus();
+  fireEvent.click(action);
+  await screen.findByText(copy.en.unavailable);
+  expect(document.activeElement).toBe(action);
+  fireEvent.click(action);
+  const left = await screen.findByLabelText(copy.en.left);
+  const first = container.querySelector('canvas');
+  left.focus();
+  act(() => mount.mock.calls.at(-1)[3]());
+  expect(renderer.dispose).toHaveBeenCalledTimes(1);
+  expect(screen.getByText(copy.en.unavailable)).toBeTruthy();
+  expect(document.activeElement).toBe(action);
+  fireEvent.click(action);
+  await screen.findByLabelText(copy.en.left);
+  expect(container.querySelector('canvas')).not.toBe(first);
+  expect(screen.queryByText(copy.en.unavailable)).toBeNull();
 });

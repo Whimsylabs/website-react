@@ -2,13 +2,14 @@ import React, { useEffect, useRef, useState } from 'react';
 import directory from '../../i18n/freeLabs.json';
 import { freeLabs } from '../../data/freeLabs';
 import { getLocalizedPath } from '../../i18n';
-import copy from '../../i18n/subjectLabs/media.json';
+import { subjectFilm } from '../../data/subjectFilms';
 import './SubjectMedia.css';
 
 function Instrument({ subject, words, item, path }) {
   const [status, setStatus] = useState('idle');
   const [setting, setSetting] = useState(0);
   const canvas = useRef(null);
+  const action = useRef(null);
   const view = useRef(null);
   const drag = useRef(null);
   const state = useRef({ rotation: 0, setting: 0 });
@@ -17,7 +18,13 @@ function Instrument({ subject, words, item, path }) {
   useEffect(() => {
     if (!active) return;
     let cancelled = false;
-    const fail = () => { if (!cancelled) setStatus('failed'); };
+    const fail = () => {
+      if (cancelled) return;
+      // A rotation button may be about to disappear after context loss.
+      if (action.current?.parentElement.contains(document.activeElement)) action.current.focus();
+      drag.current = null;
+      setStatus('failed');
+    };
     import('./instrumentScene').then(async ({ loadInstrument, mount }) => {
       const create = await loadInstrument(subject);
       if (cancelled) return;
@@ -49,7 +56,7 @@ function Instrument({ subject, words, item, path }) {
       <h3>{item.name}</h3>
       <div className="instrument-stage">
         {!ready && <img width="384" height="384" loading="lazy" src={path + '-model.webp'} alt={item.name} />}
-        <canvas ref={canvas} hidden={!active} aria-hidden={!ready} aria-label={item.name} role="img"
+        {active && <canvas ref={canvas} aria-hidden={!ready} aria-label={item.name} role="img"
           onPointerDown={event => {
             event.currentTarget.setPointerCapture(event.pointerId);
             drag.current = { id: event.pointerId, x: event.clientX };
@@ -59,18 +66,18 @@ function Instrument({ subject, words, item, path }) {
             rotate(event.clientX - drag.current.x);
             drag.current.x = event.clientX;
           }}
-          onLostPointerCapture={() => { drag.current = null; }} />
+          onLostPointerCapture={() => { drag.current = null; }} />}
       </div>
       <div className="instrument-controls">
         {ready && <button type="button" aria-label={words.left} onClick={() => rotate(-30)}>↶</button>}
-        {status === 'failed' ? <span role="status">{words.unavailable}</span> :
-          <button key="action" className="instrument-action" type="button" aria-disabled={status === 'loading'}
-            onClick={ready ? change : () => setStatus('loading')}>
-            {ready ? item.action : status === 'loading' ? words.loading : words.open}
-          </button>}
+        <button ref={action} className="instrument-action" type="button" aria-disabled={status === 'loading'}
+          onClick={ready ? change : () => setStatus('loading')}>
+          {ready ? item.action : status === 'loading' ? words.loading : words.open}
+        </button>
         {ready && <button type="button" aria-label={words.right} onClick={() => rotate(30)}>↷</button>}
       </div>
       <span className="instrument-reading" role="status">
+        {status === 'failed' && words.unavailable}
         {ready && item.settings[setting] + ' · ' + words.drag}
       </span>
     </div>
@@ -78,12 +85,10 @@ function Instrument({ subject, words, item, path }) {
 }
 
 export default function SubjectMedia({ subject, language }) {
-  const words = copy[language] || copy.en;
-  const item = words[subject];
-  const path = '/labs/subjects/' + subject;
+  const { words, item, path } = subjectFilm(subject, language);
   const lab = freeLabs(language).find(entry => entry.subject === subject && entry.href.endsWith('#mini-lab'));
   return (
-    <section className="lab-band lab-band--tint subject-media" data-lab-band="light" aria-labelledby="film-title">
+    <section className="lab-band lab-band--tint subject-media" data-lab-band="light" data-lab-section aria-labelledby="film-title">
       <div className="container">
         <h2 className="section-title" id="film-title">{item.title}</h2>
         <div className="subject-media-grid">

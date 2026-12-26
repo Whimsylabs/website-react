@@ -1,5 +1,5 @@
 // Auto-generated blog data for build script
-// Generated on 2026-12-26T18:54:19.330Z
+// Generated on 2026-12-26T19:07:44.563Z
 
 module.exports = {
   "en": [
@@ -3077,6 +3077,7 @@ module.exports = {
         "titulación virtual"
       ],
       "date": "2026-02-07",
+      "dateModified": "2026-12-26",
       "hasFullTranslation": false,
       "language": "es"
     },
@@ -3924,6 +3925,7 @@ module.exports = {
         "仮想滴定"
       ],
       "date": "2026-02-07",
+      "dateModified": "2026-12-26",
       "hasFullTranslation": false,
       "language": "ja"
     },

@@ -93,14 +93,14 @@ const PhysicsPage = ({ t, currentLang }) => {
                   <a href={getLocalizedPath("/school-trial/", language) + "?from=physics"} className="lab-btn">
                     {(journeys[language] || journeys.en).trial}
                   </a>
-                  <a href={getLocalizedPath("/students/circuits/", language)} className="lab-btn-ghost">
+                  <a href={getLocalizedPath("/students/circuits/", language) + "#mini-lab"} className="lab-btn-ghost">
                     {extra.action}
                   </a>
                 </div>
               </div>
               <div className="lab-hero-art" aria-hidden="true">
                 <figure className="lab-shot">
-                  <img src="/labs/circuits/preview.webp" alt="" loading="eager" />
+                  <img src="/labs/circuits/preview.webp" alt="" loading="lazy" />
                 </figure>
               </div>
             </div>

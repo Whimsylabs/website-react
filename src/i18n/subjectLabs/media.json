@@ -2,7 +2,7 @@
   "en": {
     "open": "Explore in 3D",
     "loading": "Loading…",
-    "unavailable": "3D is unavailable on this device.",
+    "unavailable": "The 3D view could not load. Try again.",
     "left": "Rotate left",
     "right": "Rotate right",
     "drag": "Drag to rotate",
@@ -42,7 +42,7 @@
   "es": {
     "open": "Explorar en 3D",
     "loading": "Cargando…",
-    "unavailable": "La vista 3D no está disponible en este dispositivo.",
+    "unavailable": "No se pudo cargar la vista 3D. Vuelve a intentarlo.",
     "left": "Girar a la izquierda",
     "right": "Girar a la derecha",
     "drag": "Arrastra para girar",
@@ -82,7 +82,7 @@
   "fr": {
     "open": "Explorer en 3D",
     "loading": "Chargement…",
-    "unavailable": "La vue 3D est indisponible sur cet appareil.",
+    "unavailable": "La vue 3D n’a pas pu se charger. Réessayez.",
     "left": "Tourner à gauche",
     "right": "Tourner à droite",
     "drag": "Glissez pour tourner",
@@ -99,7 +99,7 @@
     },
     "chemistry": {
       "title": "Repérez la fin du titrage",
-      "caption": "La teinte rose pâlit à mesure que l’acide entre dans le flacon en mouvement. Quand la dernière trace de rose disparaît-elle ?",
+      "caption": "La teinte rose pâlit à mesure que l’acide entre dans la fiole en mouvement. Quand la dernière trace de rose disparaît-elle ?",
       "name": "Erlenmeyer",
       "action": "Comparer les couleurs",
       "settings": [
@@ -122,7 +122,7 @@
   "de": {
     "open": "In 3D erkunden",
     "loading": "Wird geladen…",
-    "unavailable": "Die 3D-Ansicht ist auf diesem Gerät nicht verfügbar.",
+    "unavailable": "Die 3D-Ansicht konnte nicht geladen werden. Bitte erneut versuchen.",
     "left": "Nach links drehen",
     "right": "Nach rechts drehen",
     "drag": "Zum Drehen ziehen",
@@ -162,7 +162,7 @@
   "jp": {
     "open": "3Dで見る",
     "loading": "読み込み中…",
-    "unavailable": "この端末では3D表示ができません。",
+    "unavailable": "3D表示を読み込めませんでした。もう一度お試しください。",
     "left": "左に回す",
     "right": "右に回す",
     "drag": "ドラッグで回転",

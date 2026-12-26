@@ -84,7 +84,7 @@ const BiologyPage = ({ t, currentLang }) => {
                 </div>
               </div>
               <div className="lab-hero-art" aria-hidden="true">
-                <img className="lab-kidney" src="/labs/kidney/open.webp" alt="" width="640" height="564" />
+                <img loading="lazy" className="lab-kidney" src="/labs/kidney/open.webp" alt="" width="640" height="564" />
               </div>
             </div>
           </div>

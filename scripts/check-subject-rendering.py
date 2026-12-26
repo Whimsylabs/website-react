@@ -49,9 +49,10 @@ def check(browser, base):
             assert initial["canonicals"] == [SITE + route], route
             for field in ("titles", "headings", "descriptions"):
                 assert len(initial[field]) == 1 and initial[field][0].strip(), (route, field)
-            if subject == "chemistry":
-                exercise = prefix + "/students/titration/#mini-lab"
-                expect(static.locator(".lab-hero-cta a[href*='titration']")).to_have_attribute("href", exercise)
+            if subject in ("chemistry", "physics"):
+                lab = "titration" if subject == "chemistry" else "circuits"
+                exercise = f"{prefix}/students/{lab}/#mini-lab"
+                expect(static.locator(f".lab-hero a[href*='{lab}']")).to_have_attribute("href", exercise)
 
             assert live.goto(base + route).status == 200, route
             # Prove the subject's JS ran before testing the rendered head.
