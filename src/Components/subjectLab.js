@@ -876,7 +876,7 @@ export default function initSubjectLab(root, opts) {
 
     const draw = () => {
       if (!W || !H) return;
-      const below = readVar(host, "--lab-paper", "#ffffff");
+      const below = readVar(host, "--lab-ground", "#ffffff");
       const accent = readVar(host, "--lab-accent", "#6d4ae0");
       const h = surface.get();
 

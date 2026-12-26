@@ -34,7 +34,7 @@ export default function Services({ language = 'en' }) {
             <div className="edu-actions">
               <a href={path('/school-trial/') + '?from=services'}>{guide.trial} →</a>
               <a href="#build-a-step">{guide.builder} ↓</a>
-              <a href={path('/free-virtual-labs/')}>{launch[language].free} →</a>
+              <a href={path('/free-labs/')}>{launch[language].free} →</a>
             </div>
           </div>
         </section>

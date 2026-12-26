@@ -136,29 +136,29 @@
   },
   "free-virtual-labs": {
     "en": {
-      "title": "Free Virtual Labs for Science Classes | WhimsyLabs",
-      "description": "Try free virtual labs for biology, chemistry and physics. Explore a kidney, wire circuits and practise titration. Includes teacher notes and needs no sign-in.",
-      "heading": "Free virtual labs"
+      "title": "Free Virtual Labs for Teachers | Bett 2027 | WhimsyLabs",
+      "description": "Plan a lesson for Bett UK 2027 with printable science questions, worked answers and a 3D kidney. Explore the free previews and school options.",
+      "heading": "Free virtual labs for teachers"
     },
     "es": {
-      "title": "Laboratorios virtuales gratuitos de ciencias | WhimsyLabs",
-      "description": "Explora laboratorios virtuales gratuitos de biología, química y física. Disecciona un riñón, monta circuitos y practica la titulación sin registrarte.",
-      "heading": "Laboratorios virtuales gratuitos"
+      "title": "Experimentos para docentes | Bett 2027 | WhimsyLabs",
+      "description": "Planifica una clase para Bett UK 2027 con preguntas imprimibles, respuestas y un riñón en 3D. Explora las actividades gratuitas y las opciones para centros.",
+      "heading": "Laboratorios virtuales gratuitos para docentes"
     },
     "fr": {
-      "title": "Labos virtuels gratuits pour les sciences | WhimsyLabs",
-      "description": "Testez les labos virtuels gratuits de biologie, chimie et physique. Explorez un rein, montez un circuit et réalisez un titrage sans inscription.",
-      "heading": "Labos virtuels gratuits"
+      "title": "Labos pour enseignants | Bett 2027 | WhimsyLabs",
+      "description": "Préparez un cours pour Bett UK 2027 avec des questions à imprimer, des corrigés et un rein en 3D. Découvrez les activités gratuites pour les classes.",
+      "heading": "Labos virtuels gratuits pour les enseignants"
     },
     "de": {
-      "title": "Kostenlose virtuelle Labore für Schulen | WhimsyLabs",
-      "description": "Testen Sie kostenlose virtuelle Labore für Biologie, Chemie und Physik. Erkunden Sie eine Niere, bauen Sie Stromkreise und titrieren Sie ohne Anmeldung.",
-      "heading": "Kostenlose virtuelle Labore"
+      "title": "Virtuelle Labore für Lehrkräfte | Bett 2027 | WhimsyLabs",
+      "description": "Planen Sie eine Stunde zur Bett UK 2027 mit Druckvorlagen, Lösungen und einer 3D-Niere. Entdecken Sie kostenlose Aufgaben und Angebote für Schulen.",
+      "heading": "Kostenlose virtuelle Labore für Lehrkräfte"
     },
     "jp": {
-      "title": "無料の理科バーチャル実験室 | WhimsyLabs",
-      "description": "生物・化学・物理を無料のバーチャル実験室で体験。登録不要で腎臓の解剖、回路の組み立て、滴定、顕微鏡の練習ができます。授業用ノートもご用意しています。",
-      "heading": "無料のバーチャル実験室"
+      "title": "先生向けの理科実験教材 | Bett 2027 | WhimsyLabs",
+      "description": "Bett UK 2027に向けて、授業で使える印刷用の課題と解答例、腎臓の3Dモデルを紹介します。無料体験や学校向けのプランもご覧ください。",
+      "heading": "先生向けの無料のバーチャル実験室"
     }
   },
   "ai-grading": {

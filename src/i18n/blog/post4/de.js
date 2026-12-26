@@ -33,7 +33,7 @@ export const content = (
     <p>Lassen Sie den Schüler vor den letzten Tropfen einem Partner die erwartete Veränderung erklären. Beobachten Sie, ob er langsamer wird und die Farbe prüft.</p>
     <p>Die Simulation hilft beim Nachdenken über die Methode. Der Umgang mit Glasgeräten erfordert weiterhin betreute Praxis. Als weitere Übung kann die Klasse vorhersagen, was beim Herausnehmen einer Lampe im Stromkreis passiert.</p>
     <ul>
-      <li><a href="/de/free-virtual-labs/">Kostenlose Labore erkunden</a></li>
+      <li><a href="/de/free-labs/">Kostenlose Labore erkunden</a></li>
       <li><a href="https://pisa-framework.oecd.org/science-2025/">OECD-Rahmen für naturwissenschaftliche Untersuchungen</a></li>
     </ul>
   </div>

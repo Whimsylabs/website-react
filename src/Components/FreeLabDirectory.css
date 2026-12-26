@@ -1,0 +1,45 @@
+.lab-directory .lamp-preview {
+  margin: 22px 5%;
+  padding: 10px 16px;
+  background: radial-gradient(#eeeaff35 1px, transparent 1.5px) center / 21px 21px, #191445aa;
+  border: 1px solid #ffffff33;
+}
+.lab-directory .lamp-preview p { text-align: center; font-size: 15px; margin: 8px auto; }
+.lab-directory .lesson-choice button {
+  color: var(--ink);
+  background: white;
+  font-size: 15px;
+  font-weight: 600;
+  padding: 9px 18px;
+  border-radius: 30px;
+}
+.lab-directory .lesson-choice button[aria-pressed=true] { background: #ffdf83; }
+.lab-directory #all-labs { scroll-margin-top: 100px; }
+.lab-directory .journal-post-preview a { display: flex; flex-direction: column; }
+.lab-directory .journal-copy { display: flex; flex-direction: column; flex: 1; }
+.lab-directory .journal-copy p { display: block; margin-bottom: 20px; }
+.lab-directory .journal-image { display: grid; place-items: center; }
+.lab-directory .journal-image img { min-height: 0; }
+.lab-directory .lab-cover-kidney img { padding: 12px; }
+.lab-cover-water-displacement { background: linear-gradient(125deg, #1c194b, #514499); }
+.lab-cover-water-displacement .cylinder-art { height: 100%; width: 100%; min-height: 0; }
+.directory-action { margin-top: auto; font-size: 15px; color: var(--violet); }
+.directory-guide {
+  border-radius: 20px;
+  padding: 32px;
+  background: linear-gradient(145deg, #d9f9f2, #e2e8ff);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+}
+.directory-guide h2 { font-size: 30px; margin: 12px 0; }
+.directory-guide a { margin-top: 24px; }
+.directory-subjects { display: flex; align-items: center; gap: 12px 26px; margin: 40px auto 0; flex-wrap: wrap; }
+.directory-guide a, .directory-subjects a { text-decoration: underline; text-underline-offset: 4px; font-weight: 600; }
+.directory-guide a:hover, .directory-subjects a:hover { color: var(--violet); }
+@media (max-width: 740px) {
+  .lab-directory .lamp-preview { margin: 20px 5%; padding: 6px; }
+  .lab-directory .lesson-choice button { padding: 8px 12px; font-size: 14px; }
+  .lab-directory .lamp-preview svg { max-height: 176px; }
+}

@@ -25,7 +25,7 @@ export const content = (
            alt="Modell von Stand SM72 erkunden. Links ist die VR-Station, rechts stehen die Laptops für Schule und SafeLab." />
     </a>
 
-    <h2><a href="/de/free-virtual-labs/">Kostenlose virtuelle Labore ab 20. Januar 2027</a></h2>
+    <h2><a href="/de/free-labs/">Kostenlose Laborvorschau schon jetzt testen – vor dem Start am 20. Januar 2027</a></h2>
     <p>Testen Sie Stromkreise, Titration oder Nierenpräparation. Der Frühzugang beginnt im Februar mit sechs Versuchen. <a href="/de/school-pricing/#early-bird">Frühzugang für Schulen →</a></p>
 
     <h2>Was passiert, wenn ich noch einen Tropfen dazugebe?</h2>

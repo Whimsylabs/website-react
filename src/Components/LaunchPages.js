@@ -1,7 +1,8 @@
 import Walkthrough from './Walkthrough';
 import React from 'react';
-import { Helmet } from 'react-helmet-async';
+import PageHead from './PageHead';
 import { getLocalizedPath } from '../i18n';
+import directory from '../i18n/freeLabs.json';
 import students from '../i18n/students.json';
 import launch from '../i18n/launch.json';
 import grading from '../i18n/grading.json';
@@ -52,7 +53,7 @@ function Guide({ language, slug, children }) {
   const meta = metadata[slug][language];
   return (
     <>
-      <Helmet><title>{meta.title}</title><meta name="description" content={meta.description} /></Helmet>
+      <PageHead><title>{meta.title}</title><meta name="description" content={meta.description} /></PageHead>
       <Header language={language} />
       <main className="launch-guide" id="main-content">
         <div className="launch-intro">
@@ -79,6 +80,7 @@ export function FreeLabsPage({ language = 'en' }) {
     <Guide language={language} slug="free-virtual-labs">
       <div className="launch-width">
         <h2>{launch[language].preview}</h2>
+        <a className="launch-link" href={path('/free-labs/')}>{directory[language].heading} →</a>
         <div className="free-grid">
           {['titration','circuits','microscopy','water-displacement'].map(key => {
             const lab = copy.challenges[key];

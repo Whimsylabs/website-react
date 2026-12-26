@@ -3,7 +3,7 @@ import React from "react";
 import IndustrialHeader from "./IndustrialHeader";
 import IndustrialEnquiry from "./IndustrialEnquiry";
 import IndustrialFooter from "./IndustrialFooter";
-import { Helmet } from "react-helmet-async";
+import PageHead from './PageHead';
 import "./IndustrialPage.css";
 
 // Industrial / vocational landing page.
@@ -29,7 +29,7 @@ const Module = ({ code, title, children }) => (
 const IndustrialPage = () => {
   return (
     <main className="container-fluid text-center p-0">
-      <Helmet>
+      <PageHead>
         <title>SafeLab by WhimsyLabs | Industrial Safety Training</title>
         <meta
           name="description"
@@ -39,7 +39,7 @@ const IndustrialPage = () => {
           name="keywords"
           content="industrial safety training simulation, COSHH training, spill response training, VR safety training, process operator training, lab technician training, competency assessment"
         />
-      </Helmet>
+      </PageHead>
 
       <IndustrialHeader />
 

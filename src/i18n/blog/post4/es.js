@@ -33,7 +33,7 @@ export const content = (
     <p>Antes de las últimas gotas, pide al alumno que explique el cambio esperado a un compañero. Observa si reduce el caudal y comprueba el color.</p>
     <p>La simulación permite razonar sobre el método. La manipulación real del material requiere práctica supervisada. Otra forma de trabajar con evidencias es predecir qué ocurre al quitar una lámpara de un circuito.</p>
     <ul>
-      <li><a href="/es/free-virtual-labs/">Explorar los laboratorios gratuitos</a></li>
+      <li><a href="/es/free-labs/">Explorar los laboratorios gratuitos</a></li>
       <li><a href="https://pisa-framework.oecd.org/science-2025/">Marco de ciencias de la OCDE sobre investigación y evidencias</a></li>
     </ul>
   </div>

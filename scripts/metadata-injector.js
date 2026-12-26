@@ -2,7 +2,14 @@
  * Metadata Injection System - Extracts and injects SEO metadata into static HTML
  */
 
+// Escape text only at the HTML boundary. JSON-LD still needs the original values.
+function htmlText(value) {
+  return String(value ?? '').replace(/&/g, '&amp;').replace(/"/g, '&quot;')
+    .replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
 // Import translations for multilingual metadata
+const { directorySchema, subjectVideo } = require('./lab-media');
 const { schoolProduct, featurePage, videoSchema } = require('./school-product');
 const studentCopy = require("../src/i18n/students.json");
 const { socialImage, imageAltTag } = require('./seo-social-image');
@@ -269,9 +276,9 @@ class MetadataInjector {
     const meta = { ...defaultMeta, ...customMeta };
     
     return `
-    <title>${meta.title}</title>
-    <meta name="description" content="${meta.description}">
-    <meta name="keywords" content="${meta.keywords}">
+    <title>${htmlText(meta.title)}</title>
+    <meta name="description" content="${htmlText(meta.description)}">
+    <meta name="keywords" content="${htmlText(meta.keywords)}">
     <meta name="robots" content="index, follow">
     <meta name="author" content="WhimsyLabs">${this.generateCanonicalAndHreflangTags(route)}`;
   }
@@ -364,13 +371,13 @@ class MetadataInjector {
     }
 
     return `
-    <meta property="og:title" content="${meta.title}">
-    <meta property="og:description" content="${meta.description}">
+    <meta property="og:title" content="${htmlText(meta.title)}">
+    <meta property="og:description" content="${htmlText(meta.description)}">
     <meta property="og:url" content="${this.baseUrl}${normalizedRoute}">
     <meta property="og:type" content="${ogType}">
     <meta property="og:site_name" content="WhimsyLabs">
     <meta property="og:locale" content="${ogLocale}">
-    <meta property="og:image" content="${ogImage.url}">${ogImageDimensions}${imageAltTag('og', ogImage)}${articleTags}`;
+    <meta property="og:image" content="${htmlText(ogImage.url)}">${ogImageDimensions}${imageAltTag('og', ogImage)}${articleTags}`;
   }
 
   /**
@@ -386,9 +393,9 @@ class MetadataInjector {
 
     return `
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="${meta.title}">
-    <meta name="twitter:description" content="${meta.description}">
-    <meta name="twitter:image" content="${image.url}">${imageAltTag('twitter', image)}`;
+    <meta name="twitter:title" content="${htmlText(meta.title)}">
+    <meta name="twitter:description" content="${htmlText(meta.description)}">
+    <meta name="twitter:image" content="${htmlText(image.url)}">${imageAltTag('twitter', image)}`;
   }
 
   /**
@@ -527,8 +534,11 @@ class MetadataInjector {
     const siteLanguage = langCode === 'ja' ? 'jp' : langCode;
     const learningRoute = canonicalRoute.replace(/^\/[a-z]{2}\//, '/').replace(/\/$/, '');
     const learningPage = learningPageMetadata(siteLanguage)[learningRoute];
-    const video = videoSchema(this.baseUrl, canonicalUrl, learningRoute, siteLanguage);
-    if (learningPage) {
+    const video = videoSchema(this.baseUrl, canonicalUrl, learningRoute, siteLanguage)
+      || subjectVideo(this.baseUrl, canonicalUrl, learningRoute, siteLanguage);
+    if (learningRoute === '/free-labs') {
+      schemas.push(directorySchema(this.baseUrl, canonicalUrl, siteLanguage, learningPage));
+    } else if (learningPage) {
       const activity = learningRoute.startsWith('/students/');
       const studio = {
         '/students/titration': titration, '/students/microscopy': microscopy, '/students/circuits': circuits,
