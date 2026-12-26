@@ -33,7 +33,7 @@ export const content = (
     <p>Avant les dernières gouttes, demandez à l’élève de décrire à son binôme le changement attendu. Observez son geste et ses pauses.</p>
     <p>La simulation permet de réfléchir au protocole. La manipulation de la verrerie demande aussi de la pratique encadrée. Pour travailler l’interprétation, prévoyez ensuite le comportement d’un circuit quand on enlève une lampe.</p>
     <ul>
-      <li><a href="/fr/free-virtual-labs/">Découvrir les labos gratuits</a></li>
+      <li><a href="/fr/free-labs/">Découvrir les labos gratuits</a></li>
       <li><a href="https://pisa-framework.oecd.org/science-2025/">Cadre de l’OCDE pour évaluer une démarche scientifique</a></li>
     </ul>
   </div>

@@ -25,7 +25,7 @@ export const content = (
            alt="Tour our model of stand SM72. The VR bench is on the left. The school laptop and yellow SafeLab station are on the right." />
     </a>
 
-    <h2><a href="/free-virtual-labs/">Free virtual labs launch on 20 January 2027</a></h2>
+    <h2><a href="/free-labs/">Try free lab previews now, ahead of the 20 January 2027 launch</a></h2>
     <p>Try a circuit, titration or virtual kidney dissection from school. For the full platform, our February promotion starts with six practicals. <a href="/school-pricing/#early-bird">Early bird access for schools →</a></p>
 
     <h2>What happens if I add one more drop?</h2>
