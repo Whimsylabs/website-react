@@ -181,14 +181,14 @@ export default function FeaturesPage({ language = 'en' }) {
   const [paused, setPaused] = useState(false);
   const [plan, select] = useState('february');
   const invitations = <div className="ft-links">
-    <a className="ft-cta" href="#join" onClick={() => select('february')}>{copy.early} ↗</a>
-    <a className="ft-september" href="#join" onClick={() => select('september')}>{copy.september} ↗</a>
+    <a className="ft-cta" href="#join" onClick={() => select('february')}>{copy.early}&nbsp;↗</a>
+    <a className="ft-september" href="#join" onClick={() => select('september')}>{copy.september}&nbsp;↗</a>
   </div>;
   return <>
     <Header currentLang={language} />
     <main className="ft" id="main-content" data-paused={paused}>
       <LavaLamp paused={paused} />
-      <section className="ft-hero">
+      <section className="ft-hero" style={{ '--science-pattern': 'url(/images/background-1.webp)' }}>
         <div className="ft-wrap ft-split">
           <div className="ft-lead">
             <h1><span className="ft-eyebrow">{copy.label}</span> {copy.title} <em>{copy.accent}</em></h1>
@@ -211,11 +211,11 @@ export default function FeaturesPage({ language = 'en' }) {
         <span>✦ Kids Judge Bett 2025</span>
         <a href={url('/blog/whimsylabs-wins-techlearning-best-of-bett-2026/')}>✦ Tech &amp; Learning Best of Bett 2026 ↗</a>
       </div>
-      <Liquid colour="lagoon">
+      <Liquid section="dashboard">
         <Evidence language={language} copy={copy} />
         <Review language={language} t={t} />
       </Liquid>
-      <Liquid colour="berry">
+      <Liquid section="builder">
         <div className="ft-build">
           <div className="ft-wrap">
             <div>
@@ -228,11 +228,11 @@ export default function FeaturesPage({ language = 'en' }) {
         </div>
         <TeachingModes language={language} t={t} />
       </Liquid>
-      <Liquid colour="cobalt">
+      <Liquid section="practice">
         <LabLife language={language} copy={copy} />
         <HandsOn language={language} copy={copy} t={t} />
       </Liquid>
-      <Liquid colour="reef">
+      <Liquid section="tour">
         <Tour language={language} t={t} />
         <section className="ft-wrap ft-section">
           <h2>{t.subjects}</h2>
@@ -252,7 +252,7 @@ export default function FeaturesPage({ language = 'en' }) {
           </aside>
         </section>
       </Liquid>
-      <Liquid colour="violet">
+      <Liquid section="access">
         <section className="ft-wrap ft-bottom">
           <div>
             <h2>{t.faq}</h2>

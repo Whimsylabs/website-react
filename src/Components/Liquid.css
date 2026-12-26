@@ -3,11 +3,29 @@
   --wave: clamp(76px, 8vw, 126px);
   padding-top: calc(var(--wave) * .78);
 }
-.ft-liquid-lagoon { --above: #241b61; --surface: #00606c; --deep: #092e50; }
-.ft-liquid-berry { --above: #092e50; --surface: #802253; --deep: #421547; }
-.ft-liquid-cobalt { --above: #421547; --surface: #204fa0; --deep: #151c58; }
-.ft-liquid-reef { --above: #151c58; --surface: #006052; --deep: #073447; }
-.ft-liquid-violet { --above: #073447; --surface: #56248f; --deep: #23174e; }
+/* The 2026 Bett flier alternates pale blue paper and indigo panels. */
+.ft-paper {
+  --above: #211a65;
+  --surface: #cacdf3;
+  --deep: #bce9fa;
+  --muted: #25314a;
+  --link: #20196b;
+  color: #202031;
+}
+.ft-ink {
+  --above: #bce9fa;
+  --surface: #211a65;
+  --deep: #211a65;
+}
+.ft-liquid-practice { --surface: #c1ddfa; }
+.ft-paper :is(.ft-source, .ft-step button, .ft-verdict, .ft-shop) { color: inherit; --link: #20196b; }
+.ft-paper :is(.ft-step.selected button, .ft-verdict strong) {
+  color: #252080;
+  text-decoration-color: #147ba7;
+}
+.ft-paper .ft-mark { background: #ffffff7a; }
+.ft-paper .ft-bottom details { border-color: #211a6559; }
+.ft-paper .ft-join { background: #211a65; }
 
 .ft-depth {
   position: absolute;
@@ -17,11 +35,9 @@
   pointer-events: none;
   background: linear-gradient(var(--above) calc(var(--wave) - 2px), var(--surface) calc(var(--wave) - 2px),
     var(--deep) 95%);
-  color: #72fff2;
+  color: #3fafe3;
 }
-.ft-liquid-berry .ft-depth { color: #ff97a9; }
-.ft-liquid-cobalt .ft-depth { color: #7dc6ff; }
-.ft-liquid-violet .ft-depth { color: #ee9aff; }
+.ft-ink .ft-depth { color: #8988dc; }
 .ft-surface { position: absolute; inset: 0 0 auto; height: var(--wave); }
 .ft-surface svg { position: absolute; width: 114%; height: 100%; left: -7%; }
 .ft-surface svg + svg { transform: scaleX(-1); }
@@ -32,8 +48,8 @@
   height: calc(var(--wave) + 60px);
   --rise: calc(var(--wave) * 1.5 + 90px);
 }
+.ft-ink .bubble { filter: brightness(2); }
 .ft-depth .bubble {
-  filter: brightness(2);
   scale: 1.25;
   animation-duration: 7s;
   animation-iteration-count: infinite;
