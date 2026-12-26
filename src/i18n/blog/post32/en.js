@@ -17,7 +17,7 @@ export const content = (
     <p>{description}</p>
     <h2>Two pupils report the same titre. Did they use the same technique?</h2>
     <p>One pupil slowed to a drop at a time as the colour began to change. The other overshot the endpoint, spotted the mistake and repeated the titration. Both handed in 24.6 ml. Which pupil would you ask about precision? Which would you ask about the decision to start again?</p>
-    <p>That is the question behind our presentation on process-based assessment. Pearson brought research on generative AI and assessment to the discussion. We explored what a teacher can learn from the sequence of decisions at a virtual lab bench. The titration here is a classroom example.</p>
+    <p>That is the question behind our presentation on process-based assessment. Pearson brought research on generative AI and assessment to the discussion. We explored what a teacher can learn from the sequence of decisions at a virtual lab bench. The titration here is a classroom example. <a href="https://plc.pearson.com/en-GB/news-and-insights/assessment-evolved-redefining-formative-assessment-in-a-generative-ai-era">Pearson’s research on formative assessment and AI ↗</a></p>
     <h2>A five-minute activity for your next lesson</h2>
     <p>Show the class the two identical results first. Ask everyone to write down one thing they can infer and one thing they still need to know. Then reveal how each pupil used the burette. Ask the class to write a single sentence of feedback for each pupil, citing the action that prompted it.</p>
     <p>Now change the evidence. Suppose the record stops just before the second titration. Does that mean the pupil failed to repeat the measurement? Leave the decision open and ask for the second reading. A gap in the record is a useful starting point for a conversation.</p>
@@ -35,6 +35,7 @@ export const content = (
     <h2>Is this dual marking or double marking?</h2>
     <p>Double marking usually involves two markers assessing the same work. WhimsyLabs uses automated marking with teacher review. The teacher can see the proposal, inspect the evidence and make the final decision.</p>
     <p><a href="https://le.ac.uk/policies/regulations/senate-regulations/senate-regulation-7">University of Leicester marking guidance</a></p>
+    <p><a href="https://ofqual.blog.gov.uk/2026/01/14/using-ai-in-marking-why-technical-capability-fairness-and-transparency-all-matter/">Why Ofqual calls for human judgement in high-stakes marking ↗</a></p>
     <div className="references-section">
       <h3>References</h3>
       <ul className="references-list">

@@ -17,7 +17,7 @@ export const content = (
     <p>{description}</p>
     <h2>Deux élèves trouvent le même volume. Ont-ils suivi la même méthode ?</h2>
     <p>Une élève est passée au goutte-à-goutte dès le changement de couleur. Son camarade a dépassé le point de virage, l’a remarqué et a recommencé le dosage. Tous deux ont noté 24,6 ml. Que leur demanderiez-vous sur la précision et le choix de recommencer ?</p>
-    <p>Pearson a présenté des recherches sur l’IA générative et l’évaluation. Nous avons étudié ce que révèle la suite des décisions prises au laboratoire virtuel. Ce dosage est un exemple pédagogique.</p>
+    <p>Pearson a présenté des recherches sur l’IA générative et l’évaluation. Nous avons étudié ce que révèle la suite des décisions prises au laboratoire virtuel. Ce dosage est un exemple pédagogique. <a href="https://plc.pearson.com/en-GB/news-and-insights/assessment-evolved-redefining-formative-assessment-in-a-generative-ai-era">Étude Pearson sur l’évaluation formative et l’IA ↗</a></p>
     <h2>Une activité de cinq minutes</h2>
     <p>Présentez d’abord les deux résultats identiques. Demandez à chacun de noter une conclusion possible et une question en suspens. Expliquez comment chaque élève a manipulé la burette. La classe rédige ensuite un commentaire pour chacun en citant le geste observé.</p>
     <p>Imaginez que le relevé s’arrête juste avant le second dosage. Cela prouve-t-il que l’élève a omis de répéter la mesure ? Gardez la question ouverte et demandez la seconde lecture.</p>
@@ -35,6 +35,7 @@ export const content = (
     <h2>S’agit-il d’une double correction ?</h2>
     <p>La double correction fait généralement intervenir deux correcteurs. WhimsyLabs propose une correction automatique révisée par le professeur. Il voit la proposition et décide de la note finale.</p>
     <p><a href="https://le.ac.uk/policies/regulations/senate-regulations/senate-regulation-7">Guide de notation de l’Université de Leicester</a></p>
+    <p><a href="https://ofqual.blog.gov.uk/2026/01/14/using-ai-in-marking-why-technical-capability-fairness-and-transparency-all-matter/">Pourquoi Ofqual demande un jugement humain pour les examens à forts enjeux ↗</a></p>
     <div className="references-section">
       <h3>Références</h3>
       <ul className="references-list">

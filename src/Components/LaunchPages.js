@@ -121,6 +121,7 @@ export function GradingPage({ language = 'en' }) {
         <h2>{t.question}</h2>
         <p>{t.answer}</p>
         <p><a href="https://le.ac.uk/policies/regulations/senate-regulations/senate-regulation-7">{t.source} ↗</a></p>
+        <p><a href="https://ofqual.blog.gov.uk/2026/01/14/using-ai-in-marking-why-technical-capability-fairness-and-transparency-all-matter/">{t.ofqual} ↗</a></p>
         <p><a href={path('/blog/pearson-webinar-vr-assessment-ai-age/')}>{t.pearson} →</a></p>
         <h2>{t.custom}</h2>
         <p>{t.note}</p>

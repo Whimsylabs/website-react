@@ -17,7 +17,7 @@ export const content = (
     <p>{description}</p>
     <h2>Dos alumnos obtienen el mismo volumen. ¿Usaron la misma técnica?</h2>
     <p>Una alumna añadió el reactivo gota a gota al cambiar el color. Otro alumno sobrepasó el punto final, se dio cuenta y repitió la valoración. Ambos anotaron 24,6 ml. ¿Qué les preguntarías sobre la precisión y la decisión de repetir?</p>
-    <p>En la sesión, Pearson aportó estudios sobre IA generativa y evaluación. Exploramos lo que revela la secuencia de decisiones en el laboratorio virtual. Esta valoración es un ejemplo para el aula.</p>
+    <p>En la sesión, Pearson aportó estudios sobre IA generativa y evaluación. Exploramos lo que revela la secuencia de decisiones en el laboratorio virtual. Esta valoración es un ejemplo para el aula. <a href="https://plc.pearson.com/en-GB/news-and-insights/assessment-evolved-redefining-formative-assessment-in-a-generative-ai-era">Investigación de Pearson sobre evaluación formativa e IA ↗</a></p>
     <h2>Una actividad de cinco minutos</h2>
     <p>Muestra primero los resultados idénticos. Pide a la clase que anote algo que pueda deducir y una duda pendiente. Explica después cómo utilizó cada estudiante la bureta. Pide un comentario para cada uno, citando la acción que lo motivó.</p>
     <p>Ahora imagina que el registro termina antes de la segunda valoración. ¿Demuestra eso que no se repitió la medida? Deja abierta la decisión y pide la segunda lectura. La laguna en el registro permite iniciar una conversación.</p>
@@ -35,6 +35,7 @@ export const content = (
     <h2>¿Es una doble corrección?</h2>
     <p>En la doble corrección suelen intervenir dos evaluadores. En WhimsyLabs la corrección automática pasa por una revisión docente. El profesor ve la propuesta y decide la nota final.</p>
     <p><a href="https://le.ac.uk/policies/regulations/senate-regulations/senate-regulation-7">Guía de evaluación de la Universidad de Leicester</a></p>
+    <p><a href="https://ofqual.blog.gov.uk/2026/01/14/using-ai-in-marking-why-technical-capability-fairness-and-transparency-all-matter/">Por qué Ofqual exige criterio humano en la evaluación de alto impacto ↗</a></p>
     <div className="references-section">
       <h3>Referencias</h3>
       <ul className="references-list">

@@ -17,7 +17,7 @@ export const content = (
     <p>{description}</p>
     <h2>Gleicher Messwert, gleiche Technik?</h2>
     <p>Eine Schülerin dosierte beim Farbumschlag tropfenweise. Ihr Mitschüler überschritt den Endpunkt, bemerkte es und wiederholte die Titration. Beide notierten 24,6 ml. Wen würden Sie zur Genauigkeit befragen und wen zur Entscheidung, den Versuch zu wiederholen?</p>
-    <p>Pearson stellte Forschung zu generativer KI und Bewertung vor. Wir zeigten, was die Abfolge von Entscheidungen im virtuellen Labor verrät. Die Titration ist ein Unterrichtsbeispiel.</p>
+    <p>Pearson stellte Forschung zu generativer KI und Bewertung vor. Wir zeigten, was die Abfolge von Entscheidungen im virtuellen Labor verrät. Die Titration ist ein Unterrichtsbeispiel. <a href="https://plc.pearson.com/en-GB/news-and-insights/assessment-evolved-redefining-formative-assessment-in-a-generative-ai-era">Pearsons Studie zu formativer Bewertung und KI ↗</a></p>
     <h2>Fünf Minuten für die nächste Unterrichtsstunde</h2>
     <p>Zeigen Sie Ihrer Klasse zuerst nur die beiden identischen Messwerte. Bitten Sie alle, eine mögliche Schlussfolgerung und eine offene Frage aufzuschreiben. Erzählen Sie dann, wie die beiden die Bürette bedient haben. Lassen Sie die Klasse für jede Person eine Rückmeldung in einem Satz formulieren. Welche einzelne Beobachtung hat den Ausschlag gegeben? Vergleichen Sie die Antworten zu zweit und besprechen Sie anschließend, welche zusätzliche Messung die Aussage absichern würde.</p>
     <p>Ändern Sie nun die Ausgangslage. Stellen Sie sich vor, die Aufzeichnung bricht unmittelbar vor der zweiten Titration ab. Beweist das, dass der Schüler die Messung ausgelassen hat? Lassen Sie die Entscheidung offen und fragen Sie nach dem zweiten Messwert. So wird die Lücke in der Aufzeichnung zum Anlass für ein Gespräch über die Aussagekraft der Daten.</p>
@@ -35,6 +35,7 @@ export const content = (
     <h2>Ist das eine Doppelkorrektur?</h2>
     <p>Bei einer Doppelkorrektur bewerten meist zwei Personen dieselbe Arbeit. Bei WhimsyLabs prüft die Lehrkraft den automatischen Vorschlag und legt die endgültige Note fest.</p>
     <p><a href="https://le.ac.uk/policies/regulations/senate-regulations/senate-regulation-7">Bewertungsleitfaden der Universität Leicester</a></p>
+    <p><a href="https://ofqual.blog.gov.uk/2026/01/14/using-ai-in-marking-why-technical-capability-fairness-and-transparency-all-matter/">Warum Ofqual bei wichtigen Prüfungen menschliches Urteilsvermögen verlangt ↗</a></p>
     <div className="references-section">
       <h3>Referenzen</h3>
       <ul className="references-list">

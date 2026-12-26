@@ -121,8 +121,10 @@ const AIAssessmentPage = ({ language = "en" }) => {
               <h2>{launch[locale].audit}</h2>
               <p>{grading[locale].clip}</p>
               <p><a href={path('/blog/pearson-webinar-vr-assessment-ai-age/')}>{grading[locale].pearson} →</a></p>
+              <p><a href="https://plc.pearson.com/en-GB/news-and-insights/assessment-evolved-redefining-formative-assessment-in-a-generative-ai-era">{grading[locale].report} ↗</a></p>
               <p className="aia-answer">{grading[locale].steps[1][1]}</p>
               <p>{grading[locale].steps[2][1]}</p>
+              <p><a href="https://ofqual.blog.gov.uk/2026/01/14/using-ai-in-marking-why-technical-capability-fairness-and-transparency-all-matter/">{grading[locale].ofqual} ↗</a></p>
               <a className="aia-btn aia-btn-primary" href={path('/ai-grading/')}>{launch[locale].audit} →</a>
             </div>
           </div>
