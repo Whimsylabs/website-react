@@ -12,6 +12,7 @@ import { useTranslation } from '../i18n/translations';
 import { getLocalizedPath } from '../i18n';
 import './LandingDemo.css';
 import DropReplay from './DropReplay';
+import HomePractical from './HomePractical';
 import { EarlyBird } from './LaunchPages';
 import BuilderDemo from './BuilderDemo';
 import launch from '../i18n/launch.json';
@@ -267,6 +268,7 @@ const LandingDemo = ({ language = 'en' }) => {
         </div>
       </section>
 
+      <HomePractical language={language} />
       <EarlyBird language={language} />
       <BuilderDemo language={language} compact />
       <ReagentPreview language={language} source="home" />

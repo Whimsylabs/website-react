@@ -1,0 +1,33 @@
+.home-investigate {
+  color: #1f1968;
+  padding: clamp(2rem, 5vw, 4.5rem) max(5vw, calc((100% - 1100px)/2));
+  background: radial-gradient(ellipse at 95% 20%, #def4ff, transparent 55%),
+              linear-gradient(160deg, #fff 10%, #f3ecff 64%, #fff 95%);
+}
+.home-investigate .investigate-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: clamp(1.6rem, 6vw, 5rem);
+  text-align: left;
+}
+.home-investigate .acid { margin-top: clamp(3rem, 7vw, 6rem); }
+.home-investigate h2 { font: inherit; font-weight: 800; font-size: clamp(1.8rem, 3vw, 2.6rem); line-height: 1.12; margin: .65rem 0 1rem; color: #1f1968; }
+.home-investigate p { font-size: 1.1rem; line-height: 1.55; color: #312855; margin: .8rem 0; }
+.home-investigate a, .home-investigate summary { color: #42248c; font-weight: 700; text-underline-offset: .2em; }
+.home-investigate .subject { text-decoration-color: #bda3f4; text-decoration-thickness: .18em; }
+.home-investigate summary { cursor: pointer; padding: .45rem 0; }
+.home-investigate summary:hover, .home-investigate a:hover { text-decoration: underline; }
+.home-investigate .lamp-preview, .home-investigate img { box-shadow: 0 12px 0 #c7b3f3; border-radius: 2rem; }
+.home-investigate img { display: block; width: 100%; height: auto; }
+.home-investigate .lamp-preview p { color: white; min-height: 3.3em; text-align: center; }
+.home-investigate nav, .home-investigate .investigate-more { display: flex; gap: 1rem 1.4rem; flex-wrap: wrap; align-items: center; margin-top: 1.25rem; }
+.home-investigate nav a:first-child, .home-investigate .investigate-more a:last-child {
+  background: #1f1968; color: white; border-radius: 2rem; padding: .8rem 1.1rem;
+}
+.home-investigate .investigate-more { justify-content: center; margin-top: 3rem; }
+.home-investigate :focus-visible { outline: 3px solid #bf2777; outline-offset: 4px; }
+@media (max-width: 800px) {
+  .home-investigate .investigate-pair { grid-template-columns: minmax(0, 1fr); }
+  .home-investigate .acid > a { order: 1; }
+}
