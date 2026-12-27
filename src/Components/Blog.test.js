@@ -25,7 +25,7 @@ test.each(Object.keys(labels))('features the local guide and links older article
   const prefix = language === 'en' ? '' : '/' + language;
   const t = labels[language];
   expect(screen.getByRole('link', { name: t.read })).toHaveAttribute('href', prefix + '/blog/' + slugs.post28 + '/');
-  expect(screen.getByRole('link', { name: t.explore })).toHaveAttribute('href', prefix + '/biology/#kidney');
+  expect(screen.getByRole('link', { name: t.explore })).toHaveAttribute('href', prefix + '/students/virtual-kidney-dissection/');
   const whole = screen.getByRole('button', { name: t.whole });
   fireEvent.click(whole);
   expect(whole).toHaveAttribute('aria-pressed', 'true');

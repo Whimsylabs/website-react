@@ -10,8 +10,7 @@ import journeys from '../i18n/journeys.json';
 import metadata from '../i18n/schoolGuides/metadata.json';
 import Header from './Header';
 import Footer from './Footer';
-import MeasuringCylinder from './MeasuringCylinder';
-import Kidney from './miniLabs/Kidney';
+import LessonPlanner from './LessonPlanner';
 import { MarkExample } from './LessonExample';
 import './LaunchPages.css';
 
@@ -62,7 +61,7 @@ function Guide({ language, slug, children }) {
               {slug === 'ai-grading' ? students[language].educators : launch[language].release} ↗
             </a>
             <h1>{meta.heading}</h1>
-            <p>{slug === 'ai-grading' ? grading[language].intro : launch[language].freeIntro}</p>
+            <p>{slug === 'ai-grading' ? grading[language].intro : meta.description}</p>
           </div>
         </div>
         {children}
@@ -74,36 +73,12 @@ function Guide({ language, slug, children }) {
 }
 
 export function FreeLabsPage({ language = 'en' }) {
-  const copy = students[language];
-  const path = route => getLocalizedPath(route, language);
   return (
     <Guide language={language} slug="free-virtual-labs">
       <div className="launch-width">
-        <h2>{launch[language].preview}</h2>
-        <a className="launch-link" href={path('/free-labs/')}>{directory[language].heading} →</a>
-        <div className="free-grid">
-          {['titration','circuits','microscopy','water-displacement'].map(key => {
-            const lab = copy.challenges[key];
-            const url = path('/students/' + key + '/');
-            return (
-              <article key={key}>
-                <a href={url}>
-                  {key === 'water-displacement' ? <MeasuringCylinder /> : <img loading="lazy" src={'/labs/' + key + '/preview.webp'} alt="" width="960" height="720" />}
-                  <h3>{lab.heading} →</h3>
-                </a>
-                <p>{lab.teaser}</p>
-                <a href={url + '#teacher-notes'}>{copy.answer} →</a>
-              </article>
-            );
-          })}
-        </div>
+        <a className="launch-link" href={getLocalizedPath('/free-labs/', language)}>{directory[language].heading} →</a>
       </div>
-      <Kidney language={language} />
-      <section className="launch-width">
-        <h2>{copy.forTeachers}</h2>
-        <p>{copy.teacherText}</p>
-        <a className="launch-link" href={path('/educators/')}>{copy.educators} →</a>
-      </section>
+      <LessonPlanner language={language} />
     </Guide>
   );
 }

@@ -14,6 +14,7 @@ export const keywords = [
 
 export const content = (
   <div>
+    <p><a href="/de/students/virtual-kidney-dissection/">Virtuelle Nierenpräparation →</a></p>
     <p>
       Die menschliche Niere spielt eine wichtige Rolle bei der Aufrechterhaltung der 
       Homöostase, filtert Blut, hält das Gleichgewicht von Flüssigkeiten und Elektrolyte und filtert 

@@ -4,7 +4,14 @@ const guides = require('./schoolGuides/metadata.json');
 
 // These are also used for the sitemap, breadcrumbs and English reference index.
 function learningPageMetadata(lang) {
-  const pages = { '/free-labs': directory[lang] };
+  const sim = require('./simulators.json')[lang];
+  const pages = {
+    '/free-labs': directory[lang],
+    '/physics-simulator': { title: sim.title, heading: sim.heading, description: sim.description },
+    '/students/virtual-kidney-dissection': {
+      title: sim.renalTitle, heading: require('./kidney.json')[lang].title, description: sim.renalDesc,
+    },
+  };
   for (const [slug, translations] of Object.entries(guides)) {
     pages['/' + slug] = translations[lang];
   }

@@ -39,11 +39,11 @@ function socialImage(baseUrl, route) {
     const alt = require('../src/i18n/bettTour.json')[locale].alt;
     return { url: baseUrl + '/bett-stand/sm72.png', width: 1400, height: 896, alt };
   }
-  if (page === '/free-labs' || page === '/students/circuits' || page === '/physics') {
+  if (page === '/free-labs' || page === '/students/circuits' || page === '/physics-simulator' || page === '/physics') {
     const alt = require('../src/i18n/circuitsStudio.json')[locale].preview;
     return { url: baseUrl + '/labs/circuits/preview.webp', width: 960, height: 720, alt };
   }
-  if (page === '/biology' || page === '/blog') {
+  if (page === '/students/virtual-kidney-dissection' || page === '/biology' || page === '/blog') {
     return { url: baseUrl + '/labs/kidney/open.webp', width: 640, height: 564, alt: require('../src/i18n/kidney.json')[locale].title };
   }
   if (page === '/chemistry' || page === '/features') {

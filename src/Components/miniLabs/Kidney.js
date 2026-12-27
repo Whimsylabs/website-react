@@ -4,7 +4,7 @@ import './Kidney.css';
 
 const pins = [[26, 45], [36, 31], [50, 40], [76, 80]];
 
-export default function Kidney({ language }) {
+export default function Kidney({ language, standalone = false }) {
   const words = copy[language];
   const canvas = useRef(null);
   const model = useRef({ open: 0, target: 0, part: 0, turn: 0 });
@@ -76,8 +76,8 @@ export default function Kidney({ language }) {
             onLostPointerCapture={() => { drag.current = null; }} />
         </div>
         <div className="renal-info">
-          <h2 id="kidney-title">{words.title}</h2>
-          <p>{words.question}</p>
+          <h2 id="kidney-title">{standalone ? words.question : words.title}</h2>
+          {!standalone && <p>{words.question}</p>}
           <div className="renal-tools">
             <button type="button" aria-expanded={open} onClick={toggle}>{open ? words.close : words.open} {open ? '↶' : '↗'}</button>
             {ready && <label>{words.rotate}

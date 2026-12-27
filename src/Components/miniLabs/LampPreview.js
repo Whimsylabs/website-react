@@ -29,19 +29,25 @@ export default function LampPreview({ language }) {
         <button type="button" aria-pressed={!parallel} onClick={() => setParallel(false)}>{words.series}</button>
         <button type="button" aria-pressed={parallel} onClick={() => setParallel(true)}>{words.parallel}</button>
       </div>
-      <svg viewBox="0 0 320 208" aria-hidden="true">
-        <g fill="none" stroke="#b5deff" strokeWidth="3">
-          <path d="M153 30H36V153H284V30H167M153 13V47M167 21V39" />
-          {parallel && <path d="M36 77H284" />}
-        </g>
-        <text x="192" y="21" fill="white" fontSize="14">3 V</text>
-        <Lamp x={parallel ? 160 : 102} y={parallel ? 77 : 153} name="A" volts={a} removed={removed} />
-        <Lamp x={parallel ? 160 : 218} y={153} name="B" volts={b} />
-      </svg>
+      <LampDiagram {...{ parallel, removed, a, b }} />
       <div className="lesson-choice">
         <button type="button" onClick={() => setRemoved(!removed)}>{removed ? words.reconnect : words.disconnect}</button>
       </div>
       <p role="status">{removed ? (b ? words.lit : words.dark) : words.connected} B · {b} V</p>
     </div>
+  );
+}
+
+export function LampDiagram({ parallel, removed, a, b, volts = 3 }) {
+  return (
+      <svg viewBox="0 0 320 208" aria-hidden="true">
+        <g fill="none" stroke="#b5deff" strokeWidth="3">
+          <path d="M153 30H36V153H284V30H167M153 13V47M167 21V39" />
+          {parallel && <path d="M36 77H284" />}
+        </g>
+        <text x="192" y="21" fill="white" fontSize="14">{volts} V</text>
+        <Lamp x={parallel ? 160 : 102} y={parallel ? 77 : 153} name="A" volts={a} removed={removed} />
+        <Lamp x={parallel ? 160 : 218} y={153} name="B" volts={b} />
+      </svg>
   );
 }

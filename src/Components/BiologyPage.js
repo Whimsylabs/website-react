@@ -9,6 +9,7 @@ import kidney from "../i18n/kidney.json";
 import Header from "./Header";
 import Footer from "./Footer";
 import withTranslation from "./withTranslation";
+import simulations from '../i18n/simulators.json';
 import { getLocalizedPath } from "../i18n";
 import Wave from "./labWave";
 import initSubjectLab from "./subjectLab";
@@ -93,6 +94,7 @@ const BiologyPage = ({ t, currentLang }) => {
         <SubjectMedia subject="biology" language={language} />
 
         <Kidney language={language} />
+        <p className="lab-container"><a className="lab-link" href={getLocalizedPath("/students/virtual-kidney-dissection/", language)}>{simulations[language].quiz} →</a></p>
 
         {/* ---- Overview ---- */}
         <section className="lab-band lab-band--light" data-lab-band="light" data-lab-section>

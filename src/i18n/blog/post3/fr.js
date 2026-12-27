@@ -14,6 +14,7 @@ export const keywords = [
 
 export const content = (
   <div>
+    <p><a href="/fr/students/virtual-kidney-dissection/">Dissection virtuelle du rein →</a></p>
     <p>
       Le rein humain joue un rôle vital dans le maintien de l'homéostasie,
       filtrant le sang, équilibrant les fluides et électrolytes, et éliminant
