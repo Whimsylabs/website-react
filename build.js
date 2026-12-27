@@ -205,6 +205,7 @@ const routeComponentMap = {
   "/gcse-required-practicals": "GCSERequiredPracticalsPage",
   "/school-pricing": "SchoolPricingPage",
   "/school-trial": "SchoolTrialPage",
+  "/chemistry-simulator": "ChemistrySimulator",
   "/physics-simulator": "PhysicsSimulator",
   "/students/virtual-kidney-dissection": "KidneyDissection",
   "/free-labs": "FreeLabDirectory",
@@ -350,7 +351,10 @@ async function loadReactComponents() {
     console.log("✅ Loaded Blog");
 
     const studentPages = require("./src/Components/StudentsPage.js");
-    const simulators = require('./src/Components/SimulatorPages.js');
+    const simulators = {
+      ...require('./src/Components/SimulatorPages.js'),
+      ChemistrySimulator: require('./src/Components/ChemistrySimulator.js').default,
+    };
     const schoolPages = require("./src/Components/SchoolGuidePage.js");
     ReactComponents.StudentsPage = studentPages.default;
     for (const path of Object.keys(learningPageMetadata("en"))) {

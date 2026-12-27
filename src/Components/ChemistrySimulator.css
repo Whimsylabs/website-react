@@ -1,0 +1,19 @@
+.chem-display{background:#171344;border-radius:32px;display:grid;grid-template-columns:32% 68%;align-items:center;padding:18px 12px;box-shadow:inset 0 2px 0 #ffffff20}
+.chem-display svg{width:100%;height:auto}
+.chem-display output{grid-column:1/-1;text-align:center;color:#ffdf83;font-weight:700;font-size:1.2rem;margin-top:14px;font-variant-numeric:tabular-nums}
+.chem-bench summary{cursor:pointer;font-weight:600;color:#84f5de;padding:10px 0}
+.chem-bench .sim-log{margin:12px 0 0}
+.chem-bench .sim-buttons button:disabled{opacity:.6;cursor:default}
+.chem-bench .sim-buttons .chem-add{background:#84f5de}
+.chem-bench .sim-pair>div{min-width:0}
+@media(prefers-reduced-motion:no-preference){
+  .chem-drop{animation:chem-fall .25s ease-in}
+  @keyframes chem-fall{to{transform:translateY(48px);opacity:0}}
+}
+@media(max-width:520px){
+  .chem-display{grid-template-columns:1fr;padding:12px}
+  .chem-display .chem-flask{height:124px}
+  .chem-display output{font-size:1rem;margin:4px 0}
+  .chem-display svg[role=img]{max-height:165px}
+}
+.chem-bench .chem-start{padding-bottom:10px}

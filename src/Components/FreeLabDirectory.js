@@ -1,3 +1,4 @@
+import chemistrySim from '../i18n/chemistrySimulator.json';
 import React, { useState } from 'react';
 import { LessonFacts, FreeLabQuestions } from './LessonPlanner';
 import lessons from '../i18n/lessonPlans.json';
@@ -98,6 +99,8 @@ export default function FreeLabDirectory({ language = 'en' }) {
               topics={['all', 'biology', 'chemistry', 'physics']} t={t}
               topic={topic} setTopic={setTopic} search={search} setSearch={setSearch}
               count={matches.length} noun={t.nav} reset={archive[language].reset} />
+            {(topic === 'chemistry' || topic === 'all') && matches.some(lab => lab.id === 'titration') &&
+              <p className="directory-subjects"><a href={path('/chemistry-simulator/')}>{chemistrySim[language].heading} →</a></p>}
             <div className="journal-grid">
               {matches.map(lab => <LabCard language={language} lab={lab} t={t} key={lab.id} />)}
               {topic === 'all' && !query && !time && !stage && (

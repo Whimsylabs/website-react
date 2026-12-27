@@ -75,6 +75,10 @@ function lastmodTag(changes, files) {
 
 function pageFiles(route, language, component, schoolRoutes) {
   const locale = language === 'jp' ? 'ja' : language;
+  if (route === '/chemistry-simulator') {
+    return ['src/Components/ChemistrySimulator.js', 'src/i18n/chemistrySimulator.json',
+      'src/Components/miniLabs/titrationCurve.js', 'src/i18n/titrationStudio.json', 'src/i18n/subjectLabs/media.json'];
+  }
   if (route === '/physics-simulator' || route === '/students/virtual-kidney-dissection') {
     return ['src/Components/SimulatorPages.js', 'src/i18n/simulators.json', 'src/i18n/kidney.json',
       'src/Components/miniLabs/Kidney.js', 'src/Components/miniLabs/LampPreview.js'];

@@ -1,3 +1,4 @@
+import chemistrySim from '../i18n/chemistrySimulator.json';
 import React, { useEffect, useRef } from "react";
 import SubjectMedia from './miniLabs/SubjectMedia';
 import "./SubjectLab.css";
@@ -323,14 +324,15 @@ const ChemistryPage = ({ t, language }) => {
             <div>
               <span className="lab-eyebrow">WhimsyLabs · {t("footer.chemistry")}</span>
               <h1 className="lab-hero-title">{t("chemistry.hero.title")}</h1>
-              <p className="lab-hero-sub">{t("chemistry.hero.subtitle")}</p>
+              <p className="lab-hero-sub">{chemistrySim[locale].link}</p>
               <div className="lab-hero-cta">
                 <a href={getLocalizedPath("/school-trial/", language) + '?from=chemistry'} className="lab-btn">
                   {guide.trial}
                 </a>
-                <a href={titrationUrl} className="lab-btn-ghost">
-                  {guide.titrate}
+                <a href={getLocalizedPath("/chemistry-simulator/", locale)} className="lab-btn-ghost">
+                  {chemistrySim[locale].action}
                 </a>
+                <a href={titrationUrl} className="lab-btn-ghost">{guide.titrate}</a>
               </div>
             </div>
 
