@@ -7,6 +7,7 @@ function learningPageMetadata(lang) {
   const sim = require('./simulators.json')[lang];
   const pages = {
     '/free-labs': directory[lang],
+    '/chemistry-simulator': require('./chemistrySimulator.json')[lang],
     '/physics-simulator': { title: sim.title, heading: sim.heading, description: sim.description },
     '/students/virtual-kidney-dissection': {
       title: sim.renalTitle, heading: require('./kidney.json')[lang].title, description: sim.renalDesc,

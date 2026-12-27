@@ -36,6 +36,21 @@ function directorySchema(baseUrl, canonicalUrl, lang, page) {
 }
 
 function subjectVideo(baseUrl, canonicalUrl, route, lang) {
+  if (route === '/chemistry-simulator') {
+    const tour = require('../src/i18n/titrationStudio.json')[lang];
+    const path = baseUrl + '/labs/titration/tour';
+    return [subjectVideo(baseUrl, canonicalUrl, '/chemistry', lang), {
+      '@type': 'VideoObject',
+      '@id': canonicalUrl + '#bench-film',
+      name: tour.headline,
+      description: tour.lead,
+      thumbnailUrl: path + '.webp',
+      contentUrl: path + '.mp4',
+      duration: 'PT10S',
+      uploadDate: '2026-12-16',
+      publisher: { '@id': baseUrl + '/#organization' },
+    }];
+  }
   if (route === '/physics-simulator') {
     const t = require('../src/i18n/simulators.json')[lang];
     const path = baseUrl + '/labs/subjects/displacement';
