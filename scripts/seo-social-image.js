@@ -49,7 +49,7 @@ function socialImage(baseUrl, route) {
   if (page === '/chemistry-simulator' || page === '/chemistry' || page === '/features') {
     return { url: baseUrl + '/labs/titration/preview.webp', width: 960, height: 720, alt: require('../src/i18n/students.json')[locale].challenges.titration.heading };
   }
-  if (page === '/students/microscopy') {
+  if (page === '/students/microscopy' || page === '/virtual-microscope') {
     const alt = require('../src/i18n/microscopyStudio.json')[locale].preview;
     return { url: baseUrl + '/labs/microscopy/preview.webp', width: 960, height: 720, alt };
   }

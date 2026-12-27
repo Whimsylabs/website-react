@@ -1,3 +1,4 @@
+import scopeCopy from '../i18n/virtualMicroscope.json';
 import chemistrySim from '../i18n/chemistrySimulator.json';
 import React, { useState } from 'react';
 import { LessonFacts, FreeLabQuestions } from './LessonPlanner';
@@ -99,8 +100,12 @@ export default function FreeLabDirectory({ language = 'en' }) {
               topics={['all', 'biology', 'chemistry', 'physics']} t={t}
               topic={topic} setTopic={setTopic} search={search} setSearch={setSearch}
               count={matches.length} noun={t.nav} reset={archive[language].reset} />
-            {(topic === 'chemistry' || topic === 'all') && matches.some(lab => lab.id === 'titration') &&
-              <p className="directory-subjects"><a href={path('/chemistry-simulator/')}>{chemistrySim[language].heading} →</a></p>}
+            <div className="directory-subjects directory-tools">
+              {matches.some(lab => lab.id === 'microscopy') &&
+                <a href={path('/virtual-microscope/')}>{scopeCopy[language].heading} →</a>}
+              {matches.some(lab => lab.id === 'titration') &&
+                <a href={path('/chemistry-simulator/')}>{chemistrySim[language].heading} →</a>}
+            </div>
             <div className="journal-grid">
               {matches.map(lab => <LabCard language={language} lab={lab} t={t} key={lab.id} />)}
               {topic === 'all' && !query && !time && !stage && (

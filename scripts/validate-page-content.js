@@ -172,6 +172,7 @@ const PAGE_EXPECTATIONS = {
     requiredText: ['WhimsyLabs'],
     requiredElements: ({
       '/students/virtual-kidney-dissection': ['nav', 'footer', 'h1', 'renal', 'sim-quiz', 'sim-atlas'],
+      '/virtual-microscope': ['nav', 'footer', 'h1', 'slide-field', 'sim-films', 'video', 'output'],
       '/chemistry-simulator': ['nav', 'footer', 'h1', 'chem-bench', 'sim-films', 'video', 'output'],
       '/physics-simulator': ['nav', 'footer', 'h1', 'sim-board', 'sim-films', 'video', 'output'],
       '/free-virtual-labs': ['nav', 'footer', 'h1', 'lesson-sheet', 'lesson-paper'],

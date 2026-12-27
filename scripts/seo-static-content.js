@@ -75,6 +75,11 @@ function lastmodTag(changes, files) {
 
 function pageFiles(route, language, component, schoolRoutes) {
   const locale = language === 'jp' ? 'ja' : language;
+  if (route === '/virtual-microscope') {
+    return ['src/Components/VirtualMicroscope.js', 'src/i18n/virtualMicroscope.json',
+      'src/Components/miniLabs/SlideViewer.js', 'src/Components/miniLabs/microscopeModel.js',
+      'src/i18n/microscopyStudio.json', 'src/i18n/subjectLabs/media.json'];
+  }
   if (route === '/chemistry-simulator') {
     return ['src/Components/ChemistrySimulator.js', 'src/i18n/chemistrySimulator.json',
       'src/Components/miniLabs/titrationCurve.js', 'src/i18n/titrationStudio.json', 'src/i18n/subjectLabs/media.json'];

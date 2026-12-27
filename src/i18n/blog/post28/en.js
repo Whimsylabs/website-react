@@ -7,6 +7,7 @@ export const keywords = "virtual biology lab, virtual dissection, online biology
 
 export const content = (
   <>
+    <p><a href="/virtual-microscope/">Try the virtual microscope →</a></p>
     <p>
       Biology teachers face a unique set of challenges that physics and chemistry colleagues simply don't encounter. When you're teaching about the circulatory system, you can't just draw a diagram on the board and call it a day. Students need to see the structures, understand the spatial relationships, and ideally get their hands on real tissue. But that's where things get complicated.
     </p>

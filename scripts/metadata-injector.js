@@ -539,7 +539,7 @@ class MetadataInjector {
     if (learningRoute === '/free-labs') {
       schemas.push(directorySchema(this.baseUrl, canonicalUrl, siteLanguage, learningPage));
     } else if (learningPage) {
-      const activity = learningRoute.startsWith('/students/') || ['/physics-simulator', '/chemistry-simulator'].includes(learningRoute);
+      const activity = learningRoute.startsWith('/students/') || ['/physics-simulator', '/chemistry-simulator', '/virtual-microscope'].includes(learningRoute);
       const studio = {
         '/students/titration': titration, '/students/microscopy': microscopy, '/students/circuits': circuits,
       }[learningRoute]?.[siteLanguage];
