@@ -205,6 +205,14 @@ const routeComponentMap = {
   "/gcse-required-practicals": "GCSERequiredPracticalsPage",
   "/school-pricing": "SchoolPricingPage",
   "/school-trial": "SchoolTrialPage",
+  "/a-level-science-practicals": "ALevelScience",
+  "/ib-science-labs": "IBScience",
+  "/ap-science-labs": "APScience",
+  "/virtual-microscope": "VirtualMicroscope",
+  "/chemistry-simulator": "ChemistrySimulator",
+  "/physics-simulator": "PhysicsSimulator",
+  "/students/virtual-kidney-dissection": "KidneyDissection",
+  "/free-labs": "FreeLabDirectory",
   "/free-virtual-labs": "FreeLabsPage",
   "/ai-grading": "GradingPage",
   "/students/water-displacement": "WaterDisplacementPage",
@@ -347,11 +355,17 @@ async function loadReactComponents() {
     console.log("✅ Loaded Blog");
 
     const studentPages = require("./src/Components/StudentsPage.js");
+    const simulators = {
+      ...require('./src/Components/SimulatorPages.js'),
+      ...require('./src/Components/Curriculum.js'),
+      VirtualMicroscope: require('./src/Components/VirtualMicroscope.js').default,
+      ChemistrySimulator: require('./src/Components/ChemistrySimulator.js').default,
+    };
     const schoolPages = require("./src/Components/SchoolGuidePage.js");
     ReactComponents.StudentsPage = studentPages.default;
     for (const path of Object.keys(learningPageMetadata("en"))) {
       const name = routeComponentMap[path];
-      ReactComponents[name] = path.startsWith("/students/") ? studentPages[name] : schoolPages[name];
+      ReactComponents[name] = simulators[name] || (path.startsWith("/students/") ? studentPages[name] : schoolPages[name]);
     }
     ReactComponents.Services = require("./src/Components/Services.js").default;
     console.log("✅ Loaded Services");
@@ -1050,12 +1064,8 @@ async function getBlogPosts(language = 'en') {
  * everything else, and either side fills a gap the other leaves. Two concrete
  * reasons the curated set is NOT ceded to Helmet:
  *
- *   - Components hardcode English. Blog.js declares an English <title> while the
- *     injector ships a translated one, so letting Helmet win would replace the
- *     localised title on /es/blog/, /fr/blog/, /de/blog/ and /jp/blog/ with English.
- *   - Components duplicate each other. IndustrialPageV2's Helmet title is
- *     byte-identical to the title /industrial/ already ships, so letting Helmet
- *     win would put the same <title> on two live pages.
+ *   - Article titles may be shortened to fit the search result.
+ *   - Some components provide development defaults instead of localized tags.
  *
  * Canonical stays with the injector for a third reason: it is emitted as one
  * consistent cluster with the hreflang alternates (generateCanonicalAndHreflangTags),
@@ -1134,8 +1144,7 @@ function splitHeadTags(html) {
  * `/<meta property="og:([^"]+)" content="([^"]+)">/`, so a Helmet-shaped tag
  * reads to them as a missing tag. Dropping the marker attribute and the XHTML
  * self-closing slash keeps the whole head in one convention and leaves those
- * validators working. It also matches how Helmet already behaves on the client
- * today, where it appends its tags rather than adopting the pre-rendered ones.
+ * validators working. PageHead leaves these merged tags alone during hydration.
  *
  * @param {string} tag - A single head tag emitted by react-helmet-async
  * @returns {string}

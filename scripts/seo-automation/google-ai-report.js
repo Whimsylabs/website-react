@@ -11,7 +11,7 @@ const focusPages = {
     '/ai-assessment/', '/gcse-required-practicals/', '/school-pricing/', '/school-trial/',
     '/choose-virtual-lab/'],
   industry: ['/industrial/'],
-  students: ['/students/', '/students/circuits/', '/students/titration/', '/students/microscopy/', '/students/water-displacement/']
+  students: ['/free-labs/', '/students/', '/students/circuits/', '/students/titration/', '/students/microscopy/', '/students/water-displacement/']
 };
 
 function offset(day, shift) {

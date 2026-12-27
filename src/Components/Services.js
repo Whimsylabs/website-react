@@ -1,3 +1,4 @@
+import { CourseLinks } from './Curriculum';
 import Walkthrough from './Walkthrough';
 import React from 'react';
 import { EarlyBird } from './LaunchPages';
@@ -34,7 +35,7 @@ export default function Services({ language = 'en' }) {
             <div className="edu-actions">
               <a href={path('/school-trial/') + '?from=services'}>{guide.trial} →</a>
               <a href="#build-a-step">{guide.builder} ↓</a>
-              <a href={path('/free-virtual-labs/')}>{launch[language].free} →</a>
+              <a href={path('/free-labs/')}>{launch[language].free} →</a>
             </div>
           </div>
         </section>
@@ -61,6 +62,7 @@ export default function Services({ language = 'en' }) {
             <a href={path('/gcse-required-practicals/')}>{guide.gcse} →</a>
           </div>
         </div>
+        <CourseLinks language={language} />
         <EarlyBird language={language} />
       </main>
       <Footer language={language} />

@@ -7,6 +7,7 @@ export const keywords = "virtuelles Biologielabor, virtuelle Sektion, Online-Bio
 
 export const content = (
   <>
+    <p><a href="/de/virtual-microscope/">Virtuelles Mikroskop ausprobieren →</a></p>
     <p>
       Biologielehrkräfte stehen vor einzigartigen Herausforderungen, denen ihre Kollegen in Physik und Chemie einfach nicht begegnen. Wenn Sie über das Kreislaufsystem unterrichten, können Sie nicht einfach ein Diagramm an die Tafel zeichnen und fertig. Schüler müssen die Strukturen sehen, die räumlichen Zusammenhänge verstehen und idealerweise echtes Gewebe in den Händen haben. Aber genau da wird es kompliziert.
     </p>

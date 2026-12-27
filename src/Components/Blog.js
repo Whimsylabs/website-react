@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import Header from './Header';
 import Footer from './Footer';
+import JournalTools from './JournalTools';
 import BlogPreview from './BlogPreview';
 import { getAllBlogPosts, fallbackPosts } from '../i18n/blogDataGenerator';
 import { translations } from '../i18n/translations';
@@ -34,7 +35,7 @@ function Spotlight({ post, prefix, language, t }) {
         <p>{t.intro}</p>
         <div className="journal-links">
           <a href={prefix + '/blog/' + post.id + '/'}>{t.read} <span aria-hidden="true">→</span></a>
-          <a href={prefix + '/biology/#kidney'}>{t.explore} <span aria-hidden="true">↗</span></a>
+          <a href={prefix + '/students/virtual-kidney-dissection/'}>{t.explore} <span aria-hidden="true">↗</span></a>
         </div>
       </div>
       <div className="journal-specimen">
@@ -66,28 +67,9 @@ function Archive({ posts, prefix, language, t }) {
   );
   return (
     <section aria-label={t.articles}>
-      <div className="journal-tools">
-        <div className="journal-topics">
-          {['all', ...Object.keys(topics)].map(key => (
-            <button key={key} type="button" aria-pressed={key === topic} onClick={() => setTopic(key)}>
-              {t[key]}
-            </button>
-          ))}
-        </div>
-        <label>
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-            <circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
-          </svg>
-          <input type="search" aria-label={t.search} placeholder={t.search} value={search}
-            onChange={event => setSearch(event.target.value)} />
-        </label>
-      </div>
-      <div role="status" className="journal-status">
-        {filtering && <>
-          {results.length ? t.articles + ' · ' + results.length : t.empty}
-          <button type="button" onClick={() => { setTopic('all'); setSearch(''); }}>{t.reset} ×</button>
-        </>}
-      </div>
+      <JournalTools t={t} topics={['all', ...Object.keys(topics)]}
+        topic={topic} setTopic={setTopic} search={search} setSearch={setSearch}
+        count={results.length} noun={t.articles} reset={t.reset} />
       {grid(filtering ? results : results.slice(0, recent))}
       {!filtering && results.length > recent && (
         <details>

@@ -1,5 +1,5 @@
 import React, { useRef, useState } from 'react';
-import { Helmet } from 'react-helmet-async';
+import PageHead from './PageHead';
 import Header from './Header';
 import Footer from './Footer';
 import MeasuringCylinder from './MeasuringCylinder';
@@ -8,6 +8,7 @@ import StudentSticker from './StudentSticker';
 import LabStudio from './miniLabs/LabStudio';
 import { studioWords } from '../i18n/studioWords';
 import copyByLanguage from '../i18n/students.json';
+import lessons from '../i18n/lessonPlans.json';
 import { getLocalizedPath } from '../i18n';
 import { trackAudienceEvent } from '../utils/audienceEvents';
 import './StudentsPage.css';
@@ -164,6 +165,7 @@ function Share({ copy, language, challenge }) {
         {challenge && <TeacherNotes lab={copy.challenges[challenge]} copy={copy} />}
         <aside>
           <h2>{copy.forTeachers}</h2>
+          <a href={getLocalizedPath('/free-virtual-labs/', language) + (challenge ? '#' + challenge : '')}>{lessons[language].guide} →</a>
           <p>{copy.teacherText}</p>
           <a href={trialPath}>{copy.teacher} →</a>
         </aside>
@@ -178,7 +180,7 @@ export default function StudentsPage({ language: requestedLanguage = 'en', chall
   const page = challenge ? copy.challenges[challenge] : copy;
   return (
     <>
-      <Helmet><title>{page.title}</title><meta name="description" content={page.description} /></Helmet>
+      <PageHead><title>{page.title}</title><meta name="description" content={page.description} /></PageHead>
       <Header language={language} />
       <main id="main-content" className="student-page">
         {challenge ? (

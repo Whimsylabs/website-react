@@ -75,6 +75,30 @@ function lastmodTag(changes, files) {
 
 function pageFiles(route, language, component, schoolRoutes) {
   const locale = language === 'jp' ? 'ja' : language;
+  if (Object.values(require('../src/data/curriculum').routes).includes(route)) {
+    return ['src/Components/Curriculum.js', 'src/data/curriculum.js', 'src/i18n/curriculum/' + language + '.json',
+      'src/Components/SchoolGuidePage.js', 'src/i18n/schoolGuides/metadata.json',
+      'src/i18n/schoolGuides/' + language + '.json', 'src/i18n/subjectLabs/media.json'];
+  }
+  if (route === '/virtual-microscope') {
+    return ['src/Components/VirtualMicroscope.js', 'src/i18n/virtualMicroscope.json',
+      'src/Components/miniLabs/SlideViewer.js', 'src/Components/miniLabs/microscopeModel.js',
+      'src/i18n/microscopyStudio.json', 'src/i18n/subjectLabs/media.json'];
+  }
+  if (route === '/chemistry-simulator') {
+    return ['src/Components/ChemistrySimulator.js', 'src/i18n/chemistrySimulator.json',
+      'src/Components/miniLabs/titrationCurve.js', 'src/i18n/titrationStudio.json', 'src/i18n/subjectLabs/media.json'];
+  }
+  if (route === '/physics-simulator' || route === '/students/virtual-kidney-dissection') {
+    return ['src/Components/SimulatorPages.js', 'src/i18n/simulators.json', 'src/i18n/kidney.json',
+      'src/Components/miniLabs/Kidney.js', 'src/Components/miniLabs/LampPreview.js'];
+  }
+  if (route === '/free-labs' || route === '/free-virtual-labs') {
+    return ['src/Components/LessonPlanner.js', 'src/i18n/lessonPlans.json',
+      'src/Components/LaunchPages.js', 'src/i18n/schoolGuides/metadata.json',
+      'src/Components/FreeLabDirectory.js', 'src/data/freeLabs.js', 'src/i18n/freeLabs.json',
+      'src/i18n/students.json', 'src/i18n/kidney.json'];
+  }
   if (route === '/students' || route.startsWith('/students/')) {
     return ['src/Components/StudentsPage.js', 'src/i18n/students.json'];
   }
@@ -90,6 +114,9 @@ function pageFiles(route, language, component, schoolRoutes) {
   }
   if (!component) return [];
   const files = [...media, 'src/Components/' + (component === 'Features' ? 'FeaturesPage' : component) + '.js'];
+  if (['/biology', '/chemistry', '/physics'].includes(route)) {
+    files.push('src/Components/miniLabs/SubjectMedia.js', 'src/data/subjectFilms.js', 'src/i18n/subjectLabs/media.json');
+  }
   if (route === '/') files.push('src/i18n/home/' + locale + '.js');
   if (route === '/features') files.push('src/i18n/featureTour.json', 'src/i18n/featureLab.json',
     'src/Components/FeatureTrial.js', 'src/Components/FeatureAccess.js', 'src/Components/FeatureEvidence.js', 'src/Components/FeatureBench.js');

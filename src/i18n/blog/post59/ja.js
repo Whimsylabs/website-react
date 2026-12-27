@@ -25,7 +25,7 @@ export const content = (
            alt="ブースSM72の3D模型を見る。左にVR体験コーナー、右に学校向けとSafeLab用のノートPCが並びます。" />
     </a>
 
-    <h2><a href="/jp/free-virtual-labs/">無料のバーチャル実験室は2027年1月20日公開</a></h2>
+    <h2><a href="/jp/free-labs/">2027年1月20日の正式公開に先立ち、無料の体験版を今すぐ試せます</a></h2>
     <p>回路、滴定、腎臓の解剖を体験できます。学校向け早期アクセスは2月に6つの実験で始まります。 <a href="/jp/school-pricing/#early-bird">学校向け早期アクセス →</a></p>
 
     <h2>もう一滴加えたらどうなる？</h2>

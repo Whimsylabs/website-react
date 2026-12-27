@@ -9,6 +9,7 @@ export const description =
 
 export const content = (
   <div>
+    <p><a href="/students/virtual-kidney-dissection/">Virtual kidney dissection →</a></p>
     <p>
       The human kidney plays a vital role in maintaining homeostasis,filtering
       blood, balancing fluids and electrolytes, and removing waste. The kidneys

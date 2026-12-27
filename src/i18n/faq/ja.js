@@ -174,7 +174,7 @@ export default {
     },
     "is-whimsylabs-free": {
       "question": "WhimsyLabsは無料ですか？",
-      "answer": "Bett UKに合わせ2027年1月20日に<a href='/jp/free-virtual-labs/'>無料のバーチャル実験室</a>を公開します。教師は<a href='/jp/school-trial/'>授業用体験</a>を申し込めます。継続利用には学校向けライセンスが必要です。"
+      "answer": "2027年1月20日のBett UKでの正式公開に先立ち、<a href='/jp/free-labs/'>無料の体験版</a>を今すぐブラウザで試せます。教師は<a href='/jp/school-trial/'>授業用体験</a>を申し込めます。継続利用には学校向けライセンスが必要です。"
     },
     "do-i-need-vr-headsets-to-use-whimsylabs": {
       "question": "WhimsyLabsを使用するにはVRヘッドセットが必要ですか？",

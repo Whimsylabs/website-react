@@ -55,7 +55,7 @@ export default function BettTourPage({ language = "en" }) {
             <div className="sm72-actions">
               <button className="sm72-link" onClick={() => open("tour")}>{t.tour} →</button>
               <a href="#meet">{t.meet.title}</a>
-              <a href={local("/free-virtual-labs/")}>{launch[language].free} →</a>
+              <a href={local("/free-labs/")}>{launch[language].free} →</a>
               <a href="#demos">{t.guide} ↓</a>
             </div>
           </div>

@@ -2,7 +2,7 @@ import React from 'react';
 import Header from './Header';
 import Footer from './Footer';
 import './DataSecurityPage.css';
-import { Helmet } from 'react-helmet-async';
+import PageHead from './PageHead';
 import withTranslation from './withTranslation';
 import { getLocalizedPath } from '../i18n';
 import dpaProviders from '../i18n/dpaProviders.json';
@@ -11,11 +11,11 @@ const DataSecurityPage = ({ t, currentLang, language }) => {
   const providers = dpaProviders[currentLang] || dpaProviders.en;
   return (
     <main className="container-fluid text-center p-0">
-      <Helmet>
+      <PageHead>
         <title>{t('dataSecurity.title')}</title>
         <meta name="description" content={t('dataSecurity.description')} />
         <meta name="keywords" content="student data privacy, EdTech security, FERPA compliance, GDPR education, virtual lab data protection, school data security" />
-      </Helmet>
+      </PageHead>
       <Header currentLang={language} />
       
       <div id="security-tiled-background" className="page-content">

@@ -113,3 +113,54 @@ test('walkthrough metadata points to the published video, poster and translated 
     }
   }
 });
+
+test('free lab lists and subject videos use localized copy and playable URLs', () => {
+  const injector = new MetadataInjector();
+  const media = require('../src/i18n/subjectLabs/media.json');
+  const { freeLabs } = require('../src/data/freeLabs');
+  const nodes = route => Array.from(injector.generateStructuredData(route)
+    .matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g), match => JSON.parse(match[1]));
+  for (const lang of Object.keys(media)) {
+    const prefix = lang === 'en' ? '' : '/' + lang;
+    const directory = nodes(prefix + '/free-labs/').find(node => node['@type'] === 'CollectionPage');
+    assert.equal(directory.inLanguage, lang === 'jp' ? 'ja' : lang);
+    const items = directory.mainEntity.itemListElement;
+    assert.deepEqual(items.map(({ item }) => item.url), freeLabs(lang).map(lab => injector.baseUrl + lab.href));
+    for (const subject of ['biology', 'chemistry', 'physics']) {
+      const films = nodes(prefix + '/' + subject + '/').filter(node => node['@type'] === 'VideoObject');
+      assert.equal(films.length, 1);
+      assert.equal(films[0].description, media[lang][subject].caption);
+      for (const asset of [films[0].contentUrl, films[0].thumbnailUrl]) {
+        assert.ok(fs.existsSync(path.join(__dirname, '../public', new URL(asset).pathname)), asset);
+      }
+    }
+  }
+});
+
+test('quoted metadata stays inside HTML attributes without changing the underlying text', () => {
+  const injector = new MetadataInjector();
+  const value = 'Science & "Learning" <3';
+  const page = injector.generateCompleteMetadata('/es/chemistry/', {
+    title: value, description: value, keywords: ['BETT 2026', value],
+  });
+  const encoded = 'Science &amp; &quot;Learning&quot; &lt;3';
+  assert.ok(page.meta.includes('<title>' + encoded + '</title>'));
+  assert.ok(page.meta.includes('name="keywords" content="BETT 2026,' + encoded + '"'));
+  for (const name of ['description', 'og:title', 'og:description', 'twitter:title', 'twitter:description']) {
+    assert.ok(page.meta.includes('="' + name + '" content="' + encoded + '"'), name);
+  }
+});
+
+test('blog keywords accept comments and mixed quotes, and fail independently of the post', t => {
+  const { readKeywords } = require('./generate-blog-data');
+  const warn = t.mock.method(console, 'warn', () => {});
+  assert.deepEqual(readKeywords([null, "'one', /* note */ \"two\","]), ['one', 'two']);
+  assert.equal(readKeywords(null), null);
+  const warnings = () => warn.mock.calls.filter(call => /^Ignoring keywords for /.test(call.arguments[0]));
+  assert.equal(warnings().length, 0);
+  for (const invalid of ["'ok', dynamicValue", "'unfinished"]) {
+    assert.equal(readKeywords([null, invalid], 'post25/es'), null);
+  }
+  assert.equal(warnings().length, 2);
+  assert.match(warnings()[0].arguments[0], /post25\/es/);
+});

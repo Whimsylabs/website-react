@@ -34,22 +34,24 @@ const challengeAlt = {
 
 function socialImage(baseUrl, route) {
   const locale = route.match(/^\/(es|fr|de|jp)(?=\/)/)?.[1] || 'en';
-  const page = route.replace(/^\/(es|fr|de|jp)\//, '/').replace(/\/$/, '');
+  const normalized = route.replace(/^\/(es|fr|de|jp)\//, '/').replace(/\/$/, '');
+  const subject = require('../src/data/curriculum').hero[normalized];
+  const page = subject === 'biology' ? '/students/microscopy' : subject ? '/' + subject : normalized;
   if (page === '/bett' || page === '/blog/' + require('../src/i18n/blogPostSlugs.json').post59) {
     const alt = require('../src/i18n/bettTour.json')[locale].alt;
     return { url: baseUrl + '/bett-stand/sm72.png', width: 1400, height: 896, alt };
   }
-  if (page === '/students/circuits' || page === '/physics') {
+  if (page === '/free-labs' || page === '/students/circuits' || page === '/physics-simulator' || page === '/physics') {
     const alt = require('../src/i18n/circuitsStudio.json')[locale].preview;
     return { url: baseUrl + '/labs/circuits/preview.webp', width: 960, height: 720, alt };
   }
-  if (page === '/biology' || page === '/blog') {
+  if (page === '/students/virtual-kidney-dissection' || page === '/biology' || page === '/blog') {
     return { url: baseUrl + '/labs/kidney/open.webp', width: 640, height: 564, alt: require('../src/i18n/kidney.json')[locale].title };
   }
-  if (page === '/chemistry' || page === '/features') {
+  if (page === '/chemistry-simulator' || page === '/chemistry' || page === '/features') {
     return { url: baseUrl + '/labs/titration/preview.webp', width: 960, height: 720, alt: require('../src/i18n/students.json')[locale].challenges.titration.heading };
   }
-  if (page === '/students/microscopy') {
+  if (page === '/students/microscopy' || page === '/virtual-microscope') {
     const alt = require('../src/i18n/microscopyStudio.json')[locale].preview;
     return { url: baseUrl + '/labs/microscopy/preview.webp', width: 960, height: 720, alt };
   }

@@ -1,0 +1,86 @@
+{
+  "nav": "Sciences par programme",
+  "try": "Tester ses connaissances",
+  "reveal": "Voir le raisonnement",
+  "yes": "Bravo",
+  "no": "Réessayez",
+  "worksheet": "Imprimer la fiche",
+  "source": "Programme officiel",
+  "gcse": {
+    "heading": "TP obligatoires du GCSE",
+    "questions": [
+      [
+        "Oculaire 10× et objectif 4×. Quel grossissement indiquer sur le dessin ?",
+        "Multipliez les deux valeurs. Légendez les structures observées."
+      ],
+      [
+        "La burette passe de 1,20 à 23,70 mL. Quel volume a été versé ?",
+        "Soustrayez la lecture initiale de la lecture finale. Recommencez avec de nouveaux échantillons."
+      ],
+      [
+        "Une pierre de 45 g fait monter l’eau de 25 à 40 mL. Quelle est sa masse volumique ?",
+        "Divisez 45 g par 15 cm³. La simulation donne le volume et l’énoncé fournit la masse."
+      ]
+    ]
+  },
+  "alevel": {
+    "heading": "TP de sciences du A-level",
+    "title": "TP de sciences A-level | Laboratoire virtuel AQA",
+    "description": "Préparez les TP AQA de sciences du A-level avec des exercices sur le titrage, l’indice mitotique et la résistance d’un fil en laboratoire virtuel.",
+    "limit": "Ces activités préparent aux TP AQA. Le Practical Endorsement nécessite que le professeur observe les compétences pratiques. Un score virtuel ne suffit pas.",
+    "questions": [
+      [
+        "Repérez le virage. Si 20,0 mL de HCl à 0,100 M neutralisent 25,0 mL de soude, quelle est la concentration de la soude ?",
+        "Le rapport 1 pour 1 donne 0,00200 mol. Divisez par 0,0250 L. Le TP 1 demande aussi de préparer une solution en fiole jaugée."
+      ],
+      [
+        "Faites la mise au point. Sur une autre lame de racine, 18 cellules sur 120 se divisent. Quel est l’indice mitotique en pourcentage ?",
+        "Divisez 18 par 120 puis multipliez par 100. Le TP 2 demande un apex racinaire coloré et écrasé. Les lames virtuelles servent à la mise au point."
+      ],
+      [
+        "Un fil parcouru par 0,30 A présente une tension de 1,50 V. Quelle est sa résistance ?",
+        "Divisez la tension par le courant. Le TP 5 demande aussi la longueur et le diamètre pour calculer ρ = RA/L. Le circuit sert à lire les grandeurs électriques."
+      ]
+    ]
+  },
+  "ib": {
+    "heading": "Laboratoires de sciences de l’IB",
+    "title": "Sciences de l’IB | Laboratoires virtuels du diplôme",
+    "description": "Préparez une recherche scientifique du Programme du diplôme de l’IB. Testez un circuit, comparez des titrages et évaluez un échantillonnage de cellules.",
+    "limit": "Le Programme du diplôme associe modèles et manipulations. Testez une méthode avant de formuler votre propre question. Validez la démarche et les données avec votre professeur.",
+    "questions": [
+      [
+        "Comment le courant dépend-il de la tension avec une résistance fixe de 10 Ω ? Prévoyez le courant sous 3 V et gardez une seule branche en parallèle.",
+        "I = V/R. Gardez la résistance fixe et tracez le courant en fonction de la tension. Pourquoi un filament réel pourrait-il s’écarter du modèle ?"
+      ],
+      [
+        "Il faut 25 mL d’acide. Si sa concentration double à quantité de base constante, quel volume faut-il à l’équivalence ?",
+        "Le même nombre de moles occupe la moitié du volume. Comparez les courbes et discutez la limite imposée par le pas de 0,05 mL."
+      ],
+      [
+        "À 20×, un champ couvre 4 mm². Quelle surface couvre-t-il à 40× avec la même optique ?",
+        "Le diamètre est divisé par deux et la surface par quatre. Comparez plusieurs champs au même grossissement. Les images simulées ne sont pas étalonnées."
+      ]
+    ]
+  },
+  "ap": {
+    "heading": "Laboratoires virtuels de sciences AP",
+    "title": "Laboratoires AP Chemistry, AP Biology et AP Physics 2",
+    "description": "Explorez acides et bases en AP Chemistry, les cellules en AP Biology et les circuits en AP Physics 2 avec trois simulations gratuites et leurs corrigés.",
+    "limit": "AP Chemistry exige au moins 25 % du temps de cours en manipulations, avec au moins 16 TP dont six au minimum par investigation. Ces simulations servent à la préparation et ne comptent pas dans ce total.",
+    "questions": [
+      [
+        "Unité 8. Quel est le pH à l’équivalence pour HCl et NaOH à 25 °C ? Comparez une goutte avant et après.",
+        "Aucun réactif fort n’est en excès. Le pH idéal vaut 7. L’indicateur peut virer légèrement avant."
+      ],
+      [
+        "Unité 2. Comparez les cellules végétales. Si l’arête d’un cube double, comment évolue son rapport surface/volume ?",
+        "La surface quadruple et le volume est multiplié par huit. Le rapport est divisé par deux. Quel effet sur les échanges par unité de volume ?"
+      ],
+      [
+        "Unité 11. Deux résistances de 10 Ω en parallèle sont sous 3 V. Quel courant total mesurez-vous ?",
+        "Chaque branche reçoit 0,30 A, soit 0,60 A au total. Débranchez une branche et vérifiez."
+      ]
+    ]
+  }
+}

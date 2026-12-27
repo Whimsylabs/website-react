@@ -1,6 +1,7 @@
+import { CourseQuestions } from './Curriculum';
 import Walkthrough from './Walkthrough';
 import React, { useEffect, useState } from 'react';
-import { Helmet } from 'react-helmet-async';
+import PageHead from './PageHead';
 import { getLocalizedPath } from '../i18n';
 import { trackAudienceEvent } from '../utils/audienceEvents';
 import { schoolSource } from '../utils/schoolReferral';
@@ -21,6 +22,7 @@ import assessmentModes from '../i18n/assessmentModes.json';
 import ReagentPreview from './ReagentPreview';
 import { FlaskExample, MarkExample } from './LessonExample';
 
+export { default as FreeLabDirectory } from './FreeLabDirectory';
 export { FreeLabsPage, GradingPage } from './LaunchPages';
 
 const languages = { en, es, fr, de, jp };
@@ -101,10 +103,10 @@ export default function SchoolGuidePage({ language = 'en', slug }) {
   const action = pricing ? copy.quote : trial ? copy.request : copy.trial;
   return (
     <>
-      <Helmet>
+      <PageHead>
         <title>{meta.title}</title>
         <meta name="description" content={meta.description} />
-      </Helmet>
+      </PageHead>
       <Header language={language} />
       <main id="main-content" className="school-guide">
         <BubbleContainer>
@@ -158,6 +160,7 @@ export default function SchoolGuidePage({ language = 'en', slug }) {
             {article.session && <a className="school-action" href={path('/ai-grading/')}>{launch[language].audit} →</a>}
           </div>
         </section>
+        {slug === 'gcse-required-practicals' && <CourseQuestions language={language} course="gcse" />}
         {article.session && <SessionFeedback session={article.session} />}
         {(article.session || trial) && (
           <section id="assignment-modes" className="school-spread school-modes">

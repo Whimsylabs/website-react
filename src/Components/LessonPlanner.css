@@ -1,0 +1,33 @@
+.lesson-plans,.lesson-faq,.lesson-sheet{color:#211d5c;text-align:left;overflow-wrap:anywhere}
+.lesson-plans nav,.lesson-facts,.lesson-filters{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.lesson-plans nav{padding:1.8rem 0}
+.lesson-facts{margin:10px 0 15px}
+.lesson-facts span,.lesson-plans nav a{padding:5px 12px;border-radius:22px;background:#e2edff;color:#211d5c;font-size:.91rem;font-weight:600}
+.lesson-facts span+span,.lesson-plans nav a:hover{background:#baf7eb}
+.lesson-sheet{scroll-margin-top:90px;background:#fff;border-radius:26px;padding:clamp(18px,4vw,42px);display:grid;grid-template-columns:1.6fr 1fr;gap:2rem;margin-bottom:28px;box-shadow:0 7px 0 #20175a12}
+.lesson-sheet :is(h2,p){text-align:left;color:inherit;margin:12px 0}
+.lesson-sheet a,.lesson-faq a{color:#4d34aa;text-decoration:underline;text-underline-offset:4px}
+.lesson-sheet aside{display:grid;align-content:start;gap:12px}
+.lesson-sheet aside img{width:100%;aspect-ratio:16/10;object-fit:contain;background:#201850;border-radius:18px}
+.lesson-sheet button,.lesson-filters select{font:inherit;font-size:.95rem;color:#201850;font-weight:600;padding:10px 16px;border-radius:22px;border:1px solid #b6abd9;background:white;cursor:pointer;max-width:100%}
+.lesson-sheet button:first-of-type{color:white;background:#382387}
+.lesson-sheet button:hover{background:#84f5de;color:#211d5c}
+.lesson-sheet details,.lesson-faq details{margin:12px 0;background:#f2f0ff;padding:14px 18px;border-radius:16px}
+.lesson-sheet summary,.lesson-faq summary{font-weight:600;cursor:pointer}
+.lesson-faq{margin:36px auto}
+.lesson-faq details p,.lab-directory .lesson-faq details p{margin-top:12px}
+.lesson-filters{margin-top:22px}
+.lesson-filters label{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.lesson-paper{display:none}
+.lab-directory .journal-copy .lab-skill{font-size:.96rem;margin:0 0 16px;color:#3d4776}
+.lab-directory .directory-guide a{color:#352388}
+@media(max-width:740px){.lesson-sheet{grid-template-columns:1fr;gap:12px}.lesson-sheet aside img{display:none}}
+@media print{
+ body:has(.lesson-selected) :is(header,footer,nav,.launch-intro,.lesson-faq,.lesson-sheet:not(.lesson-selected),.lesson-selected aside,.lesson-selected a,.lesson-selected summary,.lesson-selected details:not([open])){display:none!important}
+ body:has(.lesson-selected) :is(#root,main,.launch-width,.lesson-plans,.lesson-selected){display:block!important;background:white!important;color:black!important;box-shadow:none!important;margin:0!important;padding:0!important;width:100%!important;max-width:none!important;overflow:visible!important}
+ body:has(.lesson-selected) *:not(:has(.lesson-selected),.lesson-selected,.lesson-selected *){display:none!important}
+ .lesson-selected .lesson-paper{display:block}
+ .lesson-selected .lesson-paper p{padding-bottom:3.2em;border-bottom:1px solid #888}
+ .lesson-selected,.lesson-selected p{font-size:11pt!important;line-height:1.45!important}
+ .lesson-selected details{break-inside:avoid}
+}

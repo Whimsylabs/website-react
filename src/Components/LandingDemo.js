@@ -209,7 +209,7 @@ const LandingDemo = ({ language = 'en' }) => {
             </p>
             <div className="hero-cta">
               <div className="home-audiences">
-                <a href={getLocalizedPath('/free-virtual-labs/', language)}>{launch[language].free} →</a>
+                <a href={getLocalizedPath('/free-labs/', language)}>{launch[language].free} →</a>
                 <a href="#early-bird">{launch[language].early} ↓</a>
               </div>
               <nav className="home-paths" aria-label="WhimsyLabs">

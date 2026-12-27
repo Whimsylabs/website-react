@@ -5,17 +5,17 @@ import Header from './Header';
 import Footer from './Footer';
 import FAQ from './FAQ';
 import './FAQPage.css';
-import { Helmet } from 'react-helmet-async';
+import PageHead from './PageHead';
 import withTranslation from './withTranslation';
 
 const FAQPage = ({ t, currentLang, language }) => {
   return (
     <main className="container-fluid text-center p-0">
-      <Helmet>
+      <PageHead>
         <title>{t('faq.title')}</title>
         <meta name="description" content={t('faq.description')} />
         <meta name="keywords" content="virtual lab software FAQ, online lab simulations help, STEM virtual labs questions, virtual laboratory software support" />
-      </Helmet>
+      </PageHead>
       <Header currentLang={language || currentLang} />
       <div id="faq-tiled-background" className="page-content">
         <div id="main-content" className="container py-5">

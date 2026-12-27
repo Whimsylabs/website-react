@@ -264,7 +264,7 @@ export default function FeaturesPage({ language = 'en' }) {
               </a>;
             })}
           </div>
-          <a href={url('/free-virtual-labs/')}>{dates.free} →</a>
+          <a href={url('/free-labs/')}>{dates.free} →</a>
           <aside className="ft-source">{copy.research}{' '}
             <a href="https://doi.org/10.3102/00346543221079417">The Best of Two Worlds · Review of Educational Research ↗</a>
           </aside>

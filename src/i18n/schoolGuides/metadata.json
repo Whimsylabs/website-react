@@ -136,29 +136,29 @@
   },
   "free-virtual-labs": {
     "en": {
-      "title": "Free Virtual Labs for Science Classes | WhimsyLabs",
-      "description": "Try free virtual labs for biology, chemistry and physics. Explore a kidney, wire circuits and practise titration. Includes teacher notes and needs no sign-in.",
-      "heading": "Free virtual labs"
+      "title": "Free Virtual Labs for Teachers | Science Worksheets",
+      "description": "Choose one of five browser activities. Print a pupil worksheet, share the experiment link and check the worked answer together. No account or headset required.",
+      "heading": "Free virtual labs for your classroom"
     },
     "es": {
-      "title": "Laboratorios virtuales gratuitos de ciencias | WhimsyLabs",
-      "description": "Explora laboratorios virtuales gratuitos de biología, química y física. Disecciona un riñón, monta circuitos y practica la titulación sin registrarte.",
-      "heading": "Laboratorios virtuales gratuitos"
+      "title": "Laboratorios virtuales gratis para docentes | Fichas",
+      "description": "Elige una de cinco actividades en el navegador. Imprime la ficha, comparte el enlace y revisa la solución con la clase. Sin cuenta ni visor.",
+      "heading": "Laboratorios virtuales gratuitos para el aula"
     },
     "fr": {
-      "title": "Labos virtuels gratuits pour les sciences | WhimsyLabs",
-      "description": "Testez les labos virtuels gratuits de biologie, chimie et physique. Explorez un rein, montez un circuit et réalisez un titrage sans inscription.",
-      "heading": "Labos virtuels gratuits"
+      "title": "Laboratoires virtuels gratuits pour enseignants | Fiches",
+      "description": "Choisissez parmi cinq activités en ligne. Imprimez une fiche, partagez le lien et étudiez le corrigé ensemble. Sans compte ni casque.",
+      "heading": "Des laboratoires virtuels gratuits pour la classe"
     },
     "de": {
-      "title": "Kostenlose virtuelle Labore für Schulen | WhimsyLabs",
-      "description": "Testen Sie kostenlose virtuelle Labore für Biologie, Chemie und Physik. Erkunden Sie eine Niere, bauen Sie Stromkreise und titrieren Sie ohne Anmeldung.",
-      "heading": "Kostenlose virtuelle Labore"
+      "title": "Kostenlose virtuelle Labore für Lehrkräfte | Arbeitsblätter",
+      "description": "Wählen Sie aus fünf Versuchen im Browser. Drucken Sie das Arbeitsblatt, teilen Sie den Link und besprechen Sie die Musterlösung. Ohne Konto oder VR-Brille.",
+      "heading": "Kostenlose virtuelle Labore für den Unterricht"
     },
     "jp": {
-      "title": "無料の理科バーチャル実験室 | WhimsyLabs",
-      "description": "生物・化学・物理を無料のバーチャル実験室で体験。登録不要で腎臓の解剖、回路の組み立て、滴定、顕微鏡の練習ができます。授業用ノートもご用意しています。",
-      "heading": "無料のバーチャル実験室"
+      "title": "教員向け無料バーチャル実験室 | 理科のワークシート",
+      "description": "ブラウザで使える5つの教材から選び、ワークシートを印刷してリンクを共有しましょう。解答例もあります。登録やヘッドセットは不要です。",
+      "heading": "授業で使える無料のバーチャル実験室"
     }
   },
   "ai-grading": {

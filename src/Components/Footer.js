@@ -23,7 +23,7 @@ const Footer = ({ t, currentLang }) => {
                 <li><a href={getLocalizedPath("/educators", currentLang)} className="nav-link" aria-label={audienceCopy[currentLang].educators}>{audienceCopy[currentLang].educators}</a></li>
                 <li><a href={getLocalizedPath("/school-pricing/", currentLang)} className="nav-link">{journeys[currentLang].pricing}</a></li>
                 <li><a href={getLocalizedPath("/school-trial/", currentLang)} className="nav-link">{journeys[currentLang].trial}</a></li>
-                <li><a href={getLocalizedPath("/free-virtual-labs/", currentLang)} className="nav-link">{launch[currentLang].free}</a></li>
+                <li><a href={getLocalizedPath("/free-labs/", currentLang)} className="nav-link">{launch[currentLang].free}</a></li>
                 <li><a href={getLocalizedPath("/ai-grading/", currentLang)} className="nav-link">{launch[currentLang].audit}</a></li>
                 <li><a href={getLocalizedPath("/school-pricing/", currentLang) + "#early-bird"} className="nav-link">{launch[currentLang].early}</a></li>
                 <li><a href={getLocalizedPath("/students", currentLang)} className="nav-link">{audienceCopy[currentLang].students}</a></li>

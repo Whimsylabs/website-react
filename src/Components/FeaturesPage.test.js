@@ -37,7 +37,7 @@ test.each(Object.keys(tour))('includes all feature descriptions and school links
   for (const [, description] of tour[language].tour) {
     expect(content).toHaveTextContent(description);
   }
-  for (const page of ['ai-grading', 'experiment-builder', 'school-pricing', 'free-virtual-labs']) {
+  for (const page of ['ai-grading', 'experiment-builder', 'school-pricing', 'free-labs']) {
     expect(content.querySelector('a[href="' + prefix + '/' + page + '/' + (page === 'school-pricing' ? '#early-bird' : '') + '"]')).toBeTruthy();
   }
 });
