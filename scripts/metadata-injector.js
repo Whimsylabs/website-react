@@ -534,6 +534,8 @@ class MetadataInjector {
     const siteLanguage = langCode === 'ja' ? 'jp' : langCode;
     const learningRoute = canonicalRoute.replace(/^\/[a-z]{2}\//, '/').replace(/\/$/, '');
     const learningPage = learningPageMetadata(siteLanguage)[learningRoute];
+    const { routes, levels } = require('../src/data/curriculum');
+    const course = Object.keys(routes).find(key => routes[key] === learningRoute);
     const video = videoSchema(this.baseUrl, canonicalUrl, learningRoute, siteLanguage)
       || subjectVideo(this.baseUrl, canonicalUrl, learningRoute, siteLanguage);
     if (learningRoute === '/free-labs') {
@@ -545,7 +547,12 @@ class MetadataInjector {
       }[learningRoute]?.[siteLanguage];
       schemas.push({
         "@context": "https://schema.org",
-        "@type": activity ? "LearningResource" : "WebPage",
+        "@type": activity || course ? "LearningResource" : "WebPage",
+        ...(course && {
+          educationalLevel: levels[course], isAccessibleForFree: true,
+          learningResourceType: 'Practice questions', interactivityType: 'mixed',
+          teaches: learningPage.description
+        }),
         "@id": canonicalUrl + '#page',
         "url": canonicalUrl,
         "name": learningPage.heading || learningPage.title,

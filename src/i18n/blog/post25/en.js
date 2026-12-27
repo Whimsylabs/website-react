@@ -15,6 +15,7 @@ export const keywords = [
 
 export const content = (
   <>
+    <p><a href="/ap-science-labs/#chemistry">AP Chemistry virtual labs →</a></p>
     {labFigure('pink', 'en')}
 
     <p>

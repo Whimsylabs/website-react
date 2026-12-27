@@ -34,7 +34,9 @@ const challengeAlt = {
 
 function socialImage(baseUrl, route) {
   const locale = route.match(/^\/(es|fr|de|jp)(?=\/)/)?.[1] || 'en';
-  const page = route.replace(/^\/(es|fr|de|jp)\//, '/').replace(/\/$/, '');
+  const normalized = route.replace(/^\/(es|fr|de|jp)\//, '/').replace(/\/$/, '');
+  const subject = require('../src/data/curriculum').hero[normalized];
+  const page = subject === 'biology' ? '/students/microscopy' : subject ? '/' + subject : normalized;
   if (page === '/bett' || page === '/blog/' + require('../src/i18n/blogPostSlugs.json').post59) {
     const alt = require('../src/i18n/bettTour.json')[locale].alt;
     return { url: baseUrl + '/bett-stand/sm72.png', width: 1400, height: 896, alt };

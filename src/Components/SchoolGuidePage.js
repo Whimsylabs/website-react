@@ -1,3 +1,4 @@
+import { CourseQuestions } from './Curriculum';
 import Walkthrough from './Walkthrough';
 import React, { useEffect, useState } from 'react';
 import PageHead from './PageHead';
@@ -159,6 +160,7 @@ export default function SchoolGuidePage({ language = 'en', slug }) {
             {article.session && <a className="school-action" href={path('/ai-grading/')}>{launch[language].audit} →</a>}
           </div>
         </section>
+        {slug === 'gcse-required-practicals' && <CourseQuestions language={language} course="gcse" />}
         {article.session && <SessionFeedback session={article.session} />}
         {(article.session || trial) && (
           <section id="assignment-modes" className="school-spread school-modes">

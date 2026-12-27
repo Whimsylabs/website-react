@@ -17,6 +17,7 @@ export const keywords = [
 
 export const content = (
   <>
+    <p><a href="/jp/ap-science-labs/#chemistry">AP Chemistry · 練習問題に挑戦 →</a></p>
     {labFigure('pink', 'ja')}
 
     <p>

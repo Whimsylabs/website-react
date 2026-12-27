@@ -4,6 +4,7 @@ import { isServerRendered } from "./hydration";
 import MetaTags from "./Components/MetaTags";
 import SchemaMarkup from "./Components/SchemaMarkup";
 import { observeSchoolActions } from "./utils/audienceEvents";
+import { ALevelScience, IBScience, APScience } from './Components/Curriculum';
 import VirtualMicroscope from './Components/VirtualMicroscope';
 import ChemistrySimulator from './Components/ChemistrySimulator';
 import { PhysicsSimulator, KidneyDissection } from './Components/SimulatorPages';
@@ -55,6 +56,9 @@ const learningPages = {
   "/gcse-required-practicals": GCSERequiredPracticalsPage,
   "/school-pricing": SchoolPricingPage,
   "/school-trial": SchoolTrialPage,
+  "/a-level-science-practicals": ALevelScience,
+  "/ib-science-labs": IBScience,
+  "/ap-science-labs": APScience,
   "/virtual-microscope": VirtualMicroscope,
   "/chemistry-simulator": ChemistrySimulator,
   "/physics-simulator": PhysicsSimulator,

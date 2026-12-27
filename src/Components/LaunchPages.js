@@ -1,3 +1,4 @@
+import { CourseLinks } from './Curriculum';
 import Walkthrough from './Walkthrough';
 import React from 'react';
 import PageHead from './PageHead';
@@ -78,6 +79,7 @@ export function FreeLabsPage({ language = 'en' }) {
       <div className="launch-width">
         <a className="launch-link" href={getLocalizedPath('/free-labs/', language)}>{directory[language].heading} →</a>
       </div>
+      <CourseLinks language={language} />
       <LessonPlanner language={language} />
     </Guide>
   );

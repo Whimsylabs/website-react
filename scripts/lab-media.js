@@ -67,7 +67,8 @@ function subjectVideo(baseUrl, canonicalUrl, route, lang) {
       publisher: { '@id': baseUrl + '/#organization' },
     }];
   }
-  const film = subjectFilm(route.slice(1), lang);
+  const { hero } = require('../src/data/curriculum');
+  const film = subjectFilm(hero[route] || route.slice(1), lang);
   if (!film) return null;
   const { item: { title, caption }, duration, uploadDate } = film;
   const path = baseUrl + film.path;

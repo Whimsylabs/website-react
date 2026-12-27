@@ -1,0 +1,86 @@
+{
+  "nav": "Naturwissenschaften nach Lehrplan",
+  "try": "Übungsfrage lösen",
+  "reveal": "Lösung anzeigen",
+  "yes": "Richtig",
+  "no": "Noch einmal versuchen",
+  "worksheet": "Arbeitsblatt drucken",
+  "source": "Lehrplan",
+  "gcse": {
+    "heading": "GCSE-Pflichtversuche",
+    "questions": [
+      [
+        "10×-Okular und 4×-Objektiv. Welche Vergrößerung gehört zur Zeichnung?",
+        "Multipliziere beide Werte und beschrifte die beobachteten Strukturen."
+      ],
+      [
+        "Die Bürette zeigt zuerst 1,20 und am Ende 23,70 mL. Welches Volumen wurde abgegeben?",
+        "Ziehe den Anfangswert vom Endwert ab. Wiederhole den Versuch mit frischen Proben."
+      ],
+      [
+        "Ein Stein von 45 g hebt den Wasserstand von 25 auf 40 mL. Welche Dichte hat er?",
+        "Teile 45 g durch 15 cm³. Die Simulation liefert das Volumen, die Aufgabe die Masse."
+      ]
+    ]
+  },
+  "alevel": {
+    "heading": "A-Level-Praktika in den Naturwissenschaften",
+    "title": "A-Level Naturwissenschaften | Virtuelle AQA-Versuche",
+    "description": "Übe für AQA-Versuche im A-Level. Berechne die Konzentration bei der Titration, den Mitoseindex und den Widerstand eines Drahts mit kostenlosen Übungen.",
+    "limit": "Die Aufgaben bereiten auf AQA-Versuche vor. Für das Practical Endorsement muss die Lehrkraft praktische Fertigkeiten beobachten. Eine virtuelle Punktzahl genügt dafür nicht.",
+    "questions": [
+      [
+        "Übe den Farbumschlag. 20,0 mL HCl mit 0,100 M neutralisieren 25,0 mL NaOH. Wie konzentriert ist die Natronlauge?",
+        "Das Verhältnis 1 zu 1 ergibt 0,00200 mol. Teile durch 0,0250 L. In Versuch 1 stellst du auch eine Lösung im Messkolben her."
+      ],
+      [
+        "Übe das Scharfstellen. In einer separaten Wurzelprobe teilen sich 18 von 120 Zellen. Wie hoch ist der Mitoseindex in Prozent?",
+        "Teile 18 durch 120 und multipliziere mit 100. Versuch 2 erfordert ein gefärbtes Quetschpräparat der Wurzelspitze. Die virtuellen Präparate dienen nur zum Fokussieren."
+      ],
+      [
+        "An einem Draht liegen 1,50 V an, es fließen 0,30 A. Wie groß ist der Widerstand?",
+        "Teile Spannung durch Stromstärke. Für Versuch 5 brauchst du auch Länge und Durchmesser für ρ = RA/L. Der Stromkreis dient zum Ablesen der elektrischen Größen."
+      ]
+    ]
+  },
+  "ib": {
+    "heading": "IB-Diplomprogramm für Naturwissenschaften",
+    "title": "IB-Naturwissenschaften | Virtuelle Labore im DP",
+    "description": "Plane eine Untersuchung im IB-Diplomprogramm. Teste einen Stromkreis, vergleiche Titrationskurven und prüfe die Auswahl von Mikroskopfeldern.",
+    "limit": "Das IB-Diplomprogramm verbindet Modelle und praktische Arbeit. Teste eine Methode und entwickle deine eigene Forschungsfrage. Besprich Vorgehen und Daten mit deiner Lehrkraft.",
+    "questions": [
+      [
+        "Wie hängt der Strom bei 10 Ω von der Spannung ab? Sage ihn für 3 V vorher und lasse nur einen Parallelzweig angeschlossen.",
+        "I = V/R. Halte den Widerstand konstant und zeichne den Strom gegen die Spannung auf. Warum könnte ein realer Glühdraht abweichen?"
+      ],
+      [
+        "Du brauchst 25 mL Säure. Welches Volumen brauchst du bei doppelter Säurekonzentration und gleicher Stoffmenge an Base?",
+        "Die gleiche Stoffmenge benötigt das halbe Volumen. Vergleiche die Kurven und erkläre den Einfluss der Schrittweite von 0,05 mL."
+      ],
+      [
+        "Ein Bildfeld umfasst bei 20× eine Fläche von 4 mm². Wie groß ist sie bei 40× mit derselben Optik?",
+        "Der Durchmesser halbiert sich und die Fläche sinkt auf ein Viertel. Vergleiche mehrere Felder bei gleicher Vergrößerung. Die Bilder sind nicht kalibriert."
+      ]
+    ]
+  },
+  "ap": {
+    "heading": "Virtuelle AP-Labore für Naturwissenschaften",
+    "title": "AP Chemistry, AP Biology und AP Physics 2 | Labore",
+    "description": "Übe Säuren und Basen in AP Chemistry, Zellen in AP Biology und Stromkreise in AP Physics 2 mit kostenlosen Simulationen und Lösungen.",
+    "limit": "AP Chemistry verlangt mindestens 25 % der Unterrichtszeit für praktische Laborarbeit mit mindestens 16 Versuchen, davon mindestens sechs forschend. Die Simulationen zählen als Vorbereitung und nicht zu diesen Versuchen.",
+    "questions": [
+      [
+        "Einheit 8. Welchen pH-Wert erwartest du am Äquivalenzpunkt von HCl und NaOH bei 25 °C? Vergleiche je einen Tropfen davor und danach.",
+        "Kein starker Reaktionspartner ist im Überschuss. Der ideale pH-Wert liegt bei 7. Der Indikator kann etwas früher umschlagen."
+      ],
+      [
+        "Einheit 2. Vergleiche die Pflanzenzellen. Wie ändert sich das Verhältnis von Oberfläche zu Volumen, wenn die Würfelkante doppelt so lang wird?",
+        "Die Fläche vervierfacht sich und das Volumen verachtfacht sich. Das Verhältnis halbiert sich. Wie verändert sich der Austausch pro Volumeneinheit?"
+      ],
+      [
+        "Einheit 11. Zwei parallele Widerstände von je 10 Ω liegen an 3 V. Wie groß ist der Gesamtstrom?",
+        "Pro Zweig fließen 0,30 A, zusammen 0,60 A. Trenne einen Zweig und überprüfe den Strom."
+      ]
+    ]
+  }
+}

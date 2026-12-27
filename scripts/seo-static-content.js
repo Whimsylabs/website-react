@@ -75,6 +75,11 @@ function lastmodTag(changes, files) {
 
 function pageFiles(route, language, component, schoolRoutes) {
   const locale = language === 'jp' ? 'ja' : language;
+  if (Object.values(require('../src/data/curriculum').routes).includes(route)) {
+    return ['src/Components/Curriculum.js', 'src/data/curriculum.js', 'src/i18n/curriculum/' + language + '.json',
+      'src/Components/SchoolGuidePage.js', 'src/i18n/schoolGuides/metadata.json',
+      'src/i18n/schoolGuides/' + language + '.json', 'src/i18n/subjectLabs/media.json'];
+  }
   if (route === '/virtual-microscope') {
     return ['src/Components/VirtualMicroscope.js', 'src/i18n/virtualMicroscope.json',
       'src/Components/miniLabs/SlideViewer.js', 'src/Components/miniLabs/microscopeModel.js',

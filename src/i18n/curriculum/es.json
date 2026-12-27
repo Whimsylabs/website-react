@@ -1,0 +1,86 @@
+{
+  "nav": "Ciencias por programa",
+  "try": "Resuelve una pregunta",
+  "reveal": "Ver explicación",
+  "yes": "Correcto",
+  "no": "Inténtalo de nuevo",
+  "worksheet": "Imprimir ficha",
+  "source": "Programa oficial",
+  "gcse": {
+    "heading": "Prácticas obligatorias de GCSE",
+    "questions": [
+      [
+        "Ocular de 10× y objetivo de 4×. ¿Qué aumento anotas en el dibujo?",
+        "Multiplica ambos aumentos. Rotula las estructuras que observes."
+      ],
+      [
+        "La bureta pasa de 1,20 a 23,70 mL. ¿Qué volumen se ha dispensado?",
+        "Resta la lectura inicial de la final. Repite con muestras nuevas y compara."
+      ],
+      [
+        "Una piedra de 45 g eleva el agua de 25 a 40 mL. ¿Cuál es su densidad?",
+        "Divide 45 g entre 15 cm³. La simulación mide el volumen y aquí se proporciona la masa."
+      ]
+    ]
+  },
+  "alevel": {
+    "heading": "Prácticas de ciencias de A-level",
+    "title": "Prácticas de ciencias A-level | Laboratorio virtual AQA",
+    "description": "Prepara las prácticas de ciencias A-level de AQA con ejercicios de valoración, índice mitótico y resistencia de un hilo en laboratorios virtuales gratuitos.",
+    "limit": "Usa estos ejemplos antes de las prácticas de AQA. Para el Practical Endorsement el docente debe observar las competencias prácticas. Una puntuación virtual no basta.",
+    "questions": [
+      [
+        "Practica el punto final. Si 20,0 mL de HCl 0,100 M neutralizan 25,0 mL de NaOH, ¿cuál es la concentración de NaOH?",
+        "La reacción 1 a 1 consume 0,00200 mol. Divide entre 0,0250 L. En la práctica 1 también se prepara una disolución en matraz aforado."
+      ],
+      [
+        "Enfoca células vegetales. En otro recuento de una raíz, 18 de 120 células se dividen. ¿Qué porcentaje representa el índice mitótico?",
+        "Divide 18 entre 120 y multiplica por 100. La práctica 2 requiere un ápice de raíz teñido y aplastado. Las muestras virtuales solo sirven para enfocar."
+      ],
+      [
+        "Un hilo conduce 0,30 A con 1,50 V entre sus extremos. ¿Cuál es su resistencia?",
+        "Divide tensión entre corriente. En la práctica 5 mide también longitud y diámetro para calcular ρ = RA/L. El circuito sirve para practicar las lecturas."
+      ]
+    ]
+  },
+  "ib": {
+    "heading": "Laboratorios de ciencias del IB",
+    "title": "Laboratorios virtuales del IB | Investigación en ciencias",
+    "description": "Planifica una investigación del Programa del Diploma del IB. Prueba circuitos, compara curvas de valoración y evalúa el muestreo de células.",
+    "limit": "El Programa del Diploma combina modelos y trabajo experimental. Prueba un método antes de formular tu propia pregunta. Acuerda el enfoque y las evidencias con tu docente.",
+    "questions": [
+      [
+        "¿Cómo varía la corriente con la tensión en una resistencia de 10 Ω? Predice la corriente a 3 V y deja una rama conectada en paralelo.",
+        "I = V/R. Mantén la resistencia fija y representa la corriente frente a la tensión. ¿Por qué podría diferir un filamento real?"
+      ],
+      [
+        "Se necesitan 25 mL de ácido. Si duplicas su concentración sin cambiar la cantidad de base, ¿qué volumen da la equivalencia?",
+        "Los mismos moles ocupan la mitad del volumen. Compara las curvas y explica el límite que suponen los pasos de 0,05 mL."
+      ],
+      [
+        "Si el campo a 20× cubre 4 mm², ¿qué área cubre a 40× con la misma óptica?",
+        "Al duplicar el aumento, el diámetro se reduce a la mitad y el área a un cuarto. Compara varios campos al mismo aumento. Las imágenes no tienen escala calibrada."
+      ]
+    ]
+  },
+  "ap": {
+    "heading": "Laboratorios virtuales de ciencias AP",
+    "title": "Laboratorios AP Chemistry, AP Biology y AP Physics 2",
+    "description": "Practica ácidos y bases en AP Chemistry, observa células en AP Biology y prueba circuitos de AP Physics 2 con preguntas resueltas y simulaciones gratuitas.",
+    "limit": "AP Chemistry requiere al menos un 25 % del tiempo lectivo en prácticas presenciales de laboratorio, con un mínimo de 16 prácticas, seis de ellas de indagación como mínimo. Estas simulaciones son preparatorias.",
+    "questions": [
+      [
+        "Unidad 8. ¿Qué pH tendrá la disolución en la equivalencia de HCl y NaOH a 25 °C? Compara una gota antes y después.",
+        "No sobra ácido ni base fuerte. La disolución ideal tiene pH 7. El indicador puede virar un poco antes."
+      ],
+      [
+        "Unidad 2. Compara las células vegetales. Si duplicas la arista de un cubo, ¿cómo cambia la relación superficie/volumen?",
+        "La superficie se multiplica por cuatro y el volumen por ocho. La relación se reduce a la mitad. ¿Cómo afecta al intercambio por unidad de volumen?"
+      ],
+      [
+        "Unidad 11. Dos resistencias de 10 Ω en paralelo reciben 3 V. ¿Qué corriente total mides?",
+        "Cada rama conduce 0,30 A. La suma es 0,60 A. Desconecta una rama y comprueba la corriente."
+      ]
+    ]
+  }
+}

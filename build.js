@@ -205,6 +205,9 @@ const routeComponentMap = {
   "/gcse-required-practicals": "GCSERequiredPracticalsPage",
   "/school-pricing": "SchoolPricingPage",
   "/school-trial": "SchoolTrialPage",
+  "/a-level-science-practicals": "ALevelScience",
+  "/ib-science-labs": "IBScience",
+  "/ap-science-labs": "APScience",
   "/virtual-microscope": "VirtualMicroscope",
   "/chemistry-simulator": "ChemistrySimulator",
   "/physics-simulator": "PhysicsSimulator",
@@ -354,6 +357,7 @@ async function loadReactComponents() {
     const studentPages = require("./src/Components/StudentsPage.js");
     const simulators = {
       ...require('./src/Components/SimulatorPages.js'),
+      ...require('./src/Components/Curriculum.js'),
       VirtualMicroscope: require('./src/Components/VirtualMicroscope.js').default,
       ChemistrySimulator: require('./src/Components/ChemistrySimulator.js').default,
     };
