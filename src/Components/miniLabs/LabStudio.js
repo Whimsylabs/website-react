@@ -1,3 +1,4 @@
+import scopeCopy from '../../i18n/virtualMicroscope.json';
 import chemistrySim from '../../i18n/chemistrySimulator.json';
 import React, { useCallback, useState } from 'react';
 import StudentSticker from '../StudentSticker';
@@ -189,6 +190,7 @@ export default function LabStudio({ copy, words, language, challenge }) {
               </details>
               <div className="wl-invite">
                 {!(Bench && result) && <a href="#teacher-note">{words.student} ↓</a>}
+                {challenge === 'microscopy' && <a href={getLocalizedPath('/virtual-microscope/', language)}>{scopeCopy[language].action} →</a>}
                 {challenge === 'titration' && <a href={getLocalizedPath('/chemistry-simulator/', language)}>{chemistrySim[language].action} →</a>}
                 <a href="#teacher-notes">{copy.notes} ↓</a>
               </div>

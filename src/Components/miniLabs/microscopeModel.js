@@ -28,10 +28,12 @@ export function moveStage({ lens }, x, y) {
   return { x: clamp(x, -limit, limit), y: clamp(y, -limit, limit) };
 }
 
+export const focusPlane = sample => [59.2, 37.1][sample];
+
 export function optics(state) {
   const { coarse, fine, light, sample, lens } = state;
   const level = coarse + fine / 10;
-  const error = [59.2, 37.1][sample] - level;
+  const error = focusPlane(sample) - level;
   const distance = Math.abs(error);
   const depth = [1.85, 1, 0.62][lens];
   // Blur in the specimen plane. Magnifying also magnifies the blur. Keep

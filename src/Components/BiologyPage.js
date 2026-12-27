@@ -1,3 +1,4 @@
+import scopeCopy from '../i18n/virtualMicroscope.json';
 import React, { useEffect, useRef } from "react";
 import SubjectMedia from './miniLabs/SubjectMedia';
 import "./SubjectLab.css";
@@ -79,6 +80,7 @@ const BiologyPage = ({ t, currentLang }) => {
                   <a href={getLocalizedPath("/school-trial/", language) + "?from=biology"} className="lab-btn">
                     {(journeys[language] || journeys.en).trial}
                   </a>
+                  <a href={getLocalizedPath("/virtual-microscope/", language)} className="lab-btn-ghost">{scopeCopy[language].action}</a>
                   <a href="#kidney" className="lab-btn-ghost">
                     {kidney[language].open} ↓
                   </a>

@@ -7,6 +7,7 @@ export const keywords = "laboratorio virtual de biología, disección virtual, e
 
 export const content = (
   <>
+    <p><a href="/es/virtual-microscope/">Probar el microscopio virtual →</a></p>
     <p>
       Los profesores de biología enfrentan un conjunto único de desafíos que sus colegas de física y química simplemente no encuentran. Cuando estás enseñando sobre el sistema circulatorio, no puedes simplemente dibujar un diagrama en la pizarra y dar por terminado. Los estudiantes necesitan ver las estructuras, entender las relaciones espaciales e idealmente tener tejido real en sus manos. Pero ahí es donde las cosas se complican.
     </p>

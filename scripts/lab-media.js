@@ -36,17 +36,18 @@ function directorySchema(baseUrl, canonicalUrl, lang, page) {
 }
 
 function subjectVideo(baseUrl, canonicalUrl, route, lang) {
-  if (route === '/chemistry-simulator') {
-    const tour = require('../src/i18n/titrationStudio.json')[lang];
-    const path = baseUrl + '/labs/titration/tour';
-    return [subjectVideo(baseUrl, canonicalUrl, '/chemistry', lang), {
+  if (route === '/chemistry-simulator' || route === '/virtual-microscope') {
+    const scope = route === '/virtual-microscope';
+    const tour = (scope ? require('../src/i18n/microscopyStudio.json') : require('../src/i18n/titrationStudio.json'))[lang];
+    const path = baseUrl + (scope ? '/labs/microscopy/tour' : '/labs/titration/tour');
+    return [subjectVideo(baseUrl, canonicalUrl, scope ? '/biology' : '/chemistry', lang), {
       '@type': 'VideoObject',
       '@id': canonicalUrl + '#bench-film',
       name: tour.headline,
-      description: tour.lead,
+      description: scope ? tour.film : tour.lead,
       thumbnailUrl: path + '.webp',
       contentUrl: path + '.mp4',
-      duration: 'PT10S',
+      duration: scope ? 'PT8S' : 'PT10S',
       uploadDate: '2026-12-16',
       publisher: { '@id': baseUrl + '/#organization' },
     }];

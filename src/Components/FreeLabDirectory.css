@@ -43,3 +43,6 @@
   .lab-directory .lesson-choice button { padding: 8px 12px; font-size: 14px; }
   .lab-directory .lamp-preview svg { max-height: 176px; }
 }
+.directory-tools{margin:0 0 24px}
+.directory-tools:empty{display:none}
+.directory-tools a{background:#e2edff;color:#352388;border-radius:20px;padding:9px 16px}

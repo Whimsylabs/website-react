@@ -1,0 +1,32 @@
+.slide-bench{background:radial-gradient(ellipse at 26% 56%,#4b358c,transparent 56%),#211958;color:white;padding:24px 0 40px;border-radius:0 56px 0 56px}
+.slide-bench .slide-modes{justify-content:center;margin-bottom:28px}
+.slide-workspace{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(18px,5vw,65px);align-items:center}
+.slide-stage{width:min(100%,440px);justify-self:center}
+.slide-field{position:relative;aspect-ratio:1;container-type:inline-size;overflow:hidden;border-radius:50%;background:#fff4ea;touch-action:none;user-select:none;cursor:grab;box-shadow:0 0 0 7px #100e37,0 0 0 10px #8873db,0 14px 40px #100e3788}
+.slide-field:active{cursor:grabbing}
+.slide-layer,.slide-layer img,.slide-field:after{position:absolute;inset:0;pointer-events:none;width:100%;height:100%}
+.slide-layer{background:#fff4ea;overflow:hidden}
+.slide-layer img:last-child{opacity:.34}
+.slide-field:after{content:'';box-shadow:inset 0 0 24px #241e56ad;border-radius:50%}
+.slide-line{position:absolute;top:0;bottom:0;width:3px;background:#251b57;box-shadow:0 0 0 1px white;cursor:ew-resize}
+.slide-line b{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:#211958;color:#fff;border:2px solid white;border-radius:50%;font-size:24px;width:40px;line-height:36px;text-align:center}
+.slide-key,.slide-power{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.slide-key{margin:24px 0 4px}
+.slide-key strong:only-child{margin:auto}
+.slide-bench label{display:flex;align-items:center;gap:14px;font-weight:600;padding:6px 0}
+.slide-bench input{min-width:60px;flex:1;width:30%;accent-color:#7dfbe1;height:30px;cursor:pointer}
+.slide-controls{background:#15113e;border:1px solid #7669be;border-radius:32px;padding:clamp(16px,3vw,32px)}
+.slide-power output{font-size:2.1rem;color:#7dfbe1;font-weight:700}
+.slide-controls .sim-buttons{margin:12px 0}
+.slide-controls [role=status]{color:#d8d5ff;margin:10px 0}
+.slide-guess{border-top:1px solid #7564b9;padding-top:14px;margin-top:16px}
+.slide-guess>button{background:none;border:none;color:#80ffe4;font:inherit;text-decoration:underline;cursor:pointer}
+@media(max-width:740px){
+ .slide-workspace{grid-template-columns:minmax(0,1fr);gap:12px}
+ .slide-stage{width:min(88%,330px)}
+ .slide-bench .slide-modes{gap:6px}
+ .slide-bench .slide-modes button{padding:8px 10px}
+ .slide-controls{padding:12px 18px}
+ .slide-key{font-size:.87rem}
+ .slide-power output{font-size:1.6rem}
+}
