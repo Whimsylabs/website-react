@@ -1,4 +1,7 @@
 import React, { useState } from 'react';
+import { LessonFacts, FreeLabQuestions } from './LessonPlanner';
+import lessons from '../i18n/lessonPlans.json';
+import simulations from '../i18n/simulators.json';
 import PageHead from './PageHead';
 import { getLocalizedPath } from '../i18n';
 import { freeLabs } from '../data/freeLabs';
@@ -15,7 +18,7 @@ import './FreeLabDirectory.css';
 
 const normalise = value => value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
 
-function LabCard({ lab, t }) {
+function LabCard({ lab, t, language }) {
   return (
     <article className="journal-post-preview">
       <a href={lab.href}>
@@ -25,7 +28,9 @@ function LabCard({ lab, t }) {
         <div className="journal-copy">
           <div className="journal-meta"><strong>{t[lab.subject]}</strong></div>
           <h2>{lab.heading}</h2>
+          <LessonFacts lab={lab} language={language} />
           <p>{lab.teaser}</p>
+          <p className="lab-skill">{lab.skill}</p>
           <strong className="directory-action">{t.open} →</strong>
         </div>
       </a>
@@ -37,12 +42,16 @@ export default function FreeLabDirectory({ language = 'en' }) {
   const t = directory[language];
   const [topic, setTopic] = useState('all');
   const [search, setSearch] = useState('');
+  const plan = lessons[language];
+  const [stage, setStage] = useState('');
+  const [time, setTime] = useState('');
   const labs = freeLabs(language);
   const circuits = labs.find(lab => lab.id === 'circuits');
   const query = normalise(search);
   const matches = labs.filter(lab =>
     (topic === 'all' || topic === lab.subject) &&
-    normalise([t[lab.subject], lab.heading, lab.teaser, lab.details].join(' ')).includes(query)
+    (!stage || stage === lab.band) && (!time || lab.minutes <= Number(time)) &&
+    normalise([lab.skill, lab.level, t[lab.subject], lab.heading, lab.teaser, lab.details].join(' ')).includes(query)
   );
   const path = route => getLocalizedPath(route, language);
 
@@ -63,18 +72,35 @@ export default function FreeLabDirectory({ language = 'en' }) {
               <p>{t.prompt}</p>
               <div className="journal-links">
                 <a href={circuits.href}>{t.build} <span aria-hidden="true">→</span></a>
+                <a href={path('/physics-simulator/')}>{simulations[language].heading} →</a>
                 <a href="#all-labs">{t.all} <span aria-hidden="true">↓</span></a>
               </div>
             </div>
             <LampPreview language={language} />
           </section>
           <section id="all-labs" aria-label={t.heading}>
-            <JournalTools topics={['all', 'biology', 'chemistry', 'physics']} t={t}
+            <div className="lesson-filters">
+              <label>{plan.stage}
+                <select value={stage} onChange={e => setStage(e.target.value)}>
+                  <option value="">{t.all}</option>
+                  <option value="junior">{plan.junior}</option>
+                  <option value="senior">{plan.senior}</option>
+                </select>
+              </label>
+              <label>{plan.duration}
+                <select value={time} onChange={e => setTime(e.target.value)}>
+                  <option value="">{t.all}</option>
+                  {[5,10,15].map(n => <option key={n} value={n}>≤ {n} {plan.min}</option>)}
+                </select>
+              </label>
+            </div>
+            <JournalTools extraFilter={!!(time || stage)} clearExtra={() => { setTime(''); setStage(''); }}
+              topics={['all', 'biology', 'chemistry', 'physics']} t={t}
               topic={topic} setTopic={setTopic} search={search} setSearch={setSearch}
               count={matches.length} noun={t.nav} reset={archive[language].reset} />
             <div className="journal-grid">
-              {matches.map(lab => <LabCard lab={lab} t={t} key={lab.id} />)}
-              {topic === 'all' && !query && (
+              {matches.map(lab => <LabCard language={language} lab={lab} t={t} key={lab.id} />)}
+              {topic === 'all' && !query && !time && !stage && (
                 <aside className="directory-guide">
                   <strong>{students[language].forTeachers}</strong>
                   <h2>{t.lesson}</h2>
@@ -90,6 +116,7 @@ export default function FreeLabDirectory({ language = 'en' }) {
               <a href={path('/' + id + '/')} key={id}>{t[id]} →</a>
             )}
           </nav>
+          <FreeLabQuestions language={language} />
         </div>
       </main>
       <Footer language={language} />

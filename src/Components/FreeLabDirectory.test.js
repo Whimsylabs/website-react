@@ -21,7 +21,7 @@ test.each(Object.keys(copy))('all free activities have direct static links in %s
   const challenges = Object.keys(students[language].challenges);
   const links = Array.from(doc.querySelectorAll('article a'), a => a.getAttribute('href'));
   expect(links).toHaveLength(challenges.length + 1);
-  expect(links).toContain(prefix + '/biology/#kidney');
+  expect(links).toContain(prefix + '/students/virtual-kidney-dissection/');
   challenges.forEach(id => {
     expect(links).toContain(prefix + '/students/' + id + '/' + (id === 'water-displacement' ? '' : '#mini-lab'));
   });
@@ -36,7 +36,7 @@ test('filters by subject and unaccented text, including reset from empty results
   const search = screen.getByRole('searchbox');
   fireEvent.change(search, { target: { value: 'RINON' } });
   expect(screen.getAllByRole('article')).toHaveLength(1);
-  expect(screen.getByRole('article').querySelector('a')).toHaveAttribute('href', '/es/biology/#kidney');
+  expect(screen.getByRole('article').querySelector('a')).toHaveAttribute('href', '/es/students/virtual-kidney-dissection/');
   fireEvent.click(screen.getByRole('button', { name: copy.es.physics }));
   expect(screen.getByText(copy.es.empty, { exact: false })).toBeInTheDocument();
   fireEvent.click(screen.getByText(blog.es.reset, { exact: false }));

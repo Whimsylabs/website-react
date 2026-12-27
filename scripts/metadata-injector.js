@@ -539,7 +539,7 @@ class MetadataInjector {
     if (learningRoute === '/free-labs') {
       schemas.push(directorySchema(this.baseUrl, canonicalUrl, siteLanguage, learningPage));
     } else if (learningPage) {
-      const activity = learningRoute.startsWith('/students/');
+      const activity = learningRoute.startsWith('/students/') || learningRoute === '/physics-simulator';
       const studio = {
         '/students/titration': titration, '/students/microscopy': microscopy, '/students/circuits': circuits,
       }[learningRoute]?.[siteLanguage];
@@ -555,10 +555,9 @@ class MetadataInjector {
         "publisher": { "@id": this.baseUrl + '/#organization' },
         "audience": { "@type": "EducationalAudience", "educationalRole": activity ? "student" : "teacher" },
         ...(video && { video }),
-        ...(activity && { "isAccessibleForFree": true, "learningResourceType": "Interactive exercise" }),
+        ...(activity && { "isAccessibleForFree": true, "learningResourceType": "Interactive exercise",
+          "interactivityType": "active", "teaches": learningPage.teaser || learningPage.description }),
         ...(studio && {
-          "interactivityType": "active",
-          "teaches": learningPage.teaser,
           "hasPart": ['full-lab', 'mini-lab'].map(id => ({
             "@type": "WebPageElement", "url": canonicalUrl + '#' + id,
             "name": id === 'mini-lab' ? studio.tag : titration[siteLanguage].full

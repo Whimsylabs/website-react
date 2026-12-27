@@ -14,6 +14,7 @@ export const keywords = [
 
 export const content = (
   <div>
+    <p><a href="/es/students/virtual-kidney-dissection/">Disección virtual de riñón →</a></p>
     <p>
       El riñón humano juega un papel vital en mantener la homeostasis, filtrando
       la sangre, equilibrando fluidos y electrolitos, y removiendo desechos.

@@ -21,6 +21,10 @@ function directorySchema(baseUrl, canonicalUrl, lang, page) {
           '@type': 'LearningResource',
           name: lab.heading,
           description: lab.teaser,
+          teaches: lab.skill,
+          educationalLevel: lab.level,
+          timeRequired: 'PT' + lab.minutes + 'M',
+          interactivityType: 'active',
           url: baseUrl + lab.href,
           ...(lab.image && { image: baseUrl + lab.image }),
           isAccessibleForFree: true,
@@ -32,6 +36,21 @@ function directorySchema(baseUrl, canonicalUrl, lang, page) {
 }
 
 function subjectVideo(baseUrl, canonicalUrl, route, lang) {
+  if (route === '/physics-simulator') {
+    const t = require('../src/i18n/simulators.json')[lang];
+    const path = baseUrl + '/labs/subjects/displacement';
+    return [subjectVideo(baseUrl, canonicalUrl, '/physics', lang), {
+      '@type': 'VideoObject',
+      '@id': canonicalUrl + '#displacement',
+      name: t.stone,
+      description: t.caption,
+      thumbnailUrl: path + '.webp',
+      contentUrl: path + '.mp4',
+      duration: 'PT12S',
+      uploadDate: '2026-12-27',
+      publisher: { '@id': baseUrl + '/#organization' },
+    }];
+  }
   const film = subjectFilm(route.slice(1), lang);
   if (!film) return null;
   const { item: { title, caption }, duration, uploadDate } = film;

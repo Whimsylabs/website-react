@@ -4,6 +4,7 @@ import { isServerRendered } from "./hydration";
 import MetaTags from "./Components/MetaTags";
 import SchemaMarkup from "./Components/SchemaMarkup";
 import { observeSchoolActions } from "./utils/audienceEvents";
+import { PhysicsSimulator, KidneyDissection } from './Components/SimulatorPages';
 import FreeLabDirectory from "./Components/FreeLabDirectory";
 import Blog from "./Components/Blog";
 import StudentsPage, { WaterDisplacementPage, CircuitsChallengePage, TitrationChallengePage, MicroscopyChallengePage } from "./Components/StudentsPage";
@@ -52,6 +53,8 @@ const learningPages = {
   "/gcse-required-practicals": GCSERequiredPracticalsPage,
   "/school-pricing": SchoolPricingPage,
   "/school-trial": SchoolTrialPage,
+  "/physics-simulator": PhysicsSimulator,
+  "/students/virtual-kidney-dissection": KidneyDissection,
   "/free-labs": FreeLabDirectory,
   "/free-virtual-labs": FreeLabsPage,
   "/ai-grading": GradingPage,

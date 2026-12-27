@@ -1,0 +1,40 @@
+.sim-page{background:linear-gradient(#efedff,#fff 82%,#dbf8ff);color:#211d5c;font:17px/1.6 Poppins,system-ui,sans-serif;text-align:left;overflow-wrap:anywhere}
+.sim-page *{box-sizing:border-box}
+.sim-page :is(h1,h2,h3,p){font-family:inherit;color:inherit;text-align:inherit;margin:0 0 1rem}
+.sim-wrap{width:min(92%,1090px);margin:auto}
+.sim-page a,.sim-cross{color:#4c2eac;font-weight:650;text-decoration:underline;text-underline-offset:.24em}
+.sim-intro{padding:32px 0 22px}
+.sim-intro h1{font-size:clamp(2rem,4.6vw,3.7rem);letter-spacing:-.035em;line-height:1.13;margin:16px 0}
+.sim-intro p{max-width:78ch}
+.sim-page h2{font-size:clamp(1.55rem,3.4vw,2.4rem);line-height:1.2}
+.sim-page h3{font-size:1.25rem}
+.sim-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,4vw,50px);align-items:center}
+.sim-board{color:white;background:radial-gradient(#dedbff24 1px,transparent 1.4px) center/20px 20px,linear-gradient(123deg,#201754,#38237e);border-radius:0 0 60px 0;padding:40px 0}
+.sim-page .sim-board p{margin:20px 0 10px;color:#e3e5ff;max-width:84ch}
+.sim-board label{display:block;font-weight:600;margin:20px 0}
+.sim-board input{display:block;width:100%;height:32px;accent-color:#84f5de;cursor:pointer}
+.sim-buttons,.sim-end{display:flex;gap:10px;flex-wrap:wrap}
+.sim-buttons button,.sim-quiz>button,.sim-log button{background:white;color:#24184b;border:2px solid transparent;border-radius:24px;font:600 1rem/1.25 Poppins,sans-serif;padding:11px 18px;cursor:pointer}
+.sim-buttons button:hover,.sim-log button:hover,.sim-quiz>button:hover{background:#dabeff}
+.sim-buttons button[aria-pressed=true]{background:#ffdf83}
+.sim-page :focus-visible{outline:3px solid #ffac4d;outline-offset:3px}
+.sim-board .sim-buttons button:last-child:not([aria-pressed]),.sim-quiz>button{background:#84f5de}
+.sim-board summary{font-weight:600;color:#84f5de;cursor:pointer}
+.sim-readout{background:#171337;border-radius:28px;box-shadow:0 7px 0 #130f31;padding:12px;text-align:center}
+.sim-readout svg{display:block;width:100%;max-height:270px}
+.sim-readout output{color:#84f5de;display:block;padding:.7rem;font-weight:600;font-variant-numeric:tabular-nums}
+.sim-log{overflow:auto;margin:28px 0}
+.sim-log table{width:100%;margin-bottom:1rem;color:white}
+.sim-log :is(td,th){padding:.5rem;border-bottom:1px solid #ffffff45;text-align:left}
+.sim-films,.sim-atlas{padding-top:40px}
+.sim-films .sim-pair{align-items:start;margin:25px 0}
+.sim-films article,.sim-quiz{background:#eeeaff;border-radius:28px;padding:clamp(16px,3vw,32px)}
+.sim-films video{width:100%;aspect-ratio:16/10;object-fit:contain;background:#19163f;border-radius:16px;margin-bottom:16px}
+.sim-quiz{margin-top:36px;background:#e0eafa}
+.sim-quiz [role=status] p{margin-top:18px}
+.sim-atlas img{width:100%;height:auto;background:#211d5c;border-radius:24px}
+.sim-atlas dl{margin:0}
+.sim-atlas dt{font-size:1.2rem;font-weight:bold}
+.sim-atlas dd{margin:0 0 1rem}
+.sim-end{padding:36px 0 56px;justify-content:space-between}
+@media(max-width:740px){.sim-pair{grid-template-columns:1fr}.sim-board{padding:24px 0}.sim-page{font-size:16px}.sim-readout svg{max-height:215px}.sim-buttons button{font-size:.9rem;padding:10px 13px}}

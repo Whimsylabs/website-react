@@ -75,8 +75,14 @@ function lastmodTag(changes, files) {
 
 function pageFiles(route, language, component, schoolRoutes) {
   const locale = language === 'jp' ? 'ja' : language;
-  if (route === '/free-labs') {
-    return ['src/Components/FreeLabDirectory.js', 'src/data/freeLabs.js', 'src/i18n/freeLabs.json',
+  if (route === '/physics-simulator' || route === '/students/virtual-kidney-dissection') {
+    return ['src/Components/SimulatorPages.js', 'src/i18n/simulators.json', 'src/i18n/kidney.json',
+      'src/Components/miniLabs/Kidney.js', 'src/Components/miniLabs/LampPreview.js'];
+  }
+  if (route === '/free-labs' || route === '/free-virtual-labs') {
+    return ['src/Components/LessonPlanner.js', 'src/i18n/lessonPlans.json',
+      'src/Components/LaunchPages.js', 'src/i18n/schoolGuides/metadata.json',
+      'src/Components/FreeLabDirectory.js', 'src/data/freeLabs.js', 'src/i18n/freeLabs.json',
       'src/i18n/students.json', 'src/i18n/kidney.json'];
   }
   if (route === '/students' || route.startsWith('/students/')) {

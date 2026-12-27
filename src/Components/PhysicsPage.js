@@ -7,6 +7,7 @@ import studentCopy from "../i18n/students.json";
 import Header from "./Header";
 import Footer from "./Footer";
 import withTranslation from "./withTranslation";
+import simulations from '../i18n/simulators.json';
 import { getLocalizedPath } from "../i18n";
 import LampPreview from "./miniLabs/LampPreview";
 import Wave from "./labWave";
@@ -93,8 +94,8 @@ const PhysicsPage = ({ t, currentLang }) => {
                   <a href={getLocalizedPath("/school-trial/", language) + "?from=physics"} className="lab-btn">
                     {(journeys[language] || journeys.en).trial}
                   </a>
-                  <a href={getLocalizedPath("/students/circuits/", language) + "#mini-lab"} className="lab-btn-ghost">
-                    {extra.action}
+                  <a href={getLocalizedPath("/physics-simulator/", language)} className="lab-btn-ghost">
+                    {simulations[language].heading}
                   </a>
                 </div>
               </div>

@@ -170,10 +170,15 @@ const PAGE_EXPECTATIONS = {
   },
   ...Object.fromEntries(Object.keys(require('../src/i18n/learningPageMetadata')('en')).map(route => [route, {
     requiredText: ['WhimsyLabs'],
-    requiredElements: route.startsWith('/students/')
+    requiredElements: ({
+      '/students/virtual-kidney-dissection': ['nav', 'footer', 'h1', 'renal', 'sim-quiz', 'sim-atlas'],
+      '/physics-simulator': ['nav', 'footer', 'h1', 'sim-board', 'sim-films', 'video', 'output'],
+      '/free-virtual-labs': ['nav', 'footer', 'h1', 'lesson-sheet', 'lesson-paper'],
+      '/free-labs': ['nav', 'footer', 'h1', 'lesson-filters', 'lesson-facts'],
+    })[route] || (route.startsWith('/students/')
       ? ['nav', 'footer', 'student-notes', 'textarea',
         ...(['/students/titration', '/students/microscopy', '/students/circuits'].includes(route) ? ['wl-tour', 'wl-gallery', 'wl-studio', 'wl-cover'] : ['student-play'])]
-      : ['nav', 'footer', 'h1', 'main'],
+      : ['nav', 'footer', 'h1', 'main']),
     forbiddenText: ['undefined', '[object Object]'],
     minLength: 1500,
   }])),

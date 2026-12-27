@@ -1,7 +1,7 @@
 import React from 'react';
 
-export default function JournalTools({ t, topics, topic, setTopic, search, setSearch, count, noun, reset }) {
-  const filtering = topic !== 'all' || !!search.trim();
+export default function JournalTools({ t, topics, topic, setTopic, search, setSearch, count, noun, reset, extraFilter, clearExtra }) {
+  const filtering = topic !== 'all' || !!search.trim() || extraFilter;
   return (
     <>
       <div className="journal-tools">
@@ -23,7 +23,7 @@ export default function JournalTools({ t, topics, topic, setTopic, search, setSe
       <div role="status" className="journal-status">
         {filtering && <>
           {count ? noun + ' · ' + count : t.empty}
-          <button type="button" onClick={() => { setTopic('all'); setSearch(''); }}>{reset} ×</button>
+          <button type="button" onClick={() => { setTopic('all'); setSearch(''); clearExtra?.(); }}>{reset} ×</button>
         </>}
       </div>
     </>

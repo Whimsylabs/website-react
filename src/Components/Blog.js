@@ -35,7 +35,7 @@ function Spotlight({ post, prefix, language, t }) {
         <p>{t.intro}</p>
         <div className="journal-links">
           <a href={prefix + '/blog/' + post.id + '/'}>{t.read} <span aria-hidden="true">→</span></a>
-          <a href={prefix + '/biology/#kidney'}>{t.explore} <span aria-hidden="true">↗</span></a>
+          <a href={prefix + '/students/virtual-kidney-dissection/'}>{t.explore} <span aria-hidden="true">↗</span></a>
         </div>
       </div>
       <div className="journal-specimen">
