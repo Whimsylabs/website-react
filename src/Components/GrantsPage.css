@@ -1,112 +1,5 @@
 /* Grants Page Styles */
 
-/* Hero Section */
-.grants-hero-section {
-  background-color: #2C2170;
-  background-image: linear-gradient(to bottom, #1f1968 0%, #2C2170 100%);
-  color: white;
-  padding: 6rem 0 4rem 0;
-  min-height: 40vh;
-  display: flex;
-  align-items: center;
-  position: relative;
-  overflow: visible;
-  margin-bottom: -1px;
-}
-
-.grants-hero-bg {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 5px;
-  background-repeat: repeat;
-  background-size: auto;
-  opacity: 0.5;
-  pointer-events: none;
-  z-index: 0;
-  mask-image: linear-gradient(to bottom,
-      transparent 0%,
-      black 25%,
-      black 60%,
-      transparent 100%);
-  -webkit-mask-image: linear-gradient(to bottom,
-      transparent 0%,
-      black 25%,
-      black 60%,
-      transparent 100%);
-}
-
-.grants-hero-section .container {
-  position: relative;
-  z-index: 10;
-}
-
-.grants-hero-content {
-  max-width: 900px;
-  margin: 0 auto;
-  text-align: center;
-  padding: 0 1rem;
-}
-
-.grants-hero-title {
-  font-size: 3rem;
-  font-weight: bold;
-  margin-bottom: 1rem;
-  color: #dabeff;
-  text-transform: uppercase;
-  text-align: center;
-  width: 100%;
-  word-break: keep-all;
-  overflow-wrap: normal;
-  hyphens: none;
-}
-
-.grants-hero-subtitle {
-  font-size: 1.4rem;
-  color: #95CEF6;
-  margin: 0;
-  line-height: 1.6;
-}
-
-.grants-wave-divider {
-  position: absolute;
-  bottom: -1px;
-  left: 0;
-  width: 100%;
-  overflow: hidden;
-  line-height: 0;
-  z-index: 3;
-  pointer-events: none;
-}
-
-.grants-wave-divider svg {
-  position: relative;
-  display: block;
-  width: calc(100% + 1.3px);
-  height: 80px;
-}
-
-.grants-wave-divider svg path {
-  animation: grants-wave-ripple 8s ease-in-out infinite;
-  transform-origin: center;
-}
-
-@keyframes grants-wave-ripple {
-  0%, 100% {
-    d: path("M0,0 C150,80 350,0 600,50 C850,100 1050,20 1200,80 L1200,120 L0,120 Z");
-  }
-  25% {
-    d: path("M0,20 C150,60 350,30 600,70 C850,80 1050,40 1200,60 L1200,120 L0,120 Z");
-  }
-  50% {
-    d: path("M0,40 C150,90 350,10 600,60 C850,110 1050,30 1200,90 L1200,120 L0,120 Z");
-  }
-  75% {
-    d: path("M0,10 C150,70 350,40 600,80 C850,70 1050,50 1200,50 L1200,120 L0,120 Z");
-  }
-}
-
 /* Introduction Section */
 .grants-intro-section {
   padding: 6rem 1rem 4rem 1rem;
@@ -348,19 +241,6 @@
 }
 
 @media (max-width: 768px) {
-  .grants-hero-section {
-    padding: 4rem 0 3rem 0;
-    min-height: auto;
-  }
-
-  .grants-hero-title {
-    font-size: 2rem;
-  }
-
-  .grants-hero-subtitle {
-    font-size: 1.1rem;
-  }
-
   .grants-wave-divider svg {
     height: 50px;
   }
@@ -397,18 +277,6 @@
 }
 
 @media (max-width: 480px) {
-  .grants-hero-section {
-    padding: 3rem 0 2.5rem 0;
-  }
-
-  .grants-hero-title {
-    font-size: 1.75rem;
-  }
-
-  .grants-hero-subtitle {
-    font-size: 1rem;
-  }
-
   .grants-card-title {
     font-size: 1.1rem;
   }

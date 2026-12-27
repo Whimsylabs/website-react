@@ -2,7 +2,7 @@ import React from 'react';
 import Header from './Header';
 import Footer from './Footer';
 import BubbleContainer from './BubbleContainer';
-import AnimatedTitle from './AnimatedTitle';
+import GuideHero, { GrantChecks } from './GuideHero';
 import { getLocalizedPath } from '../i18n';
 import './RoyalSocietyGrantPage.css';
 
@@ -30,24 +30,12 @@ export default function InternationalGrantsPage({ copy, language, programme, chi
     <main className="container-fluid text-center p-0">
       <Header language={language} />
       <div lang={copy.lang}>
-        <section id="main-content" className="rsg-hero-section">
-          <div className="rsg-hero-bg" style={{ backgroundImage: 'url(/images/tiled.png)' }} />
-          <div className="container">
-            <div className="rsg-hero-content">
-              <AnimatedTitle text={copy.title} className="rsg-hero-title" delay={0} darkMode={false} uppercase />
-              <p className="rsg-hero-subtitle">{copy.intro}</p>
-            </div>
-            <div className="rsg-hero-ctas">
-              <a href={'#' + criteriaId} className="rsg-cta-button rsg-cta-primary">{rules}</a>
-              <a href={'#' + exampleId} className="rsg-cta-button rsg-cta-secondary">{comparison}</a>
-            </div>
-          </div>
-          <div className="rsg-wave-divider" aria-hidden="true">
-            <svg viewBox="0 0 1200 120" preserveAspectRatio="none">
-              <path d="M0,0 C150,80 350,0 600,50 C850,100 1050,20 1200,80 L1200,120 L0,120 Z" fill="#dabeff" />
-            </svg>
-          </div>
-        </section>
+        <GuideHero language={language} title={copy.title}
+          intro={copy.intro}
+          side={<GrantChecks language={language} />}>
+          <a href={'#' + criteriaId}>{rules}</a>
+          <a href={'#' + exampleId}>{comparison}</a>
+        </GuideHero>
         <BubbleContainer>
           <section className="rsg-about-section" id={criteriaId}>
             <h2>{rules}</h2>

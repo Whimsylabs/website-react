@@ -1,13 +1,6 @@
 .edu-page { color: #271e58; background: #fff; }
 .edu-inner { max-width: 1100px; padding-inline: clamp(1.25rem, 4vw, 3rem); margin-inline: auto; }
-.edu-hero { padding-block: clamp(2.5rem, 5vw, 5rem); background: linear-gradient(120deg,#ede0ff,#ecf6ff); }
 .edu-page h1, .edu-page h2, .edu-page p { color: inherit; text-align: start; }
-.edu-hero h1 { font-weight: 800; font-size: clamp(2.5rem,5vw,4.6rem); line-height: 1.05; letter-spacing: -.04em; max-width: 20ch; text-wrap: balance; overflow-wrap: anywhere; hyphens: auto; }
-.edu-hero p { font-size: 1.15rem; line-height: 1.6; max-width: 65ch; margin-block: 1.4rem; }
-.edu-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 1rem; }
-.edu-actions a { color: #352779; font-weight: 700; }
-.edu-actions a:first-child { padding: .8rem 1.15rem; color: #fff; background: #352779; border-radius: .7rem; text-decoration: none; }
-.edu-actions a:hover { text-decoration: underline; }
 .edu-body { padding-block: clamp(2rem,4vw,4rem); }
 .edu-page h2 { font-weight: 700; letter-spacing: -.025em; font-size: clamp(1.5rem,2.6vw,2.1rem); }
 .edu-subjects, .edu-details { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: clamp(1rem,3vw,2rem); margin-block: 1.4rem 3rem; }

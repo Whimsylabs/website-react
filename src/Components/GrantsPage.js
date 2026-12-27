@@ -3,7 +3,7 @@ import "./GrantsPage.css";
 import Header from "./Header";
 import Footer from "./Footer";
 import BubbleContainer from "./BubbleContainer";
-import AnimatedTitle from "./AnimatedTitle";
+import GuideHero, { JumpList } from './GuideHero';
 import withTranslation from "./withTranslation";
 import { getLocalizedPath } from "../i18n";
 import { grants, projectFunds, reviewed } from "../i18n/grants/uk-education/en";
@@ -52,25 +52,18 @@ function GrantsPage({ t, currentLang, ukOnly = false }) {
   return (
     <main className="container-fluid text-center p-0">
       <Header currentLang={currentLang} />
-      <section id="main-content" className="grants-hero-section">
-        <div className="grants-hero-bg" style={{ backgroundImage: "url(/images/tiled.png)" }} />
-        <div className="container">
-          <div className="grants-hero-content">
-            <AnimatedTitle text={t("grants.heroTitle")} className="grants-hero-title" delay={0} darkMode={false} uppercase />
-            <p className="grants-hero-subtitle">{copy.intro}</p>
-          </div>
-        </div>
-        <div className="grants-wave-divider" aria-hidden="true">
-          <svg viewBox="0 0 1200 120" preserveAspectRatio="none">
-            <path d="M0,0 C150,80 350,0 600,50 C850,100 1050,20 1200,80 L1200,120 L0,120 Z" fill="#dabeff" />
-          </svg>
-        </div>
-      </section>
+      <GuideHero language={currentLang} title={t("grants.heroTitle")} intro={copy.intro}
+        side={<JumpList links={[
+          ['projects', copy.projects], ['budgets', copy.uk],
+          ...(!ukOnly ? [['international', copy.other]] : []), ['closed', copy.closed]
+        ]} />}>
+        <a href="#funding">{copy.question} ↓</a>
+      </GuideHero>
 
       <BubbleContainer>
         <section className="grants-intro-section">
           <div className="grants-intro-box">
-            <h2>{copy.question}</h2>
+            <h2 id="funding">{copy.question}</h2>
             <p className="grants-intro-text">{copy.answer}</p>
             <p className="grants-intro-text">
               <a style={{ color: '#1f1968', textDecoration: 'underline' }} href={getLocalizedPath('/grants/uk-school-funding/', currentLang)}>{copy.budget} →</a>
@@ -81,12 +74,12 @@ function GrantsPage({ t, currentLang, ukOnly = false }) {
 
       <section className="grants-grid-section">
         <div className="container">
-          <h2 className="grants-grid-title">{copy.projects}</h2>
+          <h2 id="projects" className="grants-grid-title">{copy.projects}</h2>
           <p className="grants-grid-subtitle">{copy.checked} <time dateTime="2026-12-12" lang="en">{reviewed}</time></p>
           <div className="grants-grid grants-project-pair">{projectFunds.filter(item => !item.closed).map(renderCard)}</div>
-          <h2 className="grants-grid-title" style={{ marginTop: '3rem' }}>{copy.uk}</h2>
+          <h2 id="budgets" className="grants-grid-title" style={{ marginTop: '3rem' }}>{copy.uk}</h2>
           <div className="grants-grid">{Object.entries(grants).filter(([, data]) => !data.closed).map(([id, data]) => renderCard({ id, ...data }))}</div>
-          <details className="grants-archive">
+          <details id="closed" className="grants-archive">
             <summary>{copy.closed}</summary>
             <ul lang="en">
               {closedRounds.map(id => (
@@ -101,7 +94,7 @@ function GrantsPage({ t, currentLang, ukOnly = false }) {
             </ul>
           </details>
           {!ukOnly && <>
-            <h2 className="grants-grid-title" style={{ marginTop: '3rem' }}>{copy.other}</h2>
+            <h2 id="international" className="grants-grid-title" style={{ marginTop: '3rem' }}>{copy.other}</h2>
             <div className="grants-grid">{overseas.map(renderCard)}</div>
           </>}
         </div>

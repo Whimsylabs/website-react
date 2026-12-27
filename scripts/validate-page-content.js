@@ -281,7 +281,7 @@ const PAGE_EXPECTATIONS = {
     'erasmus-plus': 'erasmus-plus.ec.europa.eu',
     'japan-education': 'www.pef.or.jp',
   }).map(([slug, authority]) => ['/grants/' + slug, {
-    requiredText: [authority, 'WhimsyLabs', 'rsg-hero-title'],
+    requiredText: [authority, 'WhimsyLabs', 'grant-checks'],
     requiredElements: ['nav', 'footer', 'h1'],
     forbiddenText: ['undefined', 'Free software throughout', '2026 Application Deadlines'],
     minLength: 2000,

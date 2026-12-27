@@ -2,10 +2,24 @@ import React from "react";
 import Header from "./Header";
 import Footer from "./Footer";
 import BubbleContainer from "./BubbleContainer";
-import AnimatedTitle from "./AnimatedTitle";
+import GuideHero, { GrantChecks } from './GuideHero';
 import { getLocalizedPath } from "../i18n";
 import { grants, reviewed } from "../i18n/grants/uk-education/en";
 import "./RoyalSocietyGrantPage.css";
+
+const budgetChecks = {
+  plan: 'Budget checklist',
+  checks: ['We’ve identified the pupils and the barrier they face.',
+    'We’ve discussed the proposed cost with the budget holder.',
+    'We’ve agreed how to check whether the adjustment helps.']
+};
+
+const closedChecks = {
+  plan: 'Planning for another round',
+  checks: ['I’ve checked the previous round’s closing date.',
+    'I’ve found where the funder posts new rounds.',
+    'I’ve identified another way to fund this practical.']
+};
 
 // The guidance and enquiry forms are in English. Navigation retains the visitor’s language.
 export default function SchoolGrantPage({ id, language, children }) {
@@ -22,26 +36,12 @@ export default function SchoolGrantPage({ id, language, children }) {
     <main className="container-fluid text-center p-0">
       <Header language={language} />
       <div lang="en">
-        <section id="main-content" className="rsg-hero-section">
-          <div className="rsg-hero-bg" style={{ backgroundImage: "url(/images/tiled.png)" }} />
-          <div className="container">
-            <div className="rsg-hero-content">
-              <AnimatedTitle text={grant.name} className="rsg-hero-title" delay={0} darkMode={false} uppercase />
-              <p className="rsg-hero-subtitle">
-                <strong>{grant.country} · {grant.amount}</strong><br />{grant.description}
-              </p>
-            </div>
-            <div className="rsg-hero-ctas">
-              <a href="#eligibility" className="rsg-cta-button rsg-cta-primary">Check the conditions</a>
-              <a href={grant.sources[0][1]} className="rsg-cta-button rsg-cta-secondary">{grant.sources[0][0]} ↗</a>
-            </div>
-          </div>
-          <div className="rsg-wave-divider" aria-hidden="true">
-            <svg viewBox="0 0 1200 120" preserveAspectRatio="none">
-              <path d="M0,0 C150,80 350,0 600,50 C850,100 1050,20 1200,80 L1200,120 L0,120 Z" fill="#dabeff" />
-            </svg>
-          </div>
-        </section>
+        <GuideHero language={language} title={grant.name}
+          intro={<> <strong>{grant.country} · {grant.amount}</strong><br />{grant.description}</>}
+          side={<GrantChecks language="en" checklist={budgets ? budgetChecks : grant.closed ? closedChecks : undefined} />}>
+          <a href="#eligibility">Check the conditions</a>
+          <a href={grant.sources[0][1]}>{grant.sources[0][0]} ↗</a>
+        </GuideHero>
         <BubbleContainer>
           <section className="rsg-about-section" id="eligibility">
             <h2>What can my department do now?</h2>

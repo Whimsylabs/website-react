@@ -1,13 +1,8 @@
 /* Data Security Page - Tiled Background Style */
 
 #security-tiled-background {
-  background-image: linear-gradient(180deg, rgba(31, 25, 104, 0) -50%, rgba(31, 25, 104, 1) 100%), 
-                    linear-gradient(180deg, rgba(31, 25, 104, 0) -50%, rgba(31, 25, 104, 0.45) 100%), 
-                    linear-gradient(180deg, rgba(31, 25, 104, 0) -50%, rgba(31, 25, 104, 0.45) 100%), 
-                    url("../../public/images/tiled.png") !important;
-  background-blend-mode: darken, multiply, multiply;
-  color: white !important;
-  padding: 3rem 0;
+  background: linear-gradient(#bce9fa, #edeaff 1000px);
+  color: #211a65;
   min-height: 100vh;
 }
 

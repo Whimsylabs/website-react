@@ -1,3 +1,5 @@
+import GuideHero from './GuideHero';
+import students from '../i18n/students.json';
 import { CourseLinks } from './Curriculum';
 import Walkthrough from './Walkthrough';
 import React from 'react';
@@ -19,6 +21,9 @@ const subjects = [
 ];
 
 export default function Services({ language = 'en' }) {
+  const [selected, select] = React.useState(0);
+  const lab = ['microscopy', 'titration', 'circuits'][selected];
+  const challenge = students[language].challenges[lab];
   const copy = educators[language];
   const guide = journeys[language];
   const { t } = useTranslation(language);
@@ -28,17 +33,22 @@ export default function Services({ language = 'en' }) {
     <>
       <Header language={language} />
       <main className="edu-page" id="main-content">
-        <section className="edu-hero">
-          <div className="edu-inner">
-            <h1>{copy.heading}</h1>
-            <p>{copy.intro}</p>
-            <div className="edu-actions">
-              <a href={path('/school-trial/') + '?from=services'}>{guide.trial} →</a>
-              <a href="#build-a-step">{guide.builder} ↓</a>
-              <a href={path('/free-labs/')}>{launch[language].free} →</a>
+        <GuideHero id="educator-preview" language={language} title={copy.heading} intro={copy.intro}
+          side={<div className="guide-panel">
+            <div className="guide-options">
+              {subjects.map(({ route }, i) => <button key={route} type="button"
+                onClick={() => select(i)} aria-pressed={selected === i}>{t('footer.' + route)}</button>)}
             </div>
-          </div>
-        </section>
+            <div aria-live="polite">
+              <img src={'/labs/' + lab + '/preview.webp'} alt="" />
+              <p>{challenge.teaser}</p>
+              <a href={path('/students/' + lab + '/')}>{students[language].start} →</a>
+            </div>
+          </div>}>
+          <a href={path('/school-trial/') + '?from=services'}>{guide.trial} →</a>
+          <a href="#build-a-step">{guide.builder} ↓</a>
+          <a href={path('/free-labs/')}>{launch[language].free} →</a>
+        </GuideHero>
         <BuilderDemo language={language} compact />
         <Walkthrough route="/educators" language={language} />
         <div className="edu-inner edu-body">
