@@ -27,7 +27,7 @@ export default function Walkthrough({ route, language, compact = false, heading,
       <video ref={video} onTimeUpdate={chapters ? e => {
         const time = e.currentTarget.currentTime;
         setChapter(chapters.filter(part => time >= part.start).length - 1);
-      } : undefined} controls playsInline preload="none" width="1248" height="702"
+      } : undefined} controls playsInline preload="none" width={chapters ? 1280 : 1248} height={chapters ? 720 : 702}
         aria-label={film.title} poster={film.poster} src={film.src}>
         <track kind="captions" default srcLang={language === 'jp' ? 'ja' : language}
           label={film.title} src={film.captions} />

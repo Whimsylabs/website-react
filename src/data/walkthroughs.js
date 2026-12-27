@@ -28,7 +28,7 @@ function walkthrough(route, language) {
 // The review film changes screens at these caption boundaries (seconds).
 function reviewChapters(language) {
   const labels = require('../i18n/assessmentReview.json')[language].chapters;
-  return [3.875, 5.917, 11.792, 18.708].map((start, i) => ({ start, label: labels[i] }));
+  return review.chapterStarts.map((start, i) => ({ start, label: labels[i] }));
 }
 
 module.exports = { walkthrough, reviewChapters };

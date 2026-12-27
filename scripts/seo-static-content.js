@@ -107,6 +107,7 @@ function pageFiles(route, language, component, schoolRoutes) {
     'src/Components/Walkthrough.js', 'src/data/walkthroughs.js', 'src/i18n/builderVideo.json',
     'public' + clip.src, 'public' + clip.captions, 'public' + clip.poster
   ] : [];
+  if (route === '/ai-grading') media.push('src/i18n/reviewVideo.json', 'src/i18n/assessmentReview.json');
   if (schoolRoutes[route]) {
     return [...media, 'src/Components/SchoolGuidePage.js', 'src/Components/LaunchPages.js',
       'src/i18n/launch.json', 'src/i18n/grading.json', 'src/i18n/builder.json', 'src/i18n/schoolGuides/metadata.json',

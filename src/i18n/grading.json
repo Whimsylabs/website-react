@@ -30,7 +30,7 @@
     "answer": "Double marking usually involves two markers assessing the same work. WhimsyLabs uses automated marking with teacher review. The teacher can see the proposal, inspect the evidence and make the final decision.",
     "source": "University of Leicester marking guidance",
     "pearson": "Pearson webinar with Dr Marisa French",
-    "clip": "The video shows an individual score change in the earlier grading screen. In the practical review, teachers can keep a draft private, release comments alone or choose how to calculate the final mark.",
+    "clip": "In this preview, the class and submissions are fictional. The lab rules propose 4 out of 10 for the practical checks. That leaves marks for the teacher to decide. The two scored sections, safety (100%) and data (40%), give a draft grade of 70%. Only selected drafts are released.",
     "ofqual": "Why Ofqual calls for human judgement in high-stakes marking",
     "report": "Pearson’s research on formative assessment and AI"
   },
@@ -65,7 +65,7 @@
     "answer": "En la doble corrección suelen intervenir dos evaluadores. En WhimsyLabs la corrección automática pasa por una revisión docente. El profesor ve la propuesta y decide la nota final.",
     "source": "Guía de evaluación de la Universidad de Leicester",
     "pearson": "Seminario de Pearson con la Dra. Marisa French",
-    "clip": "El vídeo muestra un cambio de nota individual en la pantalla anterior. En la revisión de prácticas puedes guardar un borrador privado, publicar solo comentarios o elegir cómo calcular la nota.",
+    "clip": "La clase y las entregas de esta vista previa son ficticias. Las reglas proponen 4 de 10 puntos en las comprobaciones prácticas. El docente decide los puntos pendientes. Los dos apartados puntuados, seguridad (100 %) y datos (40 %), dan un 70 %. Solo se publican los borradores seleccionados.",
     "ofqual": "Por qué Ofqual exige criterio humano en la evaluación de alto impacto",
     "report": "Investigación de Pearson sobre evaluación formativa e IA"
   },
@@ -100,7 +100,7 @@
     "answer": "La double correction fait généralement intervenir deux correcteurs. WhimsyLabs propose une correction automatique révisée par le professeur. Il voit la proposition et décide de la note finale.",
     "source": "Guide de notation de l’Université de Leicester",
     "pearson": "Webinaire Pearson avec la Dre Marisa French",
-    "clip": "La vidéo montre une correction individuelle dans l’ancien écran. Pour les travaux pratiques, vous pouvez garder un brouillon privé, publier uniquement des commentaires ou choisir le calcul de la note.",
+    "clip": "Cette démonstration utilise une classe et des travaux fictifs. Les règles proposent 4 points sur 10 pour les vérifications pratiques. L’enseignant attribue les points en attente. Les deux rubriques notées, sécurité (100 %) et données (40 %), donnent 70 %. Seuls les brouillons choisis sont publiés.",
     "ofqual": "Pourquoi Ofqual demande un jugement humain pour les examens à forts enjeux",
     "report": "Étude Pearson sur l’évaluation formative et l’IA"
   },
@@ -135,7 +135,7 @@
     "answer": "Bei einer Doppelkorrektur bewerten meist zwei Personen dieselbe Arbeit. Bei WhimsyLabs prüft die Lehrkraft den automatischen Vorschlag und legt die endgültige Note fest.",
     "source": "Bewertungsleitfaden der Universität Leicester",
     "pearson": "Pearson-Webinar mit Dr. Marisa French",
-    "clip": "Das Video zeigt eine Einzelkorrektur in der früheren Ansicht. Bei der Versuchsprüfung können Sie einen privaten Entwurf speichern, nur Kommentare freigeben oder die Berechnung der Note wählen.",
+    "clip": "Diese Vorschau zeigt eine fiktive Klasse mit Beispielabgaben. Die Prüfregeln schlagen 4 von 10 Punkten vor. Über offene Punkte entscheidet die Lehrkraft. Die beiden bewerteten Bereiche Sicherheit (100 %) und Daten (40 %) ergeben 70 %. Nur ausgewählte Entwürfe werden freigegeben.",
     "ofqual": "Warum Ofqual bei wichtigen Prüfungen menschliches Urteilsvermögen verlangt",
     "report": "Pearsons Studie zu formativer Bewertung und KI"
   },
@@ -170,7 +170,7 @@
     "answer": "二重採点では通常、二人の採点者が同じ答案を評価します。WhimsyLabsでは教員が自動採点の提案と根拠を確認して最終評価を決めます。",
     "source": "レスター大学の採点ガイド",
     "pearson": "マリサ・フレンチ博士のPearsonウェビナー",
-    "clip": "動画は従来の画面での個別の点数変更です。実験評価では非公開の下書きの保存、講評のみの公開、最終評価の算出方法の選択ができます。",
+    "clip": "このプレビューのクラスと提出物は架空です。実験のチェック項目では10点中4点が提案され、保留分は先生が判断します。評価した安全性（100%）とデータ（40%）の2項目から、下書きの成績は70%となります。選択した下書きだけを公開します。",
     "ofqual": "重要な試験の採点で人の判断を求める理由（Ofqual）",
     "report": "形成的評価とAIに関するPearsonの研究"
   }

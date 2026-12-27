@@ -1,7 +1,7 @@
 {
   "en": {
     "hook": "Would you give this 62?",
-    "intro": "In WhimsyLabs, AI-assisted grading gives you a suggested mark for a supported practical. Replay the pupil’s actions, check the evidence against your rubric and adjust the score. You decide when to share it.",
+    "intro": "WhimsyLabs suggests marks for supported science practicals. Replay the pupil’s actions, check the evidence against your rubric and override a score before anyone sees it. You decide when to share the grade.",
     "sample": "Flame test · worked example",
     "colour": "Lilac flame",
     "ion": "Potassium ion",
@@ -17,10 +17,12 @@
     "log": "Audit trail",
     "note": "Only this example changes. No pupil receives anything.",
     "chapters": [
-      "Suggestion",
-      "Override",
-      "Check the record",
-      "Approval"
+      "Class audit",
+      "Proposed marks",
+      "Evidence",
+      "Rubric",
+      "Private draft",
+      "Release"
     ],
     "why": "Why assess the process?",
     "method": "A lab report can tell you the volume a pupil recorded. A replay can show whether they slowed down near the endpoint. Ask about that decision instead of trying to guess who wrote the report.",
@@ -47,10 +49,12 @@
     "log": "Registro de cambios",
     "note": "Solo cambia este ejemplo. Nadie recibe la nota.",
     "chapters": [
+      "Clase",
       "Propuesta",
-      "Cambio",
-      "Registro",
-      "Aprobación"
+      "Pruebas",
+      "Rúbrica",
+      "Borrador",
+      "Publicación"
     ],
     "why": "¿Por qué evaluar el proceso?",
     "method": "Un informe indica el volumen anotado. La repetición muestra si el alumno redujo el ritmo al acercarse al punto final. Pregúntale por esa decisión en lugar de adivinar quién redactó el informe.",
@@ -77,10 +81,12 @@
     "log": "Historique",
     "note": "Seul cet exemple change. Aucun élève ne reçoit la note.",
     "chapters": [
+      "Classe",
       "Proposition",
-      "Modification",
-      "Vérification",
-      "Validation"
+      "Preuves",
+      "Barème",
+      "Brouillon",
+      "Publication"
     ],
     "why": "Pourquoi évaluer la démarche ?",
     "method": "Le compte rendu donne le volume relevé. La vidéo montre si l’élève a ralenti à l’approche du virage. Interrogez-le sur ce choix plutôt que de deviner qui a rédigé le texte.",
@@ -107,9 +113,11 @@
     "log": "Änderungsverlauf",
     "note": "Nur dieses Beispiel ändert sich. Niemand erhält die Note.",
     "chapters": [
+      "Klasse",
       "Vorschlag",
-      "Änderung",
-      "Kontrolle",
+      "Nachweis",
+      "Bewertung",
+      "Entwurf",
       "Freigabe"
     ],
     "why": "Warum zählt der Ablauf?",
@@ -137,10 +145,12 @@
     "log": "変更履歴",
     "note": "この例のみが変わります。生徒には送信されません。",
     "chapters": [
+      "クラス",
       "採点案",
-      "修正",
-      "履歴の確認",
-      "承認"
+      "操作記録",
+      "評価基準",
+      "下書き",
+      "公開"
     ],
     "why": "なぜ過程を評価するのですか？",
     "method": "レポートからは測定した体積が分かります。再生すると終点の手前で滴下を遅くしたかも分かります。誰が書いたかを推測するより、その判断の理由を尋ねましょう。",

@@ -7,6 +7,7 @@ import directory from '../i18n/freeLabs.json';
 import students from '../i18n/students.json';
 import launch from '../i18n/launch.json';
 import grading from '../i18n/grading.json';
+import { reviewChapters } from '../data/walkthroughs';
 import journeys from '../i18n/journeys.json';
 import metadata from '../i18n/schoolGuides/metadata.json';
 import Header from './Header';
@@ -95,7 +96,7 @@ export function GradingPage({ language = 'en' }) {
   const path = route => getLocalizedPath(route, language);
   return (
     <Guide language={language} slug="ai-grading">
-      <Walkthrough route="/ai-grading" language={language} />
+      <Walkthrough route="/ai-grading" language={language} chapters={reviewChapters(language)} />
       <p className="launch-width">{t.clip}</p>
       <div className="launch-width audit-work">
         <ol>{t.steps.map(([title, text]) => <li key={title}><h2>{title}</h2><p>{text}</p></li>)}</ol>

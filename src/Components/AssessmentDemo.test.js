@@ -31,10 +31,10 @@ test('review chapters seek the film and follow native playback', () => {
     compact chapters={reviewChapters('en')} />);
   const video = container.querySelector('video');
   video.play = jest.fn().mockResolvedValue();
-  fireEvent.click(screen.getByText('Override'));
-  expect(video.currentTime).toBe(5.917);
+  fireEvent.click(screen.getByText('Evidence'));
+  expect(video.currentTime).toBe(16.48);
   expect(video.play).toHaveBeenCalled();
-  video.currentTime = 20;
+  video.currentTime = 47;
   fireEvent.timeUpdate(video);
-  expect(screen.getByText('Approval')).toHaveAttribute('aria-current', 'true');
+  expect(screen.getByText('Release')).toHaveAttribute('aria-current', 'true');
 });

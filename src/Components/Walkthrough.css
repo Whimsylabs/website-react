@@ -22,3 +22,13 @@
 @media (max-width: 940px) {
   .lab-walkthrough { grid-template-columns: minmax(0, 1fr); gap: 22px; max-width: 660px; }
 }
+
+.aia-chapters { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0; }
+.aia-chapters button {
+  flex: 1 1 105px; font-size: 15px; text-align: left; padding: 10px 14px; color: #211a65;
+  background: #f7f5ff; border-radius: 14px; border: 2px solid transparent; font-weight: 650;
+}
+.aia-chapters button span { display: block; font-size: 13px; margin-bottom: 4px; }
+.aia-chapters button[aria-current=true] { background: #211a65; color: white; }
+.aia-chapters button:hover { border-color: #5c42cc; }
+.aia-chapters button { cursor: pointer; font-family: inherit; }
