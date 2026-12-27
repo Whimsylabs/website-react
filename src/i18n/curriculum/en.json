@@ -1,0 +1,86 @@
+{
+  "nav": "Science by curriculum",
+  "try": "Try a lesson question",
+  "reveal": "Show the reasoning",
+  "yes": "Correct",
+  "no": "Try again",
+  "worksheet": "Print a worksheet",
+  "source": "Course guidance",
+  "gcse": {
+    "heading": "GCSE required practicals",
+    "questions": [
+      [
+        "A 10× eyepiece meets a 4× objective. What magnification should you write beside the cell drawing?",
+        "Multiply the two powers. The drawing also needs labels based on what you actually see."
+      ],
+      [
+        "A burette reads 1.20 mL before a titration and 23.70 mL at the endpoint. What volume did it deliver?",
+        "Subtract the starting reading from the final reading. Repeat with fresh samples to check agreement."
+      ],
+      [
+        "A 45 g stone raises the water level from 25 to 40 mL. What is its density?",
+        "The change in volume is 15 cm³. Divide 45 g by 15 cm³. The online activity gives volume, so supply the mass separately."
+      ]
+    ]
+  },
+  "alevel": {
+    "heading": "A-level science practicals",
+    "title": "A-level Science Practicals | AQA Virtual Lab Practice",
+    "description": "Prepare for AQA A-level science practicals with a titration calculation, a mitotic index question and a wire resistance exercise. Try free lab simulations.",
+    "limit": "Use these examples before AQA practical work. A teacher must still observe practical competence for the Practical Endorsement. A simulator score cannot establish it.",
+    "questions": [
+      [
+        "Practise finding the endpoint. If 20.0 mL of 0.100 M HCl neutralises 25.0 mL of NaOH, what is the concentration of NaOH?",
+        "The 1 to 1 reaction uses 0.00200 mol. Divide by 0.0250 L to get 0.0800 M. In practical 1, students also prepare a volumetric solution."
+      ],
+      [
+        "Practise focusing on the plant slides. In a separate root tip count, 18 of 120 cells are dividing. What is the mitotic index as a percentage?",
+        "Divide 18 by 120 and multiply by 100. Practical 2 needs a stained root tip squash. The two virtual slides are for focusing only."
+      ],
+      [
+        "Practise reading voltage and current. A wire has 1.50 V across it and carries 0.30 A. What is its resistance?",
+        "Divide voltage by current. Practical 5 goes further. Measure wire length and diameter to calculate resistivity using ρ = RA/L. The lamp circuit only rehearses the electrical readings."
+      ]
+    ]
+  },
+  "ib": {
+    "heading": "IB Diploma science labs",
+    "title": "IB Science Virtual Labs | DP Investigation Practice",
+    "description": "Plan an IB science investigation. Test a circuit, compare titration curves and evaluate a microscopy sampling method in three free virtual labs.",
+    "limit": "IB Diploma sciences use models and hands-on work. Use these prompts to test a method before developing your own research question. Agree the approach and evidence with your teacher.",
+    "questions": [
+      [
+        "How does voltage affect current in a fixed 10 Ω load? Predict the current at 3 V, then test it with one parallel branch connected.",
+        "I = V/R. Vary voltage while holding resistance constant. Plot current against voltage and explain why a real filament may depart from the model."
+      ],
+      [
+        "A trial needs 25 mL of acid. If acid concentration doubles while the amount of base stays fixed, what volume gives equivalence?",
+        "The same number of moles now occupies half the volume. Compare both curves. Explain how the 0.05 mL step limits endpoint precision."
+      ],
+      [
+        "In a sampling plan, a field at 20× covers 4 mm². At 40×, what area would the same optics show?",
+        "Doubling magnification halves the field diameter and quarters its area. Compare several fields at one power to reduce selection bias. The slide artwork has no calibrated scale."
+      ]
+    ]
+  },
+  "ap": {
+    "heading": "AP science virtual labs",
+    "title": "AP Chemistry Virtual Labs | AP Biology & Physics 2",
+    "description": "Try free AP Chemistry virtual labs for acids and bases, AP Biology cell observations and AP Physics 2 circuits. Includes questions and worked answers.",
+    "limit": "AP Chemistry requires at least 25% of instructional time in hands-on labs, including at least 16 labs with six or more inquiry-based experiences. Use these simulations as preparation outside that count.",
+    "questions": [
+      [
+        "In Unit 8, predict the pH at equivalence when HCl neutralizes NaOH at 25 °C. Check the curve one drop before and after.",
+        "At equivalence neither strong reactant is in excess. The ideal solution is neutral at pH 7. The indicator may change color slightly before equivalence."
+      ],
+      [
+        "For Unit 2, compare the shapes of the plant cells. If the edge of a model cube doubles, what happens to its surface area to volume ratio?",
+        "Surface area grows fourfold and volume eightfold. The ratio halves. Explain how this affects exchange per unit volume. The cube simplifies real cell shapes."
+      ],
+      [
+        "For Unit 11, put two identical 10 Ω loads in parallel across 3 V. What total current will you measure?",
+        "Each branch draws 0.30 A. The branch currents add to 0.60 A. Disconnect one branch and check the remaining current."
+      ]
+    ]
+  }
+}

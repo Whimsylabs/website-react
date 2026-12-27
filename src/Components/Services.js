@@ -1,3 +1,4 @@
+import { CourseLinks } from './Curriculum';
 import Walkthrough from './Walkthrough';
 import React from 'react';
 import { EarlyBird } from './LaunchPages';
@@ -61,6 +62,7 @@ export default function Services({ language = 'en' }) {
             <a href={path('/gcse-required-practicals/')}>{guide.gcse} →</a>
           </div>
         </div>
+        <CourseLinks language={language} />
         <EarlyBird language={language} />
       </main>
       <Footer language={language} />
