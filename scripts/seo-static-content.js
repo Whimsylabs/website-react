@@ -120,6 +120,9 @@ function pageFiles(route, language, component, schoolRoutes) {
   if (route === '/') files.push('src/i18n/home/' + locale + '.js', 'src/Components/HomePractical.js',
     'src/i18n/homeActivities.json', 'src/Components/Curriculum.js', 'src/i18n/curriculum/' + language + '.json',
     'src/Components/LaunchPages.js', 'src/i18n/launch.json', 'src/i18n/students.json', 'src/i18n/virtualMicroscope.json');
+  if (route === '/ai-assessment') files.push('src/Components/AssessmentDemo.js',
+    'src/i18n/assessmentReview.json', 'src/i18n/assessmentModes.json', 'src/i18n/lessonExamples.json',
+    'src/i18n/grading.json', 'src/i18n/reviewVideo.json', 'src/i18n/assignVideo.json', 'src/i18n/translations.js');
   if (route === '/features') files.push('src/i18n/featureTour.json', 'src/i18n/featureLab.json',
     'src/Components/FeatureTrial.js', 'src/Components/FeatureAccess.js', 'src/Components/FeatureEvidence.js', 'src/Components/FeatureBench.js');
   if (route === '/educators') files.push('src/i18n/educators.json', 'src/i18n/students.json');

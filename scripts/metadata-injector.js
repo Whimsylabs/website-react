@@ -573,6 +573,13 @@ class MetadataInjector {
       });
     }
 
+    if (learningRoute === '/ai-assessment') {
+      const assignment = videoSchema(this.baseUrl, canonicalUrl, '/educators', siteLanguage);
+      schemas.push({
+        '@context': 'https://schema.org', ...assignment,
+        '@id': canonicalUrl + '#assignment'
+      });
+    }
     if (learningRoute === '/features') {
       schemas.push(featurePage(this.baseUrl, canonicalUrl, siteLanguage));
     } else if (!learningPage && video) {

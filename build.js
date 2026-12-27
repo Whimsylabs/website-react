@@ -1696,7 +1696,7 @@ ${Object.entries(learningPageMetadata('en')).map(([route, meta]) =>
 - [Home](${config.siteUrl}/): What WhimsyLabs is, how the physics-first simulation and AI assessment work
 - [For educators](${config.siteUrl}/educators/): Solutions for schools and K-12 classrooms, trials, and onboarding
 - [WhimsyLabs at Bett UK 2027](${config.siteUrl}/bett/) — Find stand SM72 at ExCeL London, 20–22 January 2027. Explore the stand and request a meeting.
-- [How WhimsyLabs assesses practical skills](${config.siteUrl}/ai-assessment/): How teachers review technique, equipment choices and reflection questions
+- [How WhimsyLabs assesses practical skills](${config.siteUrl}/ai-assessment/): Compare titration attempts, audit a suggested flame-test score, record a teacher override and approve privately before release
 - [How to Choose Virtual Lab Software](${config.siteUrl}/choose-virtual-lab/): Try a titration challenge and see what to ask about replays, marking and custom labs
 - [SEND Science Practicals](${config.siteUrl}/send/): Accessible practicals, control remapping, text-to-speech, self-paced modes
 - [Virtual Chemistry Lab](${config.siteUrl}/chemistry/): Titrations, reactions, electrolysis with simulated chemistry
