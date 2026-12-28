@@ -23,7 +23,7 @@
     "chat": "Can pupils chat with WhimsyCat?",
     "chatAnswer": "WhimsyCat has no open-ended pupil chat. It uses the pupil’s lab actions and measurements to guide feedback.",
     "grade": "Who decides the final mark?",
-    "gradeAnswer": "In supported exam practicals, the lab’s marking rules propose scores from recorded evidence. AI can draft feedback. The teacher checks the evidence, changes marks or comments and decides what pupils see.",
+    "gradeAnswer": "WhimsyLabs suggests a grade for the teacher to review. In supported practicals, AI can score written answers alongside checks on recorded lab actions. Teachers can accept the suggestion, change individual marks or override the final grade before releasing it to the pupil.",
     "when": "When can schools start?",
     "faq": "Questions from teachers",
     "tour": [
@@ -93,7 +93,7 @@
     "chat": "¿Se puede chatear con WhimsyCat?",
     "chatAnswer": "WhimsyCat no ofrece chat libre. Se basa en las acciones y mediciones de cada estudiante para orientar sus comentarios.",
     "grade": "¿Quién decide la nota final?",
-    "gradeAnswer": "En las prácticas de examen compatibles, las reglas del laboratorio proponen puntuaciones a partir de las evidencias. La IA puede redactar comentarios. El docente comprueba las evidencias, ajusta la nota y decide qué publicar.",
+    "gradeAnswer": "WhimsyLabs propone una nota para que el docente la revise. En las prácticas compatibles, la IA puede puntuar respuestas escritas junto con las comprobaciones de las acciones registradas. El docente puede aceptar la propuesta, modificar puntuaciones individuales o sustituir la nota final antes de publicarla.",
     "when": "¿Cuándo pueden empezar los centros?",
     "faq": "Preguntas del profesorado",
     "tour": [
@@ -163,7 +163,7 @@
     "chat": "Les élèves peuvent-ils discuter avec WhimsyCat ?",
     "chatAnswer": "WhimsyCat ne propose pas de discussion libre. Ses conseils se fondent sur les gestes et les mesures de chaque élève.",
     "grade": "Qui décide de la note finale ?",
-    "gradeAnswer": "Pour les épreuves compatibles, les règles du laboratoire proposent des notes à partir des traces enregistrées. L’IA peut rédiger des commentaires. Le professeur vérifie les traces, ajuste les notes et décide de la publication.",
+    "gradeAnswer": "WhimsyLabs propose une note à l’enseignant. Pour les TP compatibles, l’IA peut évaluer les réponses écrites en complément des vérifications des gestes enregistrés. L’enseignant peut accepter la proposition, modifier des points ou remplacer la note finale avant de la communiquer à l’élève.",
     "when": "Quand les écoles peuvent-elles commencer ?",
     "faq": "Questions des enseignants",
     "tour": [
@@ -233,7 +233,7 @@
     "chat": "Kann die Klasse mit WhimsyCat chatten?",
     "chatAnswer": "WhimsyCat bietet keinen offenen Chat. Die Rückmeldungen beziehen sich auf Handgriffe und Messwerte.",
     "grade": "Wer entscheidet über die Note?",
-    "gradeAnswer": "Bei unterstützten Prüfungen schlagen die Bewertungsregeln anhand der aufgezeichneten Schritte Punkte vor. KI kann Rückmeldungen entwerfen. Die Lehrkraft prüft die Belege, ändert Bewertungen und entscheidet über die Freigabe.",
+    "gradeAnswer": "WhimsyLabs schlägt der Lehrkraft eine Note vor. Bei geeigneten Versuchen kann KI schriftliche Antworten bewerten. Hinzu kommen Prüfungen der aufgezeichneten Handlungen. Lehrkräfte können den Vorschlag übernehmen, einzelne Punkte ändern oder vor der Freigabe eine eigene Gesamtnote festlegen.",
     "when": "Wann können Schulen starten?",
     "faq": "Fragen von Lehrkräften",
     "tour": [
@@ -303,7 +303,7 @@
     "chat": "WhimsyCatと自由にチャットできますか？",
     "chatAnswer": "自由なチャット機能はありません。生徒の操作や測定値をもとにアドバイスします。",
     "grade": "最終的な点数は誰が決めますか？",
-    "gradeAnswer": "対応する試験では、実験の採点ルールが記録に基づいて得点を提案します。AIは講評の下書きを作成できます。教員は根拠を確認し、点数と講評を修正して公開を決めます。",
+    "gradeAnswer": "WhimsyLabsは教員に成績案を提示します。対応する実験では、操作記録に基づく判定に加え、AIが記述式の回答を採点することもあります。教員は提案を採用することも、項目別の点数や最終得点を変更してから生徒に公開することもできます。",
     "when": "学校でいつから使えますか？",
     "faq": "教員からのよくある質問",
     "tour": [

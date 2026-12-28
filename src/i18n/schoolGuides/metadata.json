@@ -164,27 +164,27 @@
   "ai-grading": {
     "en": {
       "title": "AI-assisted grading and teacher review | WhimsyLabs",
-      "description": "See how practical marking rules propose scores, AI drafts feedback and teachers check evidence before releasing a grade. Includes a worked marking example.",
+      "description": "See how AI-assisted grading suggests a practical science grade and how teachers check the evidence, override marks and release feedback.",
       "heading": "How teachers review practical marks"
     },
     "es": {
       "title": "Calificación por IA y revisión docente | WhimsyLabs",
-      "description": "¿Cómo se revisa una nota por IA? Sigue las acciones, contrasta la nota con la rúbrica, cambia la puntuación y aprueba el resultado en WhimsyLabs.",
+      "description": "Descubre cómo se propone una nota con ayuda de la IA y cómo el docente revisa las evidencias, modifica la nota y publica sus comentarios.",
       "heading": "Cómo revisar las notas de prácticas"
     },
     "fr": {
       "title": "Notation par IA et vérification des notes | WhimsyLabs",
-      "description": "Comment vérifier une note proposée par l’IA ? Suivez les gestes, comparez les points au barème puis modifiez ou validez le résultat dans WhimsyLabs.",
+      "description": "Découvrez comment l’IA aide à proposer une note de TP et comment l’enseignant vérifie les gestes, modifie la note et transmet ses commentaires.",
       "heading": "Comment vérifier les notes de travaux pratiques"
     },
     "de": {
       "title": "KI-Benotung im Labor mit Kontrolle durch Lehrkräfte | WhimsyLabs",
-      "description": "Wie prüfen Lehrkräfte KI-Noten? Verfolgen Sie Handlungen, vergleichen Sie Vorschläge mit den Kriterien und geben Sie die Bewertung in WhimsyLabs frei.",
+      "description": "Wie KI bei der Bewertung von Experimenten hilft und Lehrkräfte die Aufzeichnungen prüfen, Notenvorschläge ändern und Rückmeldungen freigeben.",
       "heading": "So prüfen Lehrkräfte die Bewertung"
     },
     "jp": {
       "title": "理科実験のAI採点と教師による検証 | WhimsyLabs",
-      "description": "実験のAI採点を教師が確認する方法。WhimsyLabsで操作ログから評価の根拠をたどり、採点基準と比べて点数を修正し、成績を承認する流れを紹介します。",
+      "description": "AIを活用した実験の成績案を教員が操作記録と照合し、必要に応じて得点を変更してフィードバックを公開する方法をご紹介します。",
       "heading": "実験の採点を教員が確認する方法"
     }
   }
