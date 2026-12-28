@@ -93,7 +93,6 @@ const ContactPage = ({ language = 'en' }) => {
       }
       await submitWebsiteEnquiry({ ...fields, website: '', source }, {
         formType: activeForm,
-        crmType: activeForm === 'trial' ? 'trial_request' : 'contact',
         metadata: {
           audience: 'education', referral: source, student_count: fields.studentCount,
           preferred_contact: fields.preferredContact, language,

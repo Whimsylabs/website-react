@@ -77,10 +77,9 @@ test('campaigns offer only email before React and retain their own submit handle
   expect(onSubmit.mock.calls[0][0].target).toHaveClass('bett-contact-form');
 });
 
-test('a quote keeps the edited pupil count in both destinations without leaking the referral URL', async () => {
+test('a quote keeps the edited pupil count in the sheet without leaking the referral URL', async () => {
   window.history.replaceState({}, '', '/contact/?from=school-pricing&pupils=80&private=hidden#secret');
-  fetch.mockResolvedValueOnce({ ok: true, text: async () => '{"result":"success","row":3}' })
-    .mockResolvedValueOnce({ ok: true });
+  fetch.mockResolvedValueOnce({ ok: true, text: async () => '{"result":"success","row":3}' });
   render(contact());
   expect(screen.getByRole('heading', { name: 'Request a school quote' })).toBeVisible();
   expect(screen.queryByText('General Inquiries')).not.toBeInTheDocument();
@@ -92,18 +91,14 @@ test('a quote keeps the edited pupil count in both destinations without leaking 
   type(/Message \*/, 'Biology for next term');
   fireEvent.click(screen.getByRole('button', { name: 'Request a quote' }));
   expect(await screen.findByRole('status')).toHaveTextContent('Thank you');
-  expect(fetch.mock.calls.map(([url]) => url)).toEqual(['https://sheet.example/exec', crm]);
-  const [[, sheet], [, webhook]] = fetch.mock.calls;
+  expect(fetch.mock.calls.map(([url]) => url)).toEqual(['https://sheet.example/exec']);
+  const [[, sheet]] = fetch.mock.calls;
   expect(sheet.referrerPolicy).toBe('no-referrer');
-  expect(webhook.referrerPolicy).toBe('no-referrer');
   const message = 'School quote request\nPupils: 95\nBiology for next term';
   expect(Object.fromEntries(sheet.body)).toMatchObject({
-    formType: 'general', source: 'school-pricing', studentCount: '95', message
+    formType: 'general', source: 'school-pricing', studentCount: '95', enquiry: 'school_quote', message
   });
-  expect(JSON.parse(webhook.body)).toMatchObject({
-    form_type: 'contact', referral: 'school-pricing', student_count: '95', enquiry: 'school_quote',
-    message, source_url: window.location.origin + '/contact/'
-  });
+  expect(fetch).toHaveBeenCalledTimes(1);
   expect(trackAudienceEvent).toHaveBeenCalledWith('school_quote_request', 'school-pricing');
 });
 
@@ -115,9 +110,9 @@ test.each(Object.keys(schoolEnquiries))('a student referral opens the %s trial d
   expect(screen.getByRole('combobox')).toBeVisible();
 });
 
-test('a referred classroom trial carries the approved source into both records and analytics', async () => {
+test('a referred classroom trial carries the approved source into the sheet and analytics', async () => {
   window.history.replaceState({}, '', '/contact/?from=students');
-  fetch.mockResolvedValueOnce({ ok: true, text: async () => 'Success' }).mockResolvedValueOnce({ ok: true });
+  fetch.mockResolvedValueOnce({ ok: true, text: async () => 'Success' });
   render(contact());
   type(/Name \*/, 'Sample Teacher');
   type(/Email \*/, 'teacher@example.org');
@@ -129,9 +124,7 @@ test('a referred classroom trial carries the approved source into both records a
   expect(Object.fromEntries(fetch.mock.calls[0][1].body)).toMatchObject({
     formType: 'trial', source: 'students', studentCount: '32'
   });
-  expect(JSON.parse(fetch.mock.calls[1][1].body)).toMatchObject({
-    form_type: 'trial_request', referral: 'students', student_count: '32'
-  });
+  expect(fetch).toHaveBeenCalledTimes(1);
   expect(trackAudienceEvent).toHaveBeenCalledWith('school_trial_request', 'students');
 });
 

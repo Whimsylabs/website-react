@@ -1,8 +1,8 @@
-import React, { useState } from "react";
+import React from "react";
 import CampaignEnquiryForm from "./CampaignEnquiryForm";
 import "./ErasmusGrantPage.css";
 import InternationalGrantsPage from "./InternationalGrantsPage";
-import { sendToCRM, parseFullName } from "../utils/crmWebhook";
+import useGrantEnquiry from "./useGrantEnquiry";
 
 // Import translations
 import enTranslations from "../i18n/grants/erasmus/en";
@@ -23,77 +23,18 @@ const translations = {
 const ErasmusGrantPage = ({ language = "en" }) => {
   const t = translations[language] || translations.en;
 
-  const [formData, setFormData] = useState({
-    name: "",
-    school: "",
-    email: "",
-    role: "",
-    country: "",
-    projectIdea: "",
-    message: ""
-  });
-  const [formStatus, setFormStatus] = useState("");
-
-  const handleInputChange = (e) => {
-    const { name, value } = e.target;
-    setFormData(prev => ({
-      ...prev,
-      [name]: value
-    }));
-  };
-
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    setFormStatus("sending");
-
-    // Send to CRM (fire-and-forget - don't block form submission)
-    const { first_name, last_name } = parseFullName(formData.name);
-    sendToCRM({
-      form_type: 'partnership',
-      email: formData.email,
-      first_name,
-      last_name,
-      company: formData.school,
-      job_title: formData.role,
-      message: formData.message,
-      metadata: {
-        source: 'erasmus_grant_page',
-        country: formData.country,
-        project_idea: formData.projectIdea
-      }
-    });
-
-    try {
-      const response = await fetch("https://api.web3forms.com/submit", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
-        body: JSON.stringify({
-          access_key: "56f94211-0d3e-48a1-a2e0-2d174b945080",
-          name: formData.name,
-          school: formData.school,
-          email: formData.email,
-          role: formData.role,
-          country: formData.country,
-          projectIdea: formData.projectIdea,
-          message: formData.message,
-          subject: "Erasmus+ school project enquiry - WhimsyLabs",
-        }),
-      });
-
-      const result = await response.json();
-      if (result.success) {
-        setFormStatus("success");
-        setFormData({ name: "", school: "", email: "", role: "", country: "", projectIdea: "", message: "" });
-      } else {
-        setFormStatus("error");
-      }
-    } catch (error) {
-      setFormStatus("error");
-    }
-  };
+  const { formData, formStatus, handleInputChange, handleSubmit } = useGrantEnquiry(
+    {
+      name: "",
+      school: "",
+      email: "",
+      role: "",
+      country: "",
+      projectIdea: "",
+      message: ""
+    },
+    { source: 'erasmus_grant_page', subject: "Erasmus+ school project enquiry - WhimsyLabs", language }
+  );
 
   return (
     <InternationalGrantsPage programme="erasmus" copy={t} language={language}>
@@ -107,6 +48,7 @@ const ErasmusGrantPage = ({ language = "en" }) => {
               name="name"
               value={formData.name}
               onChange={handleInputChange}
+              disabled={formStatus === "sending"}
               required
               placeholder={t.apply.form.namePlaceholder}
             />
@@ -120,6 +62,7 @@ const ErasmusGrantPage = ({ language = "en" }) => {
               name="school"
               value={formData.school}
               onChange={handleInputChange}
+              disabled={formStatus === "sending"}
               required
               placeholder={t.apply.form.schoolPlaceholder}
             />
@@ -135,6 +78,7 @@ const ErasmusGrantPage = ({ language = "en" }) => {
               name="email"
               value={formData.email}
               onChange={handleInputChange}
+              disabled={formStatus === "sending"}
               required
               placeholder={t.apply.form.emailPlaceholder}
             />
@@ -148,6 +92,7 @@ const ErasmusGrantPage = ({ language = "en" }) => {
               name="role"
               value={formData.role}
               onChange={handleInputChange}
+              disabled={formStatus === "sending"}
               placeholder={t.apply.form.rolePlaceholder}
             />
           </div>
@@ -160,6 +105,7 @@ const ErasmusGrantPage = ({ language = "en" }) => {
             name="country"
             value={formData.country}
             onChange={handleInputChange}
+            disabled={formStatus === "sending"}
           >
             <option value="">{t.apply.form.countryPlaceholder}</option>
             {t.apply.form.countries.map((country, index) => (
@@ -175,6 +121,7 @@ const ErasmusGrantPage = ({ language = "en" }) => {
             name="projectIdea"
             value={formData.projectIdea}
             onChange={handleInputChange}
+            disabled={formStatus === "sending"}
             rows="3"
             placeholder={t.apply.form.projectIdeaPlaceholder}
           ></textarea>
@@ -187,6 +134,7 @@ const ErasmusGrantPage = ({ language = "en" }) => {
             name="message"
             value={formData.message}
             onChange={handleInputChange}
+            disabled={formStatus === "sending"}
             rows="4"
             placeholder={t.apply.form.messagePlaceholder}
           ></textarea>

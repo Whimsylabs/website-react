@@ -1,76 +1,20 @@
-import React, { useState } from "react";
+import React from "react";
 import CampaignEnquiryForm from "./CampaignEnquiryForm";
 import SchoolGrantPage from "./SchoolGrantPage";
-import { sendToCRM, parseFullName } from "../utils/crmWebhook";
+import useGrantEnquiry from "./useGrantEnquiry";
 
 const BritishScienceWeekGrantPage = ({ language = "en" }) => {
-  const [formData, setFormData] = useState({
-    name: "",
-    school: "",
-    email: "",
-    role: "",
-    eventType: "",
-    message: ""
-  });
-  const [formStatus, setFormStatus] = useState("");
-
-  const handleInputChange = (e) => {
-    const { name, value } = e.target;
-    setFormData(prev => ({
-      ...prev,
-      [name]: value
-    }));
-  };
-
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    setFormStatus("sending");
-
-    const { first_name, last_name } = parseFullName(formData.name);
-    sendToCRM({
-      form_type: 'partnership',
-      email: formData.email,
-      first_name,
-      last_name,
-      company: formData.school,
-      job_title: formData.role,
-      message: formData.message,
-      metadata: {
-        source: 'british_science_week_grant_page',
-        event_type: formData.eventType
-      }
-    });
-
-    try {
-      const response = await fetch("https://api.web3forms.com/submit", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
-        body: JSON.stringify({
-          access_key: "56f94211-0d3e-48a1-a2e0-2d174b945080",
-          name: formData.name,
-          school: formData.school,
-          email: formData.email,
-          role: formData.role,
-          eventType: formData.eventType,
-          message: formData.message,
-          subject: "British Science Week 2027 - WhimsyLabs Demo Request",
-        }),
-      });
-
-      const result = await response.json();
-      if (result.success) {
-        setFormStatus("success");
-        setFormData({ name: "", school: "", email: "", role: "", eventType: "", message: "" });
-      } else {
-        setFormStatus("error");
-      }
-    } catch (error) {
-      setFormStatus("error");
-    }
-  };
+  const { formData, formStatus, handleInputChange, handleSubmit } = useGrantEnquiry(
+    {
+      name: "",
+      school: "",
+      email: "",
+      role: "",
+      eventType: "",
+      message: ""
+    },
+    { source: 'british_science_week_grant_page', subject: "British Science Week 2027 - WhimsyLabs Demo Request", language }
+  );
 
   return (
     <SchoolGrantPage id="british-science-week" language={language}>
@@ -84,6 +28,7 @@ const BritishScienceWeekGrantPage = ({ language = "en" }) => {
               name="name"
               value={formData.name}
               onChange={handleInputChange}
+              disabled={formStatus === "sending"}
               required
               placeholder="Enter your full name"
             />
@@ -97,6 +42,7 @@ const BritishScienceWeekGrantPage = ({ language = "en" }) => {
               name="school"
               value={formData.school}
               onChange={handleInputChange}
+              disabled={formStatus === "sending"}
               required
               placeholder="Your organisation's name"
             />
@@ -112,6 +58,7 @@ const BritishScienceWeekGrantPage = ({ language = "en" }) => {
               name="email"
               value={formData.email}
               onChange={handleInputChange}
+              disabled={formStatus === "sending"}
               required
               placeholder="your.email@school.edu"
             />
@@ -125,6 +72,7 @@ const BritishScienceWeekGrantPage = ({ language = "en" }) => {
               name="role"
               value={formData.role}
               onChange={handleInputChange}
+              disabled={formStatus === "sending"}
               placeholder="e.g., Science Lead, Event Coordinator"
             />
           </div>
@@ -137,6 +85,7 @@ const BritishScienceWeekGrantPage = ({ language = "en" }) => {
             name="eventType"
             value={formData.eventType}
             onChange={handleInputChange}
+            disabled={formStatus === "sending"}
           >
             <option value="">Select an option...</option>
             <option value="whole-school">Whole-school Science Week</option>
@@ -154,6 +103,7 @@ const BritishScienceWeekGrantPage = ({ language = "en" }) => {
             name="message"
             value={formData.message}
             onChange={handleInputChange}
+            disabled={formStatus === "sending"}
             rows="4"
             placeholder="What are you planning for Science Week? How many students involved? Any specific ideas?"
           ></textarea>

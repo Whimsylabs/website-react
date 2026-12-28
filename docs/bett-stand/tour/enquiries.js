@@ -1,4 +1,6 @@
-export function enquiries(key) {
+import { deliverToSheet } from '../../../src/utils/sheetForm.js'
+
+export function enquiries(sheetUrl) {
   const dialog=document.getElementById('apply')
   const form=dialog.querySelector('form')
   const submit=form.querySelector('[type=submit]')
@@ -39,13 +41,11 @@ export function enquiries(key) {
     waiting=submit.disabled=true
     receipt.textContent='Sending…'
     try{
-      const result=await fetch('https://api.web3forms.com/submit',{
-        method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
-        body:JSON.stringify({access_key:key,name:val('name'),school:val('school'),email:val('email'),
-          subject,message,programme:active,source:'bett_sm72',botcheck:''}),
-        signal:AbortSignal.timeout(15000),referrerPolicy:'no-referrer'
-      })
-      if(!result.ok||(await result.json()).success!==true)throw new Error()
+      await deliverToSheet(sheetUrl,{
+        name:val('name'),school:val('school'),email:val('email'),
+        subject,message:subject+'\n'+message,programme:active,source:'bett_sm72',
+        preferredContact:'email',website:''
+      },'general')
       form.hidden=retry.hidden=true
       form.reset()
       receipt.textContent='Thank you. Your '+offer.title+' enquiry has been sent.'

@@ -19,7 +19,7 @@ export default function IndustrialEnquiry() {
         name: data.get('name'), email: data.get('email'), school: data.get('organisation'),
         message: 'SafeLab pilot enquiry\n' + data.get('message'), website: ''
       }, {
-        formType: 'general', crmType: 'partnership', metadata: { audience: 'industry', enquiry: 'safelab_pilot' }
+        formType: 'general', metadata: { audience: 'industry', enquiry: 'safelab_pilot' }
       });
       setStatus('sent');
       trackAudienceEvent('safelab_pilot_enquiry', 'industrial');

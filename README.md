@@ -21,11 +21,15 @@ WhimsyLabs offers award-winning virtual labs for Biology, Chemistry, Physics, an
 - CSS3 with animations and responsive design
 - GitHub Pages for deployment
 
+## Website enquiries in Google Sheets
+
+Keep WhimsyCRM offline. The static website posts directly to the Google Apps Script web app. Set the GitHub Actions secret `FORM_SCRIPT_URL` to its deployed HTTPS /exec URL. The URL is public in the built site. Never embed a spreadsheet credential or an editor link. For local builds, use the ignored src/config.js with an exported config object containing formScriptUrl. Use a separate test sheet for delivery checks.
+
+Keep the existing general and trial routes in Apps Script. Only return a success receipt after the row is stored. Campaigns include their subject and programme details in the message column so they remain readable with the existing sheet layout. Calendar reservations use a separate booking service.
+
 ## School practical mailing list
 
-The homepage signup records a separate opt-in for half-termly practical ideas. To add subscribers directly to WhimsyCRM, set the GitHub Actions repository variable `REACT_APP_CRM_WEBHOOK_URL` to its public HTTPS form webhook and allow the website origin. The CRM applies the `newsletter` tag and records the signup wording, date and language.
-
-Without a confirmed CRM receipt, the form uses the contact page’s `FORM_SCRIPT_URL`. In the contact sheet, filter the message column for `[school-practicals] SUBSCRIBE` to find requests to add to the list. Merge requests by email address and honour removals sent to `inquiries@whimsylabs.ai` before each mailing. The website collects signups. Sending an issue is a separate step.
+The homepage signup records a separate opt-in for half-termly practical ideas. In the contact sheet, filter the message column for `[school-practicals] SUBSCRIBE` to find requests to add to the list. Merge requests by email address and honour removals sent to `inquiries@whimsylabs.ai` before each mailing. The website collects signups. Sending an issue is a separate step.
 
 ## Development Setup
 
