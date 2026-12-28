@@ -1,0 +1,77 @@
+.home-investigate {
+  color: #1f1968;
+  padding: clamp(2rem, 5vw, 4.5rem) max(5vw, calc((100% - 1100px)/2));
+  background: radial-gradient(ellipse at 95% 20%, #def4ff, transparent 55%),
+              linear-gradient(160deg, #fff 10%, #f3ecff 64%, #fff 95%);
+}
+.home-investigate .investigate-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: clamp(1.6rem, 6vw, 5rem);
+  text-align: left;
+}
+.home-investigate .acid { margin-top: clamp(3rem, 7vw, 6rem); }
+.home-investigate h2 { font: inherit; font-weight: 800; font-size: clamp(1.8rem, 3vw, 2.6rem); line-height: 1.12; margin: .65rem 0 1rem; color: #1f1968; }
+.home-investigate p { font-size: 1.1rem; line-height: 1.55; color: #312855; margin: .8rem 0; }
+.home-investigate a, .home-investigate summary { color: #42248c; font-weight: 700; text-underline-offset: .2em; }
+.home-investigate .subject { text-decoration-color: #bda3f4; text-decoration-thickness: .18em; }
+.home-investigate summary { cursor: pointer; padding: .45rem 0; }
+.home-investigate summary:hover, .home-investigate a:hover { text-decoration: underline; }
+.home-investigate .lamp-preview, .home-investigate img { box-shadow: 0 12px 0 #c7b3f3; border-radius: 2rem; }
+.home-investigate img { display: block; width: 100%; height: auto; }
+.home-investigate .lamp-preview p { color: white; min-height: 3.3em; text-align: center; }
+.home-investigate nav, .home-investigate .investigate-more { display: flex; gap: 1rem 1.4rem; flex-wrap: wrap; align-items: center; margin-top: 1.25rem; }
+.home-investigate nav a:first-child, .home-investigate .investigate-more a:last-child {
+  background: #1f1968; color: white; border-radius: 2rem; padding: .8rem 1.1rem;
+}
+.home-investigate .investigate-more { justify-content: center; margin-top: 3rem; }
+.home-investigate :focus-visible { outline: 3px solid #bf2777; outline-offset: 4px; }
+@media (max-width: 800px) {
+  .home-investigate .investigate-pair { grid-template-columns: minmax(0, 1fr); }
+  .home-investigate .acid > a { order: 1; }
+}
+.home-investigate{scroll-margin-top:85px}
+.home-investigate .home-lab-title{text-align:center;font-size:clamp(2rem,4vw,3.25rem)}
+.home-lab-picker{border:0;min-width:0;margin:0;padding:0}
+.home-lab-options,.home-dose [role=group]{display:flex;gap:10px;flex-wrap:wrap}
+.home-lab-options{justify-content:center;margin:24px 0 36px}
+.home-lab-options label{position:relative;cursor:pointer}
+.home-lab-options input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer;margin:0}
+.home-lab-options span,.home-dose button{display:block;font:inherit;font-weight:700;padding:.65em 1.15em;border-radius:30px;background:#fff;border:2px solid #b8a5f4;color:#29195e;cursor:pointer}
+.home-lab-options input:focus-visible+span,.home-view:focus-within{outline:3px solid #d32972;outline-offset:4px}
+.home-lab-options input:checked+span,.home-dose button[aria-pressed=true]{background:#302164;border-color:#302164;color:white}
+.home-lab-options label:hover span,.home-dose button:hover{border-color:#5a39cd}
+.home-lab-picker:has(#lab-physics:checked) .investigate-pair:not(.electric),
+.home-lab-picker:has(#lab-chemistry:checked) .investigate-pair:not(.acid),
+.home-lab-picker:has(#lab-biology:checked) .investigate-pair:not(.cells){display:none}
+.home-investigate .investigate-pair{margin-top:0}
+.home-investigate h3{font-size:clamp(1.55rem,3vw,2.35rem);line-height:1.12;margin:12px 0;text-align:start;color:#211958}
+.home-dose span{display:block;min-height:1.65em;text-align:left;font-weight:600;margin-top:8px}
+.home-eye{padding:25px;background:#221950;border-radius:34px;box-shadow:0 12px 0 #c7b3f3;color:white;text-align:center}
+.home-view{width:min(95%,335px);aspect-ratio:1;position:relative;margin:0 auto 18px;border-radius:50%;box-shadow:0 0 0 5px #9087d0;overflow:hidden}
+.home-investigate .home-view img{position:absolute;inset:0;width:100%;height:100%;background:#fff4ea;border-radius:0;box-shadow:none}
+.home-view span{position:absolute;top:50%;transform:translate(-50%,-50%);background:#302164;color:white;border:2px solid white;border-radius:50%;font-size:25px;width:42px;line-height:42px}
+.home-view span:before,.home-view span:after{content:'';width:3px;height:180px;background:white;position:absolute;bottom:100%;left:50%;box-shadow:0 0 0 1px #302164}
+.home-view span:after{bottom:auto;top:100%}
+.home-view input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.home-slide-key{display:flex;justify-content:space-between;gap:10px;margin-bottom:12px;font-weight:bold}
+.home-early-info{margin:18px 0}
+.home-early-info summary,.home-engine summary{font-size:1.05rem;cursor:pointer;color:#37248a;font-weight:bold;text-align:start}
+.home-engine{margin:20px 0}
+.page-content .course-links{justify-content:flex-start;padding:16px;gap:10px}
+.page-content .course-links strong{flex-basis:100%}
+@media(max-width:800px){
+ .home-lab-options span,.home-dose button{padding:.55rem .78rem;font-size:.95rem}
+ .home-lab-options{gap:6px}
+ .home-investigate .investigate-pair>div{min-width:0}
+ .home-investigate .lamp-preview{padding:.75rem}
+ .home-investigate :is(.cells,.electric)>div:first-child{display:contents}
+ .home-investigate :is(.cells,.electric){gap:12px;text-align:start}
+ .home-investigate :is(.cells,.electric) :is(h3,p){margin:0}
+ .home-investigate :is(.cells,.electric) :is(nav,details){order:2}
+ .home-investigate :is(.cells,.electric) nav{margin-top:0}
+ .home-investigate .lamp-preview svg{max-height:175px}
+ .home-investigate .lamp-preview p{text-align:center}
+ .home-investigate .home-view{max-width:260px}
+}

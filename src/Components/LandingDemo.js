@@ -12,6 +12,9 @@ import { useTranslation } from '../i18n/translations';
 import { getLocalizedPath } from '../i18n';
 import './LandingDemo.css';
 import DropReplay from './DropReplay';
+import { CourseLinks } from './Curriculum';
+import activities from '../i18n/homeActivities.json';
+import HomePractical from './HomePractical';
 import { EarlyBird } from './LaunchPages';
 import BuilderDemo from './BuilderDemo';
 import launch from '../i18n/launch.json';
@@ -234,7 +237,8 @@ const LandingDemo = ({ language = 'en' }) => {
               <h2 className="section-title">{t('home.demo.whatIsTitle')}</h2>
             </div>
             <p className="section-text definition-text">
-              {t('home.demo.whatIsText')}
+              {t('home.demo.whatIsText')}{' '}
+              <a className="section-inline-link" href="#try-a-lab">{activities[language].try}</a>
             </p>
             <div className="home-labs">
               <a href={getLocalizedPath('/biology/', language) + '#kidney'}>
@@ -267,7 +271,8 @@ const LandingDemo = ({ language = 'en' }) => {
         </div>
       </section>
 
-      <EarlyBird language={language} />
+      <HomePractical language={language} />
+      <EarlyBird language={language} benefitsLabel={activities[language].perks} />
       <BuilderDemo language={language} compact />
       <ReagentPreview language={language} source="home" />
       <BubbleContainer>
@@ -278,6 +283,10 @@ const LandingDemo = ({ language = 'en' }) => {
               <p className="section-text">{modes[language].variation}</p>
               <p className="section-text highlight-text">{modes[language].highlight}</p>
               <p className="section-text">{modes[language].method}</p>
+              <details className="home-engine">
+                <summary>{t('home.demo.muscleMemoryTitle')}</summary>
+                <p className="section-text">{activities[language].engine}</p>
+              </details>
               <a className="section-inline-link" href={getLocalizedPath('/experiment-builder/', language)}>{guide.builder} →</a>
             </div>
             <div className="section-visual animate-on-scroll">
@@ -372,6 +381,7 @@ const LandingDemo = ({ language = 'en' }) => {
               <p className="section-text">
                 {t('home.demo.curriculumText3')}
               </p>
+              <CourseLinks language={language} />
               <p className="section-text">
                 <a className="section-inline-link" href={getLocalizedPath('/experiment-builder/', language)}>{guide.builder} →</a>
               </p>

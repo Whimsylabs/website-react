@@ -117,7 +117,9 @@ function pageFiles(route, language, component, schoolRoutes) {
   if (['/biology', '/chemistry', '/physics'].includes(route)) {
     files.push('src/Components/miniLabs/SubjectMedia.js', 'src/data/subjectFilms.js', 'src/i18n/subjectLabs/media.json');
   }
-  if (route === '/') files.push('src/i18n/home/' + locale + '.js');
+  if (route === '/') files.push('src/i18n/home/' + locale + '.js', 'src/Components/HomePractical.js',
+    'src/i18n/homeActivities.json', 'src/Components/Curriculum.js', 'src/i18n/curriculum/' + language + '.json',
+    'src/Components/LaunchPages.js', 'src/i18n/launch.json', 'src/i18n/students.json', 'src/i18n/virtualMicroscope.json');
   if (route === '/features') files.push('src/i18n/featureTour.json', 'src/i18n/featureLab.json',
     'src/Components/FeatureTrial.js', 'src/Components/FeatureAccess.js', 'src/Components/FeatureEvidence.js', 'src/Components/FeatureBench.js');
   if (route === '/educators') files.push('src/i18n/educators.json');

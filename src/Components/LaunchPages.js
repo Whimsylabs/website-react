@@ -21,7 +21,7 @@ const tiers = [
   { count: 300, price: '£1,500', unit: '£5' }
 ];
 
-export function EarlyBird({ language, full = false }) {
+export function EarlyBird({ language, full = false, benefitsLabel }) {
   const t = launch[language];
   const path = route => getLocalizedPath(route, language);
   const link = full ? path('/contact/') + '?from=school-pricing' : path('/school-pricing/') + '#early-bird';
@@ -33,6 +33,11 @@ export function EarlyBird({ language, full = false }) {
           <h2>{t.early}</h2>
           <p><strong>{t.start}</strong> · {t.six}</p>
           <p><strong>{t.launch}</strong> · {t.full}</p>
+          {benefitsLabel && <details className="home-early-info">
+            <summary>{benefitsLabel}</summary>
+            <ul>{t.perks.map(perk => <li key={perk}>{perk}</li>)}</ul>
+            <a href={path('/contact/') + '?from=school-pricing'}>{t.enquire} →</a>
+          </details>}
           {full && <ul>{t.perks.map(perk => <li key={perk}>{perk}</li>)}</ul>}
         </div>
         <div>

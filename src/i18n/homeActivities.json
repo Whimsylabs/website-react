@@ -1,0 +1,42 @@
+{
+  "en": {
+    "title": "Try a virtual science lab",
+    "cells": "Which cells fit together like bricks?",
+    "hint": "Slide the divider across the eyepiece. Look for long rows on one side and rounder outlines on the other.",
+    "perks": "What’s included in early bird access?",
+    "engine": "In the full lab, how you handle the equipment changes the result. Pour too quickly and the liquid can spill. Add one drop too many and the indicator can look just right even when the reading is wrong.",
+    "try": "Try a question ↓"
+  },
+  "es": {
+    "title": "Prueba un laboratorio virtual de ciencias",
+    "cells": "¿Qué células encajan como ladrillos?",
+    "hint": "Mueve la línea del ocular. Busca filas alargadas a un lado y contornos más redondeados al otro.",
+    "perks": "¿Qué incluye el acceso anticipado?",
+    "engine": "En el laboratorio completo, el manejo del material cambia el resultado. Si viertes demasiado rápido, puedes derramar líquido. Con una gota de más, el indicador puede parecer correcto aunque la lectura sea errónea.",
+    "try": "Prueba una pregunta ↓"
+  },
+  "fr": {
+    "title": "Essayez un laboratoire virtuel de sciences",
+    "cells": "Quelles cellules s’emboîtent comme des briques ?",
+    "hint": "Déplacez la séparation dans l’oculaire. Cherchez des rangées allongées d’un côté et des contours plus arrondis de l’autre.",
+    "perks": "Que comprend l’accès anticipé ?",
+    "engine": "Dans le laboratoire complet, vos gestes changent le résultat. Versez trop vite et le liquide risque de déborder. Avec une goutte de trop, la couleur peut sembler juste alors que la mesure est fausse.",
+    "try": "Essayez une question ↓"
+  },
+  "de": {
+    "title": "Probiere ein virtuelles Schullabor aus",
+    "cells": "Welche Zellen liegen wie Ziegelsteine nebeneinander?",
+    "hint": "Verschiebe die Trennlinie im Okular. Suche auf einer Seite nach langen Reihen und auf der anderen nach runderen Umrissen.",
+    "perks": "Was gehört zum Frühzugang?",
+    "engine": "Im vollständigen Labor beeinflusst die Handhabung das Ergebnis. Wenn du zu schnell gießt, kann Flüssigkeit verschüttet werden. Ein Tropfen zu viel und die Farbe stimmt scheinbar, obwohl der Messwert falsch ist.",
+    "try": "Aufgabe ausprobieren ↓"
+  },
+  "jp": {
+    "title": "バーチャル理科実験を試そう",
+    "cells": "レンガのように並んでいるのはどちらの細胞？",
+    "hint": "境界線を動かして、細長く並んだ細胞と丸みのある細胞を見比べましょう。",
+    "perks": "早期アクセスに含まれるものは？",
+    "engine": "実験室では器具の扱い方によって結果が変わります。勢いよく注ぐと液体がこぼれることがあります。一滴多く加えると、指示薬の色が正しく見えても測定値がずれます。",
+    "try": "問題に挑戦 ↓"
+  }
+}
