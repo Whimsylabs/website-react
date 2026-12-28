@@ -9,7 +9,7 @@ import students from '../i18n/students.json';
 import launch from '../i18n/launch.json';
 import './SchoolPlans.css';
 
-function PriceCurve({ estimate, label, change }) {
+function PriceCurve({ estimate, label, change, tiers }) {
   const first = tiers[0];
   const last = tiers[tiers.length - 1];
   const x = count => 10 + 300 * (count - 1) / (last.count - 1);
@@ -37,13 +37,19 @@ function PriceCurve({ estimate, label, change }) {
 function Calculator({ t, copy, dates, path }) {
   const [value, setValue] = useState('30');
   const tier = estimateFor(value);
+  const [annual, setAnnual] = useState(true);
+  const series = annual ? tiers.map(({ count, annual }) => ({ count, ...annual })) : tiers;
   return <form id="plan-enquiry" className="guide-panel plan-form" action={path('/contact/')} method="get"
     onSubmit={() => trackAudienceEvent('school_quote_start', 'school-pricing')}>
     <input type="hidden" name="from" value="school-pricing" />
     <div className="plan-count"><label htmlFor="school-pupils">{copy.number}</label>
     <input id="school-pupils" name="pupils" type="number" min="1" step="1" max={Number.MAX_SAFE_INTEGER}
       inputMode="numeric" value={value} onChange={e => setValue(e.target.value)} aria-describedby="pupil-count-hint" /></div>
-    {tier && <PriceCurve estimate={tier} label={copy.number} change={setValue} />}
+    <div className="guide-options price-period">
+      <button type="button" aria-pressed={!annual} onClick={() => setAnnual(false)}>{t.early}</button>
+      <button type="button" aria-pressed={annual} onClick={() => setAnnual(true)}>{dates.launch}</button>
+    </div>
+    {tier && <PriceCurve tiers={series} estimate={annual ? { count: tier.count, ...tier.annual } : tier} label={copy.number} change={setValue} />}
     <div className="guide-options">
       {tiers.map(({ count }) => <button type="button" key={count} aria-pressed={Number(value) === count}
         onClick={() => setValue(String(count))}>{count}</button>)}
@@ -51,18 +57,24 @@ function Calculator({ t, copy, dates, path }) {
     <p id="pupil-count-hint">{t.scale}</p>
     <output aria-live="polite">
       {tier ? <>
-        {t.fit} · {tier.count} {dates.students}
-        <b>{tier.price} {t.net}</b>
-        {tier.gross} {t.tax}
+        <span>{t.fit} · {tier.count} {dates.students} · {t.net}</span>
+        <span className="plan-total">{annual ? t.annual : t.dates}<b>{annual ? tier.annual.price : tier.price}</b></span>
+        <small>{annual ? tier.annual.gross : tier.gross} {t.tax}</small>
+        {annual && <>
+          <span className="plan-total">{t.credit} (50%)<b>−{tier.credit}</b></span>
+          <span className="plan-total">{t.due}<b>{tier.due.price}</b></span>
+          <small>{tier.due.gross} {t.tax}</small>
+        </>}
       </> : validCount(value) ? t.large : copy.sizeHint}
     </output>
-    <span>{t.end}</span>
+    <span className="plan-credit">{t.creditInfo}</span>
     <button className="school-action" type="submit">{copy.quote} →</button>
   </form>;
 }
 
 function Planner({ language, t, path, source, copy }) {
   const [lab, selectLab] = useState('microscopy');
+  const [size, setSize] = useState('30');
   const example = students[language].challenges[lab];
   return <form id="plan-enquiry" className="guide-panel plan-form" action={path('/contact/')} method="get">
     <input type="hidden" name="from" value={source} />
@@ -87,9 +99,10 @@ function Planner({ language, t, path, source, copy }) {
       <span aria-live="polite">{example.teaser} <b>{t.preview} ↗</b></span>
     </a>
     <div className="plan-pair">
-      <label>{t.size}<input type="number" min="1" max={Number.MAX_SAFE_INTEGER} name="pupils" defaultValue="30" required /></label>
+      <label>{t.size}<input type="number" min="1" max={Number.MAX_SAFE_INTEGER} name="pupils" value={size} onChange={e => setSize(e.target.value)} required /></label>
       <label>{t.device}<select name="device">{devices.map(id => <option key={id} value={id}>{t[id]}</option>)}</select></label>
     </div>
+    <div role="status">{Number(size) > 35 && t.classLimit}</div>
     <label>{t.goal}<select name="goal">{goals.map(id => <option key={id} value={id}>{t[id]}</option>)}</select></label>
     <button className="school-action" type="submit">{copy.request} →</button>
   </form>;
@@ -102,10 +115,13 @@ export default function SchoolPlans({ language, pricing, copy, article, path, so
     <GuideHero id="school-plan" language={language} title={title} intro={article.intro}
       side={pricing ? <Calculator {...{ t, copy, dates, path }} /> : <Planner {...{ language, t, path, source, copy }} />}>
       {pricing ? <>
-        <p>{article.included} <strong>{t.end}</strong></p>
+        <p><strong>{t.early} · {t.dates}</strong><br />{dates.six}</p>
+        <p>{article.included}</p>
         <a href="#early-bird">{t.pricing} ↓</a>
+        <a href={path('/experiment-builder/')}>{t.design} →</a>
         <a href={path('/school-trial/')}>{copy.trial} →</a>
       </> : <>
+        <p>{t.tools}</p>
         <a href="#lesson-preview">▶ {t.watch}</a>
         <a href={path('/school-pricing/')}>{t.pricing} →</a>
       </>}
@@ -116,6 +132,7 @@ export default function SchoolPlans({ language, pricing, copy, article, path, so
         <div>
           <h2>{t.pricing}</h2>
           <p>{t.enquiry}</p>
+          <a href={path('/school-trial/')}>{t.trial} →</a>
           <details><summary>{t.terms}</summary>{dates.full} {t.renew}</details>
           <details><summary>{t.cost}</summary>{t.budget}</details>
           <a href="https://www.gov.uk/guidance/buying-procedures-and-procurement-law-for-schools/research-and-prepare">DfE · Buying for schools ↗</a>
@@ -126,6 +143,8 @@ export default function SchoolPlans({ language, pricing, copy, article, path, so
       <div>
         <h2>{t.next}</h2>
         <p>{article.sections[0][1]}</p>
+        <p>{t.help} {t.extra}</p>
+        <a href={path('/privacy/')}>{t.data} →</a>
         <Walkthrough compact route="/school-trial" language={language} />
       </div>
       <div>

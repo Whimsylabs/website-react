@@ -2,11 +2,17 @@ const pounds = amount => '£' + amount.toLocaleString('en-GB', {
   minimumFractionDigits: Number.isInteger(amount) ? 0 : 2, maximumFractionDigits: 2
 });
 
-function point(count, net) {
-  return { count, net, price: pounds(net), gross: pounds(net * 120 / 100), unit: pounds(net / count) };
+function amount(net) {
+  return { net, price: pounds(net), gross: pounds(net * 120 / 100) };
 }
 
-export const tiers = [point(30, 600), point(100, 1000), point(300, 1500)];
+function point(count, net, annual) {
+  const credit = net / 2;
+  return { count, ...amount(net), unit: pounds(net / count), annual: amount(annual),
+    credit: pounds(credit), due: amount(annual - credit) };
+}
+
+export const tiers = [point(30, 600, 750), point(100, 1000, 1250), point(300, 1500, 1875)];
 
 export function validCount(value) {
   return /^[1-9]\d*$/.test(value) && Number.isSafeInteger(Number(value));
@@ -18,11 +24,12 @@ export function estimateFor(value) {
   const n = Number(value);
   const index = tiers.findIndex(t => t.count >= n);
   if (index < 0) return undefined;
-  if (!index) return point(n, tiers[0].net);
+  if (!index) return point(n, tiers[0].net, tiers[0].annual.net);
   const a = tiers[index - 1];
   const b = tiers[index];
   const share = (n - a.count) / (b.count - a.count);
-  return point(n, Math.round(a.net + share * (b.net - a.net)));
+  const interpolate = (low, high) => Math.round(low + share * (high - low));
+  return point(n, interpolate(a.net, b.net), interpolate(a.annual.net, b.annual.net));
 }
 
 export const subjects = {

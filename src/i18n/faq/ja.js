@@ -182,11 +182,11 @@ export default {
     },
     "how-much-does-whimsylabs-cost-per-student": {
       "question": "WhimsyLabsの生徒一人当たりの費用はいくらですか？",
-      "answer": "2027年2月に6つの実験で<a href='/jp/school-pricing/#early-bird'>早期アクセス</a>を開始し、30人・300人向けの割引料金をご用意します。9月には36の実験を予定しています。その他の人数はお問い合わせください。"
+      "answer": "基本年間料金は2027年9月からです。追加機能や当社による実験の個別制作は別途お見積もりします。 早期アクセス料金の50%を初年度の年間料金から差し引きます。試算は同じ生徒数を前提としています。 <a href='/jp/school-pricing/'>学校向け料金と割引</a>."
     },
     "how-do-i-get-started-with-whimsylabs": {
       "question": "WhimsyLabsを始めるにはどうすればよいですか？",
-      "answer": "近日中に授業で行う実験を一つ選びます。<a href='/jp/school-trial/'>学校向けの無料体験を申し込む</a>際に、科目、学年、クラスの人数、使用する端末をお知らせください。"
+      "answer": "<a href='/jp/school-trial/'>2027年4月から、生徒35名・教員3名まで30日間無料でお試しいただけます。</a> 合意した授業日から30日間です。決済情報は不要で、期間終了時に課金されることはありません。"
     },
     "what-subjects-does-whimsylabs-cover": {
       "question": "WhimsyLabsはどの科目をカバーしていますか？",

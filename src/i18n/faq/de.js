@@ -42,11 +42,11 @@ export default {
     },
     "how-much-does-whimsylabs-cost-per-student": {
       "question": "Wie viel kostet WhimsyLabs pro Schüler?",
-      "answer": "Der <a href='/de/school-pricing/#early-bird'>Frühzugang</a> startet im Februar 2027 mit sechs Versuchen und Aktionspreisen für 30 oder 300 Lernende. Für September sind 36 Versuche geplant. Andere Gruppengrößen auf Anfrage."
+      "answer": "Der jährliche Basistarif beginnt im September 2027. Für Zusatzfunktionen oder ein von uns erstelltes Labor erstellen wir ein separates Angebot. Wir rechnen 50 % der Gebühr für den Frühzugang auf die erste Jahreslizenz an. Die Schätzung gilt bei gleicher Schülerzahl. <a href='/de/school-pricing/'>Schulpreise und Gutschrift</a>."
     },
     "how-do-i-get-started-with-whimsylabs": {
       "question": "Wie beginne ich mit WhimsyLabs?",
-      "answer": "Wählen Sie einen Versuch, der demnächst ansteht. Geben Sie bei der <a href='/de/school-trial/'>Anfrage zum Schultest</a> das Fach, die Jahrgangsstufe, die Klassengröße und die verfügbaren Geräte an."
+      "answer": "<a href='/de/school-trial/'>Ab April 2027 können bis zu 35 Lernende und drei Lehrkräfte 30 Tage kostenlos testen.</a> Die 30 Tage beginnen am vereinbarten Unterrichtstag. Keine Zahlungsdaten erforderlich. Der Zugang endet automatisch ohne Kosten."
     },
     "what-subjects-does-whimsylabs-cover": {
       "question": "Welche Fächer deckt WhimsyLabs ab?",

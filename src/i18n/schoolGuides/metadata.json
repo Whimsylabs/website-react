@@ -83,54 +83,54 @@
   "school-pricing": {
     "en": {
       "title": "School Pricing & Early Bird Virtual Labs | WhimsyLabs",
-      "description": "Early bird virtual labs from February 2027 to 31 August 2027. School prices excluding VAT for 30 (£600), 100 (£1,000) or 300 pupils (£1,500).",
+      "description": "School virtual lab pricing from £750 a year in September 2027 for 30 pupils, excluding VAT. Early bird schools get 50% of their fee credited to year one.",
       "heading": "Virtual lab pricing for schools"
     },
     "es": {
       "title": "Precios del laboratorio virtual para centros | WhimsyLabs",
-      "description": "Laboratorios virtuales de febrero al 31 de agosto de 2027. Precios sin IVA para colegios de 30 (£600), 100 (£1,000) o 300 alumnos (£1,500).",
+      "description": "Laboratorios virtuales desde £750 al año en septiembre de 2027 para 30 alumnos, sin IVA. Descontamos el 50 % del acceso anticipado del primer año.",
       "heading": "¿Cuánto costará el laboratorio virtual a mi centro?"
     },
     "fr": {
       "title": "Tarifs du laboratoire virtuel pour les écoles | WhimsyLabs",
-      "description": "TP virtuels de février au 31 août 2027. Forfaits scolaires hors TVA pour 30 (£600), 100 (£1,000) ou 300 élèves (£1,500) avec WhimsyLabs.",
+      "description": "TP virtuels dès septembre 2027 à partir de £750 par an pour 30 élèves hors TVA. La moitié des frais d’accès anticipé est déduite la première année.",
       "heading": "Quel budget prévoir pour votre établissement ?"
     },
     "de": {
       "title": "Preise für virtuelle Schullabore | WhimsyLabs",
-      "description": "Virtuelle Labore von Februar bis 31. August 2027. Schulpreise ohne MwSt. für 30 (£600), 100 (£1,000) oder 300 Lernende (£1,500).",
+      "description": "Virtuelle Schullabore ab September 2027 ab £750 pro Jahr für 30 Lernende ohne MwSt. 50 % der Frühzugangsgebühr werden im ersten Jahr angerechnet.",
       "heading": "Was kostet ein virtuelles Labor für unsere Schule?"
     },
     "jp": {
       "title": "学校向けバーチャル実験室の料金と見積もり | WhimsyLabs",
-      "description": "2027年2月から8月31日までの学校向け早期アクセス。6つのバーチャル実験から開始。税別料金は30名で£600、100名で£1,000、300名で£1,500。",
+      "description": "2027年9月から学校向けバーチャル実験の基本料金は30名で年額£750から（税別）。早期アクセス料金の50%を初年度の年間料金から差し引きます。",
       "heading": "学校での導入費用はいくらですか？"
     }
   },
   "school-trial": {
     "en": {
       "title": "Free Virtual Science Lab Trial for Schools | WhimsyLabs",
-      "description": "Request a free WhimsyLabs trial for your science class. Pick a practical, try a free classroom challenge and plan what to look for in a pupil’s replay.",
+      "description": "Free 30-day WhimsyLabs school trial from April 2027 for up to 35 pupils and three teachers. Build custom labs and review replays. No payment details needed.",
       "heading": "Try WhimsyLabs with one science class"
     },
     "es": {
       "title": "Prueba gratuita del laboratorio virtual escolar | WhimsyLabs",
-      "description": "Solicita una prueba gratuita de WhimsyLabs para tu clase de ciencias. Elige una práctica, prueba un reto gratuito y decide qué observar al revisar la sesión.",
+      "description": "Prueba WhimsyLabs gratis durante 30 días desde abril de 2027 con hasta 35 alumnos y tres docentes. Crea laboratorios y revisa las grabaciones sin tarjeta.",
       "heading": "Prueba WhimsyLabs con tu clase de ciencias"
     },
     "fr": {
       "title": "Essai gratuit du laboratoire virtuel en classe | WhimsyLabs",
-      "description": "Demandez un essai gratuit de WhimsyLabs pour votre classe de sciences. Choisissez un TP, testez un défi gratuit et décidez quoi observer en revoyant la séance.",
+      "description": "Essai gratuit de 30 jours dès avril 2027 pour 35 élèves et trois enseignants maximum. Créez des TP et analysez les séances sans carte bancaire.",
       "heading": "Essayez WhimsyLabs avec une classe de sciences"
     },
     "de": {
       "title": "Virtuelles Labor kostenlos mit der Klasse testen | WhimsyLabs",
-      "description": "Fordern Sie einen kostenlosen Schultest an. Wählen Sie einen Versuch, probieren Sie eine freie Aufgabe aus und planen Sie, was Sie in der Aufzeichnung prüfen wollen.",
+      "description": "Ab April 2027 WhimsyLabs 30 Tage kostenlos mit bis zu 35 Lernenden und drei Lehrkräften testen. Eigene Labore und Aufzeichnungen ohne Zahlungsdaten.",
       "heading": "Testen Sie WhimsyLabs mit einer Klasse"
     },
     "jp": {
       "title": "学校向けバーチャル理科実験室の無料体験 | WhimsyLabs",
-      "description": "学校でWhimsyLabsの無料体験を申し込み、ひとクラスで試せます。授業に使う実験の選び方、今すぐ使える無料課題、生徒のリプレイで確認するポイントを紹介します。",
+      "description": "2027年4月から生徒35名と教員3名まで30日間無料で体験。独自の実験を作成し、リプレイやAI採点を確認できます。決済情報は不要です。",
       "heading": "まずはひとクラスで無料体験"
     }
   },

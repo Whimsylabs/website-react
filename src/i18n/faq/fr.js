@@ -229,11 +229,11 @@ export default {
     },
     "how-much-does-whimsylabs-cost-per-student": {
       "question": "Combien coûte WhimsyLabs par élève ?",
-      "answer": "L’<a href='/fr/school-pricing/#early-bird'>accès anticipé</a> commence en février 2027 avec six TP et des tarifs réduits pour 30 ou 300 élèves. Nous prévoyons 36 TP pour septembre. Demandez un devis pour les autres effectifs."
+      "answer": "Le tarif annuel de base commence en septembre 2027. Demandez un devis séparé pour des options ou un laboratoire conçu par notre équipe. Nous déduisons 50 % des frais d’accès anticipé de la première licence annuelle. Le calcul suppose un effectif identique. <a href='/fr/school-pricing/'>Tarifs scolaires et crédit</a>."
     },
     "how-do-i-get-started-with-whimsylabs": {
       "question": "Comment démarrer avec WhimsyLabs ?",
-      "answer": "Choisissez un TP prévu prochainement. Indiquez la matière, le niveau, l’effectif de la classe et les appareils disponibles dans votre <a href='/fr/school-trial/'>demande d’essai</a>."
+      "answer": "<a href='/fr/school-trial/'>Dès avril 2027, essai gratuit de 30 jours pour 35 élèves et trois enseignants au maximum.</a> Convenons d’une date de cours pour le début des 30 jours. Aucun moyen de paiement requis. L’accès prend fin automatiquement sans frais."
     },
     "what-subjects-does-whimsylabs-cover": {
       "question": "Quelles matières WhimsyLabs couvre-t-il ?",

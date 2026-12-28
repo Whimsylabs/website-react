@@ -34,11 +34,11 @@ export default {
     },
     "how-much-does-whimsylabs-cost-per-student": {
       "question": "How much does WhimsyLabs cost per student?",
-      "answer": "Our <a href='/school-pricing/#early-bird'>early bird promotion for schools</a> starts in February 2027 with six practicals. See reduced prices for 30 or 300 students. We plan to release 36 practicals by September 2027. Ask for a quote for other class sizes."
+      "answer": "Annual base pricing starts in September 2027. Tell us if you need additional features or a custom lab built for your school so we can quote separately. We credit 50% of your early bird fee towards your first annual licence. The estimate assumes the same pupil count. <a href='/school-pricing/'>School pricing and credit</a>."
     },
     "how-do-i-get-started-with-whimsylabs": {
       "question": "How do I get started with WhimsyLabs?",
-      "answer": "Choose one practical your class will tackle soon. Tell us the subject, year group, class size and devices you use when you <a href='/school-trial/'>request a school trial</a>."
+      "answer": "<a href='/school-trial/'>Free 30-day school trials start from April 2027 for up to 35 pupils and three teachers.</a> Choose a teaching date with us. Your 30 days start on that date. No payment details required. Access ends automatically with no charge."
     },
     "how-does-whimsylabs-use-ai": {
       "question": "How does WhimsyLabs use AI?",

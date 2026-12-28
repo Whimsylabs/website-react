@@ -24,8 +24,8 @@ test.each(['en', 'es', 'fr', 'de', 'jp'])('early bird prices and private quote j
   expect(middle).toHaveAttribute('href', prefix + '/contact/?from=school-pricing&pupils=100');
   expect(offer).toHaveTextContent('£1,500');
   const estimate = content.querySelector('#plan-enquiry output');
-  expect(estimate).toHaveTextContent('£600');
-  expect(estimate).toHaveTextContent('£720');
+  expect(estimate).toHaveTextContent('£750');
+  expect(estimate).toHaveTextContent('£450');
   expect(content.textContent.replace(offer.textContent, '').replace(estimate.textContent, '').replace(content.querySelector('.plan-chart').textContent, '')).not.toMatch(/[£$€¥]\s*\d|\d\s*(?:£|GBP|ポンド)/i);
   const field = screen.getByRole('spinbutton');
   const form = field.form;
@@ -33,6 +33,10 @@ test.each(['en', 'es', 'fr', 'de', 'jp'])('early bird prices and private quote j
   expect(field.required).toBe(false);
   fireEvent.change(screen.getByRole('slider'), { target: { value: '100' } });
   expect(field).toHaveValue(100);
+  expect(estimate).toHaveTextContent('£1,250');
+  expect(estimate).toHaveTextContent('−£500');
+  expect(estimate).toHaveTextContent('£750');
+  fireEvent.click(content.querySelector('.price-period button'));
   expect(estimate).toHaveTextContent('£1,000');
   expect(estimate).toHaveTextContent('£1,200');
   fireEvent.change(field, { target: { value: '60' } });

@@ -1,3 +1,4 @@
+import schoolPlans from '../i18n/schoolPlans.json';
 import scopeCopy from '../i18n/virtualMicroscope.json';
 import chemistrySim from '../i18n/chemistrySimulator.json';
 import React, { useState } from 'react';
@@ -124,6 +125,7 @@ export default function FreeLabDirectory({ language = 'en' }) {
               <a href={path('/' + id + '/')} key={id}>{t[id]} →</a>
             )}
           </nav>
+          <p><a href={path('/school-trial/')}>{schoolPlans[language].trial} →</a></p>
           <FreeLabQuestions language={language} />
         </div>
       </main>

@@ -60,3 +60,9 @@ a.launch-link:hover, .early a.launch-link:hover { text-decoration: underline; co
 }
 .early-tier > span:last-child { flex: 1 1 10rem; }
 .early-tier > span:first-child { flex: 1 1 9rem; }
+
+.early-tier .annual-amounts:last-child {
+  flex: 1 0 100%; border-top: 1px solid #dabeff; padding-top: .55rem; margin-top: .6rem;
+}
+.early-tier .annual-amounts b { display: inline; font-size: 1rem; }
+.early-tier .annual-amounts small:nth-child(3) { margin-top: .35rem; }

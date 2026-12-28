@@ -23,3 +23,11 @@ test('trial details stay together across languages and reject unrecognised optio
     expect(schoolEnquiry(search.replace(value, 'private'))).toEqual({ source: 'school-trial', count: '' });
   }
 });
+
+test.each([[30,750,450],[60,964,578.5],[100,1250,750],[150,1406,843.5],[200,1563,938],[300,1875,1125]])(
+  'annual base and first year price for %s pupils', (size, annual, due) => {
+    const result = estimateFor(size);
+    expect(result.annual.net).toBe(annual);
+    expect(result.due.net).toBe(due);
+    expect(result.due.net).toBe(annual - result.net / 2);
+  });

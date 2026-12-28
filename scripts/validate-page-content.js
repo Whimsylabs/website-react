@@ -416,14 +416,15 @@ function validateFile(filePath, relativePath) {
     errors.push('The keyboard skip link has no main-content target.');
   }
 
-  // Standard school quotes stay private. Only the early bird rates are public.
+  // Check the published examples for early access, annual costs and first-year credit.
   const route = relativePath.replace(/\\/g, '/').replace(/^(?:es|fr|de|jp)\//, '');
   if (route === 'school-pricing/index.html') {
-    const publicRates = ['£600', '£1,000', '£1,500', '£20', '£10', '£5', '£720', '£1,200', '£1,800'];
+    const publicRates = ['£600', '£1,000', '£1,500', '£20', '£10', '£5', '£720', '£1,200', '£1,800',
+      '£750', '£1,250', '£1,875', '£450', '£1,125', '£900', '£2,250', '£540', '£1,350', '£300'];
     const visible = html.replace(/<script(?![^>]*ld\+json)[^>]*>[\s\S]*?<\/script>/gi, '');
     const amounts = visible.match(/(?:[£$€¥]|&pound;|GBP)\s*\d+(?:[,.]\d+)*|\d+\s*(?:£|GBP\b|ポンド)/gi) || [];
     if (!publicRates.every(rate => rootContent.includes(rate)) || amounts.some(rate => !publicRates.includes(rate))) {
-      errors.push('School pricing must show the approved early bird rates only.');
+      errors.push('School pricing must show the approved school prices and credits only.');
     }
   }
   if (route === 'faq/index.html' && /(?:£|&pound;|GBP)\s*\d[^<>]{0,40}(?:pupil|student|alumn|élève|Schüler|生徒)|\d\s*(?:£|GBP\b|ポンド)[^<>]{0,35}(?:élève|生徒|Schüler)/i.test(html)) {

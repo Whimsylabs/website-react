@@ -97,7 +97,7 @@ WhimsyLabs is a 3D virtual laboratory for teaching biology, chemistry and physic
 ## School access and planned releases
 
 - ${link(dates.free, 'free-virtual-labs/')}. ${dates.freeIntro}
-- ${link(dates.promo, 'school-pricing/')}. ${guides['school-pricing'].en.description} Further labs are added as they are developed.
+- ${link(dates.promo, 'school-pricing/')}. ${dates.start} to 31 August 2027. ${dates.six} ${guides['school-pricing'].en.description} Annual base prices excluding VAT for 30, 100 and 300 pupils are £750, £1,250 and £1,875 respectively. Bespoke lab development is quoted separately.
 - ${link('School registration', 'features/#join')} for ${dates.launch}. ${dates.full}
 - ${link('Class trial', 'school-trial/')}. ${guides['school-trial'].en.description}
 

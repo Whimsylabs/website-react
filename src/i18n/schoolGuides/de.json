@@ -134,7 +134,7 @@
   },
   "school-pricing": {
     "included": "Jedes Paket enthält den Zugang am Computer und in VR.",
-    "intro": "Der Frühzugang beginnt im Februar 2027 mit sechs Versuchen. Wählen Sie den Aktionspreis für Ihre Klasse oder Fachschaft oder fordern Sie ein Angebot für eine andere Gruppengröße an.",
+    "intro": "Der jährliche Basistarif beginnt im September 2027. Für Zusatzfunktionen oder ein von uns erstelltes Labor erstellen wir ein separates Angebot.",
     "title": "Was gehört ins Angebot für Ihre Fachschaft?",
     "lead": "Liegt Ihnen bereits ein Angebot für ein virtuelles 3D-Labor vor? Nennen Sie uns die Zahl der Lernenden, die Nutzungsdauer und die gewünschten Funktionen. Wir erstellen ein Gegenangebot für dieselben Anforderungen. Das Angebot des anderen Anbieters können Sie vertraulich behandeln.",
     "sections": [
@@ -167,7 +167,7 @@
     ]
   },
   "school-trial": {
-    "intro": "Lehrkräfte können WhimsyLabs kostenlos mit ihrer Klasse testen. Wählen Sie einen Versuch aus dem kommenden Unterricht und sagen Sie uns, welche Fertigkeit Sie in der Aufzeichnung prüfen möchten.",
+    "intro": "Ab April 2027 können bis zu 35 Lernende und drei Lehrkräfte 30 Tage kostenlos testen. Die 30 Tage beginnen am vereinbarten Unterrichtstag. Keine Zahlungsdaten erforderlich. Der Zugang endet automatisch ohne Kosten.",
     "imageAlt": "Titrationsaufbau in WhimsyLabs",
     "title": "Ein Test für die nächste Unterrichtsstunde",
     "lead": "Kam der Link aus Ihrer Klasse? Die drei kurzen Aufgaben können Sie sofort einsetzen. Zu jeder gibt es Unterrichtshinweise zum Ausdrucken.",
