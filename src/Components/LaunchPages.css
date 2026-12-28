@@ -50,3 +50,13 @@ a.launch-link:hover, .early a.launch-link:hover { text-decoration: underline; co
   .early-layout, .audit-work, .free-grid { grid-template-columns: minmax(0,1fr); }
   .audit-work .lesson-example { position: static; }
 }
+
+.early-dates { margin-inline-start: .55rem; border-inline-start: 3px solid #8864cb; }
+.early-dates p { position: relative; padding-inline-start: 1.4rem; }
+.early-dates p + p { margin-top: 1rem; }
+.early-dates p::before {
+  content: ''; position: absolute; inset-inline-start: -.65rem; top: .15rem;
+  width: .85rem; height: .85rem; border-radius: 50%; background: #95cef6; border: 3px solid #522d97;
+}
+.early-tier > span:last-child { flex: 1 1 10rem; }
+.early-tier > span:first-child { flex: 1 1 9rem; }

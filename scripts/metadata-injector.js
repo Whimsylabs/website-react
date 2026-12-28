@@ -573,6 +573,11 @@ class MetadataInjector {
       });
     }
 
+    if (learningRoute === '/school-trial' || learningRoute === '/school-pricing') {
+      const trial = learningRoute === '/school-trial';
+      const demo = videoSchema(this.baseUrl, canonicalUrl, trial ? '/ai-grading' : '/experiment-builder', siteLanguage);
+      schemas.push({ '@context': 'https://schema.org', ...demo, '@id': canonicalUrl + (trial ? '#grading-preview' : '#builder-preview') });
+    }
     if (learningRoute === '/ai-assessment') {
       const assignment = videoSchema(this.baseUrl, canonicalUrl, '/educators', siteLanguage);
       schemas.push({

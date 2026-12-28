@@ -1,3 +1,5 @@
+import planCopy from '../i18n/schoolPlans.json';
+import students from '../i18n/students.json';
 import BettDoodles from './BettDoodles';
 import launch from '../i18n/launch.json';
 import React, { useEffect, useState } from 'react';
@@ -57,8 +59,14 @@ const ContactPage = ({ language = 'en' }) => {
     if (referral.source === 'school-pricing') {
       setActiveForm('general');
       setFormData(data => ({ ...data, studentCount: referral.count }));
+    } else if (referral.plan) {
+      const { subject, lab, device, goal } = referral.plan;
+      const t = planCopy[language];
+      const message = [t[subject], students[language].challenges[lab].heading,
+        t[device], t[goal]].join(' · ');
+      setFormData(data => ({ ...data, studentCount: referral.count, message }));
     }
-  }, []);
+  }, [language]);
   
   const handleSubmit = async (e) => {
     e.preventDefault();
