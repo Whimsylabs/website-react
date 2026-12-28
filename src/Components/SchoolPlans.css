@@ -15,11 +15,11 @@
   display: grid; gap: .4rem; padding: .8rem; background: #d6edff; border-radius: .8rem; color: #241756;
 }
 .plan-form output b { font-size: 1.45rem; }
-.plan-capacity { background: white; border-radius: 2rem; overflow: hidden; }
-.plan-capacity span { display: block; height: .7rem; background: linear-gradient(90deg,#7146c5,#2667ba); }
-@media (prefers-reduced-motion:no-preference) {
-  [data-paused=false] .plan-capacity span { transition: width .35s ease-out; }
-}
+.plan-count { display: grid; grid-template-columns: 1fr 6rem; align-items: center; gap: .5rem; }
+.plan-chart svg { width: 100%; display: block; font-size: 13px; font-weight: bold; fill: #241756; }
+.plan-chart input[type=range] { display: block; margin: 0; height: 28px; padding: 0; accent-color: #522d97; cursor: pointer; }
+#plan-enquiry:has(.plan-count) { gap: .55rem; }
+#pupil-count-hint { font-size: .95rem; line-height: 1.32; }
 .plan-form .plan-preview { grid-template-columns: 32% 1fr; align-items: center; gap: .8rem; font-weight: 500; text-decoration: none; }
 .plan-preview img, .plan-preview svg { width: 100%; border-radius: .6rem; }
 .plan-preview b { display: block; text-decoration: underline; }

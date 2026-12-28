@@ -143,6 +143,7 @@ const ContactPage = ({ language = 'en' }) => {
           <div className="contact-header-container">
             <h1 className="contact-main-heading">{heading}</h1>
             <p className="contact-subheading">{intro}</p>
+            {quote && <p className="contact-subheading">{planCopy[language].enquiry}</p>}
             <img src="/images/cat_beaker.png" alt="" />
             <div className="contact-links">
               <a href={getLocalizedPath('/faq/', language)}>{t('faq.title').split('|')[0]} →</a>

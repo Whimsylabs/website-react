@@ -1,4 +1,4 @@
-import { render, screen, fireEvent } from '@testing-library/react';
+import { render, screen, fireEvent, within } from '@testing-library/react';
 import App from './App';
 import guides from './i18n/schoolGuides/metadata.json';
 
@@ -19,21 +19,25 @@ test.each(['en', 'es', 'fr', 'de', 'jp'])('early bird prices and private quote j
   expect(content).toHaveTextContent(guides['school-pricing'][language].heading);
   const offer = content.querySelector('#early-bird');
   expect(offer).toHaveTextContent('£600');
-  const middle = screen.getByText('£1,000').closest('a');
+  const middle = within(offer).getByText('£1,000').closest('a');
   expect(middle).toHaveTextContent('£10 ');
   expect(middle).toHaveAttribute('href', prefix + '/contact/?from=school-pricing&pupils=100');
   expect(offer).toHaveTextContent('£1,500');
   const estimate = content.querySelector('#plan-enquiry output');
   expect(estimate).toHaveTextContent('£600');
   expect(estimate).toHaveTextContent('£720');
-  expect(content.textContent.replace(offer.textContent, '').replace(estimate.textContent, '')).not.toMatch(/[£$€¥]\s*\d|\d\s*(?:£|GBP|ポンド)/i);
+  expect(content.textContent.replace(offer.textContent, '').replace(estimate.textContent, '').replace(content.querySelector('.plan-chart').textContent, '')).not.toMatch(/[£$€¥]\s*\d|\d\s*(?:£|GBP|ポンド)/i);
   const field = screen.getByRole('spinbutton');
   const form = field.form;
   expect(form.getAttribute('action')).toBe(prefix + '/contact/');
   expect(field.required).toBe(false);
-  fireEvent.change(field, { target: { value: '60' } });
+  fireEvent.change(screen.getByRole('slider'), { target: { value: '100' } });
+  expect(field).toHaveValue(100);
   expect(estimate).toHaveTextContent('£1,000');
   expect(estimate).toHaveTextContent('£1,200');
+  fireEvent.change(field, { target: { value: '60' } });
+  expect(estimate).toHaveTextContent('£771');
+  expect(estimate).toHaveTextContent('£925.20');
   expect([...new FormData(form)]).toEqual([['from', 'school-pricing'], ['pupils', '60']]);
   fireEvent.submit(form);
   expect(window.dataLayer).toBeUndefined();

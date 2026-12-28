@@ -43,6 +43,7 @@ export function EarlyBird({ language, full = false, benefitsLabel }) {
         </div>
         <div>
           <p><b>{terms.end}</b></p>
+          <p>{terms.scale}</p>
           {tiers.map(({ count, price, unit, gross }) => (
             <a key={count} className="early-tier" href={link + (full ? '&pupils=' + count : '')}>
               <span><b>{count} {t.students}</b><small>{unit} {t.per}</small></span>
