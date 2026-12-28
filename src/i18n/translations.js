@@ -465,7 +465,7 @@ const translations = {
     // Chemistry Page
     aiAssessment: {
       title: "AI Assessment of Practical Science Skills | WhimsyLabs",
-      description: "How does AI assessment work in a science lab? See which actions inform feedback, compare titration attempts and follow the teacher review before approval.",
+      description: "Explore AI assessment for science practicals. Replay pupil actions, audit a suggested mark, record a teacher override and choose when to release feedback.",
     },
     chooseVirtualLab: {
       title: "How to Choose Virtual Lab Software: A Buyer's Guide",
@@ -1142,7 +1142,7 @@ const translations = {
     // Chemistry Page
     aiAssessment: {
       title: "Evaluación de prácticas de ciencias con IA | WhimsyLabs",
-      description: "Revisa cómo se evalúan la técnica y la elección del material. Reproduce una práctica y descubre las preguntas basadas en las acciones de cada alumno.",
+      description: "Explora la evaluación con IA en prácticas de ciencias. Revisa los pasos, modifica la puntuación propuesta y decide cuándo compartir los comentarios.",
     },
     chooseVirtualLab: {
       title: "Cómo Elegir Software de Laboratorio Virtual: Guía de Compra",
@@ -1744,7 +1744,7 @@ const translations = {
     // Chemistry Page
     aiAssessment: {
       title: "Évaluation des TP de sciences par IA | WhimsyLabs",
-      description: "Observez comment sont évalués le geste et le choix du matériel. Revoyez un TP et découvrez une question inspirée des gestes de l’élève.",
+      description: "Découvrez l’évaluation des TP par IA. Revoyez les gestes, vérifiez et modifiez la note proposée puis décidez quand transmettre vos commentaires.",
     },
     chooseVirtualLab: {
       title: "Choisir un Logiciel de Laboratoire Virtuel : Guide d'Achat",
@@ -2346,7 +2346,7 @@ const translations = {
     // Chemistry Page
     aiAssessment: {
       title: "KI-Bewertung von Schulversuchen | WhimsyLabs",
-      description: "Sehen Sie, wie WhimsyLabs Gerätewahl und Arbeitstechnik bewertet. Spielen Sie Versuche ab und prüfen Sie individuelle Fragen zum Vorgehen.",
+      description: "KI-Bewertung für Schulversuche ausprobieren. Prüfen Sie den Ablauf, ändern Sie vorgeschlagene Punkte und entscheiden Sie über die Freigabe.",
     },
     chooseVirtualLab: {
       title: "Virtuelle Labor-Software auswählen: Ein Kaufratgeber",
@@ -3029,7 +3029,7 @@ const translations = {
     // Chemistry Page
     aiAssessment: {
       title: "理科の実験技能をAIで評価 | WhimsyLabs",
-      description: "器具の選択や操作をWhimsyLabsがどのように評価するかをご覧ください。実験を再生し、生徒の行動に応じた質問も確認できます。",
+      description: "WhimsyLabsで理科実験のAI評価を体験。生徒の操作を再生し、採点案を確認・修正してから、フィードバックを公開する時期を決められます。",
     },
     chooseVirtualLab: {
       title: "バーチャルラボの選び方：学校向け購入ガイド | WhimsyLabs",

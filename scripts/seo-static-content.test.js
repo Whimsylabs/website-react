@@ -100,8 +100,12 @@ test('walkthrough metadata points to the published video, poster and translated 
       const nodes = Array.from(markup.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g),
         match => JSON.parse(match[1]));
       const videos = nodes.map(node => node.video || node).filter(node => node['@type'] === 'VideoObject');
-      assert.equal(videos.length, 1, url);
-      const [video] = videos;
+      assert.equal(videos.length, route === '/ai-assessment' ? 2 : 1, url);
+      if (route === '/ai-assessment') {
+        const assignment = videos.find(v => v['@id'].endsWith('#assignment'));
+        assert.equal(new URL(assignment.contentUrl).pathname, walkthrough('/educators', lang).src);
+      }
+      const video = videos.find(v => v['@id'].endsWith('#' + film.id));
       assert.equal(video.name, film.title);
       assert.equal(new URL(video.contentUrl).pathname, film.src);
       assert.equal(new URL(video.thumbnailUrl).pathname, film.poster);

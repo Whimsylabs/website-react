@@ -25,4 +25,10 @@ function walkthrough(route, language) {
   });
 }
 
-module.exports = { walkthrough };
+// The review film changes screens at these caption boundaries (seconds).
+function reviewChapters(language) {
+  const labels = require('../i18n/assessmentReview.json')[language].chapters;
+  return review.chapterStarts.map((start, i) => ({ start, label: labels[i] }));
+}
+
+module.exports = { walkthrough, reviewChapters };

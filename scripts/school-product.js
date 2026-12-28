@@ -28,7 +28,7 @@ function videoSchema(baseUrl, canonicalUrl, route, language) {
     contentUrl: baseUrl + film.src,
     thumbnailUrl: baseUrl + film.poster,
     duration: film.duration,
-    uploadDate: '2026-12-26',
+    uploadDate: ['/ai-assessment', '/ai-grading'].includes(route) ? '2026-12-27' : '2026-12-26',
     inLanguage: 'en',
     caption: film.steps.join(' '),
     about: { '@id': schoolProduct(baseUrl)['@id'] }
@@ -90,7 +90,7 @@ WhimsyLabs is a 3D virtual laboratory for teaching biology, chemistry and physic
 - ${link('Custom experiments', 'experiment-builder/')}. Teachers can assign a practical from the library, adapt it or create one. The beta builder includes optional AI drafting. ${t.tour[3][1]}
 - ${link(walkthrough('/features', 'en').title, 'experiment-builder/#walkthrough')}. Watch the 38-second walkthrough of a teacher setting a 25 mL volume check and publishing a practice lab.
 - ${link(walkthrough('/educators', 'en').title, 'educators/#walkthrough')}. See how a teacher sets two attempts and checks who receives a published lab.
-- ${link(walkthrough('/ai-grading', 'en').title, 'ai-grading/#walkthrough')}. The teacher records the reason for an override and approves the grade without releasing it to the pupil.
+- ${link(walkthrough('/ai-grading', 'en').title, 'ai-grading/#walkthrough')}. In this dashboard preview a teacher checks a flagged balance reading, saves a private draft, then confirms the release of two selected reviews.
 - ${link('Class analytics and replays', 'features/#evidence')}. ${copy.stats}
 - ${link('Teaching practical skills', 'educators/')}. Teachers can vary samples and ask pupils to explain their own measurements. Technique and equipment choices contribute to assessment.
 

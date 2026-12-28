@@ -1,37 +1,43 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:03.500
-Open the class audit to compare proposed marks.
+00:00:00.000 --> 00:00:02.640 line:12%
+Open Audit class from Grading.
 
-00:00:03.500 --> 00:00:06.000
-Filter for pupils who need attention. Open Oliver’s practical.
+00:00:02.640 --> 00:00:07.240
+Check the spread of proposed marks and filter by Needs attention.
 
-00:00:06.000 --> 00:00:09.000
-Five marks need a teacher’s judgement.
+00:00:07.240 --> 00:00:10.040 line:12%
+Open Oliver’s flagged measurement.
 
-00:00:09.000 --> 00:00:12.000
-Check the target mass of 2.0 g against the evidence.
+00:00:10.040 --> 00:00:13.800
+The practical checks suggest 4 out of 10. Five marks need judgement.
 
-00:00:12.000 --> 00:00:17.000
-The balance reading at 22.5 seconds was 2.6 g.
+00:00:13.800 --> 00:00:16.480
+The target was 2.0 g. Show the evidence.
 
-00:00:17.000 --> 00:00:19.500
-Review all four sections. Safety already has a score.
+00:00:16.480 --> 00:00:21.400
+The action log shows a balance reading of 2.6 g.
 
-00:00:19.500 --> 00:00:22.000
-Enter 40% for data collection and analysis.
+00:00:21.400 --> 00:00:24.360
+Return to the rubric. Safety has a suggested 100%.
 
-00:00:22.000 --> 00:00:28.500 line:5%
-Choose the section scores and write feedback about the balance.
+00:00:24.360 --> 00:00:28.280
+Give 40% for data collection and analysis.
 
-00:00:28.500 --> 00:00:33.000 line:5%
-Save a private draft. The combined grade is 70%.
+00:00:28.280 --> 00:00:35.880 line:12%
+Use the section scores and ask Oliver to check the balance.
 
-00:00:33.000 --> 00:00:38.000 line:5%
+00:00:35.880 --> 00:00:41.080 line:12%
+Save a private draft. The two scored sections give 70%.
+
+00:00:41.080 --> 00:00:45.280 line:12%
 Select Amelia’s and Oliver’s drafts for release.
 
-00:00:38.000 --> 00:00:42.500 line:5%
-Check both pupils, attempts and grades before confirming.
+00:00:45.280 --> 00:00:49.440
+Check both attempts and grades before confirming.
 
-00:00:42.500 --> 00:00:48.000
-Both reviews are now visible to the selected pupils.
+00:00:49.440 --> 00:00:52.840
+Both releases are confirmed. Check LMS delivery separately.
+
+00:00:52.840 --> 00:00:57.600 line:12%
+Open Released to verify the teacher marks of 82% and 70%.

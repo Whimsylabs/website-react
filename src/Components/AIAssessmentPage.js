@@ -2,15 +2,17 @@ import Walkthrough from './Walkthrough';
 import React from "react";
 import Header from "./Header";
 import Footer from "./Footer";
-import BubbleContainer from "./BubbleContainer";
+import BettDoodles from './BettDoodles';
+import Liquid from './Liquid';
+import { AuditDemo, FlameTest } from './AssessmentDemo';
+import feature from '../i18n/featureLab.json';
+import review from '../i18n/assessmentReview.json';
+import './Features.css';
 import { getLocalizedPath } from "../i18n";
 import { useTranslation } from "../i18n/translations";
 import assessmentModes from "../i18n/assessmentModes.json";
 import journeys from "../i18n/journeys.json";
 import "./AIAssessmentPage.css";
-
-// Pillar page consolidating the AI-assessment blog cluster
-// (Posts 20, 36, 37, 39, 40, 43) into a single landing page.
 
 import launch from '../i18n/launch.json';
 import grading from '../i18n/grading.json';
@@ -55,130 +57,131 @@ const pupilFeedback = {
   }
 };
 
-const AIAssessmentPage = ({ language = "en" }) => {
-  const locale = language === "ja" ? "jp" : language;
+
+const { reviewChapters } = require('../data/walkthroughs');
+
+export default function AIAssessmentPage({ language = 'en' }) {
+  const locale = language === 'ja' ? 'jp' : language;
   const { t } = useTranslation(locale);
-  const feedback = pupilFeedback[locale] || pupilFeedback.en;
-  const guide = journeys[locale] || journeys.en;
-  const tLab = examples[locale];
+  const [paused, setPaused] = React.useState(false);
+  const feedback = pupilFeedback[locale];
+  const guide = journeys[locale];
+  const modes = assessmentModes[locale];
+  const g = grading[locale];
+  const offer = launch[locale];
+  const lab = examples[locale];
+  const copy = review[locale];
   const path = route => getLocalizedPath(route, locale);
-  return (
-    <main className="container-fluid text-center p-0">
-      <Header language={locale} />
 
-      {/* Hero: dark band */}
-      <section id="main-content" className="aia-hero">
-        <div className="aia-hero-pattern"></div>
-        <div className="aia-hero-card">
-          <div className="aia-award-chips">
-            <span className="aia-chip">🏆 BETT 2025 Kids&rsquo; Judge Award</span>
-            <span className="aia-chip">⭐ Featured in Tech &amp; Learning’s Best of BETT 2026</span>
-          </div>
-          <h1 className="aia-title">
-            {t('aiAssessment.title').split(' | ')[0]}
-          </h1>
-          <p className="aia-subtitle">
-            {grading[locale].intro}
-          </p>
-          <p className="aia-byline">
-            <a href="https://www.linkedin.com/in/drmarisafrench/" target="_blank" rel="noopener noreferrer">
-              Dr Marisa French
-            </a>
-          </p>
-          <div className="aia-hero-ctas">
-            <a href={getLocalizedPath("/practical-skills-assessment/", language) + "#compare-attempts"} className="aia-btn aia-btn-primary">
-              {guide.assessment}
-            </a>
-            <a href={getLocalizedPath("/ai-grading/", locale)} className="aia-btn aia-btn-secondary">
-              {launch[locale].audit}
-            </a>
-          </div>
-        </div>
-      </section>
-
-      <section className="aia-band aia-band--tint" id="how-it-works">
-        <div className="aia-inner">
-          <div className="aia-row">
-            <div className="aia-row-text">
-              <h2>{guide.compare}</h2>
-              <p className="aia-answer">{assessmentModes[locale].method}</p>
-              <p>{tLab.attempts[0].pupil} · {tLab.attempts[0].action}</p>
-              <p>{tLab.attempts[1].pupil} · {tLab.attempts[1].action}</p>
-              <p><strong>{tLab.reflect}</strong></p>
-              <blockquote>{tLab.attempts[1].question}</blockquote>
-              <a href={path('/practical-skills-assessment/') + '#compare-attempts'}>{guide.assessment} →</a>
-            </div>
-            <div className="aia-row-text"><MarkExample language={locale} /></div>
-          </div>
-        </div>
-      </section>
-
-      <section className="aia-band aia-band--white">
-        <div className="aia-inner">
-          <div className="aia-row">
-            <Walkthrough route="/ai-assessment" language={locale} compact />
-            <div className="aia-row-text">
-              <h2>{launch[locale].audit}</h2>
-              <p>{grading[locale].clip}</p>
-              <p><a href={path('/blog/pearson-webinar-vr-assessment-ai-age/')}>{grading[locale].pearson} →</a></p>
-              <p><a href="https://plc.pearson.com/en-GB/news-and-insights/assessment-evolved-redefining-formative-assessment-in-a-generative-ai-era">{grading[locale].report} ↗</a></p>
-              <p className="aia-answer">{grading[locale].steps[1][1]}</p>
-              <p>{grading[locale].steps[2][1]}</p>
-              <p><a href="https://ofqual.blog.gov.uk/2026/01/14/using-ai-in-marking-why-technical-capability-fairness-and-transparency-all-matter/">{grading[locale].ofqual} ↗</a></p>
-              <a className="aia-btn aia-btn-primary" href={path('/ai-grading/')}>{launch[locale].audit} →</a>
+  return <>
+    <Header language={locale} />
+    <main id="main-content" className="ft aia" data-paused={paused}>
+      <section className="ft-hero">
+        <BettDoodles />
+        <div className="ft-wrap ft-split aia-top">
+          <div>
+            <h1><span className="ft-eyebrow">{t('aiAssessment.title').split(' | ')[0]}</span>{copy.hook}</h1>
+            <p>{copy.intro}</p>
+            <div className="aia-actions">
+              <a className="aia-pill" href="#how-it-works">{offer.preview} ↓</a>
+              <a href="#walkthrough">{copy.watch} ▶</a>
             </div>
           </div>
+          <FlameTest language={locale} />
         </div>
+        <button type="button" className="aia-motion" onClick={() => setPaused(!paused)}>
+          {paused ? '▷ ' + feature[locale].resume : 'Ⅱ ' + feature[locale].pause}
+        </button>
       </section>
 
-      {/* Band: bubble gradient. WhimsyCat safety */}
-      <BubbleContainer speed={12}>
-        <div className="aia-inner">
-          <div className="aia-safety-card">
-            <div className="aia-row reverse">
-              <div className="aia-row-text">
-                <h2>{feedback.question}</h2>
-                <p className="aia-answer">
-                  {feedback.answer}
-                </p>
-                <p>
-                  {feedback.example}{" "}
-                  <a href={getLocalizedPath("/practical-skills-assessment/", locale)}>
-                    {guide.assessment}
-                  </a>
-                </p>
-                <p>
-                  <a href={"/blog/dfe-ai-safety-standards-tutor-checklist/"}>
-                    {feedback.safety}
-                  </a>
-                </p>
-              </div>
-              <div className="aia-row-image">
-                <img
-                  src="/images/whimsycat-observing.jpg"
-                  alt="WhimsyCat"
-                  loading="lazy"
-                />
-              </div>
-            </div>
+      <Liquid section="dashboard">
+        <section className="ft-wrap ft-section ft-split" id="how-it-works">
+          <div>
+            <span className="ft-eyebrow">{copy.sample}</span>
+            <h2>{g.steps[2][0]}</h2>
+            <p>{g.intro}</p>
+            <p>{copy.scope} {g.steps[2][1]}</p>
+            <a href="https://edu.rsc.org/experiments/testing-salts-for-anions-and-cations/464.article">{copy.flames} ↗</a>
           </div>
-        </div>
-      </BubbleContainer>
+          <AuditDemo language={locale} />
+        </section>
+        <section className="ft-wrap ft-section aia-film">
+          <Walkthrough route="/ai-assessment" language={locale} compact chapters={reviewChapters(locale)} />
+          <div>
+            <h2>{offer.audit}</h2>
+            <p>{g.clip}</p>
+            <p>{g.steps[1][1]}</p>
+            <p>{g.steps[3][1]}</p>
+            <a href={path('/ai-grading/')}>{g.question} →</a>
+          </div>
+        </section>
+      </Liquid>
 
-      <section className="aia-band aia-band--tint">
-        <div className="aia-inner">
-          <h2>{assessmentModes[locale].modes}</h2>
-          <p className="aia-answer">{feedback.detail}</p>
-          <p><strong>{assessmentModes[locale].exam}</strong> · {assessmentModes[locale].examText}</p>
-          <div className="aia-hero-ctas">
-            <a className="aia-btn aia-btn-primary" href={path('/school-trial/') + '?from=ai-assessment'}>{guide.trial}</a>
-            <a className="aia-btn aia-btn-light" href={path('/experiment-builder/')}>{guide.builder}</a>
+      <Liquid section="builder">
+        <section className="ft-wrap ft-section ft-split">
+          <div>
+            <span className="ft-eyebrow">{guide.compare}</span>
+            <h2>{copy.why}</h2>
+            <p>{copy.method}</p>
+            <p>{modes.method}</p>
+            <blockquote>{lab.attempts[1].question}</blockquote>
+            <a href={path('/practical-skills-assessment/') + '#compare-attempts'}>{guide.assessment} →</a>
           </div>
-        </div>
-      </section>
-      <Footer language={locale} />
+          <div className="aia-compare"><MarkExample language={locale} /></div>
+        </section>
+      </Liquid>
+
+      <Liquid section="practice">
+        <section className="ft-wrap ft-section aia-film">
+          <Walkthrough route="/educators" language={locale} compact id="assignment" />
+          <div>
+            <h2>{modes.modes}</h2>
+            <p>{modes.variation}</p>
+            <p><strong>{modes.exam}</strong> · {modes.examText}</p>
+            <a href={path('/experiment-builder/')}>{guide.builder} →</a>
+          </div>
+        </section>
+        <section className="ft-wrap ft-section ft-split">
+          <div>
+            <h2>{feedback.question}</h2>
+            <p>{feedback.answer}</p>
+            <p>{feedback.example}</p>
+            <a href="/blog/dfe-ai-safety-standards-tutor-checklist/">{feedback.safety} →</a>
+          </div>
+          <img className="aia-cat" src="/images/whimsycat-observing.jpg" alt="WhimsyCat" loading="lazy" />
+        </section>
+      </Liquid>
+
+      <Liquid section="tour">
+        <section className="ft-wrap ft-section ft-split">
+          <div>
+            <h2>{copy.sources}</h2>
+            <p>{copy.guide}</p>
+            <p><a href="https://educationhub.blog.gov.uk/2025/06/artificial-intelligence-in-schools-everything-you-need-to-know/">Department for Education ↗</a>
+              {' · '}<a href="https://educationendowmentfoundation.org.uk/education-evidence/teaching-learning-toolkit/feedback">EEF · Feedback ↗</a></p>
+            <details><summary>{g.question}</summary><p>{g.answer}</p>
+              <a href="https://le.ac.uk/policies/regulations/senate-regulations/senate-regulation-7">{g.source} ↗</a>
+            </details>
+            <details><summary>{g.custom}</summary><p>{g.note}</p></details>
+          </div>
+          <div className="aia-reading">
+            <a href={path('/blog/pearson-webinar-vr-assessment-ai-age/')}>{g.pearson} →</a>
+            <a href="https://plc.pearson.com/en-GB/news-and-insights/assessment-evolved-redefining-formative-assessment-in-a-generative-ai-era">{g.report} ↗</a>
+            <a href="https://ofqual.blog.gov.uk/2026/01/14/using-ai-in-marking-why-technical-capability-fairness-and-transparency-all-matter/">{g.ofqual} ↗</a>
+            <a href={path('/data-security/')}>{t('dataSecurity.title').split('|')[0]} →</a>
+          </div>
+        </section>
+      </Liquid>
+      <Liquid section="access">
+        <section className="ft-wrap ft-section ft-split">
+          <div><h2>{guide.trialHeading}</h2><p>{guide.trialIntro}</p></div>
+          <div className="aia-actions">
+            <a className="aia-pill" href={path('/school-trial/') + '?from=ai-assessment'}>{guide.trial} →</a>
+            <a href={path('/school-pricing/')}>{offer.early} →</a>
+          </div>
+        </section>
+      </Liquid>
     </main>
-  );
-};
-
-export default AIAssessmentPage;
+    <Footer language={locale} />
+  </>;
+}
