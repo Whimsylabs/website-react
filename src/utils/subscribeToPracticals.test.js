@@ -20,18 +20,6 @@ afterEach(() => {
   else process.env.REACT_APP_CRM_WEBHOOK_URL = configuredUrl;
 });
 
-test('a confirmed CRM contact is tagged through the newsletter route with explicit consent', async () => {
-  fetch.mockResolvedValue({ ok: true, json: async () => ({ success: true, contact_id: 'contact-1' }) });
-  await expect(subscribe(crm)).resolves.toBe('subscribed');
-  expect(fetch).toHaveBeenCalledTimes(1);
-  const [url, request] = fetch.mock.calls[0];
-  expect(url).toBe(crm);
-  expect(JSON.parse(request.body)).toMatchObject({
-    form_type: 'newsletter', email, consent, language: 'en', action: 'subscribe',
-    mailing_list: 'school-practicals', consent_at: expect.any(String),
-  });
-});
-
 test('the contact sheet receives readable opt-in evidence with no CRM configured', async () => {
   fetch.mockResolvedValue({ ok: true, text: async () => '{"result":"success","row":6}' });
   await expect(subscribe()).resolves.toBe('received');
@@ -44,16 +32,8 @@ test('the contact sheet receives readable opt-in evidence with no CRM configured
   expect(body.get('message')).toContain(consent);
 });
 
-test('a missing CRM receipt falls back to the contact sheet', async () => {
-  fetch.mockResolvedValueOnce({ ok: true, json: async () => ({ success: false }) });
-  fetch.mockResolvedValueOnce({ ok: true, text: async () => 'Success' });
-  await expect(subscribe(crm)).resolves.toBe('received');
-  expect(fetch.mock.calls.map(([url]) => url)).toEqual([crm, 'https://sheet.example/exec']);
+test('a stale CRM setting never receives a signup, even when Sheets rejects it', async () => {
+  fetch.mockResolvedValueOnce({ ok: true, text: async () => '{"success":false}' });
+  await expect(subscribe(crm)).rejects.toThrow();
+  expect(fetch.mock.calls.map(([url]) => url)).toEqual(['https://sheet.example/exec']);
 });
-
-test.each(['<html>Sign in</html>', '{"result":"error"}', '{}'])(
-  'unconfirmed sheet response %s leaves the signup available to retry', async body => {
-    fetch.mockResolvedValue({ ok: true, text: async () => body });
-    await expect(subscribe()).rejects.toThrow();
-  }
-);

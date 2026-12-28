@@ -1,77 +1,20 @@
-import React, { useState } from "react";
+import React from "react";
 import CampaignEnquiryForm from "./CampaignEnquiryForm";
 import SchoolGrantPage from "./SchoolGrantPage";
-import { sendToCRM, parseFullName } from "../utils/crmWebhook";
+import useGrantEnquiry from "./useGrantEnquiry";
 
 const RoyalSocietyGrantPage = ({ language = "en" }) => {
-  const [formData, setFormData] = useState({
-    name: "",
-    school: "",
-    email: "",
-    role: "",
-    deadline: "",
-    message: ""
-  });
-  const [formStatus, setFormStatus] = useState("");
-
-  const handleInputChange = (e) => {
-    const { name, value } = e.target;
-    setFormData(prev => ({
-      ...prev,
-      [name]: value
-    }));
-  };
-
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    setFormStatus("sending");
-
-    // Send to CRM (fire-and-forget - don't block form submission)
-    const { first_name, last_name } = parseFullName(formData.name);
-    sendToCRM({
-      form_type: 'partnership',
-      email: formData.email,
-      first_name,
-      last_name,
-      company: formData.school,
-      job_title: formData.role,
-      message: formData.message,
-      metadata: {
-        source: 'royal_society_grant_page',
-        grant_deadline: formData.deadline
-      }
-    });
-
-    try {
-      const response = await fetch("https://api.web3forms.com/submit", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
-        body: JSON.stringify({
-          access_key: "56f94211-0d3e-48a1-a2e0-2d174b945080",
-          name: formData.name,
-          school: formData.school,
-          email: formData.email,
-          role: formData.role,
-          deadline: formData.deadline,
-          message: formData.message,
-          subject: "Royal Society project enquiry - WhimsyLabs",
-        }),
-      });
-
-      const result = await response.json();
-      if (result.success) {
-        setFormStatus("success");
-        setFormData({ name: "", school: "", email: "", role: "", deadline: "", message: "" });
-      } else {
-        setFormStatus("error");
-      }
-    } catch (error) {
-      setFormStatus("error");
-    }
-  };
+  const { formData, formStatus, handleInputChange, handleSubmit } = useGrantEnquiry(
+    {
+      name: "",
+      school: "",
+      email: "",
+      role: "",
+      deadline: "",
+      message: ""
+    },
+    { source: 'royal_society_grant_page', subject: "Royal Society project enquiry - WhimsyLabs", language }
+  );
 
   return (
     <SchoolGrantPage id="royal-society" language={language}>
@@ -85,6 +28,7 @@ const RoyalSocietyGrantPage = ({ language = "en" }) => {
               name="name"
               value={formData.name}
               onChange={handleInputChange}
+              disabled={formStatus === "sending"}
               required
               placeholder="Enter your full name"
             />
@@ -98,6 +42,7 @@ const RoyalSocietyGrantPage = ({ language = "en" }) => {
               name="school"
               value={formData.school}
               onChange={handleInputChange}
+              disabled={formStatus === "sending"}
               required
               placeholder="Your school's name"
             />
@@ -113,6 +58,7 @@ const RoyalSocietyGrantPage = ({ language = "en" }) => {
               name="email"
               value={formData.email}
               onChange={handleInputChange}
+              disabled={formStatus === "sending"}
               required
               placeholder="your.email@school.edu"
             />
@@ -126,6 +72,7 @@ const RoyalSocietyGrantPage = ({ language = "en" }) => {
               name="role"
               value={formData.role}
               onChange={handleInputChange}
+              disabled={formStatus === "sending"}
               placeholder="e.g., Head of Science, Teacher"
             />
           </div>
@@ -138,6 +85,7 @@ const RoyalSocietyGrantPage = ({ language = "en" }) => {
             name="deadline"
             value={formData.deadline}
             onChange={handleInputChange}
+            disabled={formStatus === "sending"}
           >
             <option value="">Select a deadline...</option>
             <option value="spring-2027">Spring 2027</option>
@@ -154,6 +102,7 @@ const RoyalSocietyGrantPage = ({ language = "en" }) => {
             name="message"
             value={formData.message}
             onChange={handleInputChange}
+            disabled={formStatus === "sending"}
             rows="4"
             placeholder="What subjects do you teach? Have you applied for grants before? Any specific questions?"
           ></textarea>

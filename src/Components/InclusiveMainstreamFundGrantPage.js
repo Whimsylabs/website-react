@@ -1,77 +1,20 @@
-import React, { useState } from "react";
+import React from "react";
 import CampaignEnquiryForm from "./CampaignEnquiryForm";
 import SchoolGrantPage from "./SchoolGrantPage";
-import { sendToCRM, parseFullName } from "../utils/crmWebhook";
+import useGrantEnquiry from "./useGrantEnquiry";
 
 const InclusiveMainstreamFundGrantPage = ({ language = "en" }) => {
-  const [formData, setFormData] = useState({
-    name: "",
-    school: "",
-    email: "",
-    role: "",
-    strategy: "",
-    message: ""
-  });
-  const [formStatus, setFormStatus] = useState("");
-
-  const handleInputChange = (e) => {
-    const { name, value } = e.target;
-    setFormData(prev => ({
-      ...prev,
-      [name]: value
-    }));
-  };
-
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    setFormStatus("sending");
-
-    // Send to CRM (fire-and-forget - don't block form submission)
-    const { first_name, last_name } = parseFullName(formData.name);
-    sendToCRM({
-      form_type: 'partnership',
-      email: formData.email,
-      first_name,
-      last_name,
-      company: formData.school,
-      job_title: formData.role,
-      message: formData.message,
-      metadata: {
-        source: 'imf_grant_page',
-        strategy_status: formData.strategy
-      }
-    });
-
-    try {
-      const response = await fetch("https://api.web3forms.com/submit", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
-        body: JSON.stringify({
-          access_key: "56f94211-0d3e-48a1-a2e0-2d174b945080",
-          name: formData.name,
-          school: formData.school,
-          email: formData.email,
-          role: formData.role,
-          strategy: formData.strategy,
-          message: formData.message,
-          subject: "Inclusive Mainstream Fund - WhimsyLabs Support Request",
-        }),
-      });
-
-      const result = await response.json();
-      if (result.success) {
-        setFormStatus("success");
-        setFormData({ name: "", school: "", email: "", role: "", strategy: "", message: "" });
-      } else {
-        setFormStatus("error");
-      }
-    } catch (error) {
-      setFormStatus("error");
-    }
-  };
+  const { formData, formStatus, handleInputChange, handleSubmit } = useGrantEnquiry(
+    {
+      name: "",
+      school: "",
+      email: "",
+      role: "",
+      strategy: "",
+      message: ""
+    },
+    { source: 'imf_grant_page', subject: "Inclusive Mainstream Fund - WhimsyLabs Support Request", language }
+  );
 
   return (
     <SchoolGrantPage id="inclusive-mainstream-fund" language={language}>
@@ -85,6 +28,7 @@ const InclusiveMainstreamFundGrantPage = ({ language = "en" }) => {
               name="name"
               value={formData.name}
               onChange={handleInputChange}
+              disabled={formStatus === "sending"}
               required
               placeholder="Enter your full name"
             />
@@ -98,6 +42,7 @@ const InclusiveMainstreamFundGrantPage = ({ language = "en" }) => {
               name="school"
               value={formData.school}
               onChange={handleInputChange}
+              disabled={formStatus === "sending"}
               required
               placeholder="Your school's name"
             />
@@ -113,6 +58,7 @@ const InclusiveMainstreamFundGrantPage = ({ language = "en" }) => {
               name="email"
               value={formData.email}
               onChange={handleInputChange}
+              disabled={formStatus === "sending"}
               required
               placeholder="your.email@school.edu"
             />
@@ -126,6 +72,7 @@ const InclusiveMainstreamFundGrantPage = ({ language = "en" }) => {
               name="role"
               value={formData.role}
               onChange={handleInputChange}
+              disabled={formStatus === "sending"}
               placeholder="e.g., SENCO, Head of Science, Headteacher"
             />
           </div>
@@ -138,6 +85,7 @@ const InclusiveMainstreamFundGrantPage = ({ language = "en" }) => {
             name="strategy"
             value={formData.strategy}
             onChange={handleInputChange}
+            disabled={formStatus === "sending"}
           >
             <option value="">Select status...</option>
             <option value="not-started">Not started yet</option>
@@ -153,6 +101,7 @@ const InclusiveMainstreamFundGrantPage = ({ language = "en" }) => {
             name="message"
             value={formData.message}
             onChange={handleInputChange}
+            disabled={formStatus === "sending"}
             rows="4"
             placeholder="Which barriers are you prioritising? Primary or secondary? Any specific questions?"
           ></textarea>

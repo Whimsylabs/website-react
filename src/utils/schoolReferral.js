@@ -5,7 +5,7 @@ const schoolSources = new Set([
   'ai-assessment', 'teacher-demo', 'blog'
 ]);
 
-// Only known route names reach the sheet, CRM and consented analytics.
+// Only known route names reach the sheet and consented analytics.
 export function schoolSource(value, fallback = 'education') {
   return schoolSources.has(value) ? value : fallback;
 }

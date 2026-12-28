@@ -1,5 +1,7 @@
 from playwright.sync_api import sync_playwright
 from pathlib import Path
+from email import policy
+from email.parser import BytesParser
 
 with sync_playwright() as w:
     b=w.chromium.launch(args=['--enable-unsafe-swiftshader','--ignore-gpu-blocklist'])
@@ -7,11 +9,13 @@ with sync_playwright() as w:
     errors=[]; sent=[]
     p.on('pageerror',lambda x: errors.append(str(x)[:200]))
     def respond(route):
-        sent.append(route.request.post_data_json)
+        header = 'Content-Type: ' + route.request.headers['content-type'] + '\r\n\r\n'
+        body = BytesParser(policy=policy.default).parsebytes(header.encode() + route.request.post_data_buffer)
+        sent.append({part.get_param('name', header='content-disposition'): part.get_content() for part in body.iter_parts()})
         route.fulfill(status=200,json={'success':len(sent)!=1})
     # Prevent any request from leaving this test, including if the form URL changes.
     p.route('https://**/*',lambda route: respond(route)
-            if route.request.url=='https://api.web3forms.com/submit' else route.abort())
+            if route.request.url=='https://sheet.example/exec' else route.abort())
     p.goto(Path('preview/bett/tour/index.html').absolute().as_uri())
     assert not p.locator('#scene canvas').count()
     p.click('#load')
@@ -71,6 +75,7 @@ with sync_playwright() as w:
                 p.locator('button[type=submit]').click()
             p.wait_for_selector('#receipt:text("Thank you")')
             p.keyboard.press('Escape')
+    assert all(i['formType']=='general' and i['source']=='bett_sm72' for i in sent)
     assert [i['programme'] for i in sent]==['safe','safe','schools']
     assert '45' in sent[-1]['message'] and 'Process' not in sent[-1]['message']
     print('clicks, videos and intercepted submissions OK',flush=True)

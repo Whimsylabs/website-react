@@ -10,7 +10,7 @@ export default function PracticalEmailSignup({ language }) {
   const copy = copyByLanguage[language] || copyByLanguage.en;
   const [status, setStatus] = useState('idle');
   const pending = useRef(false);
-  const complete = status === 'subscribed' || status === 'received';
+  const complete = status === 'received';
 
   async function subscribe(event) {
     event.preventDefault();

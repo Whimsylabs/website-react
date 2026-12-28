@@ -13,8 +13,9 @@ await Promise.all([file,site].map(dir=>mkdir(dir,{recursive:true})))
 const publish=process.argv.includes('--site')
 const target='../../public/bett-stand'
 if(publish)await mkdir(target,{recursive:true})
-const {publicAccessKey:key}=JSON.parse(await read('../../src/utils/campaignForm.json'))
-if(!key)throw new Error('Configure the Bett form before building the tour')
+// The site build supplies its own endpoint. Local preview configuration must
+// never be written to the tracked public copy of the stand.
+const previewUrl=process.env.REACT_APP_FORM_SCRIPT_URL||''
 const encode=async(src,quality,width)=>{
   const img=await loadImage(src)
   const w=width||img.width
@@ -77,7 +78,7 @@ for(const offline of [true,false]){
   const code=((offline?license:'')+entry.text).replace(/<\/script/gi,'<\\/script')
   const vars=Object.fromEntries(Object.entries(resources).map(([id,[name,type,bytes]])=>[id,offline?uri(type,bytes):name]))
   const {hall,lab,titration,detail}=vars
-  const payload=JSON.stringify({key,hall,detail,...(offline?{lab,titration}:hosted)}).replaceAll('<','\\u003c')
+  const payload=JSON.stringify({sheetUrl:previewUrl,hall,detail,...(offline?{lab,titration}:hosted)}).replaceAll('<','\\u003c')
   const html=template.replace(/{{(\w+)}}/g,(_,key)=>vars[key])
     .replace('<!--robots-->',offline||publish?'<meta name="robots" content="noindex">':'')
     .replace('<!--scripts-->',()=>'<script type="application/json" id="data">'+payload+'</script>'+
@@ -85,7 +86,10 @@ for(const offline of [true,false]){
   await writeFile((offline?file:site)+'/index.html',html)
   if(offline)console.log('Single file',Buffer.byteLength(html),'bytes')
   else {
-    if(publish)await writeFile(target+'/visit.html',html)
+    if(publish){
+      const published=html.replace(payload,()=>JSON.stringify({sheetUrl:'__BETT_SHEET_URL__',hall,detail,...hosted}).replaceAll('<','\\u003c'))
+      await writeFile(target+'/visit.html',published)
+    }
     const images=resources.fallback[2].length+resources.ufi[2].length+resources.logo[2].length
     console.log('Guide with images (gzip)',images+gzipSync(html).length,'bytes')
     console.log('3D on demand (gzip)',gzipSync(chunk).length,'bytes')

@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 
 // Static pages cannot handle a native submission. Until React attaches the
-// campaign's Web3Forms handler, offer email without collecting any details.
+// campaign's Sheets handler, offer email without collecting any details.
 export default function CampaignEnquiryForm({ className, onSubmit, children }) {
   const [ready, setReady] = useState(false);
   useEffect(() => setReady(true), []);

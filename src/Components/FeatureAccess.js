@@ -28,7 +28,7 @@ export default function FeatureAccess({ language, copy, plan, select }) {
       await submitWebsiteEnquiry({
         ...fields, message, source: 'features', preferredContact: 'email'
       }, {
-        formType: 'general', crmType: 'contact',
+        formType: 'general',
         metadata: { enquiry, language, referral: 'features', audience: 'education' }
       });
       setSent(previous => ({ ...previous, [plan]: true }));
