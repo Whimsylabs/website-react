@@ -1,6 +1,6 @@
 /* Privacy Page Styles */
 .privacy-page {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(#bce9fa, #e9e5ff 720px);
   min-height: 100vh;
   padding: 2rem 0;
 }
@@ -168,7 +168,7 @@
 
 .dpa-download-btn {
   display: inline-block;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(#bce9fa, #e9e5ff 720px);
   color: white !important;
   padding: 0.75rem 1.5rem;
   border-radius: 8px;
@@ -273,7 +273,7 @@
   width: 36px;
   height: 36px;
   min-width: 36px;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(#bce9fa, #e9e5ff 720px);
   color: white;
   border-radius: 50%;
   font-weight: 700;

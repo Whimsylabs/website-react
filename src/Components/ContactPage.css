@@ -1,5 +1,6 @@
 #contact-page-background {
-  background: linear-gradient(135deg, #dabeff 0%, #95CEF6 100%);
+  position: relative;
+  background: #211a65;
   min-height: 100vh;
   width: 100%;
   padding: 2rem 0;
@@ -408,4 +409,19 @@ fieldset.form-group legend {
   .testimonial-quote {
     font-size: 1rem;
   }
+}
+
+.contact-desk { position: relative; display: grid; grid-template-columns: 36% minmax(0,1fr); gap: 5%; align-items: start; }
+.contact-desk .contact-header-container { padding-top: 44px; }
+.contact-desk .contact-header-container :is(h1,p) { color: white; text-align: left; }
+.contact-desk .contact-header-container h1 { font-size: clamp(34px,4vw,56px); }
+.contact-desk .contact-header-container img { display: block; width: min(230px,65%); margin: 22px auto; }
+.contact-links a { display: block; color: #bce9fa; text-align: left; padding: 8px 0; font-weight: bold; }
+.contact-paper { padding: clamp(12px,2vw,30px); border-radius: 26px; background: #eef0ff; overflow-wrap: anywhere; }
+.contact-paper .contact-alternative { margin-top: 24px; }
+@media(max-width: 880px) {
+  .contact-desk { grid-template-columns: 100%; gap: 0; }
+  .contact-desk .contact-header-container { padding: 0; }
+  .contact-desk .contact-header-container img { display: none; }
+  .contact-paper .contact-form-container { padding: 16px; }
 }

@@ -18,7 +18,7 @@ const Partners = () => {
                 aria-label="Visit Edinburgh Innovations"
               >
                 <img
-                  src="https://edinburgh-innovations.ed.ac.uk/assets/img/logo/EI.png?v=1"
+                  src="/images/edinburgh-innovations.png"
                   className="img-fluid"
                   alt="Edinburgh Innovations logo"
                 />

@@ -122,7 +122,9 @@ function pageFiles(route, language, component, schoolRoutes) {
     'src/Components/LaunchPages.js', 'src/i18n/launch.json', 'src/i18n/students.json', 'src/i18n/virtualMicroscope.json');
   if (route === '/features') files.push('src/i18n/featureTour.json', 'src/i18n/featureLab.json',
     'src/Components/FeatureTrial.js', 'src/Components/FeatureAccess.js', 'src/Components/FeatureEvidence.js', 'src/Components/FeatureBench.js');
-  if (route === '/educators') files.push('src/i18n/educators.json');
+  if (route === '/educators') files.push('src/i18n/educators.json', 'src/i18n/students.json');
+  if (route === '/faq' || route.startsWith('/grants')) files.push('src/i18n/guideTools.json');
+  if (route === '/faq') files.push('src/Components/FAQ.js', 'src/data/faqData.js');
   if (route === '/faq' || route === '/contact') files.push('src/i18n' + route + '/' + locale + '.js');
   if (route.startsWith('/grants')) files.push('src/data/grantMetadata.js');
   if (route === '/blog') files.push('src/i18n/blogPostSlugs.json');

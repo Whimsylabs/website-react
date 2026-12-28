@@ -1,3 +1,5 @@
+import BettDoodles from './BettDoodles';
+import launch from '../i18n/launch.json';
 import React, { useEffect, useState } from 'react';
 import Header from './Header';
 import Footer from './Footer';
@@ -129,11 +131,18 @@ const ContactPage = ({ language = 'en' }) => {
       </PageHead>
       <Header currentLang={language} />
       <div id="contact-page-background" className="page-content">
-        <div id="main-content" className="container">
+        <BettDoodles />
+        <div id="main-content" className="container contact-desk">
           <div className="contact-header-container">
             <h1 className="contact-main-heading">{heading}</h1>
             <p className="contact-subheading">{intro}</p>
+            <img src="/images/cat_beaker.png" alt="" />
+            <div className="contact-links">
+              <a href={getLocalizedPath('/faq/', language)}>{t('faq.title').split('|')[0]} →</a>
+              <a href={getLocalizedPath('/free-labs/', language)}>{launch[language].free} →</a>
+            </div>
           </div>
+          <div className="contact-paper">
           {ready && !direct && !formSubmitted && (
             <div className="contact-form-selector">
               {['trial', 'general'].map(form => (
@@ -325,6 +334,7 @@ const ContactPage = ({ language = 'en' }) => {
           <div className="contact-alternative">
             <h2>{ready ? copy.emailDirectly : copy.formUnavailable}</h2>
             <p>{copy.reachOut} <a href="mailto:inquiries@whimsylabs.ai">inquiries@whimsylabs.ai</a></p>
+          </div>
           </div>
         </div>
       </div>

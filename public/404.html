@@ -126,7 +126,24 @@
           if (loader) loader.style.display = 'none';
           if (redirectText) redirectText.style.display = 'none';
           if (manualRedirect) manualRedirect.style.display = 'none';
-          if (errorMessage) errorMessage.style.display = 'block';
+          if (errorMessage) {
+            var locale = location.pathname.split('/')[1];
+            var messages = {
+              es: ['Página no encontrada', 'Inicio', 'Laboratorios gratuitos', 'Contacto'],
+              fr: ['Page introuvable', 'Accueil', 'Laboratoires gratuits', 'Contact'],
+              de: ['Seite nicht gefunden', 'Startseite', 'Kostenlose Labore', 'Kontakt'],
+              jp: ['ページが見つかりません', 'ホーム', '無料の実験室', 'お問い合わせ']
+            };
+            if (Object.prototype.hasOwnProperty.call(messages, locale)) {
+              errorMessage.lang = locale === 'jp' ? 'ja' : locale;
+              errorMessage.querySelector('h2').textContent = messages[locale][0];
+              errorMessage.querySelectorAll('a').forEach(function (link, i) {
+                link.href = '/' + locale + link.getAttribute('href');
+                link.textContent = messages[locale][i + 1];
+              });
+            }
+            errorMessage.style.display = 'block';
+          }
         }
         
         if (document.readyState === 'loading') {
@@ -185,6 +202,15 @@
         color: white;
         text-decoration: underline;
       }
+    body { box-sizing: border-box; background: radial-gradient(ellipse at bottom, #48329a, #211a65 60%, #191834); }
+      .lost { display: flex; justify-content: center; align-items: center; font-size: min(28vw,190px); font-weight: 900; color: #bce9fa; }
+      .lost img { width: min(32vw,200px); }
+      #error-message { padding-bottom: 120px; }
+      #error-message h2 { font-size: clamp(26px,4vw,42px); }
+      #error-message nav { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+      #error-message a { padding: 14px 22px; color: #211a65; font-weight: bold; background: #bce9fa; border-radius: 36px; text-decoration: none; }
+      #error-message a:nth-child(2) { background: #ffcf7b; }
+      #error-message a:hover { text-decoration: underline; }
     </style>
 </head>
 <body>
@@ -193,9 +219,9 @@
       <h1>WhimsyLabs</h1>
       <div class="loader" id="loader"></div>
       <div id="error-message" style="display: none;">
-        <h2>Page Not Found</h2>
-        <p>Sorry, the page you're looking for doesn't exist.</p>
-        <p><a href="/" style="color: white; text-decoration: underline;">Return to Home</a></p>
+        <div class="lost"><span>4</span><img src="/images/cat_beaker.png" alt="0"><span>4</span></div>
+        <h2>Page not found</h2>
+        <nav><a href="/">Home</a><a href="/free-labs/">Free virtual labs</a><a href="/contact/">Contact us</a></nav>
       </div>
       <p id="redirect-text">Redirecting you to the correct page...</p>
       <p id="manual-redirect" style="margin-top: 15px; font-size: 14px; opacity: 0.8;">If you're not redirected automatically, <a href="/" style="color: white;">click here to go to the homepage</a>.</p>

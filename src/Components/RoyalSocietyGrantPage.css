@@ -1,121 +1,5 @@
 /* Royal Society Grant Page Styles */
 
-/* Hero Section */
-.rsg-hero-section {
-  background-color: #2C2170;
-  background-image: linear-gradient(to bottom, #1f1968 0%, #2C2170 100%);
-  color: white;
-  padding: 4rem 0 6rem 0;
-  min-height: 60vh;
-  display: flex;
-  align-items: center;
-  position: relative;
-  overflow: visible;
-}
-
-.rsg-hero-bg {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 5px;
-  background-repeat: repeat;
-  background-size: auto;
-  opacity: 0.5;
-  pointer-events: none;
-  z-index: 0;
-  mask-image: linear-gradient(to bottom,
-      transparent 0%,
-      black 25%,
-      black 60%,
-      transparent 100%);
-  -webkit-mask-image: linear-gradient(to bottom,
-      transparent 0%,
-      black 25%,
-      black 60%,
-      transparent 100%);
-}
-
-.rsg-hero-section::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: linear-gradient(to bottom,
-    rgba(0, 0, 0, 0.3) 0%,
-    rgba(0, 0, 0, 0) 30%,
-    rgba(0, 0, 0, 0) 70%,
-    rgba(0, 0, 0, 0.3) 100%);
-  pointer-events: none;
-  z-index: 0;
-}
-
-.rsg-hero-section .container {
-  position: relative;
-  z-index: 10;
-}
-
-.rsg-hero-content {
-  max-width: 1200px;
-  margin: 0 auto;
-  text-align: center;
-  padding: 0 1rem;
-}
-
-.rsg-hero-title {
-  font-size: 3rem;
-  font-weight: bold;
-  margin-bottom: 1rem;
-  color: #dabeff;
-  text-transform: uppercase;
-  text-align: center;
-  width: 100%;
-  word-break: keep-all;
-  overflow-wrap: normal;
-  hyphens: none;
-}
-
-.rsg-hero-subtitle {
-  font-size: 1.5rem;
-  margin-bottom: 2rem;
-  color: #95CEF6;
-  max-width: 700px;
-  margin-left: auto;
-  margin-right: auto;
-}
-
-.rsg-hero-badges {
-  display: flex;
-  justify-content: center;
-  gap: 1rem;
-  flex-wrap: wrap;
-  margin-bottom: 2rem;
-}
-
-.rsg-badge {
-  background: rgba(255, 255, 255, 0.15);
-  backdrop-filter: blur(10px);
-  padding: 0.75rem 1.5rem;
-  border-radius: 25px;
-  border: 1px solid rgba(218, 190, 255, 0.3);
-  font-size: 1rem;
-  color: white;
-  font-weight: 500;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-.rsg-badge:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 15px rgba(218, 190, 255, 0.3);
-}
-
-.rsg-badge-primary {
-  background: rgba(218, 190, 255, 0.25);
-  border-color: rgba(218, 190, 255, 0.5);
-}
-
 .rsg-hero-ctas {
   display: flex;
   justify-content: center;
@@ -163,46 +47,6 @@
 .rsg-cta-secondary:hover {
   background: #f8f9fa;
   color: #1f1968;
-}
-
-/* Wave Divider */
-.rsg-wave-divider {
-  position: absolute;
-  bottom: 1px;
-  left: 0;
-  width: 100%;
-  overflow: hidden;
-  line-height: 0;
-  z-index: 3;
-  pointer-events: none;
-}
-
-.rsg-wave-divider svg {
-  position: relative;
-  display: block;
-  width: calc(100% + 1.3px);
-  height: 80px;
-  transform: scaleY(-1);
-}
-
-.rsg-wave-divider svg path {
-  animation: rsg-wave-ripple 8s ease-in-out infinite;
-  transform-origin: center;
-}
-
-@keyframes rsg-wave-ripple {
-  0%, 100% {
-    d: path("M0,0 C150,80 350,0 600,50 C850,100 1050,20 1200,80 L1200,120 L0,120 Z");
-  }
-  25% {
-    d: path("M0,20 C150,60 350,30 600,70 C850,80 1050,40 1200,60 L1200,120 L0,120 Z");
-  }
-  50% {
-    d: path("M0,40 C150,90 350,10 600,60 C850,110 1050,30 1200,90 L1200,120 L0,120 Z");
-  }
-  75% {
-    d: path("M0,10 C150,70 350,40 600,80 C850,70 1050,50 1200,50 L1200,120 L0,120 Z");
-  }
 }
 
 /* About Section */
@@ -745,26 +589,8 @@
 }
 
 @media (max-width: 768px) {
-  .rsg-hero-section {
-    padding: 3rem 0 6rem 0;
-    min-height: auto;
-  }
-
-  .rsg-hero-title {
-    font-size: 2rem;
-  }
-
-  .rsg-hero-subtitle {
-    font-size: 1.2rem;
-  }
-
   .rsg-wave-divider svg {
     height: 50px;
-  }
-
-  .rsg-hero-badges {
-    flex-direction: column;
-    align-items: center;
   }
 
   .rsg-hero-ctas {
@@ -843,14 +669,6 @@
 }
 
 @media (max-width: 480px) {
-  .rsg-hero-section {
-    padding: 2rem 0 8rem 0;
-  }
-
-  .rsg-hero-title {
-    font-size: 1.6rem;
-  }
-
   .rsg-badge {
     font-size: 0.85rem;
     padding: 0.5rem 1rem;

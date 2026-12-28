@@ -1,3 +1,4 @@
+import GuideHero, { JumpList } from './GuideHero';
 import React from 'react';
 import Header from './Header';
 import Footer from './Footer';
@@ -18,15 +19,16 @@ const DataSecurityPage = ({ t, currentLang, language }) => {
       </PageHead>
       <Header currentLang={language} />
       
+      <GuideHero language={currentLang} title={t('dataSecurity.heroTitle')}
+        intro={t('dataSecurity.heroSubtitle')}
+        side={<JumpList links={[
+          ['collection', t('dataSecurity.collectTitle')],
+          ['sub-processors', t('privacy.sections.sharing.providers.title')],
+          ['architecture', t('dataSecurity.architectureTitle')],
+          ['rights', t('dataSecurity.rightsTitle')]
+        ]} />} />
       <div id="security-tiled-background" className="page-content">
-        <div id="main-content" className="container py-5">
-          {/* Hero Header */}
-          <div className="security-header-container">
-            <div className="security-badge">🛡️ {t('dataSecurity.badge')}</div>
-            <h1 className="security-main-heading">{t('dataSecurity.heroTitle')}</h1>
-            <p className="security-subheading">{t('dataSecurity.heroSubtitle')}</p>
-          </div>
-
+        <div className="container py-5">
           {/* Key Commitments */}
           <div className="security-content-container">
             <h2 className="security-section-heading">{t('dataSecurity.commitmentsTitle')}</h2>
@@ -101,7 +103,7 @@ const DataSecurityPage = ({ t, currentLang, language }) => {
 
           {/* What We Collect */}
           <div className="security-content-container">
-            <h2 className="security-section-heading">{t('dataSecurity.collectTitle')}</h2>
+            <h2 id="collection" className="security-section-heading">{t('dataSecurity.collectTitle')}</h2>
             <p className="section-intro">{t('dataSecurity.collectIntro')}</p>
             
             <div className="data-table-container">
@@ -165,7 +167,7 @@ const DataSecurityPage = ({ t, currentLang, language }) => {
 
           {/* Security Architecture */}
           <div className="security-content-container">
-            <h2 className="security-section-heading">{t('dataSecurity.architectureTitle')}</h2>
+            <h2 id="architecture" className="security-section-heading">{t('dataSecurity.architectureTitle')}</h2>
             <div className="architecture-grid">
               <div className="arch-item">
                 <span className="arch-icon">🔐</span>
@@ -244,7 +246,7 @@ const DataSecurityPage = ({ t, currentLang, language }) => {
 
           {/* Your Rights */}
           <div className="security-content-container">
-            <h2 className="security-section-heading">{t('dataSecurity.rightsTitle')}</h2>
+            <h2 id="rights" className="security-section-heading">{t('dataSecurity.rightsTitle')}</h2>
             <div className="rights-grid">
               <div className="right-card">
                 <h3>📤 {t('dataSecurity.exportTitle')}</h3>

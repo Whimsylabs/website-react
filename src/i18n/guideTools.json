@@ -1,0 +1,57 @@
+{
+  "en": {
+    "search": "Search questions and answers",
+    "clear": "Clear search",
+    "empty": "No matches. Try a shorter phrase.",
+    "plan": "Funding checklist",
+    "checks": [
+      "I’ve checked who can apply.",
+      "I’ve checked the deadline for this round.",
+      "I’ve confirmed which costs the fund covers."
+    ]
+  },
+  "es": {
+    "search": "Buscar en preguntas y respuestas",
+    "clear": "Borrar búsqueda",
+    "empty": "Sin resultados. Prueba con menos palabras.",
+    "plan": "Antes de solicitar",
+    "checks": [
+      "He comprobado quién puede solicitar la ayuda.",
+      "He revisado el plazo de esta convocatoria.",
+      "He confirmado los gastos cubiertos."
+    ]
+  },
+  "fr": {
+    "search": "Rechercher dans les questions et réponses",
+    "clear": "Effacer",
+    "empty": "Aucun résultat. Essayez moins de mots.",
+    "plan": "Avant de postuler",
+    "checks": [
+      "J’ai vérifié les critères d’admissibilité.",
+      "J’ai vérifié la date limite du dossier.",
+      "J’ai confirmé les dépenses couvertes."
+    ]
+  },
+  "de": {
+    "search": "Fragen und Antworten durchsuchen",
+    "clear": "Suche löschen",
+    "empty": "Keine Treffer. Versuchen Sie es mit weniger Wörtern.",
+    "plan": "Vor dem Antrag",
+    "checks": [
+      "Ich habe die Teilnahmebedingungen geprüft.",
+      "Ich habe die aktuelle Frist geprüft.",
+      "Ich habe die förderfähigen Kosten geklärt."
+    ]
+  },
+  "jp": {
+    "search": "質問と回答を検索",
+    "clear": "検索をクリア",
+    "empty": "該当なし。短い言葉で検索してください。",
+    "plan": "申請前の確認",
+    "checks": [
+      "応募資格を確認しました。",
+      "今回の締切を確認しました。",
+      "対象経費を確認しました。"
+    ]
+  }
+}

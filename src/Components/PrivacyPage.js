@@ -1,3 +1,4 @@
+import GuideHero, { JumpList } from './GuideHero';
 import React from 'react';
 import Header from './Header';
 import Footer from './Footer';
@@ -17,18 +18,17 @@ const PrivacyPage = ({ t, currentLang, language }) => {
         <meta name="keywords" content="WhimsyLabs privacy policy, data protection, GDPR compliance, COPPA compliance, student data privacy, educational software privacy, DPA" />
       </PageHead>
       <Header currentLang={language} />
-      <div id="main-content" className="privacy-page">
+      <GuideHero language={currentLang} title={t('privacy.title').split('|')[0].trim()}
+        intro={<>{t('privacy.subtitle')}<br /><small>{t('privacy.lastUpdated')} · July 2025</small></>}
+        side={<JumpList links={[
+          ['students', t('privacy.studentPrivacy.title')],
+          ['deletion', t('privacy.schoolDeletion.title')],
+          ['sharing', t('privacy.sections.sharing.title')],
+          ['rights', t('privacy.sections.rights.title')],
+          ['retention', t('privacy.sections.retention.title')]
+        ]} />} />
+      <div className="privacy-page">
         <div className="container py-5">
-          <div className="privacy-header">
-            <h1 className="privacy-title">{t('privacy.title')}</h1>
-            <p className="privacy-subtitle">
-              {t('privacy.subtitle')}
-            </p>
-            <p className="privacy-last-updated">
-              <strong>{t('privacy.lastUpdated')}:</strong> July 2025
-            </p>
-          </div>
-
           {/* Trust Badges Section */}
           <div className="trust-badges-container">
             <div className="trust-badge">
@@ -87,7 +87,7 @@ const PrivacyPage = ({ t, currentLang, language }) => {
 
             {/* Student Data Privacy Commitment */}
             <section className="privacy-section student-privacy-section">
-              <h2>🎓 {t('privacy.studentPrivacy.title')}</h2>
+              <h2 id="students">🎓 {t('privacy.studentPrivacy.title')}</h2>
               
               <div className="commitment-highlight">
                 <p className="commitment-statement">{t('privacy.studentPrivacy.commitment')}</p>
@@ -121,7 +121,7 @@ const PrivacyPage = ({ t, currentLang, language }) => {
 
             {/* School Data Deletion Requests */}
             <section className="privacy-section deletion-section">
-              <h2>🗑️ {t('privacy.schoolDeletion.title')}</h2>
+              <h2 id="deletion">🗑️ {t('privacy.schoolDeletion.title')}</h2>
               <p>{t('privacy.schoolDeletion.intro')}</p>
               
               <div className="deletion-process">
@@ -217,7 +217,7 @@ const PrivacyPage = ({ t, currentLang, language }) => {
             </section>
 
             <section className="privacy-section">
-              <h2>3. {t('privacy.sections.sharing.title')}</h2>
+              <h2 id="sharing">3. {t('privacy.sections.sharing.title')}</h2>
               
               <p>
                 {t('privacy.sections.sharing.intro')}
@@ -256,7 +256,7 @@ const PrivacyPage = ({ t, currentLang, language }) => {
             </section>
 
             <section className="privacy-section">
-              <h2>5. {t('privacy.sections.rights.title')}</h2>
+              <h2 id="rights">5. {t('privacy.sections.rights.title')}</h2>
               
               <p>
                 {t('privacy.sections.rights.intro')}
@@ -314,7 +314,7 @@ const PrivacyPage = ({ t, currentLang, language }) => {
             </section>
 
             <section className="privacy-section">
-              <h2>8. {t('privacy.sections.retention.title')}</h2>
+              <h2 id="retention">8. {t('privacy.sections.retention.title')}</h2>
               
               <p>
                 {t('privacy.sections.retention.intro')}

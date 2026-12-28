@@ -1,3 +1,4 @@
+import guideTools from '../i18n/guideTools.json';
 import React, { useEffect, useState } from "react";
 import "./FAQ.css";
 import { faqCategories } from "../data/faqData";
@@ -10,9 +11,14 @@ const originalCategories = Object.entries(faqCategories);
 const questionIndices = new Map(Object.values(faqCategories).flat()
   .map((item, index) => [item.question, index]));
 
-const FAQ = ({ t, currentLang }) => {
+const normalise = text => text.replace(/<[^>]*>/g, ' ').normalize('NFD')
+  .replace(/[\u0300-\u036f]/g, '').toLowerCase();
 
-  
+const FAQ = ({ currentLang }) => {
+  const [query, setQuery] = useState('');
+  const labels = guideTools[currentLang] || guideTools.en;
+  const terms = normalise(query).trim().split(/\s+/);
+
   // Initialize with no indices active (all collapsed)
   const [activeIndices, setActiveIndices] = useState([]);
   const [interactive, setInteractive] = useState(false);
@@ -53,18 +59,37 @@ const FAQ = ({ t, currentLang }) => {
     ? [practicals, ...sections.filter(section => section !== practicals)]
     : sections;
 
+  const results = displaySections.map(({ category, items, originalName, originals }, i) => ({
+    category,
+    id: originalName === schoolPracticals ? 'school-practicals' : 'faq-topic-' + i,
+    matches: items.map((item, index) => ({ item, question: originals[index].question }))
+      .filter(({ item }) => {
+        const text = normalise([category, item.question, item.answer].join(' '));
+        return terms.every(term => text.includes(term));
+      })
+  })).filter(section => section.matches.length);
+  const count = results.reduce((sum, section) => sum + section.matches.length, 0);
+
   return (
     <section className="faq-section" aria-labelledby="faq-heading">
-      <h2 id="faq-heading" className="faq-heading">
-        {t('faq.heading') || 'Virtual Science Lab: Frequently Asked Questions'}
-      </h2>
-      <div className="faq-container">
-        {displaySections.map(
-          ({ category, items, originalName, originals }) => (
-            <div key={originalName} className="faq-category" id={originalName === schoolPracticals ? "school-practicals" : undefined}>
+      <h2 id="faq-heading" className="faq-heading">{labels.search}</h2>
+      {interactive && <div className="faq-search" role="search">
+        <input type="search" aria-labelledby="faq-heading" value={query}
+          onChange={e => setQuery(e.target.value)} />
+        <button type="button" onClick={() => setQuery('')}>{labels.clear}</button>
+        <output>{count ? count + ' / ' + questionIndices.size : labels.empty}</output>
+      </div>}
+      <div className="faq-layout">
+        <div className="faq-topics">
+          {results.map(({ id, category, matches }) =>
+            <a href={'#' + id} key={id}>{category} <span>{matches.length}</span></a>)}
+        </div>
+        <div className="faq-container">
+        {results.map(
+          ({ category, matches, id }) => (
+            <div key={id} className="faq-category" id={id}>
               <h3 className="faq-category-heading">{category}</h3>
-              {items.map((item, index) => {
-                const question = originals[index].question;
+              {matches.map(({ item, question }) => {
                 const globalIndex = questionIndices.get(question);
 
                 return (
@@ -96,7 +121,7 @@ const FAQ = ({ t, currentLang }) => {
                       itemProp="acceptedAnswer"
                       style={{
                         maxHeight: activeIndices.includes(globalIndex)
-                          ? "1000px"
+                          ? "none"
                           : "0",
                       }}
                     >
@@ -112,6 +137,8 @@ const FAQ = ({ t, currentLang }) => {
             </div>
           )
         )}
+      </div>
+
       </div>
 
       {/* Citations Section */}

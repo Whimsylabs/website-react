@@ -1,28 +1,39 @@
 import React from "react";
 import Header from "./Header";
 import Footer from "./Footer";
-import BubbleContainer from "./BubbleContainer";
+import GuideHero from './GuideHero';
 import { getLocalizedPath } from "../i18n";
 import "./SendSciencePage.css";
 
+const adjustments = [
+  ['Controls', 'microscopy', 'Can you focus a slide?', 'Try the focus controls with the pupil’s preferred input device. Ask which movement feels easiest to repeat.'],
+  ['Pace', 'water-displacement', 'How much water moved?', 'Pause after the first reading. Let the pupil decide when to drop the rock and take the second reading.'],
+  ['Instructions', 'virtual-kidney-dissection', 'Where is the cortex?', 'Give one prompt at a time. Open the kidney together, then ask the pupil to find the outer layer.']
+];
+
 const SendSciencePage = ({ language }) => {
+  const [choice, choose] = React.useState(0);
+  const [, route, question, prompt] = adjustments[choice];
   return (
-    <main className="container-fluid text-center p-0">
+    <main className="container-fluid text-center p-0" lang="en">
       <Header language={language} />
 
-      <BubbleContainer>
-        <section id="main-content" className="send-hero">
-          <h1>Accessible Science Practicals for SEND Students</h1>
-          <p className="send-hero-sub">
-            Give pupils time to try one step, practise it again and show you
-            how they did it. Start with an adjustment that matters to a pupil
-            in your class.
-          </p>
-          <a href={getLocalizedPath("/contact/", language)} className="send-cta-button">
-            Book a Demo for Your SEND Department
-          </a>
-        </section>
-      </BubbleContainer>
+      <GuideHero language={language} title="Accessible Science Practicals for SEND Students"
+        intro="Give pupils time to try one step, practise it again and show you how they did it. Start with an adjustment that matters to a pupil in your class."
+        side={<div className="guide-panel">
+          <strong>What gets in the way?</strong>
+          <div className="guide-options">
+            {adjustments.map(([label], i) => <button type="button" key={label}
+              onClick={() => choose(i)} aria-pressed={choice === i}>{label}</button>)}
+          </div>
+          <div aria-live="polite">
+            <p>{prompt}</p>
+            <a href={getLocalizedPath('/students/' + route + '/', language)}>{question} →</a>
+          </div>
+        </div>}>
+        <a href="#adjustments">Plan an adjustment ↓</a>
+        <a href={getLocalizedPath("/contact/", language)}>Book a SEND demo →</a>
+      </GuideHero>
 
       <section className="send-content" aria-label="Accessible science practicals for SEND students">
         {/* Barriers */}
@@ -44,11 +55,10 @@ const SendSciencePage = ({ language }) => {
             </p>
           </div>
           <div className="send-image">
-            <img
-              src="/images/microscope.webp"
-              alt="Adjusting the focus of a simulated microscope in the WhimsyLabs virtual lab"
-              loading="lazy"
-            />
+            <a href={getLocalizedPath('/virtual-microscope/', language)}>
+              <img src="/labs/microscopy/preview.webp" alt="Virtual microscope practical" />
+              Try the focus controls →
+            </a>
           </div>
         </div>
 
@@ -81,20 +91,25 @@ const SendSciencePage = ({ language }) => {
 
         {/* Accessibility features */}
         <div className="send-features">
-          <h2>Which adjustments should we try with a pupil?</h2>
+          <h2 id="adjustments">Which adjustments should we try with a pupil?</h2>
+          <p>Model one step, give the pupil a prompt, then take the prompt away when they can do it independently.
+            See the <a href="https://educationendowmentfoundation.org.uk/education-evidence/inclusive-teaching/schools/universal-approaches">Education Endowment Foundation’s guidance on scaffolding</a>.</p>
           <p>Start with a short practical on the device the pupil normally uses.</p>
           <ul className="send-features-list">
             <li>
               <strong>Controls.</strong> Can the pupil pick up, move and release
-              apparatus comfortably using their usual input device?
+              apparatus comfortably using their usual input device?{" "}
+              <a href={getLocalizedPath("/students/microscopy/", language)}>Try focusing a slide</a>.
             </li>
             <li>
               <strong>Instructions.</strong> Check the text size and any audio
-              prompts together before starting the task.
+              prompts together before starting the task.{" "}
+              <a href={getLocalizedPath("/students/virtual-kidney-dissection/", language)}>Explore the kidney</a>.
             </li>
             <li>
               <strong>Pace.</strong> Allow time to repeat a step and ask which
-              parts still need a demonstration.
+              parts still need a demonstration.{" "}
+              <a href={getLocalizedPath("/students/water-displacement/", language)}>Measure water displacement</a>.
             </li>
             <li>
               <strong>Transfer.</strong> Check the same skill at the physical
