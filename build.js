@@ -1293,8 +1293,7 @@ async function generatePageHTML(route, data = {}) {
 
         console.log(`✅ Loaded ${props.posts.length} posts for blog listing in ${language}`);
       } catch (postsError) {
-        console.warn(`⚠️ Could not load posts for blog listing:`, postsError.message);
-        props.posts = [];
+        throw new Error(`Cannot render ${route}: ${postsError.message}`);
       }
     }
 
@@ -1307,33 +1306,18 @@ async function generatePageHTML(route, data = {}) {
       props.dateModified = data.dateModified;
       
       // SSR: Render blog content to HTML string
-      try {
-        const ReactDOMServer = require('react-dom/server');
-        const language = data.language || 'en';
-        
-        const postId = blogSlugToPostId[data.slug];
-        if (postId) {
-          const postModule = loadArticle(postId, language);
-          if (postModule && postModule.content) {
-            // Keep React's text boundaries, including explicit spaces around links.
-            // These article bodies are hydrated when the page loads.
-            const contentHtml = ReactDOMServer.renderToString(postModule.content);
-            props.content = contentHtml;
-            // Expose the rendered article to the metadata injector so the
-            // BlogPosting schema can report a real wordCount/reading time
-            data.contentHtml = contentHtml;
+      const ReactDOMServer = require('react-dom/server');
+      const language = data.language || 'en';
+      const postId = blogSlugToPostId[data.slug];
+      const article = postId && loadArticle(postId, language);
+      if (!article?.content) throw new Error(`Missing article for ${route}`);
 
-            // Also use translated title if available
-            if (postModule.title) {
-              props.title = postModule.title;
-            }
-            
-            console.log(`✅ SSR rendered ${language} content for ${data.slug}`);
-          }
-        }
-      } catch (ssrError) {
-        console.warn(`⚠️ Could not SSR blog content for ${data.slug}:`, ssrError.message);
-      }
+      // The rendered body supplies both the initial view and schema word count.
+      // Fail here instead of publishing a permanent loading message.
+      props.content = ReactDOMServer.renderToString(article.content);
+      if (!props.content.trim()) throw new Error(`Empty article for ${route}`);
+      data.contentHtml = props.content;
+      if (article.title) props.title = article.title;
     }
 
     // Generate complete metadata (after blog content SSR so schema markup can
@@ -1405,7 +1389,7 @@ async function generatePageHTML(route, data = {}) {
         // Set initial route and language for React Router
         window.__INITIAL_ROUTE__ = "${route}";
         window.__INITIAL_LANGUAGE__ = "${currentLang}";
-        ${props.posts ? `window.__INITIAL_POSTS__ = ${JSON.stringify(props.posts)};` : ''}
+        ${props.posts ? `window.__INITIAL_POSTS__ = ${JSON.stringify(props.posts).replace(/</g, '\\u003c')};` : ''}
     </script>
 </head>
 <body>

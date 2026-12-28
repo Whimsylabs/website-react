@@ -40,6 +40,12 @@ WhimsyLabs is a React-based multilingual website for a virtual laboratory softwa
 
 ## Architecture Overview
 
+### Free GitHub Pages hosting
+
+This is a static multi-page application (MPA) on the free GitHub Pages plan. GitHub Pages performs zero server-side calculations at request time. Build each route and locale as a real HTML file in CI. React can hydrate the HTML, render interactive controls and perform calculations in the browser. Build-time React rendering is available.
+
+When implementing or reviewing a change, assume there is no application server, middleware, private runtime configuration or first-party API running on Pages. Forms and bookings use independently hosted services. Keep credentials out of browser assets. Treat all values embedded at build time as public. Verify form receipts against the actual provider contract and distinguish mocked tests from confirmed delivery.
+
 ### Hybrid Multi-Page Application (MPA)
 
 **CRITICAL: This site MUST be a Multi-Page Application (MPA), NOT a Single-Page Application (SPA)**
