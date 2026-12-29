@@ -30,7 +30,7 @@
     "hands": "Your hands run the experiment",
     "physical": "Grip, tilt, pour. The angle of the bottle changes the flow. A probe only measures the sample you put it in. These actions drive the simulation and give teachers evidence to replay.",
     "cat": "WhimsyCat is a lab partner, not a chatbot.",
-    "coach": "Our AI science tutor offers hints based on actions at the bench. There’s no open chat. In exam mode, WhimsyCat stays quiet.",
+    "coach": "WhimsyCat offers hints based on actions at the bench. There’s no open chat. In exam mode, WhimsyCat stays quiet.",
     "shop": "Lab Points shop",
     "rewards": "Earn Lab Points for safe, accurate work and spend them on WhimsyCat skins. No real money changes hands.",
     "devices": "Desktop, VR and mobile",

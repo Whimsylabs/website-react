@@ -1,4 +1,4 @@
-import { validCount, subjects, devices, goals } from '../data/schoolPlans';
+import { quotePlans, validCount, subjects, devices, goals } from '../data/schoolPlans';
 
 const schoolSources = new Set([
   'home', 'services', 'students', 'school-pricing', 'school-trial',
@@ -25,6 +25,10 @@ export function schoolEnquiry(search) {
       devices.includes(device) && goals.includes(goal)) {
     return { source, count: pupils, plan: { subject, lab, device, goal } };
   }
+  const option = query.get('plan');
+  if (source === 'school-pricing' && quotePlans.includes(option)) {
+    return { source, count: valid ? pupils : '', option };
+  }
   return { source, count: source === 'school-pricing' && valid ? pupils : '' };
 }
 
@@ -33,9 +37,10 @@ export function schoolEnquiry(search) {
 export function localisedEnquiryPath(path, search) {
   const match = path.match(/^\/(?:[a-z]{2}\/)?(contact|school-trial)\/?$/);
   if (!match) return path;
-  const { source, count, plan } = schoolEnquiry(search);
+  const { source, count, plan, option } = schoolEnquiry(search);
   if (source === 'education' || (match[1] === 'school-trial' && source === 'school-pricing')) return path;
   const query = new URLSearchParams({ from: source });
+  if (option) query.set('plan', option);
   if (count) query.set('pupils', count);
   if (plan && match[1] === 'contact') {
     for (const key of ['lab', 'device', 'goal']) query.set(key, plan[key]);

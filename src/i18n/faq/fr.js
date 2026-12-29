@@ -175,8 +175,8 @@ export default {
       "answer":
         "Vous pouvez attribuer des TP, suivre les progrès et revoir chaque séance. L’enregistrement montre le matériel choisi, son utilisation et les éventuels changements de méthode. <a href='/fr/practical-skills-assessment/'>Consultez un exemple de grille d’évaluation</a>.",
     },
-    "how-does-the-ai-tutor-work-in-practice": {
-      "question": "Comment le tuteur IA fonctionne-t-il en pratique ?",
+    "how-does-whimsycat-work-in-practice": {
+      "question": "Comment fonctionne WhimsyCat en pratique ?",
       "answer":
         "WhimsyCat réagit aux gestes des élèves. Après un relevé de pH, il peut demander comment étalonner la sonde avant la mesure. Les élèves n’ont pas accès à une conversation libre. En mode examen, le guidage en direct est désactivé.<br/><br/><strong>Pour aller plus loin:</strong><br/><a href='/fr/blog/whimsycat-ai-tutor-transforming-science-education/'>Rencontrez WhimsyCat: Le tuteur IA révolutionnaire transformant l'éducation scientifique</a> • <a href='/fr/blog/emotional-intelligence-ai-tutors-whimsycat-frustration-detection/'>L'avenir de l'apprentissage: Intelligence émotionnelle dans les tuteurs IA</a>",
     },
@@ -229,7 +229,7 @@ export default {
     },
     "how-much-does-whimsylabs-cost-per-student": {
       "question": "Combien coûte WhimsyLabs par élève ?",
-      "answer": "Le tarif annuel de base commence en septembre 2027. Demandez un devis séparé pour des options ou un laboratoire conçu par notre équipe. Nous déduisons 50 % des frais d’accès anticipé de la première licence annuelle. Le calcul suppose un effectif identique. <a href='/fr/school-pricing/'>Tarifs scolaires et crédit</a>."
+      "answer": "Choisissez Core ou Complete dès septembre 2027. Les deux incluent des TP industriels SafeLab pour les écoles et un outil de création de TP. Nous déduisons 50 % des frais d’accès anticipé de la première licence annuelle. Le calcul suppose un effectif identique. <a href='/fr/school-pricing/'>Tarifs scolaires et crédit</a>."
     },
     "how-do-i-get-started-with-whimsylabs": {
       "question": "Comment démarrer avec WhimsyLabs ?",

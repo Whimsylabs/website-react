@@ -140,8 +140,8 @@ export default {
       "question": "教員用ダッシュボードにはどのような機能がありますか？",
       "answer": "実験課題を出し、進捗を確認し、生徒ごとの実験を再生できます。どの器具を選び、どう使い、どこで方法を変えたかを確認できます。<a href='/jp/practical-skills-assessment/'>評価基準の例を見る</a>。"
     },
-    "how-does-the-ai-tutor-work-in-practice": {
-      "question": "AIチューターは実際にどのように機能しますか？",
+    "how-does-whimsycat-work-in-practice": {
+      "question": "WhimsyCatは実際にどのように機能しますか？",
       "answer": "WhimsyCatは生徒の操作に応じて助言します。例えばpHを測定した生徒に、測定前にどうやって電極を校正するかを問いかけます。生徒が自由に入力できるチャット欄はありません。試験モードでは実験中の助言はありません。"
     },
     "can-whimsylabs-virtual-labs-be-used-for-remote-tea": {
@@ -182,7 +182,7 @@ export default {
     },
     "how-much-does-whimsylabs-cost-per-student": {
       "question": "WhimsyLabsの生徒一人当たりの費用はいくらですか？",
-      "answer": "基本年間料金は2027年9月からです。追加機能や当社による実験の個別制作は別途お見積もりします。 早期アクセス料金の50%を初年度の年間料金から差し引きます。試算は同じ生徒数を前提としています。 <a href='/jp/school-pricing/'>学校向け料金と割引</a>."
+      "answer": "2027年9月からCoreとCompleteを選べます。どちらにも学校向けのSafeLab産業実験と教員用の実験デザイナーが含まれます。 早期アクセス料金の50%を初年度の年間料金から差し引きます。試算は同じ生徒数を前提としています。 <a href='/jp/school-pricing/'>学校向け料金と割引</a>."
     },
     "how-do-i-get-started-with-whimsylabs": {
       "question": "WhimsyLabsを始めるにはどうすればよいですか？",

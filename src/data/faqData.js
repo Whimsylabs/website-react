@@ -24,7 +24,7 @@ export const faqCategories = {
     {
       question: "How much does WhimsyLabs cost per student?",
       answer:
-        "Annual base pricing starts in September 2027. Tell us if you need additional features or a custom lab built for your school so we can quote separately. We credit 50% of your early bird fee towards your first annual licence. The estimate assumes the same pupil count. <a href='/school-pricing/'>School pricing and credit</a>.",
+        "Choose Core or Complete from September 2027. Both include SafeLab industrial practicals for schools and a lab designer for teachers. We credit 50% of your early bird fee towards your first annual licence. The estimate assumes the same pupil count. <a href='/school-pricing/'>School pricing and credit</a>.",
       needsNarration: true,
     },
     {
@@ -239,7 +239,7 @@ export const faqCategories = {
       needsNarration: true,
     },
     {
-      question: "How does the AI tutor work in practice?",
+      question: "How does WhimsyCat work in practice?",
       answer:
         "WhimsyCat responds to what pupils do in the lab. For example, after a pupil takes pH readings, it can ask how they would calibrate the probe before measuring. Pupils have no open chat box. Live guidance is off in exam mode.<br/><br/><strong>Further Reading:</strong> <a href='/blog/whimsycat-ai-tutor-transforming-science-education/'>WhimsyCat: The AI Tutor Transforming Science Education</a> • <a href='/blog/emotional-intelligence-ai-tutors-whimsycat-frustration-detection/'>Emotional AI: WhimsyCat Detects and Responds to Student Frustration</a>",
     },

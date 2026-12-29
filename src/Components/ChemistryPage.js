@@ -22,7 +22,7 @@ const EXTRA = {
   en: {
     assessmentTitle: "How Does AI Assessment Work in the Chemistry Lab?",
     assessment1:
-      "WhimsyCat, our AI tutor and assessor, watches how students work, burette technique, swirling, indicator choice, endpoint judgement, and grades the process, not just the final figure. Follow-up questions are tied to each student's own results, so answers can't be copied from a chatbot.",
+      "WhimsyCat offers hints during practice. The rubric checks actions such as swirling and adding indicator. Teachers can review the replay, check marks and edit feedback before sharing it.",
     assessment2:
       "There is no student chat window: WhimsyCat infers everything from actions in the lab. Teachers get a skill-by-skill breakdown covering technique, safety, data collection, and scientific communication.",
     faqTitle: "Virtual Chemistry Lab FAQ",
@@ -67,7 +67,7 @@ const EXTRA = {
   es: {
     assessmentTitle: "¿Cómo funciona la evaluación con IA en el laboratorio de química?",
     assessment1:
-      "WhimsyCat, nuestro tutor y evaluador de IA, observa cómo trabajan los estudiantes, técnica de bureta, agitación, elección del indicador, criterio del punto final, y califica el proceso, no solo la cifra final. Las preguntas de seguimiento se basan en los resultados propios de cada estudiante, de modo que las respuestas no pueden copiarse de un chatbot.",
+      "WhimsyCat da pistas durante la práctica. La rúbrica comprueba acciones como agitar o añadir indicador. El docente puede revisar la grabación, comprobar las notas y editar los comentarios.",
     assessment2:
       "No hay ventana de chat para estudiantes: WhimsyCat lo infiere todo a partir de las acciones en el laboratorio. El profesorado recibe un desglose por competencia: técnica, seguridad, recogida de datos y comunicación científica.",
     faqTitle: "Preguntas frecuentes sobre el laboratorio virtual de química",
@@ -110,7 +110,7 @@ const EXTRA = {
   fr: {
     assessmentTitle: "Comment fonctionne l'évaluation par IA dans le laboratoire de chimie ?",
     assessment1:
-      "WhimsyCat, notre tuteur et évaluateur IA, observe la façon dont les élèves travaillent, technique de burette, agitation, choix de l'indicateur, jugement du point d'équivalence, et note le processus, pas seulement le résultat final. Les questions de suivi s'appuient sur les résultats propres à chaque élève : impossible de copier les réponses d'un chatbot.",
+      "WhimsyCat donne des indices pendant le TP. Le barème vérifie les gestes comme agiter et ajouter un indicateur. Les enseignants peuvent revoir la séance, vérifier les notes et modifier les retours.",
     assessment2:
       "Il n'y a pas de fenêtre de discussion pour les élèves : WhimsyCat déduit tout de leurs actions dans le laboratoire. Les enseignants reçoivent un bilan compétence par compétence : technique, sécurité, collecte de données et communication scientifique.",
     faqTitle: "FAQ du laboratoire virtuel de chimie",
@@ -153,7 +153,7 @@ const EXTRA = {
   de: {
     assessmentTitle: "Wie funktioniert die KI-Bewertung im Chemielabor?",
     assessment1:
-      "WhimsyCat, unser KI-Tutor und -Prüfer, beobachtet, wie Schülerinnen und Schüler arbeiten, Bürettentechnik, Schwenken, Indikatorwahl, Endpunktbestimmung, und bewertet den Prozess, nicht nur das Endergebnis. Folgefragen beziehen sich auf die eigenen Messwerte der Lernenden, sodass Antworten nicht aus einem Chatbot kopiert werden können.",
+      "WhimsyCat gibt beim Üben Hinweise. Das Bewertungsraster prüft Schritte wie Schwenken und die Zugabe des Indikators. Lehrkräfte können die Aufzeichnung ansehen, Punkte prüfen und Rückmeldungen bearbeiten.",
     assessment2:
       "Es gibt kein Chatfenster für Lernende: WhimsyCat leitet alles aus den Handlungen im Labor ab. Lehrkräfte erhalten eine Aufschlüsselung nach Kompetenzen: Technik, Sicherheit, Datenerfassung und wissenschaftliche Kommunikation.",
     faqTitle: "FAQ zum virtuellen Chemielabor",
@@ -196,7 +196,7 @@ const EXTRA = {
   jp: {
     assessmentTitle: "化学実験室でのAI評価はどのように機能しますか？",
     assessment1:
-      "AIチューター兼評価者のWhimsyCatは、ビュレットの操作、撹拌、指示薬の選択、終点の判断など、生徒の作業過程を観察し、最終的な数値だけでなくプロセスを評価します。フォローアップの設問は各生徒自身の実験データに基づくため、チャットボットから答えを写すことはできません。",
+      "練習中はWhimsyCatがヒントを出します。採点基準に沿って混ぜ方や指示薬の追加などを確認します。教員はリプレイと点数を確認し、コメントを編集できます。",
     assessment2:
       "生徒用のチャット画面はありません。WhimsyCatはラボでの行動からすべてを推定します。教師には、技術・安全・データ収集・科学的コミュニケーションのスキル別の評価が提供されます。",
     faqTitle: "バーチャル化学実験室 よくある質問",

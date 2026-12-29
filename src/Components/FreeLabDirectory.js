@@ -125,7 +125,7 @@ export default function FreeLabDirectory({ language = 'en' }) {
               <a href={path('/' + id + '/')} key={id}>{t[id]} →</a>
             )}
           </nav>
-          <p><a href={path('/school-trial/')}>{schoolPlans[language].trial} →</a></p>
+          <p>{schoolPlans[language].browser} <a href={path('/school-trial/')}>{schoolPlans[language].trial} →</a></p>
           <FreeLabQuestions language={language} />
         </div>
       </main>

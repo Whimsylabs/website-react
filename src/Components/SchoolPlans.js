@@ -3,7 +3,7 @@ import GuideHero from './GuideHero';
 import Walkthrough from './Walkthrough';
 import { EarlyBird } from './LaunchPages';
 import { trackAudienceEvent } from '../utils/audienceEvents';
-import { tiers, estimateFor, subjects, devices, goals, validCount } from '../data/schoolPlans';
+import { annualTiers, tiers, estimateFor, subjects, devices, goals, validCount } from '../data/schoolPlans';
 import plans from '../i18n/schoolPlans.json';
 import students from '../i18n/students.json';
 import launch from '../i18n/launch.json';
@@ -21,8 +21,8 @@ function PriceCurve({ estimate, label, change, tiers }) {
       <path fill="none" stroke="#522d97" strokeWidth="3" d={line} />
       {tiers.map(p => <g key={p.count}>
         <circle cx={x(p.count)} cy={y(p.net)} r="4" fill="#522d97" />
-        <text x={x(p.count)} y={y(p.net) - 10} textAnchor={p === last ? 'end' : 'middle'}>{p.price}</text>
-        <text x={x(p.count)} y="108" textAnchor={p === last ? 'end' : 'middle'}>{p.count}</text>
+        {(p !== tiers[1] || last.count === 300) && <text x={x(p.count)} y={y(p.net) - 10} textAnchor={p === last ? 'end' : 'middle'}>{p.price}</text>}
+        {(p !== tiers[1] || last.count === 300) && <text x={x(p.count)} y="108" textAnchor={p === last ? 'end' : 'middle'}>{p.count}</text>}
       </g>)}
       <g transform={'translate(' + x(estimate.count) + ' ' + y(estimate.net) + ')'}>
         <path d={'M0 0 V' + (112 - y(estimate.net))} stroke="#562783" strokeDasharray="3 3" />
@@ -36,9 +36,14 @@ function PriceCurve({ estimate, label, change, tiers }) {
 
 function Calculator({ t, copy, dates, path }) {
   const [value, setValue] = useState('30');
-  const tier = estimateFor(value);
-  const [annual, setAnnual] = useState(true);
-  const series = annual ? tiers.map(({ count, annual }) => ({ count, ...annual })) : tiers;
+  const [plan, setPlan] = useState('Core');
+  const annual = plan !== 'Early bird';
+  const tier = estimateFor(value, annual);
+  const key = plan === 'Complete' ? 'complete' : 'annual';
+  const points = annual ? annualTiers : tiers;
+  const series = annual ? points.map(p => ({ count: p.count, ...p[key] })) : points;
+  const total = annual ? tier?.[key] : tier;
+  const due = plan === 'Complete' ? tier?.completeDue : tier?.due;
   return <form id="plan-enquiry" className="guide-panel plan-form" action={path('/contact/')} method="get"
     onSubmit={() => trackAudienceEvent('school_quote_start', 'school-pricing')}>
     <input type="hidden" name="from" value="school-pricing" />
@@ -46,30 +51,64 @@ function Calculator({ t, copy, dates, path }) {
     <input id="school-pupils" name="pupils" type="number" min="1" step="1" max={Number.MAX_SAFE_INTEGER}
       inputMode="numeric" value={value} onChange={e => setValue(e.target.value)} aria-describedby="pupil-count-hint" /></div>
     <div className="guide-options price-period">
-      <button type="button" aria-pressed={!annual} onClick={() => setAnnual(false)}>{t.early}</button>
-      <button type="button" aria-pressed={annual} onClick={() => setAnnual(true)}>{dates.launch}</button>
+      <input name="plan" value={plan} type="hidden" />
+      {['Early bird', 'Core', 'Complete'].map(id => <button key={id} type="button" aria-pressed={plan === id}
+        onClick={() => setPlan(id)}>{id === 'Early bird' ? t.early : id}</button>)}
     </div>
-    {tier && <PriceCurve tiers={series} estimate={annual ? { count: tier.count, ...tier.annual } : tier} label={copy.number} change={setValue} />}
+    {tier && <PriceCurve tiers={series} estimate={{ count: tier.count, ...total }} label={copy.number} change={setValue} />}
     <div className="guide-options">
-      {tiers.map(({ count }) => <button type="button" key={count} aria-pressed={Number(value) === count}
+      {points.map(({ count }) => <button type="button" key={count} aria-pressed={Number(value) === count}
         onClick={() => setValue(String(count))}>{count}</button>)}
     </div>
     <p id="pupil-count-hint">{t.scale}</p>
     <output aria-live="polite">
       {tier ? <>
         <span>{t.fit} · {tier.count} {dates.students} · {t.net}</span>
-        <span className="plan-total">{annual ? t.annual : t.dates}<b>{annual ? tier.annual.price : tier.price}</b></span>
-        <small>{annual ? tier.annual.gross : tier.gross} {t.tax}</small>
-        {annual && <>
+        <span className="plan-total">{annual ? plan + ' · ' + dates.launch : t.dates}<b>{total.price}</b></span>
+        <small>{total.gross} {t.tax}</small>
+        {annual && due && <>
           <span className="plan-total">{t.credit} (50%)<b>−{tier.credit}</b></span>
-          <span className="plan-total">{t.due}<b>{tier.due.price}</b></span>
-          <small>{tier.due.gross} {t.tax}</small>
+          <span className="plan-total">{t.due}<b>{due.price}</b></span>
+          <small>{due.gross} {t.tax}</small>
         </>}
       </> : validCount(value) ? t.large : copy.sizeHint}
     </output>
     <span className="plan-credit">{t.creditInfo}</span>
     <button className="school-action" type="submit">{copy.quote} →</button>
   </form>;
+}
+
+function AnnualOptions({ t, path, dates }) {
+  const link = path('/contact/') + '?from=school-pricing&plan=';
+  return <section id="annual-options" className="school-spread plan-more">
+    <div>
+      <h2>{t.compare} · {dates.launch}</h2>
+      <h3><a href={link + 'Core'}>Core →</a></h3>
+      <p>{t.core} {t.review}</p>
+      <h3><a href={link + 'Complete'}>Complete →</a></h3>
+      <p>{t.complete}</p>
+      <h3 id="full-conversion">{t.conversion}</h3>
+      <p>{t.scope}</p>
+      <p>{t.brand}</p>
+      <a className="school-action" href={link + 'Conversion'}>{t.convert} →</a>
+    </div>
+    <div>
+      <table>
+        <caption>{t.net} · {t.tax}</caption>
+        <thead><tr><th scope="col">{dates.students}</th><th scope="col">Core</th><th scope="col">Complete</th></tr></thead>
+        <tbody>{annualTiers.map(({count, annual, complete}) =>
+          <tr key={count}><th scope="row">{count}</th>
+            {[annual, complete].map((price, i) => <td key={price.net}>
+              <a href={link + (i ? 'Complete' : 'Core') + '&pupils=' + count}>
+                {price.price}<small>{price.gross}</small>
+              </a>
+            </td>)}
+          </tr>)}</tbody>
+      </table>
+      <p>{t.scale} {t.creditInfo}</p>
+      <p>{t.bespoke}</p>
+    </div>
+  </section>;
 }
 
 function Planner({ language, t, path, source, copy }) {
@@ -117,16 +156,18 @@ export default function SchoolPlans({ language, pricing, copy, article, path, so
       {pricing ? <>
         <p><strong>{t.early} · {t.dates}</strong><br />{dates.six}</p>
         <p>{article.included}</p>
-        <a href="#early-bird">{t.pricing} ↓</a>
+        <a href="#annual-options">{t.pricing} ↓</a>
         <a href={path('/experiment-builder/')}>{t.design} →</a>
         <a href={path('/school-trial/')}>{copy.trial} →</a>
       </> : <>
         <p>{t.tools}</p>
+        <a href={path('/free-labs/')}>{t.browser} →</a>
         <a href="#lesson-preview">▶ {t.watch}</a>
         <a href={path('/school-pricing/')}>{t.pricing} →</a>
       </>}
     </GuideHero>
     {pricing ? <>
+      <AnnualOptions {...{ t, path, dates }} />
       <EarlyBird language={language} full />
       <section className="school-spread plan-more">
         <div>

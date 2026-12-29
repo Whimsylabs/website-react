@@ -1,3 +1,4 @@
+import plans from "../i18n/schoolPlans.json";
 import React from "react";
 import Header from "./Header";
 import Footer from "./Footer";
@@ -87,6 +88,7 @@ export default function ChooseVirtualLabPage({ language = "en" }) {
                 <a className="cvl-button" href={local("/school-trial/") + '?from=choose-virtual-lab'}>{copy.trial} <span aria-hidden="true">→</span></a>
                 <a className="cvl-text-link" href="/images/grading%20dashboard3.jpg">{copy.capture}</a>
               </div>
+              <p>{plans[locale].custom} <a className="cvl-text-link" href={local("/school-pricing/") + "#full-conversion"}>{plans[locale].conversion} →</a></p>
               <p><a className="cvl-text-link" href={local("/school-pricing/")}>{guide.counter} →</a></p>
             </div>
           </section>

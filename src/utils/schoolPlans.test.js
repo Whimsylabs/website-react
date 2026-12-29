@@ -24,10 +24,25 @@ test('trial details stay together across languages and reject unrecognised optio
   }
 });
 
-test.each([[30,750,450],[60,964,578.5],[100,1250,750],[150,1406,843.5],[200,1563,938],[300,1875,1125]])(
+test.each([[30,750,450],[60,964,578.5],[100,1250,750],[150,1500,937.5],[200,1750,1125],[300,2250,1500]])(
   'annual base and first year price for %s pupils', (size, annual, due) => {
     const result = estimateFor(size);
     expect(result.annual.net).toBe(annual);
     expect(result.due.net).toBe(due);
     expect(result.due.net).toBe(annual - result.net / 2);
   });
+
+test.each([[30,750,950],[100,1250,1750],[300,2250,3000],[500,3250,4500],[1000,5500,8000]])(
+  'school rates for %s', (n, core, complete) => {
+    const quote = estimateFor(n, true);
+    expect(quote.annual.net).toBe(core);
+    expect(quote.complete.net).toBe(complete);
+    if (n > 300) expect(quote.credit).toBeUndefined();
+    else expect(quote.completeDue.net).toBe(complete - quote.net / 2);
+  });
+
+test('only known pricing options survive language changes', () => {
+  expect(localisedEnquiryPath('/fr/contact/', '?from=school-pricing&plan=Conversion')).toContain('plan=Conversion');
+  expect(localisedEnquiryPath('/fr/contact/', '?from=school-pricing&plan=private')).not.toContain('private');
+  expect(estimateFor(1001, true)).toBeUndefined();
+});

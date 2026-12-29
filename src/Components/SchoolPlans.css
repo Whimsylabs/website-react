@@ -49,3 +49,15 @@
   #plan-enquiry:has(.plan-count) { gap: .38rem; }
   .plan-form .plan-chart { width: 85%; justify-self: center; }
 }
+
+#annual-options, #full-conversion { scroll-margin-top: 100px; }
+#annual-options > div { min-width: 0; }
+#annual-options table { border-spacing: 0; width: 100%; background: #f2eeff; border-radius: 18px; table-layout: fixed; }
+#annual-options caption { padding: .8rem; font-weight: 700; }
+#annual-options :is(td,th) { text-align: center; padding: .65rem .12rem; font-variant-numeric: tabular-nums; }
+#annual-options tr:nth-child(even) { background: #dbefff; }
+#annual-options small { display: block; font-weight: 500; }
+#annual-options .school-action { justify-self: start; }
+#plan-enquiry .guide-options { gap: 5px; }
+#plan-enquiry .guide-options button { padding: .45rem .65rem; }
+@media (max-width: 440px) { #annual-options table { font-size: 14px; } }

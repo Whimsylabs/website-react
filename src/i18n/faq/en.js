@@ -34,7 +34,7 @@ export default {
     },
     "how-much-does-whimsylabs-cost-per-student": {
       "question": "How much does WhimsyLabs cost per student?",
-      "answer": "Annual base pricing starts in September 2027. Tell us if you need additional features or a custom lab built for your school so we can quote separately. We credit 50% of your early bird fee towards your first annual licence. The estimate assumes the same pupil count. <a href='/school-pricing/'>School pricing and credit</a>."
+      "answer": "Choose Core or Complete from September 2027. Both include SafeLab industrial practicals for schools and a lab designer for teachers. We credit 50% of your early bird fee towards your first annual licence. The estimate assumes the same pupil count. <a href='/school-pricing/'>School pricing and credit</a>."
     },
     "how-do-i-get-started-with-whimsylabs": {
       "question": "How do I get started with WhimsyLabs?",
@@ -172,8 +172,8 @@ export default {
       "question": "What features does the teacher dashboard offer?",
       "answer": "Teachers can assign practicals, check progress and replay individual sessions. Use the replay to see which apparatus a pupil chose, how they used it and where they changed their method. <a href='/practical-skills-assessment/'>Review a sample marking rubric</a>."
     },
-    "how-does-the-ai-tutor-work-in-practice": {
-      "question": "How does the AI tutor work in practice?",
+    "how-does-whimsycat-work-in-practice": {
+      "question": "How does WhimsyCat work in practice?",
       "answer": "WhimsyCat responds to what pupils do in the lab. For example, after a pupil takes pH readings, it can ask how they would calibrate the probe before measuring. Pupils have no open chat box. Live guidance is off in exam mode."
     },
     "can-whimsylabs-virtual-labs-be-used-for-remote-tea": {

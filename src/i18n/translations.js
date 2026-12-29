@@ -28,8 +28,8 @@ const translations = {
     // Features
     features: {
       title: "Virtual Labs for Schools & Audited AI Grading | WhimsyLabs",
-      description: "Build virtual labs for schools, try the WhimsyCat AI science tutor and check automated grading with 3D replays. Try a science practical on desktop or in VR.",
-      uniqueFeatures: "AI Science Tutor & Virtual Lab Features",
+      description: "Build virtual labs for schools, try WhimsyCat’s in-lab guidance and check automated grading with 3D replays. Try a science practical on desktop or in VR.",
+      uniqueFeatures: "Virtual Lab Features & Practical Assessment",
       realisticSimulations: "Realistic Physics Simulations",
       realisticSimulationsDesc: "Experience true-to-life physics simulations with advanced fluid dynamics, realistic equipment handling, and authentic laboratory procedures that build real muscle memory.",
       aiAssessment: "AI-Driven Assessment",
@@ -529,7 +529,7 @@ const translations = {
         },
         feedback: {
           title: "Instant AI Feedback",
-          desc: "WhimsyCat AI tutor guides students through techniques and catches mistakes before they become habits.",
+          desc: "WhimsyCat guides students through techniques and catches mistakes before they become habits.",
         },
         data: {
           title: "Real-Time Data",
@@ -786,7 +786,7 @@ const translations = {
     features: {
       title: "Laboratorio virtual y evaluación con IA | WhimsyLabs",
       description: "Crea prácticas de ciencias para ordenador y RV. Revisa la evaluación automática con reproducciones 3D, analiza la clase y descubre las pistas de WhimsyCat.",
-      uniqueFeatures: "Tutor de Ciencias con IA y Funciones del Laboratorio Virtual",
+      uniqueFeatures: "Funciones del laboratorio virtual y evaluación",
       realisticSimulations: "Simulaciones Físicas Realistas",
       realisticSimulationsDesc: "Experimenta simulaciones físicas realistas con dinámicas de fluidos avanzadas, manejo realista de equipos y procedimientos de laboratorio auténticos que desarrollan memoria muscular real.",
       aiAssessment: "Evaluación Impulsada por IA",
@@ -814,7 +814,7 @@ const translations = {
       title: "Blog de ciencias | Laboratorios virtuales e IA | WhimsyLabs",
       description: "Explora ideas para clases prácticas, laboratorios virtuales y guías de evaluación con IA para docentes de biología, química y física.",
       post10: {
-        whimsyrambleAlt: "Tutor de IA WhimsyCat mostrando un mensaje de prueba para demostrar sus capacidades de comunicación"
+        whimsyrambleAlt: "WhimsyCat mostrando un mensaje de prueba para demostrar sus capacidades de comunicación"
       }
     },
 
@@ -1206,7 +1206,7 @@ const translations = {
         },
         feedback: {
           title: "Retroalimentación IA Instantánea",
-          desc: "El tutor IA WhimsyCat guía a los estudiantes a través de las técnicas y detecta errores antes de que se conviertan en hábitos.",
+          desc: "WhimsyCat guía a los estudiantes a través de las técnicas y detecta errores antes de que se conviertan en hábitos.",
         },
         data: {
           title: "Datos en Tiempo Real",
@@ -1416,7 +1416,7 @@ const translations = {
       title: "Blog sciences | Laboratoires virtuels et IA | WhimsyLabs",
       description: "Découvrez des idées de travaux pratiques, des laboratoires virtuels et des guides sur l’évaluation par IA en biologie, chimie et physique.",
       post10: {
-        whimsyrambleAlt: "Tuteur IA WhimsyCat affichant un message de test pour démontrer ses capacités de communication"
+        whimsyrambleAlt: "WhimsyCat affichant un message de test pour démontrer ses capacités de communication"
       }
     },
 
@@ -1808,7 +1808,7 @@ const translations = {
         },
         feedback: {
           title: "Retour IA Instantané",
-          desc: "Le tuteur IA WhimsyCat guide les étudiants à travers les techniques et détecte les erreurs avant qu'elles ne deviennent des habitudes.",
+          desc: "WhimsyCat guide les étudiants à travers les techniques et détecte les erreurs avant qu'elles ne deviennent des habitudes.",
         },
         data: {
           title: "Données en Temps Réel",
@@ -2018,7 +2018,7 @@ const translations = {
       title: "MINT-Blog | Virtuelle Labore und KI | WhimsyLabs",
       description: "Entdecken Sie Unterrichtsideen, virtuelle Labore und Leitfäden zur KI-gestützten Bewertung für Biologie, Chemie und Physik.",
       post10: {
-        whimsyrambleAlt: "WhimsyCat AI-Tutor zeigt eine Testnachricht zur Demonstration seiner Kommunikationsfähigkeiten"
+        whimsyrambleAlt: "WhimsyCat zeigt eine Testnachricht zur Demonstration seiner Kommunikationsfähigkeiten"
       }
     },
 
@@ -2410,7 +2410,7 @@ const translations = {
         },
         feedback: {
           title: "Sofortiges KI-Feedback",
-          desc: "Der KI-Tutor WhimsyCat führt Schüler durch Techniken und erkennt Fehler, bevor sie zu Gewohnheiten werden.",
+          desc: "WhimsyCat führt Schüler durch Techniken und erkennt Fehler, bevor sie zu Gewohnheiten werden.",
         },
         data: {
           title: "Echtzeitdaten",
@@ -2620,7 +2620,7 @@ const translations = {
       title: "理科教育ブログ | バーチャルラボとAI | WhimsyLabs",
       description: "生物・化学・物理の先生に向けて、実験授業のアイデアやバーチャルラボの活用法、AIを使った評価の手引きを紹介します。腎臓の解剖や顕微鏡観察の授業例もご覧ください。",
       post10: {
-        whimsyrambleAlt: "WhimsyCat AIチューターがコミュニケーション能力を示すためのテストメッセージを表示"
+        whimsyrambleAlt: "WhimsyCatがコミュニケーション能力を示すためのテストメッセージを表示"
       }
     },
 
@@ -3093,7 +3093,7 @@ const translations = {
         },
         feedback: {
           title: "即時AIフィードバック",
-          desc: "AIチューターWhimsyCatが技術を通じて生徒を導き、癖になる前にミスを発見。",
+          desc: "WhimsyCatが技術を通じて生徒を導き、癖になる前にミスを発見。",
         },
         data: {
           title: "リアルタイムデータ",

@@ -24,6 +24,7 @@ const ContactPage = ({ language = 'en' }) => {
   const [source, setSource] = useState(null);
   const ready = source !== null;
   const direct = ready && source !== 'education';
+  const [conversion, setConversion] = useState(false);
   const quote = source === 'school-pricing';
   const heading = quote ? school.quoteTitle : direct ? school.trialTitle : copy.mainHeading;
   const intro = quote ? school.quoteIntro : direct ? school.trialIntro : copy.subheading;
@@ -58,7 +59,11 @@ const ContactPage = ({ language = 'en' }) => {
     setSource(referral.source);
     if (referral.source === 'school-pricing') {
       setActiveForm('general');
-      setFormData(data => ({ ...data, studentCount: referral.count }));
+      const t = planCopy[language];
+      setConversion(referral.option === 'Conversion');
+      const message = referral.option === 'Conversion' ? t.convert
+        : referral.option === 'Early bird' ? t.early : referral.option || '';
+      setFormData(data => ({ ...data, studentCount: referral.count, message }));
     } else if (referral.plan) {
       const { subject, lab, device, goal } = referral.plan;
       const t = planCopy[language];
@@ -96,7 +101,8 @@ const ContactPage = ({ language = 'en' }) => {
       const fields = activeForm === 'trial' ? formData : { name, email, school, message };
       if (quote) {
         fields.studentCount = studentCount;
-        fields.message = ['School quote request', studentCount && `Pupils: ${studentCount}`, message]
+        const { option } = schoolEnquiry(window.location.search);
+        fields.message = ['School quote request', option && option !== message.trim() && `Plan: ${option}`, studentCount && `Pupils: ${studentCount}`, message]
           .filter(Boolean).join('\n');
       }
       await submitWebsiteEnquiry({ ...fields, website: '', source }, {
@@ -143,6 +149,7 @@ const ContactPage = ({ language = 'en' }) => {
           <div className="contact-header-container">
             <h1 className="contact-main-heading">{heading}</h1>
             <p className="contact-subheading">{intro}</p>
+            {conversion && <p className="contact-subheading">{planCopy[language].scope} {planCopy[language].brand}</p>}
             {quote && <p className="contact-subheading">{planCopy[language].creditInfo} {planCopy[language].enquiry}</p>}
             {activeForm === 'trial' && <p className="contact-subheading">
               <a href={getLocalizedPath('/school-trial/', language)}>{planCopy[language].trial}</a> {planCopy[language].termsTrial}

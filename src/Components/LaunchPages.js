@@ -34,6 +34,8 @@ export function EarlyBird({ language, full = false, benefitsLabel }) {
             <p><strong>{terms.dates}</strong> · {t.six}</p>
             <p><strong>{t.launch}</strong> · {t.full} {terms.creditInfo}</p>
           </div>
+          <p>{terms.industry} {terms.growth}</p>
+          {!full && <a href={path('/school-pricing/') + '#annual-options'}>Core · Complete · {terms.conversion} →</a>}
           <p>{terms.renew}</p>
           <a href={path('/school-trial/')}>{terms.trial} →</a>
           {benefitsLabel && <details className="home-early-info">

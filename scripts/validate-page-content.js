@@ -420,7 +420,8 @@ function validateFile(filePath, relativePath) {
   const route = relativePath.replace(/\\/g, '/').replace(/^(?:es|fr|de|jp)\//, '');
   if (route === 'school-pricing/index.html') {
     const publicRates = ['£600', '£1,000', '£1,500', '£20', '£10', '£5', '£720', '£1,200', '£1,800',
-      '£750', '£1,250', '£1,875', '£450', '£1,125', '£900', '£2,250', '£540', '£1,350', '£300'];
+      '£750', '£1,250', '£450', '£900', '£2,250', '£540', '£300', '£2,700', '£3,250', '£3,900', '£5,500',
+      '£6,600', '£950', '£1,140', '£1,750', '£2,100', '£3,000', '£3,600', '£4,500', '£5,400', '£8,000', '£9,600'];
     const visible = html.replace(/<script(?![^>]*ld\+json)[^>]*>[\s\S]*?<\/script>/gi, '');
     const amounts = visible.match(/(?:[£$€¥]|&pound;|GBP)\s*\d+(?:[,.]\d+)*|\d+\s*(?:£|GBP\b|ポンド)/gi) || [];
     if (!publicRates.every(rate => rootContent.includes(rate)) || amounts.some(rate => !publicRates.includes(rate))) {

@@ -1,6 +1,6 @@
 {
   "en": {
-    "label": "Virtual lab & AI science tutor",
+    "label": "Virtual lab & in-lab guidance",
     "heading": "See how pupils",
     "emphasis": "got their answer.",
     "intro": "In the WhimsyLabs virtual lab, pupils handle equipment and take measurements. Build your own practical, replay their technique and check each suggested mark.",
@@ -39,7 +39,7 @@
       ],
       [
         "Get a hint from WhimsyCat",
-        "The AI science tutor uses actions at the bench to offer hints. A follow-up question asks pupils to explain a result they measured themselves.",
+        "WhimsyCat uses actions at the bench to offer hints. A follow-up question asks pupils to explain a result they measured themselves.",
         "How AI feedback works"
       ],
       [
@@ -63,14 +63,14 @@
     "stops": [
       "Hands-on tools",
       "Sandbox",
-      "AI tutor",
+      "WhimsyCat",
       "Lab builder",
       "Marking",
       "Desktop & VR"
     ]
   },
   "es": {
-    "label": "Laboratorio virtual y tutor IA",
+    "label": "Laboratorio virtual y WhimsyCat",
     "heading": "Descubre cómo llegan",
     "emphasis": "al resultado.",
     "intro": "En el laboratorio virtual de WhimsyLabs, el alumnado maneja el equipo y toma medidas. Diseña la práctica, revisa la técnica y comprueba cada nota sugerida.",
@@ -109,7 +109,7 @@
       ],
       [
         "Recibir una pista de WhimsyCat",
-        "El tutor IA ofrece pistas según lo que ocurre en la mesa. Una pregunta final invita a explicar un resultado obtenido en la práctica.",
+        "WhimsyCat ofrece pistas según lo que ocurre en la mesa. Una pregunta final invita a explicar un resultado obtenido en la práctica.",
         "Cómo funciona la ayuda de la IA"
       ],
       [
@@ -133,14 +133,14 @@
     "stops": [
       "Instrumentos",
       "Modo libre",
-      "Tutor IA",
+      "WhimsyCat",
       "Diseñador",
       "Evaluación",
       "PC y RV"
     ]
   },
   "fr": {
-    "label": "Laboratoire virtuel et tuteur IA",
+    "label": "Laboratoire virtuel et WhimsyCat",
     "heading": "Découvrez comment vos élèves",
     "emphasis": "ont trouvé la réponse.",
     "intro": "Dans le laboratoire virtuel WhimsyLabs, les élèves manipulent le matériel et font leurs mesures. Créez le TP, revoyez leurs gestes et vérifiez les notes proposées.",
@@ -179,7 +179,7 @@
       ],
       [
         "Obtenir un indice de WhimsyCat",
-        "Le tuteur IA propose des indices selon les gestes à la paillasse. Une question invite ensuite chaque élève à expliquer son propre résultat.",
+        "WhimsyCat propose des indices selon les gestes à la paillasse. Une question invite ensuite chaque élève à expliquer son propre résultat.",
         "Découvrir les conseils de l’IA"
       ],
       [
@@ -203,14 +203,14 @@
     "stops": [
       "Instruments",
       "Mode libre",
-      "Tuteur IA",
+      "WhimsyCat",
       "Création de TP",
       "Notation",
       "PC et RV"
     ]
   },
   "de": {
-    "label": "Virtuelles Labor mit KI-Tutor",
+    "label": "Virtuelles Labor mit WhimsyCat",
     "heading": "Wie kam die Klasse",
     "emphasis": "zum Ergebnis?",
     "intro": "Im virtuellen Labor von WhimsyLabs bedient Ihre Klasse Geräte und misst selbst. Sie gestalten den Versuch, verfolgen die Handgriffe und prüfen jeden Bewertungsvorschlag.",
@@ -249,7 +249,7 @@
       ],
       [
         "Tipps von WhimsyCat erhalten",
-        "Der KI-Tutor gibt Hinweise zu den Handgriffen am Labortisch. Eine Rückfrage regt dazu an, die eigenen Messwerte zu erklären.",
+        "WhimsyCat gibt Hinweise zu den Handgriffen am Labortisch. Eine Rückfrage regt dazu an, die eigenen Messwerte zu erklären.",
         "So hilft die KI"
       ],
       [
@@ -273,14 +273,14 @@
     "stops": [
       "Geräte",
       "Freier Modus",
-      "KI-Tutor",
+      "WhimsyCat",
       "Versuchsplan",
       "Bewertung",
       "PC und VR"
     ]
   },
   "jp": {
-    "label": "仮想実験室とAIチューター",
+    "label": "仮想実験室とWhimsyCat",
     "heading": "答えにたどり着くまでの",
     "emphasis": "手順が見える。",
     "intro": "WhimsyLabsの仮想実験室では、生徒が自分で器具を操作して測定します。教員は実験を設計し、生徒の操作を再生して、採点案を一つずつ確認できます。",
@@ -319,7 +319,7 @@
       ],
       [
         "WhimsyCatのヒントを受け取る",
-        "AIチューターが実験台での操作に応じてヒントを出します。実験後には、生徒自身が得た結果について説明する問いが出ます。",
+        "WhimsyCatが実験台での操作に応じてヒントを出します。実験後には、生徒自身が得た結果について説明する問いが出ます。",
         "AIの支援について"
       ],
       [
@@ -343,7 +343,7 @@
     "stops": [
       "実験器具",
       "自由実験",
-      "AIチューター",
+      "WhimsyCat",
       "実験設計",
       "採点",
       "PCとVR"

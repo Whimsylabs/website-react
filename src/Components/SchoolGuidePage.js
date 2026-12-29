@@ -1,3 +1,4 @@
+import plans from '../i18n/schoolPlans.json';
 import { CourseQuestions } from './Curriculum';
 import Walkthrough from './Walkthrough';
 import React, { useEffect, useState } from 'react';
@@ -118,6 +119,12 @@ export default function SchoolGuidePage({ language = 'en', slug }) {
           </div>
         </BubbleContainer>}
         {builder && <BuilderDemo language={language} />}
+        {builder && <section className="school-spread plan-more">
+          <div><h2>{plans[language].conversion}</h2><p>{plans[language].scope}</p></div>
+          <div><p>{plans[language].brand}</p>
+            <a href={path('/school-pricing/') + '#full-conversion'}>{plans[language].convert} →</a>
+          </div>
+        </section>}
         <section className="school-spread school-lesson" id={article.session ? 'compare-attempts' : undefined}>
           <div className="school-question">
             {!article.session && <img src={pricing ? '/images/cat_brain.png' : '/images/cat_beaker.png'} alt="" width="80" height="80" />}
