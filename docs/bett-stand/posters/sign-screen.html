@@ -7,14 +7,16 @@
 <style>
   /* The highest sheet on the stand, 1.9 to 2.3 m up, and the first one read
      from along the aisle. It sits over the screen that shows the live headset
-     view, so the line is the one promise a science teacher should leave with.
+     view, so the line is the one promise a science teacher should leave with
+     (the owner's choice of wording, 31 Dec 2026).
      It must only claim what the released lab does: glass does not break yet.
      Nothing hides any part of it. */
   body { background: linear-gradient(150deg, #3d22a6, #6a40de); --tile: 600px; --strength: .22; }
   .name { left: 50px; top: 26px; font-size: 50px; font-weight: 800; letter-spacing: -.02em; color: #fff; }
   .who { left: 386px; top: 34px; font-size: 26px; background: var(--aqua); color: var(--deep); }
   h1 { left: 46px; top: 106px; font-size: 116px; line-height: .98; color: #fff; letter-spacing: -.025em; white-space: nowrap; }
-  h1 em { font-style: normal; color: var(--aqua); }
+  /* The second line is longer, so it is set smaller to end near the first. */
+  h1 em { display: block; font-style: normal; font-size: 84px; line-height: 1.08; color: var(--aqua); }
   .sea { top: 318px; height: 92px; }
   .cat { left: 1036px; top: 96px; width: 226px; }
 </style>
@@ -22,7 +24,7 @@
 <body class="doodle" style="--w:1300px;--h:410px">
   <p class="abs name">WhimsyLabs</p>
   <span class="abs who pill">Secondary school science</span>
-  <h1 class="abs">Every pupil does<br><em>the practical.</em></h1>
+  <h1 class="abs">The practical<em>solution for science.</em></h1>
   <div class="waves sea">
     <svg viewBox="0 0 1300 92" preserveAspectRatio="none">
       <path d="M0 30 C430 66 770 1 1300 30 V92 H0Z" fill="#ff64b0"/>
