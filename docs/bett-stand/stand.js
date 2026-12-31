@@ -269,7 +269,7 @@ export function makeStand(scene,photos,tour=null) {
   function arrange() {
     invite.visible=split
     shellParts.selectPanels(split)
-    right.cloth.material.color.setHex(split?0x4c2eb6:0x281e70)
+    right.cloth.material.color.setHex(split?0x1f1968:0x281e70)
   }
   function show() {
     const next=artwork()

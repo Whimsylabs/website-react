@@ -50,19 +50,6 @@ MODELS = {
         parts=[dict(file='3D models/Equipment/Mircoscopes/Table_Stereo_Microscope.fbx', height=.4, only='^LOD0_')],
         textures={'Color_schemes': ATLAS},
         yaw=-40, pitch=12, width=1400, line=12),
-    'glassware': dict(
-        parts=[
-            dict(file=GLASS + 'BeakerLiquid.fbx', height=.13, only='^Beaker$', position=[-.14, 0, .03],
-                 fill=dict(colour='#f7a41a', level=.55)),
-            dict(file=GLASS + 'ErlenFlask_empty.fbx', height=.2, position=[0, 0, -.03], fill=dict(colour='#7a50e6', level=.42)),
-            dict(file=GLASS + 'RoundBottomFlask.fbx', height=.17, position=[.14, 0, .04], fill=dict(colour='#ec469f', level=.4)),
-        ],
-        textures={},
-        yaw=-12, pitch=12, width=1600, line=10),
-    'round-flask': dict(
-        parts=[dict(file=GLASS + 'RoundBottomFlask.fbx', height=.17, fill=dict(colour='#ec469f', level=.4))],
-        textures={},
-        yaw=-12, pitch=12, width=600, line=8),
     # The stand and its clamp are one file, posed apart for the game, so they
     # are placed as two parts: the rod through the boss head, the burette in
     # the clamp's fingers, its tip just above the flask on the base.

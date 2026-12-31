@@ -15,6 +15,8 @@
 
 :root {
   /* WhimsyLabs school palette, as used on the flyers and the site */
+  /* The background of every school sheet, so the stand reads as one colour. */
+  --school: linear-gradient(160deg, var(--deep), var(--navy) 55%, #2c1f8f);
   --navy: #1f1968;
   --deep: #17124f;
   --violet: #4c2eb6;
