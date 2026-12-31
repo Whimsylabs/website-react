@@ -1,0 +1,303 @@
+{
+  "shared": {
+    "stagesTitle": "Les sciences à chaque étape",
+    "stagesNav": "WhimsyLabs selon le niveau d’enseignement",
+    "nav": {
+      "primary": "École primaire",
+      "secondary": "Collège et lycée",
+      "university": "Universités"
+    },
+    "blurb": {
+      "primary": "Des premières expériences ludiques, sans note. Demandez un devis.",
+      "secondary": "Des TP pour le collège, le lycée et l’IB, avec replay et notes validées par l’enseignant.",
+      "university": "TP sur mesure, intégration LTI et préparation avant le labo. Demandez un devis."
+    },
+    "glance": "En bref",
+    "questions": "Questions",
+    "quote": "Demander un devis",
+    "illustration": "Illustration",
+    "allFaq": "Toutes les questions et réponses"
+  },
+  "primary": {
+    "eyebrow": "Écoles primaires · du CP au CM2",
+    "intro": "WhimsyLabs offre aux élèves du primaire un laboratoire de sciences où ils peuvent jouer. Ils versent, mesurent et allument des lampes sur un ordinateur de l’école ou avec un casque de réalité virtuelle, puis observent ce qui se passe. La version primaire ne comporte ni note ni évaluation. Elle coûte aussi moins cher que nos tarifs pour le secondaire : demandez-nous un devis.",
+    "cta": "Demander un devis primaire",
+    "second": "Essayer un TP gratuit",
+    "play": {
+      "label": "Choisissez une activité",
+      "stone": "Plonger une pierre",
+      "lamps": "Allumer deux lampes",
+      "start": "Descendez la pierre. Que fait l’eau ?",
+      "moving": "Continuez. Regardez le niveau de l’eau.",
+      "done": "L’eau est montée de {n} mL. C’est le volume de la pierre.",
+      "lampHint": "Retirez la lampe A. La lampe B reste-t-elle allumée ?",
+      "note": "Ici, pas de note. Recommencez autant que vous voulez.",
+      "open": "Ouvrir le TP complet"
+    },
+    "factsTitle": "WhimsyLabs pour l’école primaire, c’est quoi ?",
+    "answer": "WhimsyLabs est un laboratoire virtuel de sciences où les élèves du primaire manipulent eux-mêmes le matériel : plonger une pierre dans l’eau, brancher deux lampes, faire la mise au point d’un microscope. Il est conçu pour les toutes premières expériences, celles qui donnent envie d’en savoir plus. La version primaire laisse entièrement de côté la notation.",
+    "facts": [
+      [
+        "Pour qui",
+        "Les écoles primaires, du CP au CM2. En Angleterre, cela correspond aux Key Stages 1 et 2."
+      ],
+      [
+        "Ce que font les élèves",
+        "Ils manipulent du matériel virtuel, prennent des mesures et réessaient une idée aussi souvent qu’ils le souhaitent."
+      ],
+      [
+        "Notation",
+        "Aucune. La version primaire ne comporte ni note, ni score, ni évaluation."
+      ],
+      [
+        "Appareils",
+        "Ordinateurs de bureau et casques de réalité virtuelle."
+      ],
+      [
+        "Tarif",
+        "Inférieur aux tarifs du secondaire affichés sur ce site. Nous établissons un devis pour chaque école."
+      ]
+    ],
+    "practicalsNav": "Premières expériences",
+    "practicalsTitle": "Des premières expériences ludiques",
+    "practicalsLead": "Ces trois activités fonctionnent dès aujourd’hui dans un navigateur, gratuitement et sans inscription. Chacune est accompagnée de notes pour l’enseignant : une prédiction à faire, une question pour aller plus loin et une réponse détaillée.",
+    "freeNav": "Sans note",
+    "freeTitle": "Pas de note. Pas d’évaluation. Juste découvrir.",
+    "freeLead": "Les plus jeunes apprennent le mieux lorsqu’ils ont le droit de se tromper. Dans la version primaire, rien n’est noté : un liquide renversé ou un résultat étrange devient simplement le prochain sujet de discussion.",
+    "whatIf": "Et si…",
+    "choices": [
+      [
+        "J’ai renversé",
+        "Rien n’est gaspillé et il n’y a rien à essuyer. Versez à nouveau."
+      ],
+      [
+        "J’en ai trop mis",
+        "Recommencez l’étape et arrêtez-vous un peu plus tôt cette fois."
+      ],
+      [
+        "Mon résultat est bizarre",
+        "Bien vu. Refaites la mesure et regardez si elle change."
+      ]
+    ],
+    "catNote": "WhimsyCat, le chat qui guide les élèves dans le laboratoire, n’a pas de fenêtre de discussion. Ses indices viennent de ce que l’élève fait à la paillasse. Dans la version primaire, les commentaires de WhimsyCat proviennent d’un ensemble enregistré.",
+    "quoteTitle": "Le primaire coûte moins cher. Demandez-nous un devis.",
+    "quoteText": "Les tarifs de notre page de tarifs pour les établissements sont établis pour le secondaire, où la notation et la préparation aux examens font partie de l’offre. La version primaire ne comporte pas de notation et coûte moins cher. Indiquez-nous à peu près combien d’élèves l’utiliseront et nous vous enverrons un devis.",
+    "count": "Nombre d’élèves",
+    "quoteAction": "Demander un devis primaire",
+    "pricesLink": "Voir les tarifs du secondaire",
+    "faqTitle": "Questions des écoles primaires",
+    "faq": [
+      [
+        "WhimsyLabs convient-il aux élèves du primaire ?",
+        "Oui. WhimsyLabs est utilisé dans des classes de primaire parce que les plus jeunes aiment manipuler le matériel et voir ce qui se passe. La version primaire ne comporte ni note ni évaluation : les élèves peuvent explorer, se tromper et recommencer."
+      ],
+      [
+        "La version primaire note-t-elle les élèves ?",
+        "Non. La version primaire est sans notation : pas de correction, pas de score, pas de note. Les outils de notation font partie de la version pour le secondaire."
+      ],
+      [
+        "Combien coûte WhimsyLabs pour une école primaire ?",
+        "Les tarifs affichés sur la page de tarifs de WhimsyLabs sont établis pour le secondaire. La version primaire coûte moins cher. Indiquez-nous votre nombre d’élèves et nous vous enverrons un devis."
+      ],
+      [
+        "Que peuvent essayer les élèves du primaire dès aujourd’hui ?",
+        "Trois TP gratuits fonctionnent dans un navigateur, sans inscription : mesurer le volume d’une pierre par déplacement d’eau, brancher deux lampes dans un circuit et faire la mise au point d’un microscope. Chacun est accompagné de notes pour l’enseignant, avec une prédiction, une question pour aller plus loin et une réponse détaillée."
+      ],
+      [
+        "De quels appareils une école primaire a-t-elle besoin ?",
+        "WhimsyLabs fonctionne sur des ordinateurs de bureau et dans des casques de réalité virtuelle. Indiquez-nous l’équipement de votre école lorsque vous demandez un devis."
+      ],
+      [
+        "Les élèves peuvent-ils discuter avec une IA dans WhimsyLabs ?",
+        "Non. WhimsyCat, le chat qui guide les élèves dans le laboratoire, n’a pas de fenêtre de discussion libre. Ses indices viennent de ce que l’élève fait à la paillasse. Dans la version primaire, les commentaires de WhimsyCat proviennent d’un ensemble enregistré."
+      ]
+    ]
+  },
+  "secondary": {
+    "eyebrow": "Collèges et lycées · du cycle 4 au baccalauréat et à l’IB",
+    "intro": "WhimsyLabs est un laboratoire virtuel de sciences pour le collège et le lycée. Les élèves réalisent eux-mêmes des TP de SVT et de physique-chimie, sur ordinateur ou en réalité virtuelle. Vous pouvez revoir ce que chaque élève a fait, vérifier les notes proposées par l’IA avant de les valider et créer vos propres TP.",
+    "factsTitle": "WhimsyLabs pour le collège et le lycée, c’est quoi ?",
+    "answer": "WhimsyLabs est un laboratoire virtuel où les élèves du secondaire choisissent le matériel, suivent le protocole et relèvent leurs propres mesures. Il est conçu pour s’entraîner aux TP du collège, du lycée, du GCSE, du A-level et de l’IB, et pour voir comment chaque élève est parvenu à un résultat, pas seulement le résultat.",
+    "facts": [
+      [
+        "Pour qui",
+        "Les collèges et les lycées. Au Royaume-Uni : du Key Stage 3 au GCSE et au A-level, ainsi que l’IB."
+      ],
+      [
+        "Disciplines",
+        "SVT et physique-chimie : biologie, chimie et physique."
+      ],
+      [
+        "Replay",
+        "Chaque tentative est enregistrée : vous voyez comment l’élève a manipulé le matériel."
+      ],
+      [
+        "Notation",
+        "L’IA propose une note. L’enseignant examine les éléments et décide."
+      ],
+      [
+        "Vos propres TP",
+        "Choisissez le matériel, rédigez les consignes et fixez la règle qui valide une étape."
+      ],
+      [
+        "Tarif",
+        "Licences annuelles pour les établissements à partir de 30 élèves, avec des essais gratuits de 30 jours en classe à partir d’avril 2027."
+      ]
+    ],
+    "replayNav": "Replay et notation",
+    "buildNav": "Créer un TP",
+    "coursesTitle": "Des TP pour votre programme",
+    "coursesLead": "Choisissez votre programme pour trouver des questions d’entraînement et un TP à essayer.",
+    "pricingNav": "Tarifs et essai",
+    "pricingTitle": "Tarifs pour les établissements et essai gratuit en classe",
+    "pricingName": "Tarifs pour les établissements",
+    "pricingText": "Les licences annuelles commencent à 30 élèves. Choisissez Core ou Complete à partir de septembre 2027, ou commencez plus tôt avec l’accès anticipé dès février 2027.",
+    "trialName": "Essai gratuit en classe",
+    "faqTitle": "Questions des collèges et des lycées",
+    "faq": [
+      [
+        "À quels programmes WhimsyLabs convient-il ?",
+        "WhimsyLabs propose des TP de biologie, de chimie et de physique adaptés au collège et au lycée, ainsi qu’au Key Stage 3, au GCSE, au A-level et à l’IB. Vérifiez chaque TP par rapport à votre propre programme. Des pages d’entraînement existent pour les TP obligatoires du GCSE, le A-level, l’IB et l’AP."
+      ],
+      [
+        "Puis-je voir ce que chaque élève a réellement fait ?",
+        "Oui. Chaque tentative est enregistrée. Vous pouvez la revoir en 3D et aller directement à une action précise, par exemple la manière dont l’élève a manipulé le robinet de la burette près de l’équivalence."
+      ],
+      [
+        "Est-ce l’IA qui décide de la note ?",
+        "Non. WhimsyLabs propose une note et montre les éléments sur lesquels elle repose. L’enseignant peut l’accepter, modifier certains points ou remplacer la note finale avant qu’elle ne soit communiquée à l’élève."
+      ],
+      [
+        "Les enseignants peuvent-ils créer leurs propres TP ?",
+        "Oui. Dans l’éditeur de TP, vous choisissez le matériel, rédigez les consignes, fixez la condition qui valide une étape et ajoutez vos propres questions. Vous pouvez tester le TP avant de le donner à une classe."
+      ],
+      [
+        "Combien cela coûte-t-il, et peut-on l’essayer d’abord ?",
+        "Les licences annuelles pour les établissements commencent à 30 élèves, et la page de tarifs calcule une estimation selon votre effectif. Les essais gratuits de 30 jours en classe commencent en avril 2027, pour 35 élèves et trois enseignants au maximum."
+      ],
+      [
+        "Les élèves peuvent-ils utiliser WhimsyLabs pour les devoirs ?",
+        "Oui. Les élèves peuvent déjà faire leurs devoirs sur un ordinateur. La prise en charge des tablettes est prévue pour 2027."
+      ]
+    ]
+  },
+  "university": {
+    "eyebrow": "Universités · TP de licence",
+    "intro": "Avec WhimsyLabs, les étudiants répètent un protocole avant d’arriver en salle de TP, pour consacrer le temps de paillasse au matériel réel. Créez des TP sur mesure à partir de vos propres protocoles, avec l’aide de notre équipe pendant la mise en place. Les étudiants ouvrent chaque TP depuis votre plateforme pédagogique grâce à LTI. Parlez-nous de votre enseignement et nous vous enverrons un devis.",
+    "cta": "Demander un devis université",
+    "second": "Voir les TP sur mesure",
+    "lms": {
+      "choose": "Choisissez une plateforme pédagogique",
+      "other": "Autre plateforme LTI",
+      "title": "Page du cours",
+      "module": "Semaine 4 · Titrage acido-basique",
+      "items": [
+        "Notes de cours",
+        "Avant le TP : titrage virtuel",
+        "Réservation de la séance de TP"
+      ],
+      "open": "Ouvrir le TP",
+      "back": "Retour au cours",
+      "closed": "Les étudiants lancent la préparation depuis la page du cours qu’ils utilisent déjà.",
+      "opened": "Le laboratoire virtuel s’ouvre depuis la page du cours. Chaque étudiant parcourt le protocole avant la séance.",
+      "otherNote": "WhimsyLabs suit la norme LTI. Indiquez-nous votre plateforme lorsque vous demandez un devis."
+    },
+    "factsTitle": "WhimsyLabs pour l’université, c’est quoi ?",
+    "answer": "WhimsyLabs est un laboratoire virtuel pour l’enseignement supérieur. Les étudiants s’entraînent aux protocoles de laboratoire sur ordinateur ou en réalité virtuelle avant la séance prévue, et les enseignants peuvent utiliser les tentatives enregistrées pour évaluer la maîtrise du protocole dans le contrôle continu. Les TP peuvent être construits à partir de vos propres protocoles et ouverts depuis votre plateforme pédagogique.",
+    "facts": [
+      [
+        "Pour qui",
+        "Les universités et les établissements d’enseignement supérieur : années préparatoires, TP de licence et unités d’enseignement très expérimentales."
+      ],
+      [
+        "Avant le TP",
+        "Les étudiants répètent d’abord le protocole : le temps en salle de TP est consacré au matériel réel."
+      ],
+      [
+        "TP sur mesure",
+        "Créez les vôtres dans l’éditeur de TP, avec l’aide de notre équipe pendant la mise en place."
+      ],
+      [
+        "Intégration",
+        "Learning Tools Interoperability (LTI), dont Blackboard et Canvas."
+      ],
+      [
+        "Appareils",
+        "Ordinateurs de bureau et casques de réalité virtuelle."
+      ],
+      [
+        "Tarif",
+        "Sur devis, selon le nombre d’étudiants, les unités d’enseignement et les TP sur mesure."
+      ]
+    ],
+    "prelabNav": "Avant le TP",
+    "prelabTitle": "Le temps de paillasse est compté. Arrivez prêts.",
+    "steps": [
+      [
+        "Avant la séance",
+        "Les étudiants parcourent le protocole dans le laboratoire virtuel, sur ordinateur ou en réalité virtuelle. Ils peuvent répéter une étape autant de fois que nécessaire."
+      ],
+      [
+        "En salle de TP",
+        "La méthode est déjà familière : les heures prévues sont consacrées au matériel réel."
+      ],
+      [
+        "Après la séance",
+        "Utilisez les tentatives enregistrées comme éléments d’appréciation lorsque vous évaluez la maîtrise du protocole dans le contrôle continu."
+      ]
+    ],
+    "customNav": "TP sur mesure",
+    "customTitle": "Des TP sur mesure, construits autour de votre protocole",
+    "customLead": "Deux départements ne mènent jamais un TP de la même façon. Partez de votre propre méthode et de votre liste de matériel.",
+    "customTry": "Fixez un objectif puis testez la consigne côté étudiant. Comment passer à la suite ?",
+    "routes": [
+      [
+        "Vous le créez",
+        "Dans l’éditeur de TP, vous choisissez la salle et le matériel, rédigez les consignes, fixez la règle qui valide chaque étape et ajoutez vos propres questions. Essayez une étape ci-dessous.",
+        "Ouvrir l’éditeur de TP"
+      ],
+      [
+        "Nous le créons avec vous",
+        "Pendant la mise en place, notre équipe vous aide à créer des TP à partir de vos propres protocoles et peut modéliser du matériel spécialisé lorsqu’un enseignement en a besoin. Envoyez-nous la liste de vos TP : nous conviendrons du périmètre et des dates.",
+        "Demander un devis pour un TP sur mesure"
+      ]
+    ],
+    "integrationNav": "Intégration",
+    "integrationTitle": "Compatible avec la plateforme pédagogique que vous utilisez déjà",
+    "integrationText": "WhimsyLabs fonctionne avec Learning Tools Interoperability (LTI), la norme qu’utilisent les plateformes pédagogiques pour connecter des outils externes. Blackboard et Canvas sont pris en charge, de même que d’autres plateformes LTI. Indiquez-nous la vôtre et nous préparerons la mise en place avec votre équipe d’ingénierie pédagogique.",
+    "safelabTitle": "Formation technique et professionnelle",
+    "safelabText": "SafeLab by WhimsyLabs est un pilote mené au Royaume-Uni pour les opérateurs de procédés et les techniciens de laboratoire. Ils s’entraînent aux procédures de sécurité et de qualité sur ordinateur ou en réalité virtuelle, puis revoient la séance avec un responsable.",
+    "safelabLink": "Découvrir SafeLab (en anglais)",
+    "quoteTitle": "Parlez-nous de votre enseignement",
+    "quoteText": "Le tarif pour les universités dépend du nombre d’étudiants concernés, des unités d’enseignement suivies et des TP sur mesure que vous souhaitez. Donnez-nous un effectif approximatif et nous reviendrons vers vous avec un devis.",
+    "count": "Nombre d’étudiants",
+    "quoteAction": "Demander un devis université",
+    "faqTitle": "Questions des universités",
+    "faq": [
+      [
+        "WhimsyLabs est-il utilisé dans l’enseignement supérieur ?",
+        "Oui. Dans l’enseignement supérieur, WhimsyLabs sert à former les étudiants aux protocoles avant qu’ils n’entrent dans le laboratoire réel, afin de consacrer davantage de temps de séance au matériel réel. Il sert aussi à évaluer la maîtrise du protocole dans le contrôle continu, en particulier dans les années préparatoires scientifiques et les unités d’enseignement très expérimentales."
+      ],
+      [
+        "Pouvons-nous créer des laboratoires virtuels à partir de nos propres protocoles ?",
+        "Oui. Les enseignants peuvent créer des TP dans l’éditeur en choisissant le matériel, en rédigeant les consignes et en fixant les règles de validation. Notre équipe vous aide aussi à créer vos premiers TP pendant la mise en place et peut modéliser du matériel spécialisé lorsqu’un enseignement en a besoin."
+      ],
+      [
+        "WhimsyLabs s’intègre-t-il à notre plateforme pédagogique ?",
+        "Oui. WhimsyLabs fonctionne avec la norme Learning Tools Interoperability (LTI), notamment avec Blackboard, Canvas et d’autres plateformes LTI : les étudiants ouvrent les TP depuis les pages de cours qu’ils utilisent déjà."
+      ],
+      [
+        "Comment le tarif est-il établi pour une université comptant plusieurs départements ?",
+        "WhimsyLabs établit un devis pour chaque établissement. Indiquez-nous les départements et les unités d’enseignement concernés, le nombre approximatif d’étudiants et les TP sur mesure souhaités, et nous vous enverrons un devis."
+      ],
+      [
+        "Proposez-vous une formation pour les techniciens et les filières professionnelles ?",
+        "Oui. SafeLab by WhimsyLabs est un pilote mené au Royaume-Uni pour les opérateurs de procédés et les techniciens de laboratoire. Ils s’entraînent aux procédures de sécurité et de qualité sur ordinateur ou en réalité virtuelle, puis revoient la séance avec un responsable."
+      ],
+      [
+        "De quels appareils les étudiants ont-ils besoin ?",
+        "WhimsyLabs fonctionne sur des ordinateurs de bureau et dans des casques de réalité virtuelle : les étudiants peuvent s’entraîner sur un ordinateur de l’université ou avec un casque."
+      ]
+    ]
+  }
+}

@@ -13,6 +13,7 @@ import { getLocalizedPath } from '../i18n';
 import { useTranslation } from '../i18n/translations';
 import educators from '../i18n/educators.json';
 import journeys from '../i18n/journeys.json';
+import { copy as audiences, routes as audienceRoutes } from '../data/audiences';
 import './Services.css';
 
 const subjects = [
@@ -27,6 +28,7 @@ export default function Services({ language = 'en' }) {
   const challenge = students[language].challenges[lab];
   const copy = educators[language];
   const guide = journeys[language];
+  const stages = audiences[language].shared;
   const { t } = useTranslation(language);
   const path = route => getLocalizedPath(route, language);
 
@@ -67,6 +69,13 @@ export default function Services({ language = 'en' }) {
               <a href={path('/school-pricing/') + '#full-conversion'}>{plans[language].conversion} →</a> <a href={path('/experiment-builder/')}>{guide.builder} →</a></section>
             <section><h2>{copy.feedback}</h2><p>{copy.feedbackText}</p><a href={path('/practical-skills-assessment/')}>{guide.assessment} →</a></section>
             <section><h2>{copy.setup}</h2><p>{copy.setupText}</p><a href={path('/grants/')}>{t('nav.grants')} →</a></section>
+          </div>
+          <h2>{stages.stagesTitle}</h2>
+          <div className="edu-details">
+            {Object.entries(audienceRoutes).map(([key, route]) => (
+              <section key={key}><h3>{stages.nav[key]}</h3><p>{stages.blurb[key]}</p>
+                <a href={path(route + '/')}>{stages.nav[key]} →</a></section>
+            ))}
           </div>
           <div className="edu-actions">
             <a href={path('/ai-grading/')}>{launch[language].audit} →</a>

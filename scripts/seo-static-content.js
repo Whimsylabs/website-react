@@ -99,6 +99,11 @@ function pageFiles(route, language, component, schoolRoutes) {
       'src/Components/FreeLabDirectory.js', 'src/data/freeLabs.js', 'src/i18n/freeLabs.json',
       'src/i18n/students.json', 'src/i18n/kidney.json'];
   }
+  if (require('../src/data/audiences').audienceFor(route)) {
+    return ['src/Components/AudiencePage.js', 'src/Components/AudienceParts.js', 'src/Components/AudiencePrimary.js',
+      'src/Components/AudienceSecondary.js', 'src/Components/AudienceUniversity.js', 'src/data/audiences.js',
+      'src/i18n/audiences/metadata.json', 'src/i18n/audiences/' + language + '.json'];
+  }
   if (route === '/students' || route.startsWith('/students/')) {
     return ['src/Components/StudentsPage.js', 'src/i18n/students.json'];
   }

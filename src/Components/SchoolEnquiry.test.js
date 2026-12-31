@@ -44,6 +44,8 @@ test.each([
   ['/de/school-trial/', '?from=school-pricing', '/de/school-trial/'],
   ['/fr/contact/', '?from=unknown&email=private', '/fr/contact/'],
   ['/fr/faq/', '?from=school-pricing&pupils=67', '/fr/faq/'],
+  ['/de/contact/', '?from=primary-school-science&pupils=210&email=private', '/de/contact/?from=primary-school-science&pupils=210'],
+  ['/jp/contact/', '?from=university-virtual-labs&pupils=0', '/jp/contact/?from=university-virtual-labs'],
 ])('switching language keeps only valid school context for %s', (path, search, expected) => {
   expect(localisedEnquiryPath(path, search)).toBe(expected);
 });
@@ -100,6 +102,42 @@ test('a quote keeps the edited pupil count in the sheet without leaking the refe
   });
   expect(fetch).toHaveBeenCalledTimes(1);
   expect(trackAudienceEvent).toHaveBeenCalledWith('school_quote_request', 'school-pricing');
+});
+
+test.each([
+  ['primary-school-science', 'primary', /Number of pupils/, 'Primary school quote request\nPupils: 240\nYears 3 to 6'],
+  ['university-virtual-labs', 'university', /Number of students/, 'University quote request\nStudents: 240\nYears 3 to 6']
+])('a quote from %s names its audience in the form and the sheet', async (source, stage, count, message) => {
+  window.history.replaceState({}, '', '/contact/?from=' + source + '&pupils=210&private=hidden');
+  fetch.mockResolvedValueOnce({ ok: true, text: async () => '{"result":"success","row":4}' });
+  render(contact());
+  expect(screen.getByRole('heading', { name: schoolEnquiries.en[stage].title })).toBeVisible();
+  expect(screen.getByText(schoolEnquiries.en[stage].intro)).toBeVisible();
+  // Secondary prices and credits do not apply to a quoted audience.
+  expect(screen.queryByText(/schoolPlans|credit/i)).not.toBeInTheDocument();
+  expect(screen.queryByText('General Inquiries')).not.toBeInTheDocument();
+  expect(screen.getByRole('spinbutton')).toHaveValue(210);
+  type(/Name \*/, 'Sample Teacher');
+  type(/Email \*/, 'teacher@example.org');
+  type(/School or organisation/, 'Sample School');
+  type(count, '240');
+  type(/Message \*/, 'Years 3 to 6');
+  fireEvent.click(screen.getByRole('button', { name: 'Request a quote' }));
+  expect(await screen.findByRole('status')).toHaveTextContent('Thank you');
+  expect(Object.fromEntries(fetch.mock.calls[0][1].body)).toMatchObject({
+    formType: 'general', source, studentCount: '240', message
+  });
+  expect(trackAudienceEvent).toHaveBeenCalledWith('school_quote_request', source);
+});
+
+test.each(Object.keys(schoolEnquiries))('an audience quote has its own heading in %s', language => {
+  for (const [source, stage] of [['primary-school-science', 'primary'], ['university-virtual-labs', 'university']]) {
+    window.history.replaceState({}, '', '/contact/?from=' + source);
+    const { unmount } = render(contact(language));
+    expect(screen.getByRole('heading', { name: schoolEnquiries[language][stage].title })).toBeVisible();
+    expect(screen.getByRole('spinbutton')).toBeVisible();
+    unmount();
+  }
 });
 
 test.each(Object.keys(schoolEnquiries))('a student referral opens the %s trial directly', language => {

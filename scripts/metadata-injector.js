@@ -573,6 +573,22 @@ class MetadataInjector {
       });
     }
 
+    // Audience pages show a short FAQ. The schema uses the same translated
+    // questions and answers as the page, so the two cannot drift apart.
+    const audienceFaq = require('../src/data/audiences').faqFor(learningRoute, siteLanguage);
+    if (audienceFaq) {
+      schemas.push({
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        '@id': canonicalUrl + '#questions',
+        inLanguage: langCode,
+        mainEntity: audienceFaq.map(([question, answer]) => ({
+          '@type': 'Question', name: question,
+          acceptedAnswer: { '@type': 'Answer', text: answer }
+        }))
+      });
+    }
+
     if (learningRoute === '/school-trial' || learningRoute === '/school-pricing') {
       const trial = learningRoute === '/school-trial';
       const demo = videoSchema(this.baseUrl, canonicalUrl, trial ? '/ai-grading' : '/experiment-builder', siteLanguage);

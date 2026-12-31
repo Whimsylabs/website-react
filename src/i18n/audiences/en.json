@@ -1,0 +1,303 @@
+{
+  "shared": {
+    "stagesTitle": "Science at every stage",
+    "stagesNav": "WhimsyLabs by stage of education",
+    "nav": {
+      "primary": "Primary schools",
+      "secondary": "Secondary schools",
+      "university": "Universities"
+    },
+    "blurb": {
+      "primary": "Playful first practicals with no marking. Ask us for a quote.",
+      "secondary": "Practicals for GCSE, A-level and IB, with replays and teacher-approved marks.",
+      "university": "Custom labs, LTI integration and pre-lab training. Ask us for a quote."
+    },
+    "glance": "At a glance",
+    "questions": "Questions",
+    "quote": "Get a quote",
+    "illustration": "Illustration",
+    "allFaq": "All questions and answers"
+  },
+  "primary": {
+    "eyebrow": "Primary schools · KS1 and KS2",
+    "intro": "WhimsyLabs gives primary pupils a science lab they can play in. They pour, measure and light things up on a school computer or in a VR headset, and see what happens. The primary version has no marks and no grades. It also costs less than our secondary prices, so ask us for a quote.",
+    "cta": "Get a primary quote",
+    "second": "Try a free lab",
+    "play": {
+      "label": "Choose an activity",
+      "stone": "Sink a stone",
+      "lamps": "Light two lamps",
+      "start": "Lower the stone. What does the water do?",
+      "moving": "Keep going. Watch the water line.",
+      "done": "The water rose by {n} mL. That is how big the stone is.",
+      "lampHint": "Take lamp A out. Does B stay on?",
+      "note": "No marks here. Just have another go.",
+      "open": "Open the full lab"
+    },
+    "factsTitle": "What is WhimsyLabs for primary schools?",
+    "answer": "WhimsyLabs is a virtual science lab where primary pupils handle the equipment themselves: lowering a stone into water, wiring two lamps, focusing a microscope. It is made for first practicals, the kind that leave a child wanting to find out more. The primary version leaves marking out altogether.",
+    "facts": [
+      [
+        "Who it is for",
+        "Primary schools. That is Key Stage 1 and Key Stage 2 in England, and elementary school elsewhere."
+      ],
+      [
+        "What pupils do",
+        "Handle virtual equipment, take measurements and try an idea again as often as they like."
+      ],
+      [
+        "Marking",
+        "None. The primary version has no marks, scores or grades."
+      ],
+      [
+        "Devices",
+        "Desktop computers and VR headsets."
+      ],
+      [
+        "Price",
+        "Lower than the secondary school prices shown on this site. We quote for each primary school."
+      ]
+    ],
+    "practicalsNav": "First practicals",
+    "practicalsTitle": "Playful first practicals",
+    "practicalsLead": "These three run in a browser today, free and with no sign-in. Each comes with teacher notes: a prediction to make, a follow-up question and a worked answer.",
+    "freeNav": "No marking",
+    "freeTitle": "No marks. No grades. Just finding out.",
+    "freeLead": "Younger pupils learn most when they are free to get it wrong. In the primary version nothing is scored, so a spill or an odd result is simply the next thing to talk about.",
+    "whatIf": "What if…",
+    "choices": [
+      [
+        "I spilled it",
+        "Nothing is wasted and there is nothing to mop up. Pour again."
+      ],
+      [
+        "I added too much",
+        "Start the step again and stop a little sooner this time."
+      ],
+      [
+        "My answer looks odd",
+        "Good spot. Take the reading again and see whether it changes."
+      ]
+    ],
+    "catNote": "WhimsyCat, the cat who guides pupils in the lab, has no chat window. Hints come from what a pupil does at the bench. In the primary version WhimsyCat's comments come from a saved set.",
+    "quoteTitle": "Primary costs less. Ask us for a quote.",
+    "quoteText": "The prices on our school pricing page are set for secondary schools, where marking and exam practice are part of the package. The primary version has no marking, and it costs less. Tell us roughly how many pupils will use it and we will send you a quote.",
+    "count": "Number of pupils",
+    "quoteAction": "Get a primary quote",
+    "pricesLink": "See the secondary school prices",
+    "faqTitle": "Questions from primary schools",
+    "faq": [
+      [
+        "Is WhimsyLabs suitable for primary school pupils?",
+        "Yes. WhimsyLabs is used in primary classrooms because younger pupils enjoy handling the equipment and seeing what happens. The primary version has no marks or grades, so pupils can explore, get things wrong and try again."
+      ],
+      [
+        "Does the primary version mark or grade pupils?",
+        "No. The primary version is gradeless: no marking, no scores and no grades. The marking tools belong to the secondary school version."
+      ],
+      [
+        "How much does WhimsyLabs cost for a primary school?",
+        "The prices on the WhimsyLabs school pricing page are set for secondary schools. The primary version costs less. Tell us how many pupils you have and we will send you a quote."
+      ],
+      [
+        "What can primary pupils try today?",
+        "Three free labs run in a browser with no sign-in: measure a stone by water displacement, wire two lamps into a circuit and focus a microscope. Each has teacher notes with a prediction, a follow-up question and a worked answer."
+      ],
+      [
+        "Which devices does a primary school need?",
+        "WhimsyLabs runs on desktop computers and in VR headsets. Tell us what your school has when you ask for a quote."
+      ],
+      [
+        "Can pupils chat with an AI in WhimsyLabs?",
+        "No. WhimsyCat, the cat who guides pupils in the lab, has no open chat window. Its hints come from what a pupil does at the bench. In the primary version WhimsyCat's comments come from a saved set."
+      ]
+    ]
+  },
+  "secondary": {
+    "eyebrow": "Secondary schools · KS3, GCSE, A-level and IB",
+    "intro": "WhimsyLabs is a virtual science lab for secondary schools. Pupils carry out biology, chemistry and physics practicals themselves, on desktop or in VR. You can replay what each pupil did, check the marks the AI suggests before you approve them, and build practicals of your own.",
+    "factsTitle": "What is WhimsyLabs for secondary schools?",
+    "answer": "WhimsyLabs is a virtual lab where secondary pupils choose the apparatus, carry out the method and take their own readings. It is made for rehearsing practicals for GCSE, A-level and IB, and for seeing how each pupil reached a result, not only the result itself.",
+    "facts": [
+      [
+        "Who it is for",
+        "Secondary schools: Key Stage 3, GCSE, A-level and IB. That is middle and high school elsewhere."
+      ],
+      [
+        "Subjects",
+        "Biology, chemistry and physics."
+      ],
+      [
+        "Replay",
+        "Each attempt is recorded, so you can watch how a pupil handled the equipment."
+      ],
+      [
+        "Marking",
+        "The AI suggests a mark. The teacher checks the evidence and decides."
+      ],
+      [
+        "Your own practicals",
+        "Choose the equipment, write the instructions and set the rule that completes a step."
+      ],
+      [
+        "Price",
+        "Annual school licences from 30 pupils, with free 30-day class trials from April 2027."
+      ]
+    ],
+    "replayNav": "Replay and marking",
+    "buildNav": "Build a practical",
+    "coursesTitle": "Practicals for your exam course",
+    "coursesLead": "Pick your course for practice questions and a lab to try.",
+    "pricingNav": "Pricing and trial",
+    "pricingTitle": "School pricing and a free class trial",
+    "pricingName": "School pricing",
+    "pricingText": "Annual licences start at 30 pupils. Choose Core or Complete from September 2027, or start sooner with early bird access from February 2027.",
+    "trialName": "Free class trial",
+    "faqTitle": "Questions from secondary schools",
+    "faq": [
+      [
+        "Which courses does WhimsyLabs suit?",
+        "WhimsyLabs has biology, chemistry and physics practicals that suit Key Stage 3, GCSE, A-level and IB courses. Check each practical against your own specification. There are practice pages for GCSE required practicals, A-level, IB and AP."
+      ],
+      [
+        "Can I see what each pupil actually did?",
+        "Yes. Each attempt is recorded. You can replay it in 3D and jump to a recorded action, such as how a pupil handled the burette tap near the endpoint."
+      ],
+      [
+        "Does the AI decide the mark?",
+        "No. WhimsyLabs suggests a mark and shows the evidence behind it. The teacher can accept it, change individual marks or override the final grade before anything is released to the pupil."
+      ],
+      [
+        "Can teachers build their own practicals?",
+        "Yes. In the experiment builder you choose the equipment, write the instructions, set the condition that completes a step and add your own questions. You can test the practical before giving it to a class."
+      ],
+      [
+        "How much does it cost, and can we try it first?",
+        "Annual school licences start at 30 pupils, and the school pricing page estimates the cost for your pupil numbers. Free 30-day class trials start from April 2027 for up to 35 pupils and three teachers."
+      ],
+      [
+        "Can pupils use WhimsyLabs for homework?",
+        "Yes. Pupils can do homework on a desktop computer now. Tablet support is planned for 2027."
+      ]
+    ]
+  },
+  "university": {
+    "eyebrow": "Universities and colleges · undergraduate labs",
+    "intro": "WhimsyLabs lets students rehearse a procedure before they reach the teaching lab, so bench time goes on the real equipment. Build custom labs around your own protocols, with help from our team during onboarding. Students open each lab from your learning management system through LTI. Tell us about your course and we will send a quote.",
+    "cta": "Get a university quote",
+    "second": "See custom labs",
+    "lms": {
+      "choose": "Choose a learning management system",
+      "other": "Another LTI platform",
+      "title": "Course page",
+      "module": "Week 4 · Acid-base titration",
+      "items": [
+        "Lecture notes",
+        "Pre-lab: virtual titration",
+        "Lab session booking"
+      ],
+      "open": "Open the lab",
+      "back": "Back to the course",
+      "closed": "Students start the pre-lab from the course page they already use.",
+      "opened": "The virtual lab opens from the course page. Each student works through the procedure before the session.",
+      "otherNote": "WhimsyLabs follows the LTI standard. Tell us which platform you use when you ask for a quote."
+    },
+    "factsTitle": "What is WhimsyLabs for universities?",
+    "answer": "WhimsyLabs is a virtual lab for higher education. Students practise lab procedures on desktop or in VR before the timetabled session, and staff can use the recorded attempts to assess procedure in coursework. Labs can be built around your own protocols and opened from your learning management system.",
+    "facts": [
+      [
+        "Who it is for",
+        "Universities and colleges: foundation courses, undergraduate teaching labs and lab-heavy modules."
+      ],
+      [
+        "Before the lab",
+        "Students rehearse the procedure first, so time in the teaching lab goes on real equipment."
+      ],
+      [
+        "Custom labs",
+        "Build your own in the lab designer, with help from our team during onboarding."
+      ],
+      [
+        "Integration",
+        "Learning Tools Interoperability (LTI), including Blackboard and Canvas."
+      ],
+      [
+        "Devices",
+        "Desktop computers and VR headsets."
+      ],
+      [
+        "Price",
+        "By quote, based on student numbers, modules and any custom labs."
+      ]
+    ],
+    "prelabNav": "Pre-lab training",
+    "prelabTitle": "Bench time is short. Arrive ready.",
+    "steps": [
+      [
+        "Before the session",
+        "Students work through the procedure in the virtual lab, on desktop or in VR. They can repeat a step as often as they need."
+      ],
+      [
+        "In the teaching lab",
+        "The method is already familiar, so the timetabled hours go on the real equipment."
+      ],
+      [
+        "After the session",
+        "Use the recorded attempts as evidence when you assess procedure for coursework."
+      ]
+    ],
+    "customNav": "Custom labs",
+    "customTitle": "Custom labs, built around your protocol",
+    "customLead": "No two departments run a practical the same way. Start from your own method and equipment list.",
+    "customTry": "Choose a target, then try the step as a student. Can you make the lab advance?",
+    "routes": [
+      [
+        "You build it",
+        "In the lab designer you choose the room and equipment, write the instructions, set the rule that completes each step and add your own questions. Try one step below.",
+        "Open the experiment builder"
+      ],
+      [
+        "We build it with you",
+        "As part of onboarding, our team helps you build labs around your own protocols, and can model specialist equipment where a course needs it. Send us your lab list and we will agree the scope and dates.",
+        "Ask for a custom lab quote"
+      ]
+    ],
+    "integrationNav": "LMS integration",
+    "integrationTitle": "Fits the learning management system you already run",
+    "integrationText": "WhimsyLabs works with Learning Tools Interoperability (LTI), the standard that learning management systems use to connect outside tools. Blackboard and Canvas are supported, along with other LTI platforms. Tell us which one you use and we will plan the setup with your learning technology team.",
+    "safelabTitle": "Technical and vocational training",
+    "safelabText": "SafeLab by WhimsyLabs is a UK pilot for process operators and lab technicians. Trainees practise safety and quality procedures on desktop or in VR, then review the session with a supervisor.",
+    "safelabLink": "See SafeLab",
+    "quoteTitle": "Tell us about your course",
+    "quoteText": "University pricing depends on how many students need access, which modules they are on and whether you want custom labs built. Give us a rough student number and we will come back with a quote.",
+    "count": "Number of students",
+    "quoteAction": "Get a university quote",
+    "faqTitle": "Questions from universities",
+    "faq": [
+      [
+        "Is WhimsyLabs used in higher education?",
+        "Yes. In higher education WhimsyLabs is used to train students on lab procedures before they reach the physical lab, so more of the session goes on real equipment. It is also used to assess procedure in coursework, especially on STEM foundation courses and lab-heavy modules."
+      ],
+      [
+        "Can we build virtual labs around our own protocols?",
+        "Yes. Lecturers can build labs in the lab designer by choosing equipment, writing instructions and setting completion rules. Our team also helps you build your first labs as part of onboarding, and can model specialist equipment where a course needs it."
+      ],
+      [
+        "Does WhimsyLabs integrate with our learning management system?",
+        "Yes. WhimsyLabs works with the Learning Tools Interoperability (LTI) standard, including Blackboard, Canvas and other LTI platforms, so students open labs from the course pages they already use."
+      ],
+      [
+        "How is pricing worked out for a university with several departments?",
+        "WhimsyLabs quotes for each institution. Tell us which departments and modules need access, roughly how many students are on them and whether you want custom labs built, and we will send a quote."
+      ],
+      [
+        "Do you offer training for technicians and vocational courses?",
+        "Yes. SafeLab by WhimsyLabs is a UK pilot for process operators and lab technicians. Trainees practise safety and quality procedures on desktop or in VR, then review the session with a supervisor."
+      ],
+      [
+        "Which devices do students need?",
+        "WhimsyLabs runs on desktop computers and in VR headsets, so students can rehearse on a university computer or in a headset."
+      ]
+    ]
+  }
+}

@@ -1,6 +1,7 @@
 const directory = require('./freeLabs.json');
 const students = require('./students.json');
 const guides = require('./schoolGuides/metadata.json');
+const audiences = require('./audiences/metadata.json');
 
 // These are also used for the sitemap, breadcrumbs and English reference index.
 function learningPageMetadata(lang) {
@@ -20,7 +21,7 @@ function learningPageMetadata(lang) {
     const { title, heading, description } = copy[lang][key];
     pages[route] = { title, heading, description };
   }
-  for (const [slug, translations] of Object.entries(guides)) {
+  for (const [slug, translations] of Object.entries({ ...guides, ...audiences })) {
     pages['/' + slug] = translations[lang];
   }
   for (const [slug, challenge] of Object.entries(students[lang].challenges)) {
