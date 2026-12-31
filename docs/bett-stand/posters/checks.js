@@ -21,6 +21,7 @@ async () => {
     img.src = url
   })))
 
+  const loaded = new Set([...document.fonts].filter(face => face.status === 'loaded').map(face => face.family.replace(/["']/g, '')))
   // Every line of words, wherever it is written: the boxes of the text itself,
   // not of the element around it, which can be wider or narrower than its words.
   const marks = []
@@ -28,6 +29,9 @@ async () => {
   for (let node; (node = walker.nextNode());) {
     const e = node.parentElement
     if (!node.data.trim() || e.closest('.hidden-zone, script, style, svg')) continue
+    // A misspelt family is replaced by a system font without any error.
+    const family = getComputedStyle(e).fontFamily.split(',')[0].trim().replace(/["']/g, '')
+    if (!loaded.has(family)) faults.push('words in a font that is not one of ours (' + family + '): ' + node.data.trim().slice(0, 40))
     const range = document.createRange()
     range.selectNodeContents(node)
     for (const r of range.getClientRects()) if (r.width && r.height) marks.push({r, e, what: 'words', name: node.data.trim().slice(0, 40)})
@@ -36,11 +40,12 @@ async () => {
   for (const e of document.querySelectorAll('img[src*="qr-"]')) {
     marks.push({r: e.getBoundingClientRect(), e, what: 'QR code', name: (e.getAttribute('src') || 'code').split('/').pop()})
   }
-  const outside = (r, b, slack) => r.left < b.left - tolerance || r.right > b.right + tolerance ||
-    r.top < b.top - slack || r.bottom > b.bottom + slack
+  const outside = (r, b, [above, under]) => r.left < b.left - tolerance || r.right > b.right + tolerance ||
+    r.top < b.top - above || r.bottom > b.bottom + under
   for (const {r, e, what, name} of marks) {
-    // A line's box is taller than its letters, so allow it a fifth of its height.
-    const slack = what === 'words' ? r.height * .2 : tolerance
+    // A line's box is taller than its letters: about a fifth of it is empty
+    // above the capitals, but under the tails of g and y there is very little.
+    const slack = what === 'words' ? [r.height * .2, r.height * .08] : [tolerance, tolerance]
     if (outside(r, {left: 0, top: 0, right: innerWidth, bottom: innerHeight}, slack)) faults.push(what + ' off the sheet: ' + name)
     // Cut off by its own element or by any card or panel around it that clips.
     for (let box = e; box && box !== document.body; box = box.parentElement) {

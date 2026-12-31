@@ -7,6 +7,8 @@ import {sheets, hiddenZones} from '../layout.js'
 
 const here = new URL('./', import.meta.url)
 const read = path => readFileSync(new URL(path, here), 'utf8')
+const hashOf = url => createHash('sha256').update(readFileSync(url)).digest('hex').slice(0, 16)
+const shared = JSON.parse(read('sources.json'))
 // export.py reads the same two properties to size the picture.
 const size = /<body[^>]*style="--w:\s*(\d+)px;\s*--h:\s*(\d+)px"/
 const pages = readdirSync(here).filter(name => name.endsWith('.html') && name !== 'index.html')
@@ -38,9 +40,23 @@ test('Every QR code leads to a page of this site, and to a section of that page'
     if (!url.hash) continue
     // The section has to be on that page: in its component or one it imports.
     const page = component(name)
-    const parts = [...page.matchAll(/from '\.\/(\w+)'/g)].map(m => m[1]).filter(part => existsSync(new URL(`../../../src/Components/${part}.js`, here)))
+    const parts = [...page.matchAll(/from ['"]\.\/(\w+)['"]/g)].map(m => m[1]).filter(part => existsSync(new URL(`../../../src/Components/${part}.js`, here)))
     assert.ok([page, ...parts.map(component)].some(code => code.includes(`id="${url.hash.slice(1)}"`)),
       `${address}: the ${name} page has no section with that id`)
+  }
+})
+
+test('A printed address is the one its QR code opens', () => {
+  const pathOf = address => new URL(address).pathname.replaceAll('/', '')
+  for (const page of pages) {
+    const html = read(page + '.html').replace(/<!--[\s\S]*?-->|<style>[\s\S]*?<\/style>/g, '')
+    const codes = [...html.matchAll(/<img src="generated\/qr-(\w+)\.svg" alt="([^"]*)">/g)]
+    assert.equal(codes.length, (html.match(/qr-\w+\.svg/g) || []).length, page + ': write a QR code as <img src="generated/qr-NAME.svg" alt="ADDRESS">')
+    for (const [, name, alt] of codes) assert.equal('https://' + alt, links[name], `${page}: the ${name} code is described as ${alt}`)
+    // Words on the sheet, without the descriptions of its pictures.
+    const printed = [...html.replace(/ alt="[^"]*"/g, '').matchAll(/whimsylabs\.ai\/([a-z0-9-]+)/g)].map(m => m[1])
+    const opens = (codes.length ? codes.map(([, name]) => links[name]) : Object.values(links)).map(pathOf)
+    for (const path of printed) assert.ok(opens.includes(path), `${page} prints whimsylabs.ai/${path}, which is not where its QR code leads`)
   }
 })
 
@@ -64,11 +80,22 @@ test('Every exported picture was made from the page as it is now', () => {
   const made = JSON.parse(read('../artwork/posters/sheets.json'))
   assert.deepEqual(Object.keys(made), [...pages].sort(), 'run npm run posters: the exported sheets do not match the pages')
   for (const page of pages) {
+    // The same recipe as fingerprint() in export.py: the page, the shared
+    // sources and every picture the page draws from outside this folder.
+    const pictures = [...new Set([...read(page + '.html').matchAll(/(?:src="|url\()(\.\.\/[^")]+)/g)].map(m => m[1]))].sort()
     const digest = createHash('sha256')
-    for (const file of [page + '.html', 'poster.css', 'links.js', 'assets.mjs']) digest.update(read(file).replaceAll('\r\n', '\n'))
-    assert.equal(made[page].source, digest.digest('hex').slice(0, 16), page + ' changed after its last export: run npm run posters')
+    for (const file of [page + '.html', ...shared, ...pictures]) {
+      const bytes = readFileSync(new URL(file, here))
+      digest.update(/\.(html|css|js|mjs|json|svg)$/.test(file) ? bytes.toString('utf8').replaceAll('\r\n', '\n') : bytes)
+    }
+    assert.equal(made[page].source, digest.digest('hex').slice(0, 16), page + ' or a picture on it changed after its last export: run npm run posters')
     assert.deepEqual({w: made[page].w, h: made[page].h}, sizeOf(page), page + ' was exported at another size')
-    assert.ok(existsSync(new URL(`../artwork/posters/${page}.webp`, here)), page + ' has no exported picture')
+    const exported = new URL(`../artwork/posters/${page}.webp`, here)
+    assert.ok(existsSync(exported), page + ' has no exported picture')
+    assert.equal(hashOf(exported), made[page].picture, page + '.webp is not the picture the last export made: run npm run posters')
+    const published = new URL(`../../../public/bett-stand/${page}.webp`, here)
+    assert.ok(existsSync(published) && hashOf(published) === made[page].picture,
+      page + '.webp on the website is not the exported one: run npm run build:tour -- --site')
   }
 })
 

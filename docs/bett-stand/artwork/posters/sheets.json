@@ -2,41 +2,49 @@
   "drape-front": {
     "w": 560,
     "h": 720,
-    "source": "12ef64b0800e7230"
+    "source": "9ffe3a0d50d41fd0",
+    "picture": "ab4ec4b8690c668b"
   },
   "drape-laptops": {
     "w": 1270,
     "h": 1020,
-    "source": "43c7889879e0767b"
+    "source": "1a4a3fdb51c5f744",
+    "picture": "c99b040b3802657c"
   },
   "drape-side": {
     "w": 510,
     "h": 700,
-    "source": "bb4921e0cb80dc00"
+    "source": "044ee09d0d61284e",
+    "picture": "650414377101ec44"
   },
   "drape-vr": {
     "w": 1270,
     "h": 1020,
-    "source": "fbc75855ba2c74d7"
+    "source": "f51396ec87b60f4f",
+    "picture": "f2b80e92966fdf77"
   },
   "poster-laptops": {
     "w": 1300,
     "h": 1190,
-    "source": "f229dcbf87bfb690"
+    "source": "62f4a4e20eeea2f5",
+    "picture": "ab06dfe245b48ca8"
   },
   "sign-screen": {
     "w": 1300,
     "h": 410,
-    "source": "482959c10a2aa1b1"
+    "source": "0caea3a4ffc69cf9",
+    "picture": "f0094c6cfa94c2a5"
   },
   "wall-safelab": {
     "w": 1800,
     "h": 1930,
-    "source": "cdc0722ab83b12e5"
+    "source": "6e73824400fac0ee",
+    "picture": "5ebc6afe681ba7f7"
   },
   "wall-school": {
     "w": 1440,
     "h": 1830,
-    "source": "e047b99274545814"
+    "source": "a78f49e23d67fd5b",
+    "picture": "9e3b5c3d42b15e55"
   }
 }

@@ -13,12 +13,15 @@ scale 4 is about 100 dots per inch at full size.
 Every sheet is checked before it is saved. The export stops if a picture or
 font did not load, if words run off the sheet or out of their card, or if
 words or a code to scan lie in a part that the stand's furniture hides.
+It also refuses a scale at which Chromium cannot draw the whole sheet.
 """
 import argparse
 import hashlib
 import io
 import json
+import math
 import pathlib
+import re
 import sys
 
 from PIL import Image, ImageOps
@@ -36,17 +39,31 @@ MANIFEST = HERE.parent / 'artwork' / 'posters' / 'sheets.json'
 # Pixels per millimetre of the textures for the 3D stand. In the tour's closest
 # views three quarters reads the same as full size, for 30% less to download.
 TEXTURE = .75
-# What a sheet is made from, besides its own page. A change to any of these
-# makes every exported picture out of date.
-SHARED = ['poster.css', 'links.js', 'assets.mjs']
+# What every sheet is made from, besides its own page and the pictures it
+# draws. posters.test.js reads the same list.
+SHARED = json.loads((HERE / 'sources.json').read_text('utf8'))
+# Pictures a page draws from outside this folder. Those in generated/ are
+# written by assets.mjs, which is in the shared list.
+PICTURE = re.compile(r'(?:src="|url\()(\.\./[^")]+)')
+TEXT = {'.html', '.css', '.js', '.mjs', '.json', '.svg'}
+# Chromium leaves the foot of a screenshot blank, without an error, somewhere
+# above 155 million pixels. Stay under that.
+MOST_PIXELS = 150e6
 
 
 def fingerprint(name):
     """A hash of the sources of one sheet, the same on every machine."""
+    page = (HERE / f'{name}.html').read_text('utf8')
     digest = hashlib.sha256()
-    for file in [f'{name}.html', *SHARED]:
-        digest.update((HERE / file).read_bytes().replace(b'\r\n', b'\n'))
+    for file in [f'{name}.html', *SHARED, *sorted(set(PICTURE.findall(page)))]:
+        data = (HERE / file).read_bytes()
+        # Text may be checked out with either line ending. Pictures are bytes.
+        digest.update(data.replace(b'\r\n', b'\n') if pathlib.Path(file).suffix in TEXT else data)
     return digest.hexdigest()[:16]
+
+
+def digest_of(file):
+    return hashlib.sha256(file.read_bytes()).hexdigest()[:16]
 
 
 def size(page):
@@ -61,6 +78,10 @@ def render(browser, name, scale):
     page = browser.new_page(device_scale_factor=scale)
     page.goto((HERE / f'{name}.html').as_uri())
     w, h = size(page)
+    if w * h * scale * scale > MOST_PIXELS:
+        most = math.floor(math.sqrt(MOST_PIXELS / (w * h)) * 10) / 10
+        raise SystemExit(f'{name}: at scale {scale:g} this sheet is more than Chromium draws whole. '
+                         f'Use --scale {most:g} or less, and ask the printer to enlarge it.')
     page.set_viewport_size({'width': w, 'height': h})
     page.wait_for_load_state('networkidle')
     faults = page.evaluate(CHECKS)
@@ -108,7 +129,7 @@ def main():
             img, mm, tall = render(browser, name, scale)
             if opts.print_dir or opts.proof_dir:
                 file = target / f'{name}.png'
-                dpi = round(img.width / mm * 25.4)
+                dpi = img.width / mm * 25.4
                 if opts.bleed:
                     img = with_bleed(img, round(opts.bleed * scale))
                 img.save(file, dpi=(dpi, dpi))
@@ -116,15 +137,16 @@ def main():
                 file = target / f'{name}.webp'
                 img = img.resize((round(mm * TEXTURE), round(tall * TEXTURE)), Image.LANCZOS)
                 img.save(file, 'WEBP', quality=76, method=6)
-                exported[name] = {'w': mm, 'h': tall, 'source': fingerprint(name)}
+                exported[name] = {'w': mm, 'h': tall, 'source': fingerprint(name), 'picture': digest_of(file)}
             print(file, img.size)
         browser.close()
     if exported:
-        # posters.test.js compares this with the pages, so a page edited without
-        # a fresh export, or a sheet of the wrong size, fails the tests.
+        # posters.test.js compares this with the pages and pictures, so a page
+        # or picture changed without a fresh export, a sheet of the wrong size
+        # or an exported picture swapped by hand fails the tests.
         known = json.loads(MANIFEST.read_text('utf8')) if MANIFEST.exists() else {}
         known = {name: known[name] for name in SHEETS if name in known} | exported
-        MANIFEST.write_text(json.dumps(dict(sorted(known.items())), indent=2) + '\n', 'utf8', newline='\n')
+        MANIFEST.write_text(json.dumps(dict(sorted(known.items())), indent=2) + '\n', 'utf8')
 
 
 if __name__ == '__main__':

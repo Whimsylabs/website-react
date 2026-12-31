@@ -21,6 +21,8 @@ export const sheets = {
   'wall-school': {w:1.44, h:1.83, x:.085, y:1.29, side:-1},
   'wall-safelab': {w:1.80, h:1.93, x:-.038, y:1.325, side:1}
 }
+// The sheet on the front of a bench.
+export const tableFront = {w:1.27, h:1.02}
 // The part of a side-wall sheet that a table standing against that wall
 // covers, in millimetres from the sheet's top left corner. A page declares it
 // as a hidden zone, and posters.test.js checks the two agree.
@@ -70,7 +72,7 @@ export const hiddenZones = {
   // square on it hides that end from top to bottom, and more from the right.
   'drape-laptops': () => {
     const bench = benches[1], left = mm(cast.x - cast.w / 2 - (bench.x - bench.w / 2))
-    return [{left, top: 0, width: mm(bench.w) - left, height: 1020, partly: true}]
+    return [{left, top: 0, width: mm(tableFront.w) - left, height: mm(tableFront.h), partly: true}]
   }
 }
 export function screenBounds(degrees) {
