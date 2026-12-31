@@ -57,8 +57,8 @@ for(const [name,type,bytes] of Object.values(resources)){
   if(publish)await writeFile(target+'/'+name,bytes)
 }
 // The picture that social networks show for /bett/ (scripts/seo-social-image.js)
-// is the same view of the stand, at full size.
-if(publish)await copyFile('tour/stand.png',target+'/sm72.png')
+// is the same view of the stand at full size, as a JPEG to keep it small.
+if(publish)await copyFile('tour/stand.jpg',target+'/sm72.jpg')
 // Same Cloudinary account and clip as LandingDemo. Replace the public ID
 // when the Bett recording is available. Both VR screens share one decoder.
 const cloud='https://res.cloudinary.com/dgrrhld5t/video/upload/'

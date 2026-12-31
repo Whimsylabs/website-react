@@ -31,9 +31,18 @@ async function loadTextures(sources) {
   return textures
 }
 
+// Glass and liquid are shaders in Unity, which an FBX does not carry. Here
+// glass is a pale see-through shell, drawn after everything else so what is
+// inside shows, and a liquid is a strong colour with a little light through it.
+const glass = () => new T.MeshStandardMaterial({ color: 0xe6f4ff, roughness: .12, transparent: true, opacity: .2,
+  side: T.DoubleSide, depthWrite: false })
+const liquid = (colour, planes = []) => new T.MeshStandardMaterial({ color: colour, roughness: .35, transparent: true,
+  opacity: .96, side: T.DoubleSide, clippingPlanes: planes })
+
 // Unity links textures to materials in the prefab, not in the FBX, so the
 // caller says which texture each material name starts with.
 function material(source, textures, colours) {
+  if (/glass/i.test(source.name)) return glass()
   const colour = Object.entries(colours).find(([start]) => source.name.startsWith(start))
   if (colour) return new T.MeshStandardMaterial({ color: colour[1], roughness: .8, side: T.DoubleSide })
   const match = Object.keys(textures).filter(start => source.name.startsWith(start)).sort((a, b) => b.length - a.length)[0]
@@ -50,10 +59,15 @@ function part(spec, textures) {
   model.traverse(node => {
     if (!node.isMesh) return
     if ((skip && skip.test(node.name)) || (only && !only.test(node.name))) return drop.push(node)
-    const made = [node.material].flat().map(m => material(m, textures, spec.colours || {}))
+    // A liquid mesh of the model itself, named by the caller with its colour.
+    const wet = Object.entries(spec.liquids || {}).find(([name]) => new RegExp(name).test(node.name))
+    const made = [node.material].flat().map(m => wet ? liquid(wet[1]) : material(m, textures, spec.colours || {}))
     node.material = Array.isArray(node.material) ? made : made[0]
+    node.renderOrder = made.some(m => m.depthWrite === false) ? 2 : wet ? 1 : 0
   })
-  for (const node of drop) node.removeFromParent()
+  // A mesh left out may be the parent of one that is kept, so empty it
+  // where it stands instead of taking it, and its children, out of the model.
+  for (const node of drop) node.geometry = new T.BufferGeometry().setAttribute('position', new T.Float32BufferAttribute([], 3))
   const turned = new T.Group().add(model)
   turned.rotation.set(...(spec.rotation || [0, 0, 0]).map(radians), 'YXZ')
   turned.updateMatrixWorld(true)
@@ -65,6 +79,21 @@ function part(spec, textures) {
   const centre = box.getCenter(new T.Vector3())
   const [x, y, z] = spec.position || [0, 0, 0]
   turned.position.set(x - centre.x, y - box.min.y, z - centre.z)
+  // A vessel with no liquid mesh of its own: fill it by drawing its glass
+  // again a little smaller, in the liquid's colour, cut off at the level.
+  if (spec.fill) {
+    const level = new T.Plane(new T.Vector3(0, -1, 0), y + spec.height * spec.fill.level)
+    const inside = turned.clone(true)
+    inside.traverse(node => {
+      if (!node.isMesh) return
+      node.material = liquid(spec.fill.colour, [level])
+      node.renderOrder = 1
+    })
+    const shrink = .9
+    inside.scale.multiplyScalar(shrink)
+    inside.position.set(x - centre.x * shrink, y - box.min.y * shrink + spec.height * .012, z - centre.z * shrink)
+    return new T.Group().add(turned, inside)
+  }
   return turned
 }
 
@@ -107,6 +136,18 @@ function finish(source, width, line, ink) {
   return out.toDataURL('image/png')
 }
 
+// What an FBX holds, for writing its entry in models.py: every mesh with its
+// size in the file's own units and the names of its materials.
+window.describeModel = fbx => {
+  const found = []
+  new FBXLoader().parse(bytes(fbx), '').traverse(node => {
+    if (!node.isMesh) return
+    const size = new T.Box3().setFromObject(node).getSize(new T.Vector3())
+    found.push({ mesh: node.name, size: size.toArray().map(n => +n.toPrecision(3)), materials: [node.material].flat().map(m => m.name) })
+  })
+  return found
+}
+
 window.renderModel = async ({ parts, textures: sources, width, yaw = -35, pitch = 14, line = 0, ink = '#1d2046', even = false }) => {
   const textures = await loadTextures(sources)
   const scene = new T.Scene()
@@ -133,6 +174,7 @@ window.renderModel = async ({ parts, textures: sources, width, yaw = -35, pitch 
   const size = Math.min(4096, width * 2)
   const renderer = new T.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true })
   renderer.setSize(size, size, false)
+  renderer.localClippingEnabled = true
   renderer.setClearColor(0, 0)
   renderer.render(scene, camera)
   const copy = document.createElement('canvas')

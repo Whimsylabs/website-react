@@ -2,7 +2,7 @@
 
 The website builds a translated HTML guide at `/bett/` for each language. The previous page lives at `/bett-2026/`. The guide opens this English tour, map and enquiry forms on demand. Only the 3D button loads the scene. The embedded document points back to the guide as its canonical page.
 
-After changing the stand, run `npm run build:tour -- --site` from `docs/bett-stand` (and `npm run posters` first if a page in `posters/` changed) and commit the generated files in `public/bett-stand/` with the sources. This keeps the Unity checkout out of the site build. When artwork changes, refresh `tour/stand.png` from the opening camera view with `python tour/stand_picture.py`, then run the build again: it also becomes `public/bett-stand/sm72.png`, the picture social networks show. Run `npm run build-static` at the repo root to update the local review site. These steps do not deploy.
+After changing the stand, run `npm run build:tour -- --site` from `docs/bett-stand` (and `npm run posters` first if a page in `posters/` changed) and commit the generated files in `public/bett-stand/` with the sources. This keeps the Unity checkout out of the site build. When artwork changes, refresh `tour/stand.png` and `tour/stand.jpg` from the opening camera view with `python tour/stand_picture.py`, then run the build again: the JPEG becomes `public/bett-stand/sm72.jpg`, the picture social networks show. Run `npm run build-static` at the repo root to update the local review site. These steps do not deploy.
 
 ## Preview
 

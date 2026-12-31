@@ -2,41 +2,41 @@
   "drape-front": {
     "w": 560,
     "h": 720,
-    "source": "74aa7f34f330593a"
+    "source": "12ef64b0800e7230"
   },
   "drape-laptops": {
     "w": 1270,
     "h": 1020,
-    "source": "c70a018153abc75f"
+    "source": "43c7889879e0767b"
   },
   "drape-side": {
     "w": 510,
     "h": 700,
-    "source": "2e822837d2712779"
+    "source": "bb4921e0cb80dc00"
   },
   "drape-vr": {
     "w": 1270,
     "h": 1020,
-    "source": "95033927cc4a4bbf"
+    "source": "fbc75855ba2c74d7"
   },
   "poster-laptops": {
     "w": 1300,
     "h": 1190,
-    "source": "6352ec3605f226c0"
+    "source": "f229dcbf87bfb690"
   },
   "sign-screen": {
     "w": 1300,
     "h": 410,
-    "source": "45b5fc66e9f6ab2d"
+    "source": "482959c10a2aa1b1"
   },
   "wall-safelab": {
     "w": 1800,
     "h": 1930,
-    "source": "19691bacdb5f6462"
+    "source": "cdc0722ab83b12e5"
   },
   "wall-school": {
     "w": 1440,
     "h": 1830,
-    "source": "4a8d0824f4ebdfde"
+    "source": "e047b99274545814"
   }
 }

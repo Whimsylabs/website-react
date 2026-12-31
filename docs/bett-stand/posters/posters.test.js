@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import {createHash} from 'node:crypto'
 import {readFileSync, readdirSync, existsSync} from 'node:fs'
 import {links} from './links.js'
-import {benches, cast, sheets, coveredBy} from '../layout.js'
+import {sheets, hiddenZones} from '../layout.js'
 
 const here = new URL('./', import.meta.url)
 const read = path => readFileSync(new URL(path, here), 'utf8')
@@ -72,18 +72,13 @@ test('Every exported picture was made from the page as it is now', () => {
   }
 })
 
-test('Hidden zones lie on their sheet, and those of a table against a wall match the stand', () => {
+test('Hidden zones lie on their sheet and match what the stand puts in front of it', () => {
   for (const page of pages) {
     const {w, h} = sizeOf(page), zones = zonesOf(page)
     if (zones.length) assert.ok(read(page + '.html').includes('<html lang="en-GB" id="zones">'), page + ' cannot show its hidden zones')
     for (const zone of zones) assert.ok(zone.left + zone.width <= w && zone.top + zone.height <= h, page + ' has a hidden zone that runs off the sheet')
-    const sheet = sheets[page]
-    if (!sheet?.side) continue
-    // A table stands against this wall if it reaches the frame on that side.
-    const tables = [...benches, cast].filter(table => sheet.side * table.x + table.w / 2 > 1.6)
-    const expected = tables.map(table => ({...coveredBy(sheet, table), partly: false}))
-    const byPlace = (a, b) => a.left - b.left
-    assert.deepEqual(zones.filter(zone => !zone.partly).sort(byPlace), expected.sort(byPlace),
-      page + ': the hidden zones no longer match where layout.js puts the tables')
+    const byPlace = (a, b) => a.left - b.left || a.top - b.top
+    assert.deepEqual(zones.sort(byPlace), (hiddenZones[page]?.() || []).sort(byPlace),
+      page + ': the hidden zones no longer match what layout.js puts in front of this sheet')
   }
 })

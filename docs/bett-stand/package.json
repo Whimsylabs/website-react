@@ -10,7 +10,8 @@
     "preview:tour": "node tour/serve.mjs",
     "posters:assets": "node posters/assets.mjs",
     "posters:models": "python posters/models.py",
-    "posters": "node posters/assets.mjs && python posters/export.py"
+    "posters": "node posters/assets.mjs && python posters/export.py",
+    "posters:live": "node posters/live.mjs"
   },
   "dependencies": {
     "three": "0.180.0"

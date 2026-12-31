@@ -1,6 +1,6 @@
 import * as T from 'three'
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js'
-import {shell,benches,cast,zone,poster,sheets,defaultAngle} from './layout.js'
+import {shell,benches,cast,zone,poster,sheets,defaultAngle,monitorShape,laptopLid} from './layout.js'
 import * as art from './art.js'
 import * as zones from './zones.js'
 
@@ -205,7 +205,7 @@ function table(scene,{x,z,w,d,h},image) {
 }
 
 function monitor(g,w,img) {
-  const h=w*.565, base=w*.115
+  const h=w*monitorShape.h, base=w*monitorShape.base
   shadow(g,w*.64,w*.26,0,.002,0)
   box(g,w*.37,.016,w*.20,0,.009,0,black,.007)
   box(g,.046,base+h/2,.036,0,(base+h/2)/2,-.038,black)
@@ -226,9 +226,9 @@ function laptop(top,x,img) {
     c.fillStyle='#8f8fa6'
     c.fillRect(260,336,240,146)
   }),.368,.243,0,.021,0)
-  const lid=group(g,0,.02,-.117)
-  lid.rotation.x=-.216
-  box(lid,.374,.225,.012,0,.112,0,black,.005)
+  const lid=group(g,0,laptopLid.lift,-.117)
+  lid.rotation.x=-laptopLid.lean
+  box(lid,.374,laptopLid.h,.012,0,laptopLid.h/2,0,black,.005)
   return panel(lid,img,.356,.20,0,.115,.007,true)
 }
 

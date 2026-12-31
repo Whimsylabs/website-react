@@ -1,9 +1,10 @@
-"""Refresh tour/stand.png from the opening camera view.
+"""Refresh tour/stand.png and tour/stand.jpg from the opening camera view.
 
-The picture is shown before the 3D loads and, as public/bett-stand/sm72.png,
-on social networks. Run from docs/bett-stand after `npm run build:tour`, then
+The PNG is shown before the 3D loads. The JPEG, a fifth of its size, becomes
+public/bett-stand/sm72.jpg, the picture social networks show. Run from docs/bett-stand after `npm run build:tour`, then
 run `npm run build:tour -- --site` so the published copies follow.
 """
+from PIL import Image
 from playwright.sync_api import sync_playwright
 
 from browser import GPU, served
@@ -19,4 +20,5 @@ with served() as url, sync_playwright() as w:
     p.wait_for_timeout(1500)
     p.screenshot(clip=p.locator('#scene').bounding_box(), path='tour/stand.png')
     b.close()
-print('tour/stand.png refreshed')
+Image.open('tour/stand.png').convert('RGB').save('tour/stand.jpg', quality=85, optimize=True, progressive=True)
+print('tour/stand.png and tour/stand.jpg refreshed')

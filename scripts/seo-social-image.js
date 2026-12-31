@@ -39,7 +39,7 @@ function socialImage(baseUrl, route) {
   const page = subject === 'biology' ? '/students/microscopy' : subject ? '/' + subject : normalized;
   if (page === '/bett' || page === '/blog/' + require('../src/i18n/blogPostSlugs.json').post59) {
     const alt = require('../src/i18n/bettTour.json')[locale].alt;
-    return { url: baseUrl + '/bett-stand/sm72.png', width: 1400, height: 896, alt };
+    return { url: baseUrl + '/bett-stand/sm72.jpg', width: 1400, height: 896, alt };
   }
   if (page === '/free-labs' || page === '/students/circuits' || page === '/physics-simulator' || page === '/physics') {
     const alt = require('../src/i18n/circuitsStudio.json')[locale].preview;
