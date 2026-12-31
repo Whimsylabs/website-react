@@ -1,0 +1,83 @@
+{
+  "primary-school-science": {
+    "en": {
+      "title": "Primary School Science: Virtual Lab for KS1 and KS2 | WhimsyLabs",
+      "description": "A playful virtual science lab for primary schools. KS1 and KS2 pupils try first practicals with no marks or grades. Primary costs less, so ask us for a quote.",
+      "heading": "A virtual science lab for primary schools"
+    },
+    "es": {
+      "title": "Ciencias en Primaria: laboratorio virtual sin notas | WhimsyLabs",
+      "description": "Laboratorio virtual de ciencias para Primaria. El alumnado hace sus primeras prácticas jugando, sin notas ni calificaciones. Primaria cuesta menos: pide presupuesto.",
+      "heading": "Un laboratorio virtual de ciencias para Primaria"
+    },
+    "fr": {
+      "title": "Sciences à l’école primaire : laboratoire virtuel | WhimsyLabs",
+      "description": "Un laboratoire virtuel de sciences pour l’école primaire. Les élèves font leurs premières expériences sans note. Le tarif primaire est plus bas : demandez un devis.",
+      "heading": "Un laboratoire virtuel de sciences pour l’école primaire"
+    },
+    "de": {
+      "title": "Sachunterricht in der Grundschule: virtuelles Labor | WhimsyLabs",
+      "description": "Ein virtuelles Labor für den Sachunterricht der Grundschule. Kinder machen spielerisch erste Versuche, ganz ohne Noten. Die Grundschulversion kostet weniger: Angebot anfordern.",
+      "heading": "Ein virtuelles Labor für die Grundschule"
+    },
+    "jp": {
+      "title": "小学校の理科に使えるバーチャル実験室 | WhimsyLabs",
+      "description": "小学校向けのバーチャル理科実験室です。採点や成績はなく、児童が遊びながら初めての実験に取り組めます。小学校向けは料金が安くなりますので、お見積もりをご依頼ください。",
+      "heading": "小学校のためのバーチャル理科実験室"
+    }
+  },
+  "secondary-school-science": {
+    "en": {
+      "title": "Secondary School Science Practicals: GCSE, A-level, IB | WhimsyLabs",
+      "description": "Virtual science practicals for secondary schools, from KS3 to GCSE, A-level and IB. Replay what each pupil did, approve suggested marks and build your own practicals.",
+      "heading": "Virtual science practicals for secondary schools"
+    },
+    "es": {
+      "title": "Prácticas de ciencias en Secundaria y Bachillerato | WhimsyLabs",
+      "description": "Prácticas virtuales de biología, química y física para ESO, Bachillerato e IB. Revisa la repetición de cada estudiante, valida las notas sugeridas y crea prácticas propias.",
+      "heading": "Prácticas virtuales de ciencias para Secundaria y Bachillerato"
+    },
+    "fr": {
+      "title": "TP de sciences virtuels au collège et au lycée | WhimsyLabs",
+      "description": "Des TP virtuels de SVT et de physique-chimie pour le collège, le lycée et l’IB. Revoyez les gestes de chaque élève, validez les notes proposées et créez vos propres TP.",
+      "heading": "Des TP de sciences virtuels pour le collège et le lycée"
+    },
+    "de": {
+      "title": "Virtuelle Versuche für die Sekundarstufe I und II | WhimsyLabs",
+      "description": "Virtuelle Versuche in Biologie, Chemie und Physik für die Sekundarstufe I und II. Jeden Lösungsweg im Replay ansehen, Notenvorschläge prüfen und eigene Versuche erstellen.",
+      "heading": "Virtuelle Versuche für weiterführende Schulen"
+    },
+    "jp": {
+      "title": "中学校・高校の理科実験をバーチャルで | WhimsyLabs",
+      "description": "中学校・高校向けの生物・化学・物理のバーチャル実験です。生徒一人ひとりの操作をリプレイで確認し、AIが提案した評価を教員が承認できます。独自の実験も作成できます。",
+      "heading": "中学校・高校のためのバーチャル理科実験"
+    }
+  },
+  "university-virtual-labs": {
+    "en": {
+      "title": "Virtual Labs for Universities: Custom Labs and LTI | WhimsyLabs",
+      "description": "Virtual labs for universities and colleges. Build custom labs around your own protocols, launch them from Canvas or Blackboard through LTI, and ask for a quote.",
+      "heading": "Virtual labs for universities and colleges"
+    },
+    "es": {
+      "title": "Laboratorios virtuales a medida para universidades | WhimsyLabs",
+      "description": "Laboratorios virtuales para universidades. Crea prácticas a medida con tus propios protocolos, intégralas en Canvas o Blackboard mediante LTI y pide presupuesto.",
+      "heading": "Laboratorios virtuales para universidades"
+    },
+    "fr": {
+      "title": "Laboratoires virtuels pour l’université : TP sur mesure | WhimsyLabs",
+      "description": "Des laboratoires virtuels pour l’université. Créez des TP sur mesure à partir de vos protocoles, intégrez-les à Canvas ou Blackboard via LTI et demandez un devis.",
+      "heading": "Des laboratoires virtuels pour l’université"
+    },
+    "de": {
+      "title": "Virtuelle Labore für Hochschulen und Universitäten | WhimsyLabs",
+      "description": "Virtuelle Labore für Hochschulen und Universitäten. Eigene Versuche nach Ihren Protokollen erstellen, per LTI in Canvas oder Blackboard einbinden und ein Angebot anfordern.",
+      "heading": "Virtuelle Labore für Hochschulen und Universitäten"
+    },
+    "jp": {
+      "title": "大学向けバーチャルラボ：独自実験とLTI連携 | WhimsyLabs",
+      "description": "大学・高等教育機関向けのバーチャルラボです。自校のプロトコルに合わせた実験を作成し、LTIでCanvasやBlackboardと連携できます。お見積もりはお問い合わせください。",
+      "heading": "大学のためのバーチャルラボ"
+    }
+  }
+}

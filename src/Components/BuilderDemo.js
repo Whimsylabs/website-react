@@ -40,7 +40,8 @@ function Procedure({ words, preview, numbered }) {
   );
 }
 
-export default function BuilderDemo({ language, compact = false, numbered = true }) {
+// `help` replaces the default prompt where the audience is not school pupils.
+export default function BuilderDemo({ language, compact = false, numbered = true, help }) {
   const words = builder[language];
   const blocks = useRef(null);
   const [pass, setPass] = useState(0);
@@ -69,7 +70,7 @@ export default function BuilderDemo({ language, compact = false, numbered = true
       <div className="builder-layout">
         <div>
           <h2>{words.headline}</h2>
-          <p>{words.help}</p>
+          <p>{help || words.help}</p>
           <ol key={pass} ref={blocks} className="builder-blocks">
             {words.stages.map((name, i) => (
               <li key={name} style={{ '--seq': i }}>

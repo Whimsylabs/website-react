@@ -4,8 +4,17 @@ const schoolSources = new Set([
   'home', 'services', 'students', 'school-pricing', 'school-trial',
   'experiment-builder', 'practical-skills-assessment', 'gcse-required-practicals',
   'chemistry', 'biology', 'physics', 'choose-virtual-lab', 'features',
-  'ai-assessment', 'teacher-demo', 'blog'
+  'ai-assessment', 'teacher-demo', 'blog',
+  'primary-school-science', 'secondary-school-science', 'university-virtual-labs'
 ]);
+
+// A quote request from these pages names its audience. Their prices are
+// quoted, so the contact page opens the quote form for them.
+const quoteAudiences = { 'primary-school-science': 'primary', 'university-virtual-labs': 'university' };
+
+export function quoteAudience(source) {
+  return quoteAudiences[source];
+}
 
 // Only known route names reach the sheet and consented analytics.
 export function schoolSource(value, fallback = 'education') {
@@ -25,6 +34,7 @@ export function schoolEnquiry(search) {
       devices.includes(device) && goals.includes(goal)) {
     return { source, count: pupils, plan: { subject, lab, device, goal } };
   }
+  if (quoteAudience(source)) return { source, count: valid ? pupils : '' };
   const option = query.get('plan');
   if (source === 'school-pricing' && quotePlans.includes(option)) {
     return { source, count: valid ? pupils : '', option };

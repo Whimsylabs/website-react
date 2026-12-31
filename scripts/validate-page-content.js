@@ -177,6 +177,10 @@ const PAGE_EXPECTATIONS = {
       '/physics-simulator': ['nav', 'footer', 'h1', 'sim-board', 'sim-films', 'video', 'output'],
       '/free-virtual-labs': ['nav', 'footer', 'h1', 'lesson-sheet', 'lesson-paper'],
       '/free-labs': ['nav', 'footer', 'h1', 'lesson-filters', 'lesson-facts'],
+      // Audience pages: the answer-first facts, the FAQ and the links between stages.
+      '/primary-school-science': ['nav', 'footer', 'h1', 'aud-facts', 'aud-stages', 'aud-quote', 'details'],
+      '/secondary-school-science': ['nav', 'footer', 'h1', 'aud-facts', 'aud-stages', 'ft-review', 'details'],
+      '/university-virtual-labs': ['nav', 'footer', 'h1', 'aud-facts', 'aud-stages', 'aud-quote', 'aud-lms', 'details'],
     })[route] || (route.startsWith('/students/')
       ? ['nav', 'footer', 'student-notes', 'textarea',
         ...(['/students/titration', '/students/microscopy', '/students/circuits'].includes(route) ? ['wl-tour', 'wl-gallery', 'wl-studio', 'wl-cover'] : ['student-play'])]

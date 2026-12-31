@@ -170,15 +170,15 @@ export default {
     },
     "is-whimsylabs-suitable-for-primary-school-students": {
       "question": "¿Es WhimsyLabs adecuado para estudiantes de primaria?",
-      "answer": "Sí. Aunque no es la audiencia objetivo principal, WhimsyLabs se usa en aulas de primaria porque estudiantes más jóvenes disfrutan la naturaleza lúdica e inmersiva de la plataforma. Es una manera atractiva de introducir conceptos científicos centrales y alentar curiosidad a través de aprendizaje exploratorio seguro."
+      "answer": "Sí. Aunque no es la audiencia objetivo principal, WhimsyLabs se usa en aulas de primaria porque estudiantes más jóvenes disfrutan la naturaleza lúdica e inmersiva de la plataforma. Es una manera atractiva de introducir conceptos científicos centrales y alentar curiosidad a través de aprendizaje exploratorio seguro. <a href='/es/primary-school-science/'>Ver WhimsyLabs para Primaria</a>."
     },
     "is-whimsylabs-designed-for-secondary-school-studen": {
       "question": "¿Está WhimsyLabs diseñado para estudiantes de secundaria?",
-      "answer": "Sí. La educación secundaria es nuestro enfoque central. WhimsyLabs da a estudiantes un ambiente práctico para explorar conceptos científicos, diseñar sus propios experimentos y probar hipótesis. Apoya tanto aprendizaje guiado como investigación abierta, haciéndolo ideal para lecciones alineadas con GCSEs y A-levels."
+      "answer": "Sí. La educación secundaria es nuestro enfoque central. WhimsyLabs da a estudiantes un ambiente práctico para explorar conceptos científicos, diseñar sus propios experimentos y probar hipótesis. Apoya tanto aprendizaje guiado como investigación abierta, haciéndolo ideal para lecciones alineadas con GCSEs y A-levels. <a href='/es/secondary-school-science/'>Ver WhimsyLabs para Secundaria y Bachillerato</a>."
     },
     "is-whimsylabs-useful-for-university-or-tertiarylev": {
       "question": "¿Es WhimsyLabs útil para educación universitaria o de nivel terciario?",
-      "answer": "Sí. En educación superior, WhimsyLabs se usa frecuentemente para entrenar estudiantes en procedimientos de laboratorio antes de acceder a laboratorios físicos, maximizando tiempo gastado en equipo real. También se usa como herramienta de evaluación para trabajo de curso y precisión procedimental, especialmente en cursos de fundación STEM y módulos pesados en laboratorio."
+      "answer": "Sí. En educación superior, WhimsyLabs se usa frecuentemente para entrenar estudiantes en procedimientos de laboratorio antes de acceder a laboratorios físicos, maximizando tiempo gastado en equipo real. También se usa como herramienta de evaluación para trabajo de curso y precisión procedimental, especialmente en cursos de fundación STEM y módulos pesados en laboratorio. <a href='/es/university-virtual-labs/'>Ver WhimsyLabs para universidades</a>."
     },
     "can-whimsylabs-be-used-for-professional-training-o": {
       "question": "¿Se puede usar WhimsyLabs para entrenamiento profesional o aprendizaje de por vida?",

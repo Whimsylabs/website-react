@@ -4,6 +4,7 @@ import journeys from '../i18n/journeys.json';
 import launch from '../i18n/launch.json';
 import audienceCopy from '../i18n/students.json';
 import practicalEmails from '../i18n/practicalEmails.json';
+import { copy as audiences, routes as audienceRoutes } from '../data/audiences';
 import withTranslation from './withTranslation';
 import { getLocalizedPath } from '../i18n';
 // Icons now served from public directory
@@ -21,6 +22,9 @@ const Footer = ({ t, currentLang }) => {
                 <li><a href={getLocalizedPath("/choose-virtual-lab", currentLang)} className="nav-link" aria-label={t('footer.chooseVirtualLabLabel')}>{t('footer.chooseVirtualLab')}</a></li>
                 <li><a href={getLocalizedPath("/send", currentLang)} className="nav-link" aria-label={t('footer.sendLabel')}>{t('footer.send')}</a></li>
                 <li><a href={getLocalizedPath("/educators", currentLang)} className="nav-link" aria-label={audienceCopy[currentLang].educators}>{audienceCopy[currentLang].educators}</a></li>
+                {Object.entries(audienceRoutes).map(([key, route]) => (
+                    <li key={key}><a href={getLocalizedPath(route, currentLang)} className="nav-link">{audiences[currentLang].shared.nav[key]}</a></li>
+                ))}
                 <li><a href={getLocalizedPath("/school-pricing/", currentLang)} className="nav-link">{journeys[currentLang].pricing}</a></li>
                 <li><a href={getLocalizedPath("/school-trial/", currentLang)} className="nav-link">{journeys[currentLang].trial}</a></li>
                 <li><a href={getLocalizedPath("/free-labs/", currentLang)} className="nav-link">{launch[currentLang].free}</a></li>

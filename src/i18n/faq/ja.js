@@ -150,15 +150,15 @@ export default {
     },
     "is-whimsylabs-suitable-for-primary-school-students": {
       "question": "Whimsylabsは小学生に適していますか？",
-      "answer": "はい、適しています。主要な対象ではありませんが、Whimsylabsは小学校の教室で使用されています。これは、若い生徒がプラットフォームの遊び心のある没入型の性質を楽しんでいるためです。安全で探索的な学習を通じて、核となる科学概念を紹介し、好奇心を奨励する魅力的な方法です。"
+      "answer": "はい、適しています。主要な対象ではありませんが、Whimsylabsは小学校の教室で使用されています。これは、若い生徒がプラットフォームの遊び心のある没入型の性質を楽しんでいるためです。安全で探索的な学習を通じて、核となる科学概念を紹介し、好奇心を奨励する魅力的な方法です。<a href='/jp/primary-school-science/'>小学校向けのWhimsyLabsを見る</a>。"
     },
     "is-whimsylabs-designed-for-secondary-school-studen": {
       "question": "Whimsylabsは中学生・高校生向けに設計されていますか？",
-      "answer": "はい、設計されています。中等教育は当社の中核的な焦点です。Whimsylabsは生徒に科学的概念を探究し、独自の実験を設計し、仮説を検証するための実践的な環境を提供します。ガイド付き学習とオープンエンドの探究の両方をサポートし、学習指導要領に沿ったレッスンに理想的です。"
+      "answer": "はい、設計されています。中等教育は当社の中核的な焦点です。Whimsylabsは生徒に科学的概念を探究し、独自の実験を設計し、仮説を検証するための実践的な環境を提供します。ガイド付き学習とオープンエンドの探究の両方をサポートし、学習指導要領に沿ったレッスンに理想的です。<a href='/jp/secondary-school-science/'>中学校・高校向けのWhimsyLabsを見る</a>。"
     },
     "is-whimsylabs-useful-for-university-or-tertiarylev": {
       "question": "Whimsylabsは大学または高等教育レベルの教育に役立ちますか？",
-      "answer": "はい、役立ちます。高等教育では、Whimsylabsは物理的な実験にアクセスする前に生徒に実験手順を訓練するためによく使用され、実際の機器で費やされる時間を最大化します。また、特にSTEM基礎コースや実験の多いモジュールにおいて、コースワークと手順の正確性のための評価ツールとしても使用されます。"
+      "answer": "はい、役立ちます。高等教育では、Whimsylabsは物理的な実験にアクセスする前に生徒に実験手順を訓練するためによく使用され、実際の機器で費やされる時間を最大化します。また、特にSTEM基礎コースや実験の多いモジュールにおいて、コースワークと手順の正確性のための評価ツールとしても使用されます。<a href='/jp/university-virtual-labs/'>大学向けのWhimsyLabsを見る</a>。"
     },
     "can-whimsylabs-be-used-for-professional-training-o": {
       "question": "WhimsyLabsは専門的なトレーニングや生涯学習に使用できますか？",

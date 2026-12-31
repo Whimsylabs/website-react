@@ -9,6 +9,7 @@ import VirtualMicroscope from './Components/VirtualMicroscope';
 import ChemistrySimulator from './Components/ChemistrySimulator';
 import { PhysicsSimulator, KidneyDissection } from './Components/SimulatorPages';
 import FreeLabDirectory from "./Components/FreeLabDirectory";
+import { PrimarySchoolPage, SecondarySchoolPage, UniversityPage } from "./Components/AudiencePage";
 import Blog from "./Components/Blog";
 import StudentsPage, { WaterDisplacementPage, CircuitsChallengePage, TitrationChallengePage, MicroscopyChallengePage } from "./Components/StudentsPage";
 import {
@@ -66,6 +67,9 @@ const learningPages = {
   "/free-labs": FreeLabDirectory,
   "/free-virtual-labs": FreeLabsPage,
   "/ai-grading": GradingPage,
+  "/primary-school-science": PrimarySchoolPage,
+  "/secondary-school-science": SecondarySchoolPage,
+  "/university-virtual-labs": UniversityPage,
   "/students/water-displacement": WaterDisplacementPage,
   "/students/circuits": CircuitsChallengePage,
   "/students/titration": TitrationChallengePage,

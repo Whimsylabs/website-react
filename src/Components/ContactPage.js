@@ -10,7 +10,7 @@ import './ContactPage.css';
 import PageHead from './PageHead';
 import { submitWebsiteEnquiry } from '../utils/submitWebsiteEnquiry';
 import { trackAudienceEvent } from '../utils/audienceEvents';
-import { schoolEnquiry } from '../utils/schoolReferral';
+import { schoolEnquiry, quoteAudience } from '../utils/schoolReferral';
 import schoolEnquiries from '../i18n/schoolEnquiries.json';
 import { getContactTranslations } from '../i18n/contactDataGenerator';
 import { useTranslation } from '../i18n/translations';
@@ -25,10 +25,13 @@ const ContactPage = ({ language = 'en' }) => {
   const ready = source !== null;
   const direct = ready && source !== 'education';
   const [conversion, setConversion] = useState(false);
-  const quote = source === 'school-pricing';
-  const heading = quote ? school.quoteTitle : direct ? school.trialTitle : copy.mainHeading;
-  const intro = quote ? school.quoteIntro : direct ? school.trialIntro : copy.subheading;
-  const prompt = quote ? school.quoteExample : direct ? school.trialExample :
+  // Primary schools and universities are priced by quote, so their pages open the quote form too.
+  const stage = quoteAudience(source);
+  const quote = source === 'school-pricing' || Boolean(stage);
+  const words = stage ? school[stage] : { title: school.quoteTitle, intro: school.quoteIntro, example: school.quoteExample };
+  const heading = quote ? words.title : direct ? school.trialTitle : copy.mainHeading;
+  const intro = quote ? words.intro : direct ? school.trialIntro : copy.subheading;
+  const prompt = quote ? words.example : direct ? school.trialExample :
     activeForm === 'trial' ? copy.trialPlaceholder : copy.generalPlaceholder;
   const action = quote ? school.quoteAction : activeForm === 'trial' ? copy.requestTrial : copy.sendMessage;
   const [formData, setFormData] = useState({
@@ -57,7 +60,10 @@ const ContactPage = ({ language = 'en' }) => {
   useEffect(() => {
     const referral = schoolEnquiry(window.location.search);
     setSource(referral.source);
-    if (referral.source === 'school-pricing') {
+    if (quoteAudience(referral.source)) {
+      setActiveForm('general');
+      setFormData(data => ({ ...data, studentCount: referral.count }));
+    } else if (referral.source === 'school-pricing') {
       setActiveForm('general');
       const t = planCopy[language];
       setConversion(referral.option === 'Conversion');
@@ -102,7 +108,8 @@ const ContactPage = ({ language = 'en' }) => {
       if (quote) {
         fields.studentCount = studentCount;
         const { option } = schoolEnquiry(window.location.search);
-        fields.message = ['School quote request', option && option !== message.trim() && `Plan: ${option}`, studentCount && `Pupils: ${studentCount}`, message]
+        const label = { primary: 'Primary school quote request', university: 'University quote request' }[stage];
+        fields.message = [label || 'School quote request', option && option !== message.trim() && `Plan: ${option}`, studentCount && `${stage === 'university' ? 'Students' : 'Pupils'}: ${studentCount}`, message]
           .filter(Boolean).join('\n');
       }
       await submitWebsiteEnquiry({ ...fields, website: '', source }, {
@@ -114,7 +121,7 @@ const ContactPage = ({ language = 'en' }) => {
         }
       });
       if (activeForm === 'trial') trackAudienceEvent('school_trial_request', source);
-      else if (source === 'school-pricing') trackAudienceEvent('school_quote_request', source);
+      else if (quote) trackAudienceEvent('school_quote_request', source);
       setFormSubmitted(true);
       setFormError(false);
       setFormData({
@@ -150,7 +157,7 @@ const ContactPage = ({ language = 'en' }) => {
             <h1 className="contact-main-heading">{heading}</h1>
             <p className="contact-subheading">{intro}</p>
             {conversion && <p className="contact-subheading">{planCopy[language].scope} {planCopy[language].brand}</p>}
-            {quote && <p className="contact-subheading">{planCopy[language].creditInfo} {planCopy[language].enquiry}</p>}
+            {quote && <p className="contact-subheading">{!stage && planCopy[language].creditInfo} {planCopy[language].enquiry}</p>}
             {activeForm === 'trial' && <p className="contact-subheading">
               <a href={getLocalizedPath('/school-trial/', language)}>{planCopy[language].trial}</a> {planCopy[language].termsTrial}
             </p>}
@@ -239,7 +246,7 @@ const ContactPage = ({ language = 'en' }) => {
                 
                 {(activeForm === 'trial' || quote) && (
                   <div className="form-group">
-                    <label htmlFor="studentCount">{copy.studentCount}</label>
+                    <label htmlFor="studentCount">{(stage && school[stage].count) || copy.studentCount}</label>
                     <input type="number" inputMode="numeric" min="1" step="1"
                       id="studentCount" name="studentCount" className="form-control"
                       value={formData.studentCount} onChange={handleInputChange}

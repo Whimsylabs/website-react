@@ -6,7 +6,18 @@
     "quoteTitle": "Request a school quote",
     "quoteIntro": "Check the pupil count and tell us which subjects or practicals you want to cover.",
     "quoteExample": "We teach biology and chemistry and would like a quote for next school year.",
-    "quoteAction": "Request a quote"
+    "quoteAction": "Request a quote",
+    "primary": {
+      "title": "Request a primary school quote",
+      "intro": "The primary version has no marking and costs less than our secondary prices. Check the pupil count and tell us which year groups will use it.",
+      "example": "We have 210 pupils and would like Years 3 to 6 to start in September."
+    },
+    "university": {
+      "title": "Request a university quote",
+      "intro": "Check the student number and tell us which modules need access, whether you want custom labs and which learning management system you use.",
+      "count": "Number of students",
+      "example": "About 150 first-year chemistry students. Pre-lab training for six practicals, opened from Canvas."
+    }
   },
   "es": {
     "trialTitle": "Solicita una prueba en clase",
@@ -15,7 +26,18 @@
     "quoteTitle": "Pide un presupuesto para tu centro",
     "quoteIntro": "Revisa el número de alumnos e indica las asignaturas o prácticas que quieres cubrir.",
     "quoteExample": "Impartimos biología y química y queremos un presupuesto para el próximo curso.",
-    "quoteAction": "Solicitar presupuesto"
+    "quoteAction": "Solicitar presupuesto",
+    "primary": {
+      "title": "Pide un presupuesto para Primaria",
+      "intro": "La versión de Primaria no califica y cuesta menos que nuestros precios de Secundaria. Revisa el número de estudiantes e indica qué cursos la usarán.",
+      "example": "Tenemos 210 estudiantes y queremos empezar en septiembre con 3.º a 6.º de Primaria."
+    },
+    "university": {
+      "title": "Pide un presupuesto para tu universidad",
+      "intro": "Revisa el número de estudiantes e indica qué asignaturas necesitan acceso, si quieres prácticas a medida y qué plataforma de aprendizaje utilizas.",
+      "count": "Número de estudiantes",
+      "example": "Unos 150 estudiantes de primero de Química. Preparación previa para seis prácticas, abiertas desde Canvas."
+    }
   },
   "fr": {
     "trialTitle": "Demander un essai en classe",
@@ -24,7 +46,18 @@
     "quoteTitle": "Demander un devis pour votre établissement",
     "quoteIntro": "Vérifiez l’effectif et indiquez les matières ou les TP qui vous intéressent.",
     "quoteExample": "Nous enseignons la biologie et la chimie et souhaitons un devis pour la prochaine rentrée.",
-    "quoteAction": "Demander un devis"
+    "quoteAction": "Demander un devis",
+    "primary": {
+      "title": "Demander un devis pour une école primaire",
+      "intro": "La version primaire ne comporte pas de notation et coûte moins cher que nos tarifs pour le secondaire. Vérifiez l’effectif et indiquez les classes concernées.",
+      "example": "Nous avons 210 élèves et souhaitons commencer en septembre du CE2 au CM2."
+    },
+    "university": {
+      "title": "Demander un devis pour une université",
+      "intro": "Vérifiez l’effectif et indiquez les unités d’enseignement concernées, les TP sur mesure souhaités et votre plateforme pédagogique.",
+      "count": "Nombre d'étudiants",
+      "example": "Environ 150 étudiants de première année de chimie. Préparation avant six TP, ouverts depuis Canvas."
+    }
   },
   "de": {
     "trialTitle": "Test für Ihre Klasse anfragen",
@@ -33,7 +66,18 @@
     "quoteTitle": "Angebot für Ihre Schule anfordern",
     "quoteIntro": "Prüfen Sie die Schülerzahl und nennen Sie uns die gewünschten Fächer oder Versuche.",
     "quoteExample": "Wir unterrichten Biologie und Chemie und wünschen ein Angebot für das nächste Schuljahr.",
-    "quoteAction": "Angebot anfordern"
+    "quoteAction": "Angebot anfordern",
+    "primary": {
+      "title": "Angebot für Ihre Grundschule anfordern",
+      "intro": "Die Grundschulversion kommt ohne Bewertung aus und kostet weniger als unsere Preise für weiterführende Schulen. Prüfen Sie die Zahl der Kinder und nennen Sie uns die Klassenstufen.",
+      "example": "Wir haben 210 Kinder und möchten im September mit den Klassen 3 und 4 beginnen."
+    },
+    "university": {
+      "title": "Angebot für Ihre Hochschule anfordern",
+      "intro": "Prüfen Sie die Studierendenzahl und nennen Sie uns die Module, gewünschte eigene Versuche und Ihre Lernplattform.",
+      "count": "Anzahl der Studierenden",
+      "example": "Etwa 150 Studierende im ersten Semester Chemie. Vorbereitung auf sechs Versuche, geöffnet aus Canvas."
+    }
   },
   "jp": {
     "trialTitle": "クラスでの体験を申し込む",
@@ -42,6 +86,17 @@
     "quoteTitle": "学校向けの見積もりを依頼する",
     "quoteIntro": "生徒数をご確認のうえ、ご希望の教科や実験をお知らせください。",
     "quoteExample": "次年度の生物と化学の授業で利用するため、見積もりを希望します。",
-    "quoteAction": "見積もりを依頼する"
+    "quoteAction": "見積もりを依頼する",
+    "primary": {
+      "title": "小学校向けの見積もりを依頼する",
+      "intro": "小学校向けには採点がなく、料金は中学校・高校向けより安くなります。児童数をご確認のうえ、利用する学年をお知らせください。",
+      "example": "児童は210名です。9月から3年生から6年生で使いたいと考えています。"
+    },
+    "university": {
+      "title": "大学向けの見積もりを依頼する",
+      "intro": "学生数をご確認のうえ、対象となる科目、独自の実験の希望、お使いの学習管理システムをお知らせください。",
+      "count": "学生数",
+      "example": "化学科1年生およそ150名。6つの実験の実習前トレーニングをCanvasから開きたいと考えています。"
+    }
   }
 }

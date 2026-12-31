@@ -170,15 +170,15 @@ export default {
     },
     "is-whimsylabs-suitable-for-primary-school-students": {
       "question": "Ist WhimsyLabs auch für Grundschüler:innen geeignet?",
-      "answer": "Ja. Obwohl nicht die primäre Zielgruppe, wird WhimsyLabs in Grundschulklassenzimmern verwendet, weil jüngere Studierende die spielerische, immersive Natur der Plattform genießen. WhimsyLabs ist eine interessante Umgebung, um in grundlegende wissenschaftliche Konzepte einzuführen und Neugier durch sicheres, exploratives Lernen zu fördern."
+      "answer": "Ja. Obwohl nicht die primäre Zielgruppe, wird WhimsyLabs in Grundschulklassenzimmern verwendet, weil jüngere Studierende die spielerische, immersive Natur der Plattform genießen. WhimsyLabs ist eine interessante Umgebung, um in grundlegende wissenschaftliche Konzepte einzuführen und Neugier durch sicheres, exploratives Lernen zu fördern. <a href='/de/primary-school-science/'>WhimsyLabs für Grundschulen ansehen</a>."
     },
     "is-whimsylabs-designed-for-secondary-school-studen": {
       "question": "Ist WhimsyLabs für Sekundarschüler:innen konzipiert?",
-      "answer": "Ja. Die Sekundarbildung ist unser Kernfokus. WhimsyLabs gibt Studierenden eine praktische Umgebung, um wissenschaftliche Konzepte zu erkunden, ihre eigenen Experimente zu entwerfen und Hypothesen zu testen. Es unterstützt sowohl geführtes Lernen als auch offene Untersuchungen und macht es ideal für Lektionen, die auf GCSEs und A-Levels (in Deutschland: Mittlere Reife und Abitur) ausgerichtet sind."
+      "answer": "Ja. Die Sekundarbildung ist unser Kernfokus. WhimsyLabs gibt Studierenden eine praktische Umgebung, um wissenschaftliche Konzepte zu erkunden, ihre eigenen Experimente zu entwerfen und Hypothesen zu testen. Es unterstützt sowohl geführtes Lernen als auch offene Untersuchungen und macht es ideal für Lektionen, die auf GCSEs und A-Levels (in Deutschland: Mittlere Reife und Abitur) ausgerichtet sind. <a href='/de/secondary-school-science/'>WhimsyLabs für weiterführende Schulen ansehen</a>."
     },
     "is-whimsylabs-useful-for-university-or-tertiarylev": {
       "question": "Ist WhimsyLabs nützlich für Universitäts- oder Tertiärbildung?",
-      "answer": "Ja. In der Hochschulbildung wird WhimsyLabs oft verwendet, um Studierende in Laborverfahren und Sicherheit zu schulen, bevor sie auf physische Labore zugreifen, wodurch die praktische Zeit mit der echten Ausrüstung maximiert wird. Es wird auch als Bewertungstool für Kursarbeiten und die Verfahrensgenauigkeit verwendet, besonders in MINT-Grundkursen und laborintensiven Modulen."
+      "answer": "Ja. In der Hochschulbildung wird WhimsyLabs oft verwendet, um Studierende in Laborverfahren und Sicherheit zu schulen, bevor sie auf physische Labore zugreifen, wodurch die praktische Zeit mit der echten Ausrüstung maximiert wird. Es wird auch als Bewertungstool für Kursarbeiten und die Verfahrensgenauigkeit verwendet, besonders in MINT-Grundkursen und laborintensiven Modulen. <a href='/de/university-virtual-labs/'>WhimsyLabs für Hochschulen ansehen</a>."
     },
     "can-whimsylabs-be-used-for-professional-training-o": {
       "question": "Kann WhimsyLabs für berufliche Weiterbildung oder lebenslanges Lernen verwendet werden?",

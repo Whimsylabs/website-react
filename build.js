@@ -215,6 +215,9 @@ const routeComponentMap = {
   "/free-labs": "FreeLabDirectory",
   "/free-virtual-labs": "FreeLabsPage",
   "/ai-grading": "GradingPage",
+  "/primary-school-science": "PrimarySchoolPage",
+  "/secondary-school-science": "SecondarySchoolPage",
+  "/university-virtual-labs": "UniversityPage",
   "/students/water-displacement": "WaterDisplacementPage",
   "/students/circuits": "CircuitsChallengePage",
   "/students/titration": "TitrationChallengePage",
@@ -358,6 +361,7 @@ async function loadReactComponents() {
     const simulators = {
       ...require('./src/Components/SimulatorPages.js'),
       ...require('./src/Components/Curriculum.js'),
+      ...require('./src/Components/AudiencePage.js'),
       VirtualMicroscope: require('./src/Components/VirtualMicroscope.js').default,
       ChemistrySimulator: require('./src/Components/ChemistrySimulator.js').default,
     };

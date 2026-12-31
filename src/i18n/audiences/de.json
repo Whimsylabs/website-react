@@ -1,0 +1,303 @@
+{
+  "shared": {
+    "stagesTitle": "Naturwissenschaften auf jeder Stufe",
+    "stagesNav": "WhimsyLabs nach Bildungsstufe",
+    "nav": {
+      "primary": "Grundschulen",
+      "secondary": "Weiterführende Schulen",
+      "university": "Hochschulen"
+    },
+    "blurb": {
+      "primary": "Spielerische erste Versuche ohne Noten. Fordern Sie ein Angebot an.",
+      "secondary": "Versuche für die Sekundarstufe I und II, mit Replay und Noten, die die Lehrkraft freigibt.",
+      "university": "Eigene Versuche, LTI-Anbindung und Vorbereitung auf das Praktikum. Fordern Sie ein Angebot an."
+    },
+    "glance": "Auf einen Blick",
+    "questions": "Fragen",
+    "quote": "Angebot anfordern",
+    "illustration": "Illustration",
+    "allFaq": "Alle Fragen und Antworten"
+  },
+  "primary": {
+    "eyebrow": "Grundschulen · Sachunterricht",
+    "intro": "Mit WhimsyLabs bekommen Grundschulkinder ein Labor, in dem sie spielen dürfen. Sie gießen, messen und bringen Lämpchen zum Leuchten, am Schulcomputer oder mit einer VR-Brille, und beobachten, was passiert. Die Grundschulversion kommt ohne Punkte und ohne Noten aus. Sie kostet außerdem weniger als unsere Preise für weiterführende Schulen. Fordern Sie einfach ein Angebot an.",
+    "cta": "Angebot für die Grundschule",
+    "second": "Kostenlosen Versuch testen",
+    "play": {
+      "label": "Aktivität wählen",
+      "stone": "Stein versenken",
+      "lamps": "Zwei Lampen anschließen",
+      "start": "Lass den Stein hinab. Was macht das Wasser?",
+      "moving": "Weiter so. Achte auf den Wasserstand.",
+      "done": "Das Wasser ist um {n} mL gestiegen. So groß ist der Stein.",
+      "lampHint": "Nimm Lampe A heraus. Leuchtet B weiter?",
+      "note": "Hier gibt es keine Noten. Probier es einfach noch einmal.",
+      "open": "Zum vollständigen Versuch"
+    },
+    "factsTitle": "Was ist WhimsyLabs für Grundschulen?",
+    "answer": "WhimsyLabs ist ein virtuelles Labor, in dem Grundschulkinder die Geräte selbst in die Hand nehmen: einen Stein ins Wasser tauchen, zwei Lampen anschließen, ein Mikroskop scharf stellen. Es ist für die allerersten Versuche gedacht, die Lust auf mehr machen. Die Grundschulversion verzichtet ganz auf Bewertung.",
+    "facts": [
+      [
+        "Für wen",
+        "Grundschulen. In England entspricht das Key Stage 1 und Key Stage 2."
+      ],
+      [
+        "Was die Kinder tun",
+        "Sie arbeiten mit virtuellen Geräten, messen selbst und probieren eine Idee so oft aus, wie sie möchten."
+      ],
+      [
+        "Bewertung",
+        "Keine. Die Grundschulversion hat keine Punkte, keine Wertung und keine Noten."
+      ],
+      [
+        "Geräte",
+        "Desktop-Computer und VR-Brillen."
+      ],
+      [
+        "Preis",
+        "Niedriger als die Preise für weiterführende Schulen auf dieser Website. Jede Grundschule erhält ein eigenes Angebot."
+      ]
+    ],
+    "practicalsNav": "Erste Versuche",
+    "practicalsTitle": "Spielerische erste Versuche",
+    "practicalsLead": "Diese drei laufen schon heute im Browser, kostenlos und ohne Anmeldung. Zu jedem gibt es Hinweise für Lehrkräfte: eine Vermutung, eine weiterführende Frage und eine ausgearbeitete Antwort.",
+    "freeNav": "Ohne Noten",
+    "freeTitle": "Keine Punkte. Keine Noten. Einfach ausprobieren.",
+    "freeLead": "Jüngere Kinder lernen am meisten, wenn sie Fehler machen dürfen. In der Grundschulversion wird nichts bewertet. Etwas Verschüttetes oder ein seltsames Ergebnis ist einfach der nächste Gesprächsanlass.",
+    "whatIf": "Was, wenn …",
+    "choices": [
+      [
+        "Ich habe etwas verschüttet",
+        "Nichts ist verschwendet und es gibt nichts aufzuwischen. Gieß einfach noch einmal."
+      ],
+      [
+        "Ich habe zu viel zugegeben",
+        "Beginne den Schritt neu und höre diesmal etwas früher auf."
+      ],
+      [
+        "Mein Ergebnis sieht komisch aus",
+        "Gut beobachtet. Miss noch einmal und schau, ob sich etwas ändert."
+      ]
+    ],
+    "catNote": "WhimsyCat, die Katze, die die Kinder durchs Labor begleitet, hat kein Chatfenster. Die Hinweise ergeben sich aus dem, was ein Kind am Labortisch tut.",
+    "quoteTitle": "Die Grundschule kostet weniger. Fordern Sie ein Angebot an.",
+    "quoteText": "Die Preise auf unserer Preisseite für Schulen gelten für weiterführende Schulen. Dort gehören Bewertung und Prüfungsvorbereitung zum Paket. Die Grundschulversion kommt ohne Bewertung aus und kostet weniger. Nennen Sie uns ungefähr, wie viele Kinder sie nutzen werden, und wir senden Ihnen ein Angebot.",
+    "count": "Anzahl der Kinder",
+    "quoteAction": "Angebot für die Grundschule",
+    "pricesLink": "Preise für weiterführende Schulen ansehen",
+    "faqTitle": "Fragen von Grundschulen",
+    "faq": [
+      [
+        "Ist WhimsyLabs für Grundschulkinder geeignet?",
+        "Ja. WhimsyLabs wird in Grundschulklassen eingesetzt, weil jüngere Kinder gern mit den Geräten hantieren und sehen, was passiert. Die Grundschulversion hat weder Punkte noch Noten. Die Kinder können ausprobieren, Fehler machen und es noch einmal versuchen."
+      ],
+      [
+        "Bewertet die Grundschulversion die Kinder?",
+        "Nein. Die Grundschulversion ist notenfrei: keine Korrektur, keine Punkte, keine Noten. Die Bewertungswerkzeuge gehören zur Version für weiterführende Schulen."
+      ],
+      [
+        "Was kostet WhimsyLabs für eine Grundschule?",
+        "Die Preise auf der WhimsyLabs-Preisseite für Schulen gelten für weiterführende Schulen. Die Grundschulversion kostet weniger. Nennen Sie uns die Zahl Ihrer Kinder und wir senden Ihnen ein Angebot."
+      ],
+      [
+        "Was können Grundschulkinder schon heute ausprobieren?",
+        "Drei kostenlose Versuche laufen ohne Anmeldung im Browser: das Volumen eines Steins durch Wasserverdrängung messen, zwei Lampen in einen Stromkreis einbauen und ein Mikroskop scharf stellen. Zu jedem gibt es Hinweise für Lehrkräfte mit einer Vermutung, einer weiterführenden Frage und einer ausgearbeiteten Antwort."
+      ],
+      [
+        "Welche Geräte braucht eine Grundschule?",
+        "WhimsyLabs läuft auf Desktop-Computern und in VR-Brillen. Teilen Sie uns bei der Angebotsanfrage mit, was Ihre Schule hat."
+      ],
+      [
+        "Können Kinder in WhimsyLabs mit einer KI chatten?",
+        "Nein. WhimsyCat, die Katze, die die Kinder durchs Labor begleitet, hat kein offenes Chatfenster. Ihre Hinweise ergeben sich aus dem, was ein Kind am Labortisch tut."
+      ]
+    ]
+  },
+  "secondary": {
+    "eyebrow": "Weiterführende Schulen · Sekundarstufe I und II",
+    "intro": "WhimsyLabs ist ein virtuelles Labor für weiterführende Schulen. Die Lernenden führen Versuche in Biologie, Chemie und Physik selbst durch, am Desktop oder in VR. Sie können nachvollziehen, was jede und jeder Einzelne getan hat, die von der KI vorgeschlagenen Noten vor der Freigabe prüfen und eigene Versuche erstellen.",
+    "factsTitle": "Was ist WhimsyLabs für weiterführende Schulen?",
+    "answer": "WhimsyLabs ist ein virtuelles Labor, in dem Lernende der Sekundarstufe die Geräte auswählen, den Versuch durchführen und selbst messen. Es ist dafür gemacht, Versuche für die Sekundarstufe I und II, für GCSE, A-Level und IB einzuüben und zu sehen, wie ein Ergebnis zustande kam, nicht nur das Ergebnis selbst.",
+    "facts": [
+      [
+        "Für wen",
+        "Weiterführende Schulen: Sekundarstufe I und II. Im Vereinigten Königreich Key Stage 3, GCSE und A-Level, außerdem das IB."
+      ],
+      [
+        "Fächer",
+        "Biologie, Chemie und Physik."
+      ],
+      [
+        "Replay",
+        "Jeder Durchgang wird aufgezeichnet. So sehen Sie, wie mit den Geräten gearbeitet wurde."
+      ],
+      [
+        "Bewertung",
+        "Die KI schlägt eine Note vor. Die Lehrkraft prüft die Belege und entscheidet."
+      ],
+      [
+        "Eigene Versuche",
+        "Wählen Sie die Geräte, schreiben Sie die Anleitung und legen Sie fest, wann ein Schritt abgeschlossen ist."
+      ],
+      [
+        "Preis",
+        "Jahreslizenzen für Schulen ab 30 Lernenden, kostenlose 30-Tage-Tests im Unterricht ab April 2027."
+      ]
+    ],
+    "replayNav": "Replay und Bewertung",
+    "buildNav": "Versuch erstellen",
+    "coursesTitle": "Versuche für Ihren Abschluss",
+    "coursesLead": "Wählen Sie Ihren Bildungsgang für Übungsfragen und einen Versuch zum Ausprobieren.",
+    "pricingNav": "Preise und Test",
+    "pricingTitle": "Preise für Schulen und ein kostenloser Test im Unterricht",
+    "pricingName": "Preise für Schulen",
+    "pricingText": "Jahreslizenzen beginnen bei 30 Lernenden. Wählen Sie ab September 2027 zwischen Core und Complete oder starten Sie schon ab Februar 2027 mit dem Frühbucherzugang.",
+    "trialName": "Kostenloser Test im Unterricht",
+    "faqTitle": "Fragen von weiterführenden Schulen",
+    "faq": [
+      [
+        "Für welche Bildungsgänge eignet sich WhimsyLabs?",
+        "WhimsyLabs bietet Versuche in Biologie, Chemie und Physik, die zur Sekundarstufe I und II sowie zu Key Stage 3, GCSE, A-Level und IB passen. Gleichen Sie jeden Versuch mit Ihrem eigenen Lehrplan ab. Es gibt Übungsseiten für die GCSE-Pflichtversuche, für A-Level, IB und AP."
+      ],
+      [
+        "Kann ich sehen, was die einzelnen Lernenden tatsächlich getan haben?",
+        "Ja. Jeder Durchgang wird aufgezeichnet. Sie können ihn in 3D abspielen und zu einer aufgezeichneten Handlung springen, zum Beispiel dazu, wie der Bürettenhahn kurz vor dem Endpunkt bedient wurde."
+      ],
+      [
+        "Entscheidet die KI über die Note?",
+        "Nein. WhimsyLabs schlägt eine Note vor und zeigt die Belege dafür. Die Lehrkraft kann den Vorschlag übernehmen, einzelne Punkte ändern oder die Gesamtnote ersetzen, bevor die Lernenden etwas davon sehen."
+      ],
+      [
+        "Können Lehrkräfte eigene Versuche erstellen?",
+        "Ja. Im Versuchseditor wählen Sie die Geräte, schreiben die Anleitung, legen die Bedingung für den Abschluss eines Schritts fest und ergänzen eigene Fragen. Sie können den Versuch testen, bevor Sie ihn einer Klasse geben."
+      ],
+      [
+        "Was kostet es, und können wir es vorher testen?",
+        "Jahreslizenzen für Schulen beginnen bei 30 Lernenden. Die Preisseite schätzt die Kosten für Ihre Schülerzahl. Kostenlose 30-Tage-Tests im Unterricht starten im April 2027, für bis zu 35 Lernende und drei Lehrkräfte."
+      ],
+      [
+        "Können Lernende WhimsyLabs für Hausaufgaben nutzen?",
+        "Ja. Hausaufgaben sind schon jetzt am Desktop-Computer möglich. Die Unterstützung für Tablets ist für 2027 geplant."
+      ]
+    ]
+  },
+  "university": {
+    "eyebrow": "Hochschulen und Universitäten · Grundpraktika",
+    "intro": "Mit WhimsyLabs üben Studierende einen Ablauf, bevor sie ins Praktikumslabor kommen. So gehört die Laborzeit den echten Geräten. Erstellen Sie eigene Versuche nach Ihren Protokollen oder lassen Sie sie von unserem Team bauen. Studierende öffnen jeden Versuch über LTI direkt aus Ihrer Lernplattform. Erzählen Sie uns von Ihrer Lehrveranstaltung und wir senden Ihnen ein Angebot.",
+    "cta": "Angebot für Hochschulen",
+    "second": "Eigene Versuche ansehen",
+    "lms": {
+      "choose": "Lernplattform wählen",
+      "other": "Andere LTI-Plattform",
+      "title": "Kursseite",
+      "module": "Woche 4 · Säure-Base-Titration",
+      "items": [
+        "Vorlesungsskript",
+        "Vorbereitung: virtuelle Titration",
+        "Buchung des Labortermins"
+      ],
+      "open": "Versuch öffnen",
+      "back": "Zurück zum Kurs",
+      "closed": "Studierende starten die Vorbereitung von der Kursseite, die sie ohnehin nutzen.",
+      "opened": "Das virtuelle Labor öffnet sich aus der Kursseite. Alle Studierenden gehen den Ablauf vor dem Termin durch.",
+      "otherNote": "WhimsyLabs folgt dem LTI-Standard. Nennen Sie uns Ihre Plattform, wenn Sie ein Angebot anfordern."
+    },
+    "factsTitle": "Was ist WhimsyLabs für Hochschulen?",
+    "answer": "WhimsyLabs ist ein virtuelles Labor für die Hochschullehre. Studierende üben Laborabläufe am Desktop oder in VR, bevor der Praktikumstermin ansteht, und Lehrende können die aufgezeichneten Durchgänge nutzen, um das Vorgehen in Studienleistungen zu bewerten. Versuche lassen sich nach Ihren eigenen Protokollen aufbauen und aus Ihrer Lernplattform öffnen.",
+    "facts": [
+      [
+        "Für wen",
+        "Hochschulen und Universitäten: Vorkurse, Grundpraktika und laborintensive Module."
+      ],
+      [
+        "Vor dem Praktikum",
+        "Studierende üben den Ablauf vorab. Die Zeit im Praktikumslabor gehört den echten Geräten."
+      ],
+      [
+        "Eigene Versuche",
+        "Erstellen Sie Versuche selbst im Versuchseditor oder lassen Sie unser Team einen nach Ihrem Protokoll bauen."
+      ],
+      [
+        "Anbindung",
+        "Learning Tools Interoperability (LTI), unter anderem Blackboard und Canvas."
+      ],
+      [
+        "Geräte",
+        "Desktop-Computer und VR-Brillen."
+      ],
+      [
+        "Preis",
+        "Auf Anfrage, abhängig von Studierendenzahl, Modulen und individuell erstellten Versuchen."
+      ]
+    ],
+    "prelabNav": "Vorbereitung",
+    "prelabTitle": "Laborzeit ist knapp. Kommen Sie vorbereitet.",
+    "steps": [
+      [
+        "Vor dem Termin",
+        "Studierende gehen den Ablauf im virtuellen Labor durch, am Desktop oder in VR. Einen Schritt können sie so oft wiederholen, wie sie möchten."
+      ],
+      [
+        "Im Praktikumslabor",
+        "Das Vorgehen ist schon vertraut. Die eingeplanten Stunden gehören den echten Geräten."
+      ],
+      [
+        "Nach dem Termin",
+        "Nutzen Sie die aufgezeichneten Durchgänge als Beleg, wenn Sie das Vorgehen in Studienleistungen bewerten."
+      ]
+    ],
+    "customNav": "Eigene Versuche",
+    "customTitle": "Eigene Versuche, nach Ihrem Protokoll gebaut",
+    "customLead": "Keine zwei Fachbereiche führen einen Versuch gleich durch. Beginnen Sie mit Ihrer eigenen Methode und Ihrer Geräteliste.",
+    "customTry": "Wählen Sie einen Zielwert und testen Sie den Schritt aus Sicht der Studierenden. Wann geht es weiter?",
+    "routes": [
+      [
+        "Sie bauen ihn",
+        "Im Versuchseditor wählen Sie Raum und Geräte, schreiben die Anleitung, legen fest, wann ein Schritt abgeschlossen ist, und ergänzen eigene Fragen. Probieren Sie unten einen Schritt aus.",
+        "Versuchseditor öffnen"
+      ],
+      [
+        "Wir bauen ihn",
+        "Für spezialisierte Lehrveranstaltungen kann unser Team Ihre Geräte modellieren und eine Simulation nach Ihrem Protokoll erstellen. Senden Sie uns Ihre Versuchsliste. Wir stimmen Umfang, Liefertermine und eine Entwicklungsgebühr mit Ihnen ab.",
+        "Angebot für einen eigenen Versuch anfordern"
+      ]
+    ],
+    "integrationNav": "LTI-Anbindung",
+    "integrationTitle": "Passt zu der Lernplattform, die Sie bereits nutzen",
+    "integrationText": "WhimsyLabs arbeitet mit Learning Tools Interoperability (LTI), dem Standard, über den Lernplattformen externe Werkzeuge einbinden. Blackboard und Canvas werden unterstützt, ebenso andere LTI-Plattformen. Nennen Sie uns Ihre Plattform und wir planen die Einrichtung gemeinsam mit Ihrem E-Learning-Team.",
+    "safelabTitle": "Technische und berufliche Ausbildung",
+    "safelabText": "SafeLab by WhimsyLabs ist ein Pilotprojekt im Vereinigten Königreich für Anlagenfahrer und Laborfachkräfte. Sie üben Sicherheits- und Qualitätsabläufe am Desktop oder in VR und besprechen den Durchgang anschließend mit einer vorgesetzten Person.",
+    "safelabLink": "SafeLab ansehen (auf Englisch)",
+    "quoteTitle": "Erzählen Sie uns von Ihrer Lehrveranstaltung",
+    "quoteText": "Der Preis für Hochschulen hängt davon ab, wie viele Studierende Zugang brauchen, welche Module sie belegen und ob Sie individuell erstellte Versuche wünschen. Nennen Sie uns eine ungefähre Studierendenzahl und wir melden uns mit einem Angebot.",
+    "count": "Anzahl der Studierenden",
+    "quoteAction": "Angebot für Hochschulen",
+    "faqTitle": "Fragen von Hochschulen",
+    "faq": [
+      [
+        "Wird WhimsyLabs in der Hochschullehre eingesetzt?",
+        "Ja. In der Hochschullehre wird WhimsyLabs genutzt, um Studierende mit Laborabläufen vertraut zu machen, bevor sie ins echte Labor gehen. So bleibt mehr Zeit für die echten Geräte. Außerdem dient es dazu, das Vorgehen in Studienleistungen zu bewerten, besonders in MINT-Vorkursen und laborintensiven Modulen."
+      ],
+      [
+        "Können wir virtuelle Versuche nach unseren eigenen Protokollen erstellen?",
+        "Ja. Lehrende können Versuche im Versuchseditor erstellen, indem sie Geräte auswählen, Anleitungen schreiben und Abschlussregeln festlegen. Für spezialisierte Lehrveranstaltungen kann das WhimsyLabs-Team Ihre Geräte modellieren und eine Simulation nach Ihrem Protokoll bauen, gegen eine gesonderte Entwicklungsgebühr."
+      ],
+      [
+        "Lässt sich WhimsyLabs in unsere Lernplattform einbinden?",
+        "Ja. WhimsyLabs arbeitet mit dem Standard Learning Tools Interoperability (LTI), unter anderem mit Blackboard, Canvas und anderen LTI-Plattformen. Studierende öffnen die Versuche von den Kursseiten, die sie ohnehin nutzen."
+      ],
+      [
+        "Wie wird der Preis für eine Hochschule mit mehreren Fachbereichen berechnet?",
+        "WhimsyLabs erstellt für jede Einrichtung ein eigenes Angebot. Nennen Sie uns die Fachbereiche und Module, die Zugang brauchen, die ungefähre Studierendenzahl und ob Sie individuell erstellte Versuche wünschen. Dann senden wir Ihnen ein Angebot."
+      ],
+      [
+        "Bieten Sie Schulungen für technisches Personal und berufliche Bildungsgänge an?",
+        "Ja. SafeLab by WhimsyLabs ist ein Pilotprojekt im Vereinigten Königreich für Anlagenfahrer und Laborfachkräfte. Sie üben Sicherheits- und Qualitätsabläufe am Desktop oder in VR und besprechen den Durchgang anschließend mit einer vorgesetzten Person."
+      ],
+      [
+        "Welche Geräte brauchen Studierende?",
+        "WhimsyLabs läuft auf Desktop-Computern und in VR-Brillen. Studierende können an einem Hochschulrechner oder mit einer VR-Brille üben."
+      ]
+    ]
+  }
+}

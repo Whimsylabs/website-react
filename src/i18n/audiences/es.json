@@ -1,0 +1,303 @@
+{
+  "shared": {
+    "stagesTitle": "Ciencias en cada etapa",
+    "stagesNav": "WhimsyLabs por etapa educativa",
+    "nav": {
+      "primary": "Primaria",
+      "secondary": "Secundaria y Bachillerato",
+      "university": "Universidades"
+    },
+    "blurb": {
+      "primary": "Primeras prácticas para jugar y descubrir, sin notas. Pide presupuesto.",
+      "secondary": "Prácticas para ESO, Bachillerato e IB, con repeticiones y notas que valida el profesorado.",
+      "university": "Prácticas a medida, integración LTI y preparación previa al laboratorio. Pide presupuesto."
+    },
+    "glance": "De un vistazo",
+    "questions": "Preguntas",
+    "quote": "Pedir presupuesto",
+    "illustration": "Ilustración",
+    "allFaq": "Todas las preguntas y respuestas"
+  },
+  "primary": {
+    "eyebrow": "Colegios de Primaria · de 6 a 12 años",
+    "intro": "WhimsyLabs ofrece al alumnado de Primaria un laboratorio de ciencias en el que puede jugar. Vierte, mide y enciende bombillas en un ordenador del colegio o con un visor de realidad virtual, y observa qué ocurre. La versión de Primaria no tiene notas ni calificaciones. También cuesta menos que nuestros precios de Secundaria, así que pídenos presupuesto.",
+    "cta": "Pedir presupuesto de Primaria",
+    "second": "Probar una práctica gratis",
+    "play": {
+      "label": "Elige una actividad",
+      "stone": "Hundir una piedra",
+      "lamps": "Encender dos bombillas",
+      "start": "Baja la piedra. ¿Qué hace el agua?",
+      "moving": "Sigue. Fíjate en el nivel del agua.",
+      "done": "El agua ha subido {n} mL. Ese es el tamaño de la piedra.",
+      "lampHint": "Quita la bombilla A. ¿Sigue encendida la B?",
+      "note": "Aquí no hay notas. Prueba otra vez.",
+      "open": "Abrir la práctica completa"
+    },
+    "factsTitle": "¿Qué es WhimsyLabs para Primaria?",
+    "answer": "WhimsyLabs es un laboratorio virtual de ciencias en el que el alumnado de Primaria maneja el material por sí mismo: sumerge una piedra en agua, conecta dos bombillas o enfoca un microscopio. Está pensado para las primeras prácticas, las que despiertan las ganas de saber más. La versión de Primaria prescinde por completo de la calificación.",
+    "facts": [
+      [
+        "Para quién",
+        "Colegios de Primaria. En Inglaterra corresponde a Key Stage 1 y Key Stage 2."
+      ],
+      [
+        "Qué hace el alumnado",
+        "Maneja material virtual, toma medidas y repite una idea tantas veces como quiera."
+      ],
+      [
+        "Calificación",
+        "Ninguna. La versión de Primaria no tiene notas, puntuaciones ni calificaciones."
+      ],
+      [
+        "Dispositivos",
+        "Ordenadores de sobremesa y visores de realidad virtual."
+      ],
+      [
+        "Precio",
+        "Inferior a los precios de Secundaria que aparecen en este sitio. Preparamos un presupuesto para cada colegio."
+      ]
+    ],
+    "practicalsNav": "Primeras prácticas",
+    "practicalsTitle": "Primeras prácticas para jugar",
+    "practicalsLead": "Estas tres funcionan hoy en el navegador, gratis y sin registro. Cada una incluye notas para el profesorado: una predicción, una pregunta de seguimiento y una respuesta explicada.",
+    "freeNav": "Sin notas",
+    "freeTitle": "Sin notas. Sin calificaciones. Solo descubrir.",
+    "freeLead": "Los más pequeños aprenden más cuando pueden equivocarse con tranquilidad. En la versión de Primaria no se puntúa nada, así que un derrame o un resultado raro es simplemente lo siguiente de lo que hablar.",
+    "whatIf": "¿Y si…?",
+    "choices": [
+      [
+        "Se me ha derramado",
+        "No se desperdicia nada y no hay nada que limpiar. Vuelve a verter."
+      ],
+      [
+        "He añadido demasiado",
+        "Repite el paso y para un poco antes esta vez."
+      ],
+      [
+        "Mi resultado es raro",
+        "Bien visto. Mide otra vez y comprueba si cambia."
+      ]
+    ],
+    "catNote": "WhimsyCat, el gato que acompaña al alumnado en el laboratorio, no tiene ventana de chat. Las pistas surgen de lo que cada estudiante hace en la mesa de trabajo.",
+    "quoteTitle": "Primaria cuesta menos. Pídenos presupuesto.",
+    "quoteText": "Los precios de nuestra página de precios para centros están pensados para Secundaria, donde la calificación y la preparación de exámenes forman parte del paquete. La versión de Primaria no califica y cuesta menos. Dinos aproximadamente cuántos estudiantes la usarán y te enviaremos un presupuesto.",
+    "count": "Número de estudiantes",
+    "quoteAction": "Pedir presupuesto de Primaria",
+    "pricesLink": "Ver los precios de Secundaria",
+    "faqTitle": "Preguntas de los colegios de Primaria",
+    "faq": [
+      [
+        "¿Es WhimsyLabs adecuado para el alumnado de Primaria?",
+        "Sí. WhimsyLabs se usa en aulas de Primaria porque a los más pequeños les gusta manejar el material y ver qué ocurre. La versión de Primaria no tiene notas ni calificaciones, así que pueden explorar, equivocarse y volver a intentarlo."
+      ],
+      [
+        "¿La versión de Primaria pone notas?",
+        "No. La versión de Primaria no califica: no hay corrección, puntuaciones ni notas. Las herramientas de calificación pertenecen a la versión de Secundaria."
+      ],
+      [
+        "¿Cuánto cuesta WhimsyLabs para un colegio de Primaria?",
+        "Los precios de la página de precios de WhimsyLabs están pensados para Secundaria. La versión de Primaria cuesta menos. Dinos cuántos estudiantes tienes y te enviaremos un presupuesto."
+      ],
+      [
+        "¿Qué puede probar hoy el alumnado de Primaria?",
+        "Hay tres prácticas gratuitas que funcionan en el navegador sin registro: medir una piedra por desplazamiento de agua, conectar dos bombillas en un circuito y enfocar un microscopio. Cada una incluye notas para el profesorado con una predicción, una pregunta de seguimiento y una respuesta explicada."
+      ],
+      [
+        "¿Qué dispositivos necesita un colegio de Primaria?",
+        "WhimsyLabs funciona en ordenadores de sobremesa y en visores de realidad virtual. Cuéntanos qué tiene tu colegio cuando pidas presupuesto."
+      ],
+      [
+        "¿Puede el alumnado chatear con una IA en WhimsyLabs?",
+        "No. WhimsyCat, el gato que acompaña al alumnado en el laboratorio, no tiene ventana de chat abierta. Sus pistas surgen de lo que cada estudiante hace en la mesa de trabajo."
+      ]
+    ]
+  },
+  "secondary": {
+    "eyebrow": "Institutos · ESO, Bachillerato e IB",
+    "intro": "WhimsyLabs es un laboratorio virtual de ciencias para Secundaria. El alumnado realiza por sí mismo prácticas de biología, química y física, en ordenador o en realidad virtual. Puedes reproducir lo que hizo cada estudiante, revisar las notas que sugiere la IA antes de aprobarlas y crear tus propias prácticas.",
+    "factsTitle": "¿Qué es WhimsyLabs para Secundaria?",
+    "answer": "WhimsyLabs es un laboratorio virtual en el que el alumnado de Secundaria elige el material, sigue el método y toma sus propias medidas. Está pensado para ensayar las prácticas de ESO, Bachillerato, GCSE, A-level e IB, y para ver cómo llegó cada estudiante a un resultado, no solo el resultado.",
+    "facts": [
+      [
+        "Para quién",
+        "Institutos y colegios de Secundaria: ESO y Bachillerato. En el Reino Unido, de Key Stage 3 a GCSE y A-level, además del IB."
+      ],
+      [
+        "Asignaturas",
+        "Biología, química y física."
+      ],
+      [
+        "Repetición",
+        "Cada intento queda grabado, así que puedes ver cómo manejó el material cada estudiante."
+      ],
+      [
+        "Calificación",
+        "La IA sugiere una nota. El profesorado revisa las pruebas y decide."
+      ],
+      [
+        "Tus propias prácticas",
+        "Elige el material, escribe las instrucciones y fija la regla que completa cada paso."
+      ],
+      [
+        "Precio",
+        "Licencias anuales para centros desde 30 estudiantes, con pruebas gratuitas de 30 días en clase desde abril de 2027."
+      ]
+    ],
+    "replayNav": "Repetición y notas",
+    "buildNav": "Crear una práctica",
+    "coursesTitle": "Prácticas para tu curso",
+    "coursesLead": "Elige tu curso para ver preguntas de práctica y un laboratorio que probar.",
+    "pricingNav": "Precios y prueba",
+    "pricingTitle": "Precios para centros y prueba gratuita en clase",
+    "pricingName": "Precios para centros",
+    "pricingText": "Las licencias anuales empiezan en 30 estudiantes. Elige Core o Complete desde septiembre de 2027, o empieza antes con el acceso anticipado desde febrero de 2027.",
+    "trialName": "Prueba gratuita en clase",
+    "faqTitle": "Preguntas de los centros de Secundaria",
+    "faq": [
+      [
+        "¿Para qué cursos sirve WhimsyLabs?",
+        "WhimsyLabs tiene prácticas de biología, química y física adecuadas para ESO y Bachillerato, y para Key Stage 3, GCSE, A-level e IB. Comprueba cada práctica con tu propio currículo. Hay páginas de práctica para las prácticas obligatorias de GCSE, A-level, IB y AP."
+      ],
+      [
+        "¿Puedo ver lo que hizo realmente cada estudiante?",
+        "Sí. Cada intento queda grabado. Puedes reproducirlo en 3D y saltar a una acción concreta, por ejemplo cómo manejó la llave de la bureta cerca del punto final."
+      ],
+      [
+        "¿Decide la IA la nota?",
+        "No. WhimsyLabs sugiere una nota y muestra las pruebas en las que se basa. El profesorado puede aceptarla, cambiar puntuaciones concretas o sustituir la nota final antes de que llegue al estudiante."
+      ],
+      [
+        "¿Puede el profesorado crear sus propias prácticas?",
+        "Sí. En el diseñador de prácticas eliges el material, escribes las instrucciones, fijas la condición que completa un paso y añades tus propias preguntas. Puedes probar la práctica antes de asignarla a una clase."
+      ],
+      [
+        "¿Cuánto cuesta y podemos probarlo antes?",
+        "Las licencias anuales para centros empiezan en 30 estudiantes, y la página de precios calcula una estimación según tu número de estudiantes. Las pruebas gratuitas de 30 días en clase empiezan en abril de 2027, para un máximo de 35 estudiantes y tres docentes."
+      ],
+      [
+        "¿Puede el alumnado usar WhimsyLabs para los deberes?",
+        "Sí. El alumnado ya puede hacer deberes en un ordenador. La compatibilidad con tabletas está prevista para 2027."
+      ]
+    ]
+  },
+  "university": {
+    "eyebrow": "Universidades · laboratorios de grado",
+    "intro": "Con WhimsyLabs, el estudiantado ensaya un procedimiento antes de llegar al laboratorio docente, para dedicar el tiempo de laboratorio al equipo real. Crea prácticas a medida con tus propios protocolos o pide a nuestro equipo que las construya. Cada práctica se abre desde tu plataforma de aprendizaje mediante LTI. Háblanos de tu asignatura y te enviaremos un presupuesto.",
+    "cta": "Pedir presupuesto para universidad",
+    "second": "Ver las prácticas a medida",
+    "lms": {
+      "choose": "Elige una plataforma de aprendizaje",
+      "other": "Otra plataforma LTI",
+      "title": "Página de la asignatura",
+      "module": "Semana 4 · Valoración ácido-base",
+      "items": [
+        "Apuntes de clase",
+        "Prelaboratorio: valoración virtual",
+        "Reserva de sesión de laboratorio"
+      ],
+      "open": "Abrir la práctica",
+      "back": "Volver a la asignatura",
+      "closed": "El estudiantado empieza el prelaboratorio desde la página de la asignatura que ya utiliza.",
+      "opened": "El laboratorio virtual se abre desde la página de la asignatura. Cada estudiante repasa el procedimiento antes de la sesión.",
+      "otherNote": "WhimsyLabs sigue el estándar LTI. Dinos qué plataforma utilizas cuando pidas presupuesto."
+    },
+    "factsTitle": "¿Qué es WhimsyLabs para universidades?",
+    "answer": "WhimsyLabs es un laboratorio virtual para la educación superior. El estudiantado practica los procedimientos de laboratorio en ordenador o en realidad virtual antes de la sesión programada, y el profesorado puede usar los intentos grabados para evaluar el procedimiento en los trabajos de la asignatura. Las prácticas pueden construirse a partir de tus propios protocolos y abrirse desde tu plataforma de aprendizaje.",
+    "facts": [
+      [
+        "Para quién",
+        "Universidades y centros de educación superior: cursos de acceso, laboratorios docentes de grado y asignaturas con mucha carga práctica."
+      ],
+      [
+        "Antes del laboratorio",
+        "El estudiantado ensaya primero el procedimiento, y el tiempo en el laboratorio docente se dedica al equipo real."
+      ],
+      [
+        "Prácticas a medida",
+        "Créalas tú en el diseñador de prácticas o pide a nuestro equipo que construya una a partir de tu protocolo."
+      ],
+      [
+        "Integración",
+        "Learning Tools Interoperability (LTI), con Blackboard y Canvas entre otras plataformas."
+      ],
+      [
+        "Dispositivos",
+        "Ordenadores de sobremesa y visores de realidad virtual."
+      ],
+      [
+        "Precio",
+        "Con presupuesto, según el número de estudiantes, las asignaturas y las prácticas a medida."
+      ]
+    ],
+    "prelabNav": "Antes del laboratorio",
+    "prelabTitle": "El tiempo de laboratorio es corto. Llega con el procedimiento sabido.",
+    "steps": [
+      [
+        "Antes de la sesión",
+        "El estudiantado repasa el procedimiento en el laboratorio virtual, en ordenador o en realidad virtual. Puede repetir un paso tantas veces como necesite."
+      ],
+      [
+        "En el laboratorio docente",
+        "El método ya resulta familiar, así que las horas programadas se dedican al equipo real."
+      ],
+      [
+        "Después de la sesión",
+        "Utiliza los intentos grabados como prueba al evaluar el procedimiento en los trabajos de la asignatura."
+      ]
+    ],
+    "customNav": "Prácticas a medida",
+    "customTitle": "Prácticas a medida, construidas a partir de tu protocolo",
+    "customLead": "No hay dos departamentos que hagan una práctica igual. Parte de tu propio método y de tu lista de material.",
+    "customTry": "Elige un objetivo y prueba el paso como estudiante. ¿Puedes avanzar?",
+    "routes": [
+      [
+        "La creas tú",
+        "En el diseñador de prácticas eliges la sala y el material, escribes las instrucciones, fijas la regla que completa cada paso y añades tus propias preguntas. Prueba un paso aquí abajo.",
+        "Abrir el diseñador de prácticas"
+      ],
+      [
+        "La creamos nosotros",
+        "Para asignaturas especializadas, nuestro equipo puede modelar tu material y construir una simulación a medida a partir de tu protocolo. Envíanos tu lista de prácticas y acordaremos el alcance, las fechas de entrega y un coste de desarrollo.",
+        "Pedir presupuesto de una práctica a medida"
+      ]
+    ],
+    "integrationNav": "Integración",
+    "integrationTitle": "Encaja con la plataforma de aprendizaje que ya utilizas",
+    "integrationText": "WhimsyLabs funciona con Learning Tools Interoperability (LTI), el estándar que usan las plataformas de aprendizaje para conectar herramientas externas. Blackboard y Canvas son compatibles, igual que otras plataformas LTI. Dinos cuál utilizas y planificaremos la puesta en marcha con tu equipo de tecnología educativa.",
+    "safelabTitle": "Formación técnica y profesional",
+    "safelabText": "SafeLab de WhimsyLabs es un piloto en el Reino Unido para operadores de proceso y técnicos de laboratorio. Practican procedimientos de seguridad y calidad en ordenador o en realidad virtual y después revisan la sesión con un supervisor.",
+    "safelabLink": "Ver SafeLab (en inglés)",
+    "quoteTitle": "Háblanos de tu asignatura",
+    "quoteText": "El precio para universidades depende de cuántos estudiantes necesitan acceso, de las asignaturas que cursan y de si quieres que construyamos prácticas a medida. Indícanos un número aproximado de estudiantes y te responderemos con un presupuesto.",
+    "count": "Número de estudiantes",
+    "quoteAction": "Pedir presupuesto para universidad",
+    "faqTitle": "Preguntas de las universidades",
+    "faq": [
+      [
+        "¿Se usa WhimsyLabs en la educación superior?",
+        "Sí. En la educación superior, WhimsyLabs se usa para que el estudiantado aprenda los procedimientos antes de entrar en el laboratorio físico, de modo que la sesión se dedique más al equipo real. También se usa para evaluar el procedimiento en los trabajos de la asignatura, sobre todo en cursos de acceso de ciencias y en asignaturas con mucha carga práctica."
+      ],
+      [
+        "¿Podemos crear laboratorios virtuales con nuestros propios protocolos?",
+        "Sí. El profesorado puede crear prácticas en el diseñador eligiendo el material, escribiendo las instrucciones y fijando las reglas que completan cada paso. Para asignaturas especializadas, el equipo de WhimsyLabs puede modelar tu material y construir una simulación a medida a partir de tu protocolo, con un coste de desarrollo aparte."
+      ],
+      [
+        "¿Se integra WhimsyLabs con nuestra plataforma de aprendizaje?",
+        "Sí. WhimsyLabs funciona con el estándar Learning Tools Interoperability (LTI), que incluye Blackboard, Canvas y otras plataformas LTI, así que el estudiantado abre las prácticas desde las páginas de la asignatura que ya utiliza."
+      ],
+      [
+        "¿Cómo se calcula el precio para una universidad con varios departamentos?",
+        "WhimsyLabs prepara un presupuesto para cada institución. Dinos qué departamentos y asignaturas necesitan acceso, cuántos estudiantes tienen aproximadamente y si quieres prácticas a medida, y te enviaremos un presupuesto."
+      ],
+      [
+        "¿Ofrecéis formación para técnicos y formación profesional?",
+        "Sí. SafeLab de WhimsyLabs es un piloto en el Reino Unido para operadores de proceso y técnicos de laboratorio. Practican procedimientos de seguridad y calidad en ordenador o en realidad virtual y después revisan la sesión con un supervisor."
+      ],
+      [
+        "¿Qué dispositivos necesita el estudiantado?",
+        "WhimsyLabs funciona en ordenadores de sobremesa y en visores de realidad virtual, así que el estudiantado puede ensayar en un ordenador de la universidad o con un visor."
+      ]
+    ]
+  }
+}

@@ -146,7 +146,7 @@ function TeachingModes({ language, t }) {
   );
 }
 
-function Review({ language, t }) {
+export function Review({ language, t }) {
   const example = lessons[language];
   const [choice, choose] = useState(null);
   return (
