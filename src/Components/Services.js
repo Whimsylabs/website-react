@@ -1,3 +1,4 @@
+import plans from '../i18n/schoolPlans.json';
 import GuideHero from './GuideHero';
 import students from '../i18n/students.json';
 import { CourseLinks } from './Curriculum';
@@ -62,7 +63,8 @@ export default function Services({ language = 'en' }) {
             ))}
           </div>
           <div className="edu-details">
-            <section><h2>{copy.planning}</h2><p>{copy.planText}</p><a href={path('/experiment-builder/')}>{guide.builder} →</a></section>
+            <section><h2>{copy.planning}</h2><p>{copy.planText}</p><p>{plans[language].scope}</p>
+              <a href={path('/school-pricing/') + '#full-conversion'}>{plans[language].conversion} →</a> <a href={path('/experiment-builder/')}>{guide.builder} →</a></section>
             <section><h2>{copy.feedback}</h2><p>{copy.feedbackText}</p><a href={path('/practical-skills-assessment/')}>{guide.assessment} →</a></section>
             <section><h2>{copy.setup}</h2><p>{copy.setupText}</p><a href={path('/grants/')}>{t('nav.grants')} →</a></section>
           </div>

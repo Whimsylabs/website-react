@@ -134,7 +134,7 @@
   },
   "school-pricing": {
     "included": "Todos los planes incluyen acceso desde ordenador y en realidad virtual.",
-    "intro": "El acceso anticipado empieza en febrero de 2027 con seis prácticas. Elige la tarifa promocional para tu clase o departamento o solicita un presupuesto para otro número de estudiantes.",
+    "intro": "Elige Core o Complete desde septiembre de 2027. Ambos incluyen prácticas industriales SafeLab para centros y un diseñador de laboratorios para docentes.",
     "title": "¿Qué debe incluir el presupuesto del departamento?",
     "lead": "¿Ya tienes un presupuesto para un laboratorio virtual 3D? Indícanos cuántos alumnos necesitan acceso, durante cuánto tiempo y qué funciones necesitas. Prepararemos una contrapropuesta para los mismos requisitos. Puedes mantener en privado el presupuesto del otro proveedor.",
     "sections": [
@@ -167,7 +167,7 @@
     ]
   },
   "school-trial": {
-    "intro": "El profesorado puede solicitar una prueba gratuita de WhimsyLabs para su centro. Elige una práctica que tengas prevista y cuéntanos qué destreza te gustaría observar en la grabación.",
+    "intro": "Desde abril de 2027, prueba gratuita de 30 días para un máximo de 35 alumnos y tres docentes. Acordamos una fecha de clase en la que empiezan los 30 días. No pedimos datos de pago. El acceso termina automáticamente sin cargos.",
     "imageAlt": "Montaje de una valoración en WhimsyLabs",
     "title": "Una prueba para tu próxima clase",
     "lead": "¿Te ha pasado este enlace un estudiante? Ya puedes usar los tres retos breves con tu clase. Cada reto trae una ficha docente para imprimir.",

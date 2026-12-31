@@ -24,13 +24,13 @@ export const faqCategories = {
     {
       question: "How much does WhimsyLabs cost per student?",
       answer:
-        "Our <a href='/school-pricing/#early-bird'>early bird promotion for schools</a> starts in February 2027 with six practicals. See reduced prices for 30 or 300 students. We plan to release 36 practicals by September 2027. Ask for a quote for other class sizes.",
+        "Choose Core or Complete from September 2027. Both include SafeLab industrial practicals for schools and a lab designer for teachers. We credit 50% of your early bird fee towards your first annual licence. The estimate assumes the same pupil count. <a href='/school-pricing/'>School pricing and credit</a>.",
       needsNarration: true,
     },
     {
       question: "How do I get started with WhimsyLabs?",
       answer:
-        "Choose one practical your class will tackle soon. Tell us the subject, year group, class size and devices you use when you <a href='/school-trial/'>request a school trial</a>.",
+        "<a href='/school-trial/'>Free 30-day school trials start from April 2027 for up to 35 pupils and three teachers.</a> Choose a teaching date with us. Your 30 days start on that date. No payment details required. Access ends automatically with no charge.",
       needsNarration: true,
     },
     {
@@ -239,7 +239,7 @@ export const faqCategories = {
       needsNarration: true,
     },
     {
-      question: "How does the AI tutor work in practice?",
+      question: "How does WhimsyCat work in practice?",
       answer:
         "WhimsyCat responds to what pupils do in the lab. For example, after a pupil takes pH readings, it can ask how they would calibrate the probe before measuring. Pupils have no open chat box. Live guidance is off in exam mode.<br/><br/><strong>Further Reading:</strong> <a href='/blog/whimsycat-ai-tutor-transforming-science-education/'>WhimsyCat: The AI Tutor Transforming Science Education</a> • <a href='/blog/emotional-intelligence-ai-tutors-whimsycat-frustration-detection/'>Emotional AI: WhimsyCat Detects and Responds to Student Frustration</a>",
     },

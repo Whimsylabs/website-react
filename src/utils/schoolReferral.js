@@ -1,3 +1,5 @@
+import { quotePlans, validCount, subjects, devices, goals } from '../data/schoolPlans';
+
 const schoolSources = new Set([
   'home', 'services', 'students', 'school-pricing', 'school-trial',
   'experiment-builder', 'practical-skills-assessment', 'gcse-required-practicals',
@@ -14,7 +16,19 @@ export function schoolEnquiry(search) {
   const query = new URLSearchParams(search);
   const source = schoolSource(query.get('from'));
   const pupils = query.get('pupils') || '';
-  const valid = /^[1-9]\d*$/.test(pupils) && Number.isSafeInteger(Number(pupils));
+  const valid = validCount(pupils);
+  const lab = query.get('lab');
+  const device = query.get('device');
+  const goal = query.get('goal');
+  const subject = Object.keys(subjects).find(key => subjects[key].includes(lab));
+  if (source !== 'education' && source !== 'school-pricing' && valid && subject &&
+      devices.includes(device) && goals.includes(goal)) {
+    return { source, count: pupils, plan: { subject, lab, device, goal } };
+  }
+  const option = query.get('plan');
+  if (source === 'school-pricing' && quotePlans.includes(option)) {
+    return { source, count: valid ? pupils : '', option };
+  }
   return { source, count: source === 'school-pricing' && valid ? pupils : '' };
 }
 
@@ -23,9 +37,13 @@ export function schoolEnquiry(search) {
 export function localisedEnquiryPath(path, search) {
   const match = path.match(/^\/(?:[a-z]{2}\/)?(contact|school-trial)\/?$/);
   if (!match) return path;
-  const { source, count } = schoolEnquiry(search);
+  const { source, count, plan, option } = schoolEnquiry(search);
   if (source === 'education' || (match[1] === 'school-trial' && source === 'school-pricing')) return path;
   const query = new URLSearchParams({ from: source });
+  if (option) query.set('plan', option);
   if (count) query.set('pupils', count);
+  if (plan && match[1] === 'contact') {
+    for (const key of ['lab', 'device', 'goal']) query.set(key, plan[key]);
+  }
   return path + '?' + query.toString();
 }

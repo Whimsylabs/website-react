@@ -175,8 +175,8 @@ export default {
       "answer":
         "Vous pouvez attribuer des TP, suivre les progrès et revoir chaque séance. L’enregistrement montre le matériel choisi, son utilisation et les éventuels changements de méthode. <a href='/fr/practical-skills-assessment/'>Consultez un exemple de grille d’évaluation</a>.",
     },
-    "how-does-the-ai-tutor-work-in-practice": {
-      "question": "Comment le tuteur IA fonctionne-t-il en pratique ?",
+    "how-does-whimsycat-work-in-practice": {
+      "question": "Comment fonctionne WhimsyCat en pratique ?",
       "answer":
         "WhimsyCat réagit aux gestes des élèves. Après un relevé de pH, il peut demander comment étalonner la sonde avant la mesure. Les élèves n’ont pas accès à une conversation libre. En mode examen, le guidage en direct est désactivé.<br/><br/><strong>Pour aller plus loin:</strong><br/><a href='/fr/blog/whimsycat-ai-tutor-transforming-science-education/'>Rencontrez WhimsyCat: Le tuteur IA révolutionnaire transformant l'éducation scientifique</a> • <a href='/fr/blog/emotional-intelligence-ai-tutors-whimsycat-frustration-detection/'>L'avenir de l'apprentissage: Intelligence émotionnelle dans les tuteurs IA</a>",
     },
@@ -229,11 +229,11 @@ export default {
     },
     "how-much-does-whimsylabs-cost-per-student": {
       "question": "Combien coûte WhimsyLabs par élève ?",
-      "answer": "L’<a href='/fr/school-pricing/#early-bird'>accès anticipé</a> commence en février 2027 avec six TP et des tarifs réduits pour 30 ou 300 élèves. Nous prévoyons 36 TP pour septembre. Demandez un devis pour les autres effectifs."
+      "answer": "Choisissez Core ou Complete dès septembre 2027. Les deux incluent des TP industriels SafeLab pour les écoles et un outil de création de TP. Nous déduisons 50 % des frais d’accès anticipé de la première licence annuelle. Le calcul suppose un effectif identique. <a href='/fr/school-pricing/'>Tarifs scolaires et crédit</a>."
     },
     "how-do-i-get-started-with-whimsylabs": {
       "question": "Comment démarrer avec WhimsyLabs ?",
-      "answer": "Choisissez un TP prévu prochainement. Indiquez la matière, le niveau, l’effectif de la classe et les appareils disponibles dans votre <a href='/fr/school-trial/'>demande d’essai</a>."
+      "answer": "<a href='/fr/school-trial/'>Dès avril 2027, essai gratuit de 30 jours pour 35 élèves et trois enseignants au maximum.</a> Convenons d’une date de cours pour le début des 30 jours. Aucun moyen de paiement requis. L’accès prend fin automatiquement sans frais."
     },
     "what-subjects-does-whimsylabs-cover": {
       "question": "Quelles matières WhimsyLabs couvre-t-il ?",

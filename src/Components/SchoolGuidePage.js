@@ -1,9 +1,10 @@
+import plans from '../i18n/schoolPlans.json';
 import { CourseQuestions } from './Curriculum';
 import Walkthrough from './Walkthrough';
 import React, { useEffect, useState } from 'react';
 import PageHead from './PageHead';
 import { getLocalizedPath } from '../i18n';
-import { trackAudienceEvent } from '../utils/audienceEvents';
+import SchoolPlans from './SchoolPlans';
 import { schoolSource } from '../utils/schoolReferral';
 import metadata from '../i18n/schoolGuides/metadata.json';
 import en from '../i18n/schoolGuides/en.json';
@@ -11,7 +12,6 @@ import es from '../i18n/schoolGuides/es.json';
 import fr from '../i18n/schoolGuides/fr.json';
 import de from '../i18n/schoolGuides/de.json';
 import jp from '../i18n/schoolGuides/jp.json';
-import { EarlyBird } from './LaunchPages';
 import BuilderDemo from './BuilderDemo';
 import launch from '../i18n/launch.json';
 import Header from './Header';
@@ -35,21 +35,6 @@ const specifications = {
   biology: 'https://www.aqa.org.uk/subjects/biology/gcse/biology-8461/specification/practical-assessment',
   physics: 'https://www.aqa.org.uk/subjects/physics/gcse/physics-8463/specification/practical-assessment'
 };
-
-function SchoolQuote({ copy, language }) {
-  // Only an optional headcount crosses pages. Contact details stay on the enquiry form.
-  return (
-    <form className="school-quote" action={getLocalizedPath('/contact/', language)} method="get"
-      onSubmit={() => trackAudienceEvent('school_quote_start', 'school-pricing')}>
-      <input type="hidden" name="from" value="school-pricing" />
-      <label htmlFor="school-pupils">{copy.number}</label>
-      <input id="school-pupils" name="pupils" type="number" inputMode="numeric" min="1" step="1"
-        aria-describedby="pupil-count-hint" />
-      <p id="pupil-count-hint">{copy.sizeHint}</p>
-      <button className="school-action" type="submit">{copy.quote} →</button>
-    </form>
-  );
-}
 
 function TeacherNotes({ copy, path }) {
   return (
@@ -98,8 +83,7 @@ export default function SchoolGuidePage({ language = 'en', slug }) {
     if (referral !== 'school-pricing') setSource(referral);
   }, [trial]);
 
-  const contact = path('/contact/') + '?from=' + source;
-  const destination = trial || pricing ? contact : path('/school-trial/') + '?from=' + slug;
+  const destination = path('/school-trial/') + '?from=' + slug;
   const action = pricing ? copy.quote : trial ? copy.request : copy.trial;
   return (
     <>
@@ -109,19 +93,18 @@ export default function SchoolGuidePage({ language = 'en', slug }) {
       </PageHead>
       <Header language={language} />
       <main id="main-content" className="school-guide">
-        <BubbleContainer>
+        {pricing || trial ? <SchoolPlans title={meta.heading}
+          {...{ language, pricing, copy, article, path, source }} /> : <BubbleContainer>
           <div className="school-spread school-hero">
             <div>
               <a className="school-back" href={path('/educators/')}>← {copy.back}</a>
               <h1>{meta.heading}</h1>
               <p>{article.intro}</p>
-              {pricing && <p className="school-included"><strong>{article.included}</strong></p>}
-              {pricing && <a className="school-action" href="#early-bird">{launch[language].early} ↓</a>}
               {builder && <a className="school-action" href="#build-a-step">{launch[language].preview} ↓</a>}
               {article.session && <a className="school-action" href="#compare-attempts">{article.title} ↓</a>}
-              {!builder && !article.session && !pricing && <a className="school-action" href={destination}>{action} →</a>}
+              {!builder && !article.session && <a className="school-action" href={destination}>{action} →</a>}
             </div>
-            {pricing ? <SchoolQuote copy={copy} language={language} /> : builder || trial ? (
+            {builder ? (
               <Walkthrough route={'/' + slug} language={language} compact />
             ) : (
               <figure className="school-shot">
@@ -134,9 +117,14 @@ export default function SchoolGuidePage({ language = 'en', slug }) {
               </figure>
             )}
           </div>
-        </BubbleContainer>
-        {pricing && <EarlyBird language={language} full />}
+        </BubbleContainer>}
         {builder && <BuilderDemo language={language} />}
+        {builder && <section className="school-spread plan-more">
+          <div><h2>{plans[language].conversion}</h2><p>{plans[language].scope}</p></div>
+          <div><p>{plans[language].brand}</p>
+            <a href={path('/school-pricing/') + '#full-conversion'}>{plans[language].convert} →</a>
+          </div>
+        </section>}
         <section className="school-spread school-lesson" id={article.session ? 'compare-attempts' : undefined}>
           <div className="school-question">
             {!article.session && <img src={pricing ? '/images/cat_brain.png' : '/images/cat_beaker.png'} alt="" width="80" height="80" />}
@@ -148,7 +136,7 @@ export default function SchoolGuidePage({ language = 'en', slug }) {
           </div>
           <div className="school-evidence">
             {article.session && <p className="school-rubric-intro">{article.lead}</p>}
-            {article.sections.map(([heading, text, link, href]) => (
+            {article.sections.slice(trial ? 1 : 0).map(([heading, text, link, href]) => (
               <section key={heading}>
                 <h3>{heading}</h3>
                 <p>{text}</p>
@@ -189,7 +177,7 @@ export default function SchoolGuidePage({ language = 'en', slug }) {
                 ))}
               </ul>
             </div>
-            <a className="school-action" href={destination}>{action} →</a>
+            <a className="school-action" href={pricing || trial ? '#plan-enquiry' : destination}>{action} →</a>
           </div>
         </nav>
       </main>

@@ -1,3 +1,4 @@
+import schoolPlans from '../i18n/schoolPlans.json';
 import React, { useState } from 'react';
 import { getLocalizedPath } from '../i18n';
 import { getContactTranslations } from '../i18n/contactDataGenerator';
@@ -43,7 +44,10 @@ export default function FeatureAccess({ language, copy, plan, select }) {
         <div>
           <div className="ft-eyebrow">{dates.promo}</div>
           <h2>{copy.start}</h2>
-          <p><strong>{dates.start} · {dates.early}</strong><br />{dates.six}</p>
+          <p>{schoolPlans[language].industry} {schoolPlans[language].growth}</p>
+          <p>{schoolPlans[language].custom} <a href={getLocalizedPath('/school-pricing/', language) + '#full-conversion'}>{schoolPlans[language].conversion} →</a></p>
+          <p><strong>{dates.start} · {dates.early}</strong><br />{dates.six} {schoolPlans[language].creditInfo}</p>
+          <p><a href={getLocalizedPath('/school-trial/', language)}>{schoolPlans[language].trial} →</a></p>
           <p><strong>{dates.launch}</strong><br />{dates.full} {copy.mobile}</p>
           <a href={getLocalizedPath('/school-pricing/', language) + '#early-bird'}>{journeys[language].pricing} →</a>
         </div>

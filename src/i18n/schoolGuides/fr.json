@@ -134,7 +134,7 @@
   },
   "school-pricing": {
     "included": "Toutes les formules comprennent l’accès sur ordinateur et en réalité virtuelle.",
-    "intro": "L’accès anticipé commence en février 2027 avec six TP. Choisissez le tarif promotionnel pour votre classe ou votre département, ou demandez un devis pour un autre effectif.",
+    "intro": "Choisissez Core ou Complete dès septembre 2027. Les deux incluent des TP industriels SafeLab pour les écoles et un outil de création de TP.",
     "title": "Que faire préciser sur le devis ?",
     "lead": "Vous avez déjà un devis pour un laboratoire virtuel en 3D ? Indiquez-nous le nombre d’élèves, la durée d’accès et les fonctionnalités dont vous avez besoin. Nous préparerons une contre-proposition sur cette base. Vous pouvez garder le devis de l’autre fournisseur confidentiel.",
     "sections": [
@@ -167,7 +167,7 @@
     ]
   },
   "school-trial": {
-    "intro": "Les enseignants peuvent demander un essai gratuit de WhimsyLabs pour leur établissement. Choisissez un TP à venir et indiquez-nous quel geste vous aimeriez revoir dans l’enregistrement.",
+    "intro": "Dès avril 2027, essai gratuit de 30 jours pour 35 élèves et trois enseignants au maximum. Convenons d’une date de cours pour le début des 30 jours. Aucun moyen de paiement requis. L’accès prend fin automatiquement sans frais.",
     "imageAlt": "Montage de titrage dans WhimsyLabs",
     "title": "Un essai à intégrer à votre prochain cours",
     "lead": "Un élève vous a transmis ce lien ? Vous pouvez déjà proposer ces trois petits défis à votre classe. Chacun comprend une fiche pédagogique à imprimer.",

@@ -76,7 +76,7 @@ class MetadataInjector {
       '/': {
         title: t.landingDemo?.title || 'WhimsyLabs Virtual Science Lab | Award-Winning Software for STEM Education',
         description: t.landingDemo?.description || 'WhimsyLabs provides interactive virtual lab software for Biology, Chemistry, and Physics. Our online lab simulations enhance STEM education in schools across the EU.',
-        keywords: 'virtual lab software, virtual science lab, online lab simulation, science simulation software, STEM virtual labs for schools, virtual lab for schools, AI science tutor, VR science lab, interactive lab simulation, physics-first virtual lab',
+        keywords: 'virtual lab software, virtual science lab, online lab simulation, science simulation software, STEM virtual labs for schools, virtual lab for schools, in-lab guidance, VR science lab, interactive lab simulation, physics-first virtual lab',
       },
       '/blog': {
         title: t.blog?.title || 'Science Education Blog | WhimsyLabs Virtual Lab Insights',
@@ -90,9 +90,9 @@ class MetadataInjector {
         keywords: 'virtual lab for schools, classroom lab software, K-12 virtual lab, virtual lab for teachers, school science software, STEM teacher shortage solution, lab equipment cost reduction, custom virtual lab',
       },
       '/features': {
-        title: t.features?.title || 'AI Science Tutor & Virtual Lab Features | WhimsyLabs',
+        title: t.features?.title || 'Virtual Lab Features & Practical Assessment | WhimsyLabs',
         description: t.features?.description || 'Explore WhimsyLabs\' powerful features including realistic physics simulations, AI-driven assessment, cross-platform accessibility, and immersive STEM experiments.',
-        keywords: 'physics simulation, AI science tutor, hands-on virtual learning, interactive lab simulation, VR science lab, real-time physics simulation, automated lab assessment, virtual laboratory features',
+        keywords: 'physics simulation, in-lab guidance, hands-on virtual learning, interactive lab simulation, VR science lab, real-time physics simulation, automated lab assessment, virtual laboratory features',
       },
       '/faq': {
         title: t.faq?.title || 'Virtual Science Lab FAQ | WhimsyLabs Questions & Answers',
@@ -573,6 +573,11 @@ class MetadataInjector {
       });
     }
 
+    if (learningRoute === '/school-trial' || learningRoute === '/school-pricing') {
+      const trial = learningRoute === '/school-trial';
+      const demo = videoSchema(this.baseUrl, canonicalUrl, trial ? '/ai-grading' : '/experiment-builder', siteLanguage);
+      schemas.push({ '@context': 'https://schema.org', ...demo, '@id': canonicalUrl + (trial ? '#grading-preview' : '#builder-preview') });
+    }
     if (learningRoute === '/ai-assessment') {
       const assignment = videoSchema(this.baseUrl, canonicalUrl, '/educators', siteLanguage);
       schemas.push({

@@ -42,11 +42,11 @@ export default {
     },
     "how-much-does-whimsylabs-cost-per-student": {
       "question": "Wie viel kostet WhimsyLabs pro Schüler?",
-      "answer": "Der <a href='/de/school-pricing/#early-bird'>Frühzugang</a> startet im Februar 2027 mit sechs Versuchen und Aktionspreisen für 30 oder 300 Lernende. Für September sind 36 Versuche geplant. Andere Gruppengrößen auf Anfrage."
+      "answer": "Ab September 2027 stehen Core und Complete zur Wahl. Beide enthalten Industrieversuche von SafeLab für Schulen und einen Versuchsdesigner für Lehrkräfte. Wir rechnen 50 % der Gebühr für den Frühzugang auf die erste Jahreslizenz an. Die Schätzung gilt bei gleicher Schülerzahl. <a href='/de/school-pricing/'>Schulpreise und Gutschrift</a>."
     },
     "how-do-i-get-started-with-whimsylabs": {
       "question": "Wie beginne ich mit WhimsyLabs?",
-      "answer": "Wählen Sie einen Versuch, der demnächst ansteht. Geben Sie bei der <a href='/de/school-trial/'>Anfrage zum Schultest</a> das Fach, die Jahrgangsstufe, die Klassengröße und die verfügbaren Geräte an."
+      "answer": "<a href='/de/school-trial/'>Ab April 2027 können bis zu 35 Lernende und drei Lehrkräfte 30 Tage kostenlos testen.</a> Die 30 Tage beginnen am vereinbarten Unterrichtstag. Keine Zahlungsdaten erforderlich. Der Zugang endet automatisch ohne Kosten."
     },
     "what-subjects-does-whimsylabs-cover": {
       "question": "Welche Fächer deckt WhimsyLabs ab?",
@@ -160,8 +160,8 @@ export default {
       "question": "Welche Funktionen bietet das Lehrkraft-Dashboard?",
       "answer": "Sie können Versuche zuweisen, den Fortschritt prüfen und einzelne Sitzungen erneut ansehen. Die Aufzeichnung zeigt die Gerätewahl, die Bedienung der Geräte und Änderungen der Methode. <a href='/de/practical-skills-assessment/'>Ein Beispiel für ein Bewertungsraster ansehen</a>."
     },
-    "how-does-the-ai-tutor-work-in-practice": {
-      "question": "Wie funktioniert der KI-Tutor in der Praxis?",
+    "how-does-whimsycat-work-in-practice": {
+      "question": "Wie funktioniert WhimsyCat in der Praxis?",
       "answer": "WhimsyCat reagiert auf die Handlungen im Labor. Nach einer pH-Messung kann es fragen, wie die Sonde vor der Messung kalibriert werden sollte. Es gibt keinen freien Chat für Lernende. Im Prüfungsmodus sind Live-Hinweise deaktiviert.<br/><br/><strong>Weiterführende Literatur:</strong><br/><a href='/de/blog/whimsycat-ai-tutor-transforming-science-education/'>Lernen Sie WhimsyCat kennen: Der revolutionäre KI-Tutor, der die naturwissenschaftliche Bildung transformiert</a> • <a href='/de/blog/emotional-intelligence-ai-tutors-whimsycat-frustration-detection/'>Die Zukunft des Lernens: Emotionale Intelligenz in KI-Tutoren</a>"
     },
     "can-whimsylabs-virtual-labs-be-used-for-remote-tea": {

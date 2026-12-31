@@ -96,8 +96,8 @@ WhimsyLabs is a 3D virtual laboratory for teaching biology, chemistry and physic
 
 ## School access and planned releases
 
-- ${link(dates.free, 'free-virtual-labs/')}. ${dates.freeIntro}
-- ${link(dates.promo, 'school-pricing/')}. ${guides['school-pricing'].en.description} Further labs are added as they are developed.
+- ${link(dates.free, 'free-virtual-labs/')}. ${dates.freeIntro} Free activities run on the website. Full software access requires a school trial or a licence.
+- ${link(dates.promo, 'school-pricing/')}. ${dates.start} to 31 August 2027. ${dates.six} ${guides['school-pricing'].en.description} Annual fees excluding VAT for 30, 100, 300, 500 and 1,000 pupils are respectively £750, £1,250, £2,250, £3,250 and £5,500 for Core or £950, £1,750, £3,000, £4,500 and £8,000 for Complete. Full conversion adds bespoke development of the school’s entire agreed programme to Complete, quoted separately after scope review. Converted labs include school branding. A virtual room based on photos of the school lab can be scoped separately.
 - ${link('School registration', 'features/#join')} for ${dates.launch}. ${dates.full}
 - ${link('Class trial', 'school-trial/')}. ${guides['school-trial'].en.description}
 
@@ -107,7 +107,7 @@ WhimsyLabs won the Kids Judge Bett 2025 award for Best Science Lab (Start Up) an
 
 ## Industry
 
-SafeLab is a separate ${link('UK industrial training pilot', 'industrial/')} for process operators and laboratory staff.`;
+School licences include SafeLab industrial practicals. WhimsyLabs adds about three labs per month on average, excluding teacher-created and shared labs. Employers can enquire about a separate ${link('UK industrial training pilot', 'industrial/')} for process operators and laboratory staff.`;
 }
 
 module.exports = { schoolProduct, featurePage, schoolGuide, videoSchema };

@@ -16,14 +16,12 @@ import LessonPlanner from './LessonPlanner';
 import { MarkExample } from './LessonExample';
 import './LaunchPages.css';
 
-const tiers = [
-  { count: 30, price: '£600', unit: '£20' },
-  { count: 100, price: '£1,000', unit: '£10' },
-  { count: 300, price: '£1,500', unit: '£5' }
-];
+import { tiers } from '../data/schoolPlans';
+import plans from '../i18n/schoolPlans.json';
 
 export function EarlyBird({ language, full = false, benefitsLabel }) {
   const t = launch[language];
+  const terms = plans[language];
   const path = route => getLocalizedPath(route, language);
   const link = full ? path('/contact/') + '?from=school-pricing' : path('/school-pricing/') + '#early-bird';
   return (
@@ -32,8 +30,14 @@ export function EarlyBird({ language, full = false, benefitsLabel }) {
         <div>
           <span className="launch-label">{t.promo}</span>
           <h2>{t.early}</h2>
-          <p><strong>{t.start}</strong> · {t.six}</p>
-          <p><strong>{t.launch}</strong> · {t.full}</p>
+          <div className="early-dates">
+            <p><strong>{terms.dates}</strong> · {t.six}</p>
+            <p><strong>{t.launch}</strong> · {t.full} {terms.creditInfo}</p>
+          </div>
+          <p>{terms.industry} {terms.growth}</p>
+          {!full && <a href={path('/school-pricing/') + '#annual-options'}>Core · Complete · {terms.conversion} →</a>}
+          <p>{terms.renew}</p>
+          <a href={path('/school-trial/')}>{terms.trial} →</a>
           {benefitsLabel && <details className="home-early-info">
             <summary>{benefitsLabel}</summary>
             <ul>{t.perks.map(perk => <li key={perk}>{perk}</li>)}</ul>
@@ -42,10 +46,18 @@ export function EarlyBird({ language, full = false, benefitsLabel }) {
           {full && <ul>{t.perks.map(perk => <li key={perk}>{perk}</li>)}</ul>}
         </div>
         <div>
-          {tiers.map(({ count, price, unit }) => (
+          <p><b>{terms.end}</b></p>
+          <p>{terms.scale}</p>
+          {tiers.map(({ count, price, unit, gross, annual, due }) => (
             <a key={count} className="early-tier" href={link + (full ? '&pupils=' + count : '')}>
               <span><b>{count} {t.students}</b><small>{unit} {t.per}</small></span>
-              <strong>{price}</strong>
+              <span><strong>{price}</strong><small>{terms.net}</small><small>{gross} {terms.tax}</small></span>
+              <span className="annual-amounts">
+                <small>{terms.annual} · <b>{annual.price}</b> {terms.net}</small>
+                <small>{annual.gross} {terms.tax}</small>
+                <small>{terms.due} · <b>{due.price}</b></small>
+                <small>{due.gross} {terms.tax}</small>
+              </span>
             </a>
           ))}
           <a className="launch-link" href={link}>{full ? t.enquire : journeys[language].pricing} →</a>

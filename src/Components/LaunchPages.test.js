@@ -59,7 +59,7 @@ test('a gap interrupts the series path while the parallel branch stays powered',
 test('all three promotional tiers carry the right headcount into a pricing enquiry', () => {
   render(<EarlyBird language="en" full />);
   for (const [price, count] of [['£600',30],['£1,000',100],['£1,500',300]]) {
-    expect(screen.getByText(price).closest('a')).toHaveAttribute('href', '/contact/?from=school-pricing&pupils=' + count);
+    expect(screen.getByText(price, { selector: '.early-tier strong' }).closest('a')).toHaveAttribute('href', '/contact/?from=school-pricing&pupils=' + count);
   }
 });
 
