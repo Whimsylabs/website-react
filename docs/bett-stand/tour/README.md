@@ -2,7 +2,7 @@
 
 The website builds a translated HTML guide at `/bett/` for each language. The previous page lives at `/bett-2026/`. The guide opens this English tour, map and enquiry forms on demand. Only the 3D button loads the scene. The embedded document points back to the guide as its canonical page.
 
-After changing the stand, run `npm run build:tour -- --site` from `docs/bett-stand` and commit the generated files in `public/bett-stand/` with the sources. This keeps the Unity checkout out of the site build. Refresh `tour/stand.png` from the initial camera view when artwork changes. Run `npm run build-static` at the repo root to update the local review site. These steps do not deploy.
+After changing the stand, run `npm run build:tour -- --site` from `docs/bett-stand` (and `npm run posters` first if a page in `posters/` changed) and commit the generated files in `public/bett-stand/` with the sources. This keeps the Unity checkout out of the site build. When artwork changes, refresh `tour/stand.png` and `tour/stand.jpg` from the opening camera view with `python tour/stand_picture.py`, then run the build again: the JPEG becomes `public/bett-stand/sm72.jpg`, the picture social networks show. Run `npm run build-static` at the repo root to update the local review site. These steps do not deploy.
 
 ## Preview
 
@@ -21,7 +21,7 @@ The stand details, six stops and programme links are in the initial HTML. Maps a
 
 In 3D, scroll through the whole tour or select a stop to fly straight there. Hover over the stand or focus the navigation for highlights. The pause control switches to still views, also used by default for reduced motion. **Read guide** stops the render loop and returns to the current chapter. Without WebGL the guide remains available.
 
-For optional browser tests install Python Playwright and its Chromium browser. Run `python tour/smoke.py` after building to check the offline copy, picking, focus, navigation, playback and intercepted form submissions. With the preview server running, use `python tour/guide_test.py` to check requests, mobile layout, switching views and the guide without JavaScript or WebGL.
+For the browser tests install Python Playwright and its Chromium browser (`posters/requirements.txt`), then run `npm run test:browser`. It builds the tour into `preview/` with a stand-in form address and runs two scripts. `tour/smoke.py` opens the single-file copy and checks picking, focus, navigation, playback and intercepted form submissions. `tour/guide_test.py` serves the website copy and checks its requests (the 3D code and the eight sheets are fetched as files, once each), mobile layout, switching views and the guide without JavaScript or WebGL. Run them after any change to the tour or the stand: they are not part of `npm test`, which needs no browser.
 
 Run `python tour/site_test.py http://localhost:8796` against the built website to test both routes and the embedded booth.
 

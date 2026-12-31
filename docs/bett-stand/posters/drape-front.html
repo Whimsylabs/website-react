@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Front table, aisle face · Awards · 560 × 720 mm</title>
+<link rel="stylesheet" href="poster.css">
+<style>
+  /* Knee height and facing the aisle, so it is read from a few metres away:
+     one line about the screen above it, then the two awards. */
+  body { background: var(--school); --tile: 520px; --strength: .2; }
+  .cat { left: 34px; top: 26px; width: 124px; }
+  .see { left: 172px; top: 34px; font-size: 52px; font-weight: 800; line-height: .98; color: #fff; }
+  .live { left: 174px; top: 148px; font-size: 21px; background: var(--aqua); color: var(--deep); }
+  .won { left: 36px; top: 204px; width: 488px; padding: 24px 30px 16px; text-align: center; }
+  .won img { width: 100%; }
+  .won p { font-size: 25px; font-weight: 700; margin-top: 12px; color: var(--navy); }
+  .best { left: 36px; top: 484px; width: 488px; text-align: center; color: #fff; }
+  .best b { display: block; font-size: 48px; font-weight: 800; line-height: 1; color: var(--lavender); }
+  .best span { display: block; font-size: 25px; font-weight: 600; margin-top: 6px; }
+  .sea { top: 572px; height: 160px; }
+  .go { left: 0; top: 640px; width: 100%; text-align: center; font-size: 36px; font-weight: 800; color: #fff; }
+</style>
+</head>
+<body class="doodle" style="--w:560px;--h:720px">
+  <img class="abs cat" src="../../../public/images/cat_vr.svg" alt="">
+  <p class="abs see">See what<br>I see!</p>
+  <span class="abs live pill">Live headset view</span>
+  <div class="abs won card">
+    <img src="../../../public/images/kids_judge_bett.png" alt="Kids Judge Bett 2025 Winner">
+    <p>Best Science Lab (Start Up)</p>
+  </div>
+  <p class="abs best"><b>Best of Bett 2026</b><span>Featured by Tech &amp; Learning</span></p>
+  <div class="waves sea">
+    <svg viewBox="0 0 560 160" preserveAspectRatio="none">
+      <path d="M0 30 C190 80 330 -10 560 22 V160 H0Z" fill="#ff64b0"/>
+      <path d="M0 44 C190 94 330 4 560 36 V160 H0Z" fill="#74e8fb"/>
+      <path d="M0 58 C190 108 330 18 560 50 V160 H0Z" fill="#1f1968"/>
+    </svg>
+  </div>
+  <p class="abs go">Come and have a go</p>
+</body>
+</html>

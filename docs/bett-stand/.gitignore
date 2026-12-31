@@ -1,2 +1,4 @@
 node_modules/
 preview/
+posters/generated/
+__pycache__/

@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en-GB" id="zones">
+<head>
+<meta charset="utf-8">
+<title>Right wall · SafeLab · 1800 × 1930 mm</title>
+<link rel="stylesheet" href="poster.css">
+<style>
+  /* What can be seen on the stand:
+     - the yellow header is 565 mm high to line up with the laptop poster
+     - the laptop table hides the back 470 mm of the wall below 1100 mm, and
+       the laptops on it a little more, so the three tiles end above that
+     - the front table hides the aisle end below 790 mm, and its screen hides
+       more, up to about 1200 mm, depending on where the visitor stands
+     The two certain ones are marked as hidden zones at the end of the page.
+     So the words sit above 1250 mm, and below that only the middle column
+     (500 to 1300 mm from the back) carries anything a visitor has to read.
+     The code to scan sits in the header, above head height. */
+  body { background: var(--ice); }
+  .edge { right: 0; top: 0; width: 52px; height: 100%; }
+  .head { left: 0; top: 0; width: 1748px; height: 565px; background: var(--gold); }
+  .line { left: 0; top: 565px; width: 1748px; height: 28px; background: var(--ink); }
+  .mark { left: 70px; top: 26px; font-size: 138px; line-height: 1; }
+  .by { left: 506px; top: 104px; font-size: 32px; font-weight: 600; white-space: nowrap; }
+  .free { right: 108px; top: 58px; font-size: 33px; transform: rotate(-1.5deg); }
+  h1 { left: 66px; top: 178px; font-size: 208px; line-height: .87; text-transform: uppercase; white-space: nowrap; }
+  h1 em { font-style: normal; color: #fff; -webkit-text-stroke: 16px var(--ink); paint-order: stroke fill; }
+
+  .apply { left: 1318px; top: 178px; width: 318px; height: 360px; padding: 2px 2px 0; border: 6px solid var(--ink); border-radius: 20px; text-align: center; overflow: hidden; }
+  .apply img { width: 100%; }
+  .apply p { font-family: 'Barlow Condensed'; font-weight: 800; font-size: 31px; line-height: 1; margin-top: 2px; text-transform: uppercase; white-space: nowrap; }
+  .lede { left: 70px; top: 628px; width: 1120px; font-size: 47px; line-height: 1.2; font-weight: 600; }
+  .need { left: 1236px; top: 628px; width: 452px; height: 172px; border-radius: 16px; background: var(--ink); color: #fff; padding: 16px 24px; }
+  .need b { display: block; font-family: 'Barlow Condensed'; font-weight: 800; font-size: 96px; line-height: .9; color: var(--gold); }
+  .need p { font-size: 25px; line-height: 1.12; font-weight: 600; margin-top: 4px; }
+  .need small { position: absolute; right: 24px; top: 26px; width: 150px; font-size: 17px; line-height: 1.2; text-align: right; color: var(--steel); }
+
+  .drills { left: 70px; top: 836px; width: 1618px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 34px; }
+  .drill { background: #fff; border-radius: 16px; overflow: hidden; border: 5px solid var(--ink); height: 356px; }
+  .drill div { height: 188px; background: var(--ink) center / cover no-repeat; }
+  .drill h3 { display: flex; align-items: center; gap: 14px; font-size: 54px; margin: 14px 22px 4px; text-transform: uppercase; }
+  .drill h3 svg { width: 42px; height: 42px; flex: none; }
+  .drill p { font-size: 28px; line-height: 1.18; font-weight: 500; margin: 0 22px; }
+
+  .floor { left: 0; top: 1284px; width: 1748px; height: 646px; background: var(--mist); }
+  .ground { left: 0; top: 1822px; width: 1748px; height: 108px; background: var(--ground); }
+  /* Below the tiles the wall is only seen through the gap between the two
+     tables, and mostly by visitors already inside the stand. So this part
+     repeats the offer for them, and the forklift stands in the gap, where
+     it is seen whenever the gap is. Nothing goes behind either table. */
+  .join { left: 486px; top: 1322px; width: 824px; height: 262px; border: 6px solid var(--ink); border-radius: 20px; padding: 22px 30px; }
+  .join h2 { font-size: 80px; text-transform: uppercase; line-height: .92; white-space: nowrap; }
+  .join p { width: 100%; font-size: 30px; line-height: 1.18; font-weight: 600; margin-top: 10px; }
+  .join .small { font-size: 24px; font-weight: 500; margin-top: 8px; }
+  .ufi { left: 880px; top: 1614px; width: 430px; height: 206px; display: grid; place-items: center; border: 5px solid var(--ink); }
+  .ufi img { width: 340px; }
+  .address { left: 880px; top: 1842px; width: 430px; text-align: center; font-size: 28px; font-weight: 700; }
+</style>
+</head>
+<body class="safelab" style="--w:1800px;--h:1930px">
+  <div class="abs head"></div>
+  <p class="abs mark condensed">SafeLab</p>
+  <p class="abs by">by WhimsyLabs</p>
+  <span class="abs free pill offer">Free pilot · Funded by Ufi VocTech Trust</span>
+  <h1 class="abs">Get it wrong<br><em>here first.</em></h1>
+  <div class="abs apply card"><img src="generated/qr-safelab.svg" alt="whimsylabs.ai/bett/#safe"><p>Apply for a free pilot</p></div>
+  <div class="abs line"></div>
+
+  <p class="abs lede">Learners practise lab and process procedures on a computer or in a VR headset. Their trainer replays what they did, then they try again.</p>
+  <div class="abs need">
+    <small>Skills England projection, 2026</small>
+    <b>4,500</b>
+    <p>more lab technicians needed in life sciences by 2035</p>
+  </div>
+
+  <div class="abs drills">
+    <div class="drill">
+      <div style="background-image:url(../artwork/spill.webp)"></div>
+      <h3 class="condensed"><svg viewBox="0 0 18 18"><rect width="18" height="18" fill="#007a33"/><path d="M4.6 9.3 7.6 12.3 13.2 5.9" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Spill response</h3>
+      <p>Contain it, report it and clean it up. Repeat until it is routine.</p>
+    </div>
+    <div class="drill">
+      <div style="background-image:url(../artwork/hopper.webp)"></div>
+      <h3 class="condensed"><svg viewBox="0 0 18 18"><rect width="18" height="18" fill="#007a33"/><path d="M4.6 9.3 7.6 12.3 13.2 5.9" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Chemical handling</h3>
+      <p>Put on the right respirator, then load the powder hopper safely.</p>
+    </div>
+    <div class="drill">
+      <div style="background-image:url(../artwork/viscometer.webp)"></div>
+      <h3 class="condensed"><svg viewBox="0 0 18 18"><rect width="18" height="18" fill="#007a33"/><path d="M4.6 9.3 7.6 12.3 13.2 5.9" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Quality checks</h3>
+      <p>Fit the right spindle and take a viscosity reading you can trust.</p>
+    </div>
+  </div>
+
+  <div class="abs floor"></div>
+  <div class="abs ground"></div>
+  <img class="abs" style="left:486px;top:1590px;width:356px" src="../artwork/models/forklift.webp" alt="">
+
+  <div class="abs join card">
+    <h2>Free pilot places</h2>
+    <p>For colleges, universities and training providers. Tell us which procedure your learners need to practise.</p>
+    <p class="small">Employers: ask us about a pilot on your site.</p>
+  </div>
+  <div class="abs ufi card"><img src="../Funded.png" alt="Funded by Ufi VocTech Trust"></div>
+  <p class="abs address">whimsylabs.ai/bett</p>
+
+  <div class="abs edge tape"></div>
+
+  <i class="hidden-zone" style="left:8px;top:1190px;width:460px;height:740px">Behind the laptop table</i>
+  <i class="hidden-zone partly" style="left:468px;top:1153px;width:1332px;height:777px">Behind the front table and its screen from most of the aisle</i>
+  <i class="hidden-zone" style="left:1318px;top:1500px;width:482px;height:430px">Behind the front table</i>
+</body>
+</html>

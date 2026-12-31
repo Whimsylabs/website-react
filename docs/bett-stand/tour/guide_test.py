@@ -1,12 +1,18 @@
-"""Run with the local preview server running after build:tour."""
+"""Check the website copy of the tour, which fetches its 3D code and sheets as files.
+
+Run from docs/bett-stand after `npm run build:tour`, or through
+`npm run test:browser`. It serves preview/site itself.
+"""
 from playwright.sync_api import sync_playwright
 
-url = 'http://127.0.0.1:4178/bett/tour/'
-allowed = {url, url+'cat.png', url+'stand.webp', url+'funded.png'}
+from browser import GPU, SHEETS, served
 
-with sync_playwright() as w:
+with served() as url, sync_playwright() as w:
+    allowed = {url, url+'cat.png', url+'stand.webp', url+'funded.png'}
+    # The 3D adds its script and the eight exported sheets, each fetched once.
+    scene = [url+'tour.js', *(url+name for name in SHEETS)]
     for mode in ['web', 'no-js', 'no-webgl']:
-        args = ['--disable-webgl'] if mode=='no-webgl' else ['--enable-unsafe-swiftshader','--ignore-gpu-blocklist']
+        args = ['--disable-webgl'] if mode=='no-webgl' else GPU
         browser = w.chromium.launch(args=args)
         p = browser.new_page(viewport={'width':1280,'height':850},java_script_enabled=mode!='no-js')
         errors,requests = [],[]
@@ -51,7 +57,9 @@ with sync_playwright() as w:
                 p.wait_for_selector('#status:has-text("couldn")')
                 assert p.locator('main article:visible').count()==6
             assert requests.count(url+'tour.js')==1,requests
-            assert set(requests)<=allowed|{url+'tour.js'},requests
+            if mode=='web':
+                assert all(requests.count(file)==1 for file in scene),requests
+            assert set(requests)<=allowed|set(scene),requests
         assert not errors, errors
         print(mode,'OK',flush=True)
         browser.close()

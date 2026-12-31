@@ -5,7 +5,10 @@ import {paint,type,loadArt} from './art.js'
 import {defaultAngle} from './layout.js'
 
 const $=selector=>document.querySelector(selector)
-function save(canvas,name) {
+function save(picture,name) {
+  // An exported sheet is a picture, the drawn artwork a canvas.
+  const canvas=picture instanceof HTMLCanvasElement?picture:
+    paint(picture.width,picture.height,null,c=>c.drawImage(picture,0,0))
   const a=document.createElement('a')
   a.href=canvas.toDataURL()
   a.download='WhimsyLabs-Bett-'+name+'.png'
@@ -206,7 +209,13 @@ async function init() {
   $('#drawn').onchange=e=>{stand.back.visible=e.target.checked;draw()}
   $('#fascia').onchange=()=>draw(true)
   const dialog=$('dialog')
-  function proof() {$('#paper').replaceChildren(stand.images[sheet.value])}
+  // A copy, so the picture the textures use is never moved into the page. A
+  // cloned canvas is empty, so a drawn sheet is painted onto its copy.
+  function proof() {
+    const picture=stand.images[sheet.value], copy=picture.cloneNode()
+    if(picture instanceof HTMLCanvasElement)copy.getContext('2d').drawImage(picture,0,0)
+    $('#paper').replaceChildren(copy)
+  }
   $('#art').onclick=()=>{proof();dialog.showModal()}
   sheet.onchange=proof
   $('dialog .close').onclick=()=>dialog.close()

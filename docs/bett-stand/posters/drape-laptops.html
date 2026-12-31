@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en-GB" id="zones">
+<head>
+<meta charset="utf-8">
+<title>Right table front · Schools and SafeLab · 1270 × 1020 mm</title>
+<link rel="stylesheet" href="poster.css">
+<style>
+  /* The one sheet that says who each product is for. The school half lists
+     the three stages WhimsyLabs sells to, with what each one gets: primary is
+     a version without marking that costs less (by quote, as the listed
+     prices are for secondary schools), secondary is the core, and
+     universities get custom labs and integration, also by quote. The front table hides the lower
+     right corner from the aisle, so the SafeLab words stay in the top half
+     and the forklift stands to the left of the spill kit. */
+  body { background: #fff; }
+  .school { left: 0; top: 0; width: 616px; height: 100%; background: var(--school); --tile: 560px; --strength: .2; }
+  .split { left: 616px; top: 0; width: 38px; height: 100%; }
+  .name { font-size: 76px; font-weight: 800; letter-spacing: -.02em; white-space: nowrap; }
+  .school .name { position: absolute; left: 44px; top: 44px; color: #fff; }
+  .who { font-size: 30px; }
+  .school .who { position: absolute; left: 46px; top: 160px; background: var(--aqua); color: var(--deep); }
+  .what { font-size: 58px; line-height: 1.04; font-weight: 800; }
+  .stages { position: absolute; left: 46px; top: 246px; width: 540px; color: #fff; }
+  .stages dt { font-size: 44px; line-height: 1.1; font-weight: 800; color: var(--aqua); }
+  .stages dd { font-size: 29px; line-height: 1.2; font-weight: 500; margin-bottom: 20px; }
+  ul { list-style: none; }
+  li { display: flex; align-items: center; gap: 18px; font-size: 35px; font-weight: 600; line-height: 1.15; margin-bottom: 20px; white-space: nowrap; }
+  .sea { top: 690px; width: 616px; height: 330px; }
+  .site { left: 46px; top: 930px; font-size: 38px; font-weight: 700; color: #fff; }
+
+  .pilot { left: 654px; top: 0; width: 616px; height: 232px; background: var(--gold); }
+  .bar { left: 654px; top: 232px; width: 616px; height: 20px; background: var(--ink); }
+  .pilot .name { position: absolute; left: 44px; top: 16px; font-size: 138px; letter-spacing: 0; }
+  .pilot .who { position: absolute; left: 46px; top: 164px; font-size: 26px; background: var(--ink); color: var(--gold); font-family: Barlow; }
+  .safelab.what { left: 698px; top: 282px; font-size: 72px; line-height: .98; }
+  ul.safelab { position: absolute; left: 700px; top: 452px; }
+  ul.safelab li { font-size: 38px; font-weight: 700; margin-bottom: 18px; }
+  .tick { flex: none; width: 44px; height: 44px; }
+  .floor { left: 654px; top: 668px; width: 616px; height: 352px; background: var(--mist); }
+  .ground { left: 654px; top: 948px; width: 616px; height: 72px; background: var(--ground); }
+</style>
+</head>
+<body style="--w:1270px;--h:1020px">
+  <div class="abs school doodle">
+    <p class="name">WhimsyLabs</p>
+    <span class="who pill">Virtual science labs</span>
+    <dl class="stages">
+      <dt>Primary</dt>
+      <dd>Playful first practicals, no marking. Ask for a primary quote.</dd>
+      <dt>Secondary</dt>
+      <dd>GCSE, A-level and IB practicals, replayed and marked.</dd>
+      <dt>University</dt>
+      <dd>Custom labs, linked to your learning platform. Ask for a quote.</dd>
+    </dl>
+  </div>
+  <div class="waves sea">
+    <svg viewBox="0 0 616 380" preserveAspectRatio="none"><!-- drawn for 380 high, squeezed to the box -->
+      <path d="M0 130 C200 250 380 -40 616 40 V380 H0Z" fill="#ff64b0"/>
+      <path d="M0 196 C200 316 380 26 616 106 V380 H0Z" fill="#74e8fb"/>
+      <path d="M0 262 C200 382 380 92 616 172 V380 H0Z" fill="#8666eb"/>
+      <path d="M0 328 C200 448 380 158 616 238 V380 H0Z" fill="#1f1968"/>
+    </svg>
+  </div>
+  <img class="abs" style="left:404px;top:690px;width:180px" src="../artwork/models/microscope.webp" alt="">
+  <p class="abs site">whimsylabs.ai</p>
+
+  <div class="abs split tape"></div>
+
+  <div class="abs pilot safelab">
+    <p class="name condensed">SafeLab</p>
+    <span class="who pill">Colleges · Universities · Employers</span>
+  </div>
+  <div class="abs bar"></div>
+  <p class="abs what safelab condensed">Lab and process<br>safety training</p>
+  <ul class="safelab">
+    <li><svg class="tick" viewBox="0 0 18 18"><rect width="18" height="18" fill="#007a33"/><path d="M4.6 9.3 7.6 12.3 13.2 5.9" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Spill response</li>
+    <li><svg class="tick" viewBox="0 0 18 18"><rect width="18" height="18" fill="#007a33"/><path d="M4.6 9.3 7.6 12.3 13.2 5.9" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Chemical handling</li>
+    <li><svg class="tick" viewBox="0 0 18 18"><rect width="18" height="18" fill="#007a33"/><path d="M4.6 9.3 7.6 12.3 13.2 5.9" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Quality checks</li>
+  </ul>
+  <div class="abs floor"></div>
+  <div class="abs ground"></div>
+  <img class="abs" style="left:690px;top:674px;width:352px" src="../artwork/models/forklift.webp" alt="">
+  <img class="abs" style="left:1060px;top:840px;width:198px" src="../artwork/models/spill-kit.webp" alt="">
+
+  <i class="hidden-zone partly" style="left:710px;top:0px;width:560px;height:1020px">Behind the front table and its screen from in front and from the right of the aisle</i>
+</body>
+</html>

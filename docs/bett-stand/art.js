@@ -1,7 +1,3 @@
-import vrShot from './artwork/vr.webp'
-import marks from './artwork/marks.webp'
-import builder from './artwork/builder.webp'
-import viscometer from './artwork/viscometer.webp'
 import spill from './artwork/spill.webp'
 import logo from '../../public/images/logo.png'
 import cat from '../../public/images/cat_beaker.png'
@@ -10,16 +6,27 @@ import lab from '../../public/images/Sandbox.jpg'
 import bench from '../../public/images/testLab.png'
 import funded from './Funded.png'
 import supported from './Supported.png'
+// Stand artwork exported from the HTML pages in posters/ by posters/export.py
+import signScreen from './artwork/posters/sign-screen.webp'
+import wallSchool from './artwork/posters/wall-school.webp'
+import wallSafelab from './artwork/posters/wall-safelab.webp'
+import posterLaptops from './artwork/posters/poster-laptops.webp'
+import drapeVr from './artwork/posters/drape-vr.webp'
+import drapeLaptops from './artwork/posters/drape-laptops.webp'
+import drapeFront from './artwork/posters/drape-front.webp'
+import drapeSide from './artwork/posters/drape-side.webp'
 
 const navy = '#201865', purple = '#6143d8', pink = '#ff64b0', aqua = '#74e8fb'
 const photos = {}
 export async function loadArt() {
-  for (const [name,src] of Object.entries({logo,cat,vr,lab,bench,funded,supported,vrShot,marks,builder,viscometer,spill})) {
-    const img = new Image()
-    img.src = src
+  const sources={logo,cat,vr,lab,bench,funded,supported,spill,
+    signScreen,wallSchool,wallSafelab,posterLaptops,drapeVr,drapeLaptops,drapeFront,drapeSide}
+  await Promise.all(Object.entries(sources).map(async ([name,src])=>{
+    const img=new Image()
+    img.src=src
     await img.decode()
-    photos[name] = img
-  }
+    photos[name]=img
+  }))
   return photos
 }
 
@@ -36,6 +43,10 @@ export function paint(w,h,bg,draw) {
   draw(c,w,h)
   return canvas
 }
+
+// One exported sheet. The decoded picture is used as the texture directly: a
+// canvas copy of each would double the memory the eight sheets take.
+export const sheet = name => photos[name]
 
 export function type(c,text,x,y,size,color=navy,max=5000,align='left',weight=800) {
   c.font=weight+' '+size+'px "Trebuchet MS", Arial, sans-serif'
@@ -175,15 +186,10 @@ export function mirror(photo) {
   })
 }
 
-export function centre(secondary=false) {
+export function centre() {
   return paint(700,860,'white',c=>{
-    picture(c,'logo',59,secondary?45:66,582)
-    if(secondary) {
-      type(c,'Virtual labs for',350,563,64,navy,640,'center')
-      type(c,'secondary schools',350,635,68,navy,643,'center')
-    } else {
-      type(c,'Virtual science labs',350,634,64,navy,635,'center')
-    }
+    picture(c,'logo',59,66,582)
+    type(c,'Virtual science labs',350,634,64,navy,635,'center')
     path(c,'M111 675 Q357 651 592 680',pink,10)
     type(c,'whimsylabs.ai',350,773,50,purple,600,'center')
   })
@@ -223,17 +229,6 @@ export function counter(work,credit) {
   })
 }
 
-export function invitation() {
-  return paint(510,700,navy,(c,w,h)=>{
-    waves(c,w,h,137)
-    type(c,'Teach',36,113,109,'white')
-    type(c,'secondary',38,209,94,'white',438)
-    type(c,'science?',36,318,102,'white',438)
-    path(c,'M44 356 Q240 339 441 352',pink,12)
-    type(c,'Try VR',39,467,103,aqua)
-  })
-}
-
 export function front() {
   return paint(560,720,null,(c,w,h)=>{
     field(c,w,h,false)
@@ -245,7 +240,7 @@ export function front() {
   })
 }
 
-export function side(work,credit,secondary=false) {
+export function side(work,credit) {
   return paint(1440,1830,null,(c,w,h)=>{
     field(c,w,h,work)
     waves(c,w,h,work?360:93)
@@ -258,7 +253,7 @@ export function side(work,credit,secondary=false) {
       c.scale(1,.845)
     }
     type(c,work?'SafeLab':'WhimsyLabs',90,194,125,'white')
-    type(c,work?'COLLEGES  /  APPRENTICESHIPS':secondary?'SECONDARY SCHOOL SCIENCE':'SCHOOL SCIENCE',97,292,secondary?78:50,aqua,1240)
+    type(c,work?'COLLEGES  /  APPRENTICESHIPS':'SCHOOL SCIENCE',97,292,50,aqua,1240)
     const lines=work?['Train tomorrow’s','lab technicians.']:['What if I add','one more drop?']
     lines.forEach((t,i)=>type(c,t,85,540+173*i,161,'white',1260))
     path(c,'M92 772 Q410 749 735 769',pink,19)

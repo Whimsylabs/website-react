@@ -1,5 +1,4 @@
 import {paint,type} from '../art.js'
-import {laptopCounter} from '../zones.js'
 
 const navy='#231858', purple='#6139bb'
 export async function load(src) {
@@ -66,25 +65,5 @@ export function tourArt(photos,drawing,qr) {
     c.fillRect(102,681,496,8)
     type(c,'whimsylabs.ai',350,784,52,purple,604,'center')
   })
-  const wrap=laptopCounter()
-  const c=wrap.getContext('2d')
-  c.fillStyle='#fff'
-  c.fillRect(672,286,598,734)
-  c.fillStyle='#ffc840'
-  c.fillRect(672,0,598,286)
-  type(c,'SafeLab',965,190,149,navy,541,'center')
-  type(c,'Virtual process',975,396,72,navy,550,'center')
-  type(c,'training',975,475,72,navy,550,'center')
-  type(c,'WhimsyLabs',318,971,51,'white',525,'center')
-  c.strokeStyle='#65759a'
-  c.lineWidth=24
-  c.stroke(new Path2D('M676 957 H824 V723 H1090 V1020'))
-  c.fillStyle='#ffcd4d'
-  c.beginPath()
-  c.ellipse(916,665,78,26,0,0,Math.PI*2)
-  c.fill()
-  c.lineWidth=8
-  c.stroke()
-  c.stroke(new Path2D('M916 691 V723'))
-  return {sign,centre,back,sides,wrap}
+  return {sign,centre,back,sides}
 }

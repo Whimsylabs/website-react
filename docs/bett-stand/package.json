@@ -4,14 +4,22 @@
   "type": "module",
   "scripts": {
     "build": "node build.mjs",
-    "test": "node --test layout.test.js tour/camera.test.js",
+    "test": "node --test layout.test.js tour/camera.test.js posters/posters.test.js",
+    "test:browser": "python tour/browser_tests.py",
     "build:tour": "node tour/build.mjs",
-    "preview:tour": "node tour/serve.mjs"
+    "preview:tour": "node tour/serve.mjs",
+    "posters:assets": "node posters/assets.mjs",
+    "posters:models": "python posters/models.py",
+    "posters": "node posters/assets.mjs && python posters/export.py",
+    "posters:live": "node posters/live.mjs"
   },
   "dependencies": {
     "three": "0.180.0"
   },
   "devDependencies": {
+    "@fontsource/barlow": "5.3.1",
+    "@fontsource/barlow-condensed": "5.3.1",
+    "@fontsource/poppins": "5.3.1",
     "@napi-rs/canvas": "0.1.80",
     "esbuild": "0.25.12",
     "qrcode": "1.5.4"
