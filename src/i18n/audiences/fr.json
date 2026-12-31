@@ -79,7 +79,7 @@
         "Bien vu. Refaites la mesure et regardez si elle change."
       ]
     ],
-    "catNote": "WhimsyCat, le chat qui guide les élèves dans le laboratoire, n’a pas de fenêtre de discussion. Ses indices viennent de ce que l’élève fait à la paillasse.",
+    "catNote": "WhimsyCat, le chat qui guide les élèves dans le laboratoire, n’a pas de fenêtre de discussion. Ses indices viennent de ce que l’élève fait à la paillasse. Dans la version primaire, les commentaires de WhimsyCat proviennent d’un ensemble enregistré.",
     "quoteTitle": "Le primaire coûte moins cher. Demandez-nous un devis.",
     "quoteText": "Les tarifs de notre page de tarifs pour les établissements sont établis pour le secondaire, où la notation et la préparation aux examens font partie de l’offre. La version primaire ne comporte pas de notation et coûte moins cher. Indiquez-nous à peu près combien d’élèves l’utiliseront et nous vous enverrons un devis.",
     "count": "Nombre d’élèves",
@@ -109,7 +109,7 @@
       ],
       [
         "Les élèves peuvent-ils discuter avec une IA dans WhimsyLabs ?",
-        "Non. WhimsyCat, le chat qui guide les élèves dans le laboratoire, n’a pas de fenêtre de discussion libre. Ses indices viennent de ce que l’élève fait à la paillasse."
+        "Non. WhimsyCat, le chat qui guide les élèves dans le laboratoire, n’a pas de fenêtre de discussion libre. Ses indices viennent de ce que l’élève fait à la paillasse. Dans la version primaire, les commentaires de WhimsyCat proviennent d’un ensemble enregistré."
       ]
     ]
   },
@@ -183,7 +183,7 @@
   },
   "university": {
     "eyebrow": "Universités · TP de licence",
-    "intro": "Avec WhimsyLabs, les étudiants répètent un protocole avant d’arriver en salle de TP, pour consacrer le temps de paillasse au matériel réel. Créez des TP sur mesure à partir de vos propres protocoles, ou demandez à notre équipe de les construire. Les étudiants ouvrent chaque TP depuis votre plateforme pédagogique grâce à LTI. Parlez-nous de votre enseignement et nous vous enverrons un devis.",
+    "intro": "Avec WhimsyLabs, les étudiants répètent un protocole avant d’arriver en salle de TP, pour consacrer le temps de paillasse au matériel réel. Créez des TP sur mesure à partir de vos propres protocoles, avec l’aide de notre équipe pendant la mise en place. Les étudiants ouvrent chaque TP depuis votre plateforme pédagogique grâce à LTI. Parlez-nous de votre enseignement et nous vous enverrons un devis.",
     "cta": "Demander un devis université",
     "second": "Voir les TP sur mesure",
     "lms": {
@@ -215,7 +215,7 @@
       ],
       [
         "TP sur mesure",
-        "Créez les vôtres dans l’éditeur de TP, ou demandez à notre équipe d’en construire un à partir de votre protocole."
+        "Créez les vôtres dans l’éditeur de TP, avec l’aide de notre équipe pendant la mise en place."
       ],
       [
         "Intégration",
@@ -257,8 +257,8 @@
         "Ouvrir l’éditeur de TP"
       ],
       [
-        "Nous le créons",
-        "Pour les enseignements spécialisés, notre équipe peut modéliser votre matériel et construire une simulation sur mesure autour de votre protocole. Envoyez-nous la liste de vos TP : nous conviendrons du périmètre, des dates de livraison et d’un coût de développement.",
+        "Nous le créons avec vous",
+        "Pendant la mise en place, notre équipe vous aide à créer des TP à partir de vos propres protocoles et peut modéliser du matériel spécialisé lorsqu’un enseignement en a besoin. Envoyez-nous la liste de vos TP : nous conviendrons du périmètre et des dates.",
         "Demander un devis pour un TP sur mesure"
       ]
     ],
@@ -280,7 +280,7 @@
       ],
       [
         "Pouvons-nous créer des laboratoires virtuels à partir de nos propres protocoles ?",
-        "Oui. Les enseignants peuvent créer des TP dans l’éditeur en choisissant le matériel, en rédigeant les consignes et en fixant les règles de validation. Pour les enseignements spécialisés, l’équipe WhimsyLabs peut modéliser votre matériel et construire une simulation sur mesure autour de votre protocole, moyennant un coût de développement distinct."
+        "Oui. Les enseignants peuvent créer des TP dans l’éditeur en choisissant le matériel, en rédigeant les consignes et en fixant les règles de validation. Notre équipe vous aide aussi à créer vos premiers TP pendant la mise en place et peut modéliser du matériel spécialisé lorsqu’un enseignement en a besoin."
       ],
       [
         "WhimsyLabs s’intègre-t-il à notre plateforme pédagogique ?",

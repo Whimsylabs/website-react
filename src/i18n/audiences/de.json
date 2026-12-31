@@ -79,7 +79,7 @@
         "Gut beobachtet. Miss noch einmal und schau, ob sich etwas ändert."
       ]
     ],
-    "catNote": "WhimsyCat, die Katze, die die Kinder durchs Labor begleitet, hat kein Chatfenster. Die Hinweise ergeben sich aus dem, was ein Kind am Labortisch tut.",
+    "catNote": "WhimsyCat, die Katze, die die Kinder durchs Labor begleitet, hat kein Chatfenster. Die Hinweise ergeben sich aus dem, was ein Kind am Labortisch tut. In der Grundschulversion kommen die Kommentare von WhimsyCat aus einer gespeicherten Sammlung.",
     "quoteTitle": "Die Grundschule kostet weniger. Fordern Sie ein Angebot an.",
     "quoteText": "Die Preise auf unserer Preisseite für Schulen gelten für weiterführende Schulen. Dort gehören Bewertung und Prüfungsvorbereitung zum Paket. Die Grundschulversion kommt ohne Bewertung aus und kostet weniger. Nennen Sie uns ungefähr, wie viele Kinder sie nutzen werden, und wir senden Ihnen ein Angebot.",
     "count": "Anzahl der Kinder",
@@ -109,7 +109,7 @@
       ],
       [
         "Können Kinder in WhimsyLabs mit einer KI chatten?",
-        "Nein. WhimsyCat, die Katze, die die Kinder durchs Labor begleitet, hat kein offenes Chatfenster. Ihre Hinweise ergeben sich aus dem, was ein Kind am Labortisch tut."
+        "Nein. WhimsyCat, die Katze, die die Kinder durchs Labor begleitet, hat kein offenes Chatfenster. Ihre Hinweise ergeben sich aus dem, was ein Kind am Labortisch tut. In der Grundschulversion kommen die Kommentare von WhimsyCat aus einer gespeicherten Sammlung."
       ]
     ]
   },
@@ -183,7 +183,7 @@
   },
   "university": {
     "eyebrow": "Hochschulen und Universitäten · Grundpraktika",
-    "intro": "Mit WhimsyLabs üben Studierende einen Ablauf, bevor sie ins Praktikumslabor kommen. So gehört die Laborzeit den echten Geräten. Erstellen Sie eigene Versuche nach Ihren Protokollen oder lassen Sie sie von unserem Team bauen. Studierende öffnen jeden Versuch über LTI direkt aus Ihrer Lernplattform. Erzählen Sie uns von Ihrer Lehrveranstaltung und wir senden Ihnen ein Angebot.",
+    "intro": "Mit WhimsyLabs üben Studierende einen Ablauf, bevor sie ins Praktikumslabor kommen. So gehört die Laborzeit den echten Geräten. Erstellen Sie eigene Versuche nach Ihren Protokollen. Unser Team unterstützt Sie dabei während der Einführung. Studierende öffnen jeden Versuch über LTI direkt aus Ihrer Lernplattform. Erzählen Sie uns von Ihrer Lehrveranstaltung und wir senden Ihnen ein Angebot.",
     "cta": "Angebot für Hochschulen",
     "second": "Eigene Versuche ansehen",
     "lms": {
@@ -215,7 +215,7 @@
       ],
       [
         "Eigene Versuche",
-        "Erstellen Sie Versuche selbst im Versuchseditor oder lassen Sie unser Team einen nach Ihrem Protokoll bauen."
+        "Erstellen Sie Versuche selbst im Versuchseditor. Unser Team unterstützt Sie dabei während der Einführung."
       ],
       [
         "Anbindung",
@@ -257,8 +257,8 @@
         "Versuchseditor öffnen"
       ],
       [
-        "Wir bauen ihn",
-        "Für spezialisierte Lehrveranstaltungen kann unser Team Ihre Geräte modellieren und eine Simulation nach Ihrem Protokoll erstellen. Senden Sie uns Ihre Versuchsliste. Wir stimmen Umfang, Liefertermine und eine Entwicklungsgebühr mit Ihnen ab.",
+        "Wir bauen ihn mit Ihnen",
+        "Während der Einführung hilft Ihnen unser Team, Versuche nach Ihren eigenen Protokollen zu erstellen, und kann Spezialgeräte modellieren, wenn eine Lehrveranstaltung sie braucht. Senden Sie uns Ihre Versuchsliste. Wir stimmen Umfang und Termine mit Ihnen ab.",
         "Angebot für einen eigenen Versuch anfordern"
       ]
     ],
@@ -280,7 +280,7 @@
       ],
       [
         "Können wir virtuelle Versuche nach unseren eigenen Protokollen erstellen?",
-        "Ja. Lehrende können Versuche im Versuchseditor erstellen, indem sie Geräte auswählen, Anleitungen schreiben und Abschlussregeln festlegen. Für spezialisierte Lehrveranstaltungen kann das WhimsyLabs-Team Ihre Geräte modellieren und eine Simulation nach Ihrem Protokoll bauen, gegen eine gesonderte Entwicklungsgebühr."
+        "Ja. Lehrende können Versuche im Versuchseditor erstellen, indem sie Geräte auswählen, Anleitungen schreiben und Abschlussregeln festlegen. Unser Team hilft Ihnen außerdem während der Einführung, Ihre ersten Versuche zu erstellen, und kann Spezialgeräte modellieren, wenn eine Lehrveranstaltung sie braucht."
       ],
       [
         "Lässt sich WhimsyLabs in unsere Lernplattform einbinden?",

@@ -79,7 +79,7 @@
         "Bien visto. Mide otra vez y comprueba si cambia."
       ]
     ],
-    "catNote": "WhimsyCat, el gato que acompaña al alumnado en el laboratorio, no tiene ventana de chat. Las pistas surgen de lo que cada estudiante hace en la mesa de trabajo.",
+    "catNote": "WhimsyCat, el gato que acompaña al alumnado en el laboratorio, no tiene ventana de chat. Las pistas surgen de lo que cada estudiante hace en la mesa de trabajo. En la versión de primaria, los comentarios de WhimsyCat proceden de un conjunto guardado.",
     "quoteTitle": "Primaria cuesta menos. Pídenos presupuesto.",
     "quoteText": "Los precios de nuestra página de precios para centros están pensados para Secundaria, donde la calificación y la preparación de exámenes forman parte del paquete. La versión de Primaria no califica y cuesta menos. Dinos aproximadamente cuántos estudiantes la usarán y te enviaremos un presupuesto.",
     "count": "Número de estudiantes",
@@ -109,7 +109,7 @@
       ],
       [
         "¿Puede el alumnado chatear con una IA en WhimsyLabs?",
-        "No. WhimsyCat, el gato que acompaña al alumnado en el laboratorio, no tiene ventana de chat abierta. Sus pistas surgen de lo que cada estudiante hace en la mesa de trabajo."
+        "No. WhimsyCat, el gato que acompaña al alumnado en el laboratorio, no tiene ventana de chat abierta. Sus pistas surgen de lo que cada estudiante hace en la mesa de trabajo. En la versión de primaria, los comentarios de WhimsyCat proceden de un conjunto guardado."
       ]
     ]
   },
@@ -183,7 +183,7 @@
   },
   "university": {
     "eyebrow": "Universidades · laboratorios de grado",
-    "intro": "Con WhimsyLabs, el estudiantado ensaya un procedimiento antes de llegar al laboratorio docente, para dedicar el tiempo de laboratorio al equipo real. Crea prácticas a medida con tus propios protocolos o pide a nuestro equipo que las construya. Cada práctica se abre desde tu plataforma de aprendizaje mediante LTI. Háblanos de tu asignatura y te enviaremos un presupuesto.",
+    "intro": "Con WhimsyLabs, el estudiantado ensaya un procedimiento antes de llegar al laboratorio docente, para dedicar el tiempo de laboratorio al equipo real. Crea prácticas a medida con tus propios protocolos, con la ayuda de nuestro equipo durante la puesta en marcha. Cada práctica se abre desde tu plataforma de aprendizaje mediante LTI. Háblanos de tu asignatura y te enviaremos un presupuesto.",
     "cta": "Pedir presupuesto para universidad",
     "second": "Ver las prácticas a medida",
     "lms": {
@@ -215,7 +215,7 @@
       ],
       [
         "Prácticas a medida",
-        "Créalas tú en el diseñador de prácticas o pide a nuestro equipo que construya una a partir de tu protocolo."
+        "Créalas en el diseñador de prácticas, con la ayuda de nuestro equipo durante la puesta en marcha."
       ],
       [
         "Integración",
@@ -257,8 +257,8 @@
         "Abrir el diseñador de prácticas"
       ],
       [
-        "La creamos nosotros",
-        "Para asignaturas especializadas, nuestro equipo puede modelar tu material y construir una simulación a medida a partir de tu protocolo. Envíanos tu lista de prácticas y acordaremos el alcance, las fechas de entrega y un coste de desarrollo.",
+        "La creamos contigo",
+        "Durante la puesta en marcha, nuestro equipo te ayuda a crear prácticas a partir de tus propios protocolos y puede modelar material especializado cuando una asignatura lo necesita. Envíanos tu lista de prácticas y acordaremos el alcance y las fechas.",
         "Pedir presupuesto de una práctica a medida"
       ]
     ],
@@ -280,7 +280,7 @@
       ],
       [
         "¿Podemos crear laboratorios virtuales con nuestros propios protocolos?",
-        "Sí. El profesorado puede crear prácticas en el diseñador eligiendo el material, escribiendo las instrucciones y fijando las reglas que completan cada paso. Para asignaturas especializadas, el equipo de WhimsyLabs puede modelar tu material y construir una simulación a medida a partir de tu protocolo, con un coste de desarrollo aparte."
+        "Sí. El profesorado puede crear prácticas en el diseñador eligiendo el material, escribiendo las instrucciones y fijando las reglas que completan cada paso. Nuestro equipo también te ayuda a crear las primeras prácticas durante la puesta en marcha y puede modelar material especializado cuando una asignatura lo necesita."
       ],
       [
         "¿Se integra WhimsyLabs con nuestra plataforma de aprendizaje?",

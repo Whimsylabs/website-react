@@ -79,7 +79,7 @@
         "Good spot. Take the reading again and see whether it changes."
       ]
     ],
-    "catNote": "WhimsyCat, the cat who guides pupils in the lab, has no chat window. Hints come from what a pupil does at the bench.",
+    "catNote": "WhimsyCat, the cat who guides pupils in the lab, has no chat window. Hints come from what a pupil does at the bench. In the primary version WhimsyCat's comments come from a saved set.",
     "quoteTitle": "Primary costs less. Ask us for a quote.",
     "quoteText": "The prices on our school pricing page are set for secondary schools, where marking and exam practice are part of the package. The primary version has no marking, and it costs less. Tell us roughly how many pupils will use it and we will send you a quote.",
     "count": "Number of pupils",
@@ -109,7 +109,7 @@
       ],
       [
         "Can pupils chat with an AI in WhimsyLabs?",
-        "No. WhimsyCat, the cat who guides pupils in the lab, has no open chat window. Its hints come from what a pupil does at the bench."
+        "No. WhimsyCat, the cat who guides pupils in the lab, has no open chat window. Its hints come from what a pupil does at the bench. In the primary version WhimsyCat's comments come from a saved set."
       ]
     ]
   },
@@ -183,7 +183,7 @@
   },
   "university": {
     "eyebrow": "Universities and colleges · undergraduate labs",
-    "intro": "WhimsyLabs lets students rehearse a procedure before they reach the teaching lab, so bench time goes on the real equipment. Build custom labs around your own protocols, or ask our team to build them. Students open each lab from your learning management system through LTI. Tell us about your course and we will send a quote.",
+    "intro": "WhimsyLabs lets students rehearse a procedure before they reach the teaching lab, so bench time goes on the real equipment. Build custom labs around your own protocols, with help from our team during onboarding. Students open each lab from your learning management system through LTI. Tell us about your course and we will send a quote.",
     "cta": "Get a university quote",
     "second": "See custom labs",
     "lms": {
@@ -215,7 +215,7 @@
       ],
       [
         "Custom labs",
-        "Build your own in the lab designer, or ask our team to build one around your protocol."
+        "Build your own in the lab designer, with help from our team during onboarding."
       ],
       [
         "Integration",
@@ -257,8 +257,8 @@
         "Open the experiment builder"
       ],
       [
-        "We build it",
-        "For specialist courses our team can model your equipment and build a bespoke simulation around your protocol. Send us your lab list and we will agree the scope, delivery dates and a development fee.",
+        "We build it with you",
+        "As part of onboarding, our team helps you build labs around your own protocols, and can model specialist equipment where a course needs it. Send us your lab list and we will agree the scope and dates.",
         "Ask for a custom lab quote"
       ]
     ],
@@ -280,7 +280,7 @@
       ],
       [
         "Can we build virtual labs around our own protocols?",
-        "Yes. Lecturers can build labs in the lab designer by choosing equipment, writing instructions and setting completion rules. For specialist courses the WhimsyLabs team can model your equipment and build a bespoke simulation around your protocol, for a separate development fee."
+        "Yes. Lecturers can build labs in the lab designer by choosing equipment, writing instructions and setting completion rules. Our team also helps you build your first labs as part of onboarding, and can model specialist equipment where a course needs it."
       ],
       [
         "Does WhimsyLabs integrate with our learning management system?",
