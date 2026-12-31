@@ -3,6 +3,8 @@
 // Short addresses keep the codes coarse enough to scan from across the stand.
 export const links = {
   schools: 'https://whimsylabs.ai/bett/',
-  safelab: 'https://whimsylabs.ai/industrial/#pilot-enquiry',
+  // The free college pilot is offered on the Bett page. The industrial page's
+  // own form is an enquiry about a pilot that may carry costs.
+  safelab: 'https://whimsylabs.ai/bett/#safe',
   freelabs: 'https://whimsylabs.ai/free-virtual-labs/'
 }

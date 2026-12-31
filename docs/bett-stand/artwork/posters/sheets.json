@@ -1,0 +1,42 @@
+{
+  "drape-front": {
+    "w": 560,
+    "h": 720,
+    "source": "74aa7f34f330593a"
+  },
+  "drape-laptops": {
+    "w": 1270,
+    "h": 1020,
+    "source": "c70a018153abc75f"
+  },
+  "drape-side": {
+    "w": 510,
+    "h": 700,
+    "source": "2e822837d2712779"
+  },
+  "drape-vr": {
+    "w": 1270,
+    "h": 1020,
+    "source": "95033927cc4a4bbf"
+  },
+  "poster-laptops": {
+    "w": 1300,
+    "h": 1190,
+    "source": "6352ec3605f226c0"
+  },
+  "sign-screen": {
+    "w": 1300,
+    "h": 410,
+    "source": "45b5fc66e9f6ab2d"
+  },
+  "wall-safelab": {
+    "w": 1800,
+    "h": 1930,
+    "source": "19691bacdb5f6462"
+  },
+  "wall-school": {
+    "w": 1440,
+    "h": 1830,
+    "source": "4a8d0824f4ebdfde"
+  }
+}

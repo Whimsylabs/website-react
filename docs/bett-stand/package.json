@@ -5,6 +5,7 @@
   "scripts": {
     "build": "node build.mjs",
     "test": "node --test layout.test.js tour/camera.test.js posters/posters.test.js",
+    "test:browser": "python tour/browser_tests.py",
     "build:tour": "node tour/build.mjs",
     "preview:tour": "node tour/serve.mjs",
     "posters:assets": "node posters/assets.mjs",

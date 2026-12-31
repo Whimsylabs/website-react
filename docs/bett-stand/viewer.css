@@ -41,7 +41,7 @@ dialog{width:min(95vw,870px);max-height:95dvh}
 dialog::backdrop{background:#180d4dbb}
 dialog select{margin-top:20px}
 #paper{display:grid;place-items:center;background:#eeeefa;padding:12px;margin:12px 0}
-#paper canvas{max-width:100%;max-height:58dvh;object-fit:contain}
+#paper canvas,#paper img{max-width:100%;max-height:58dvh;object-fit:contain}
 #download{display:inline-block;margin-right:15px}
 #walkway:not([hidden]){display:flex;align-items:center;justify-content:center;gap:15px}
 #walkway label{margin:0;color:#625f80}

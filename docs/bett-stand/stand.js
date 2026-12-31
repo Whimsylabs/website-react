@@ -1,6 +1,6 @@
 import * as T from 'three'
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js'
-import {shell,benches,cast,zone,poster,defaultAngle} from './layout.js'
+import {shell,benches,cast,zone,poster,sheets,defaultAngle} from './layout.js'
 import * as art from './art.js'
 import * as zones from './zones.js'
 
@@ -108,12 +108,12 @@ function makeCase(scene,images) {
   const roof=group(scene)
   const entries=[]
   const signs=group(scene)
-  const rear=(img,x,y,w,h)=>{
+  const rear=(img,{x,y,w,h})=>{
     box(signs,w,h,.008,x,y,-.943,white)
     return panel(signs,img,w,h,x,y,-.938)
   }
-  const laptopSign=rear(images.laptop,benches[1].x,1.695,1.30,1.19)
-  const labSign=rear(images.header,benches[0].x,2.085,1.30,.410)
+  const laptopSign=rear(images.laptop,sheets['poster-laptops'])
+  const labSign=rear(images.header,sheets['sign-screen'])
   box(scene,w,.03,d,0,-.016,0,0x69697b)
   mat(scene,carpet(images.tour),w,d,0,0,0)
   const vrMat=mat(scene,vrArea(),zone.w,zone.d,zone.x,.002,zone.z,false,true)
@@ -158,12 +158,14 @@ function makeCase(scene,images) {
       // Local X runs from the back panel towards the aisle on the right.
       const corner=group(wall)
       original=panel(display,images.safe,1.44,1.83,-.085,1.29,.041)
-      box(corner,1.80,1.93,.009,-.038,1.325,.033,white)
-      yellow=panel(corner,images.safe,1.80,1.93,-.038,1.325,.039)
+      const big=sheets['wall-safelab']
+      box(corner,big.w,big.h,.009,big.x,big.y,.033,white)
+      yellow=panel(corner,images.safe,big.w,big.h,big.x,big.y,.039)
       entry.corner=corner
       entry.poster=yellow
     } else {
-      school=panel(display,images.school,1.44,1.83,.085,1.29,.041)
+      const left=sheets['wall-school']
+      school=panel(display,images.school,left.w,left.h,left.x,left.y,.041)
       entry.poster=school
     }
     shadow(wall,2.85,.33,0,.001,.027)
@@ -249,10 +251,10 @@ export function makeStand(scene,photos,tour=null) {
   const artwork=()=>split?{
     header:sheet('signScreen'),laptop:sheet('posterLaptops'),school:sheet('wallSchool'),safe:sheet('wallSafelab'),
     left:sheet('drapeVr'),right:sheet('drapeLaptops'),front:sheet('drapeFront'),invitation:sheet('drapeSide'),
-    centre:tour?.centre || art.centre(true)
+    centre:tour?.centre || art.centre()
   }:{
     school:art.side(false,null),safe:art.side(true,credit),left:art.counter(false),right:art.counter(true,credit),
-    front:art.front(),centre:tour?.centre || art.centre(false)
+    front:art.front(),centre:tour?.centre || art.centre()
   }
   const images={tour,back:tour?.back || art.mural(),...artwork()}
   const shellParts=makeCase(scene,images)
@@ -270,13 +272,20 @@ export function makeStand(scene,photos,tour=null) {
     right.cloth.material.color.setHex(split?0x4c2eb6:0x281e70)
   }
   function show() {
-    Object.assign(images,artwork())
-    for(const [key,mesh] of Object.entries(surfaces))replace(mesh,images[key])
+    const next=artwork()
+    // A surface the design leaves bare keeps its last texture, unseen, and
+    // drops out of `images` so the viewer cannot offer it.
+    for(const [key,mesh] of Object.entries(surfaces)) {
+      if(key in next)replace(mesh,next[key])
+      else delete images[key]
+    }
+    Object.assign(images,next)
     replace(split?shellParts.yellow:shellParts.original,images.safe)
     arrange()
   }
   const useDesign=isSplit=>{split=isSplit;show()}
-  const useLogo=name=>{credit=name;show()}
+  // Only the Original design draws the funder's mark from this choice.
+  const useLogo=name=>{credit=name;if(!split)show()}
   arrange()
   const pivot=group(small.top)
   const turn=angle=>{pivot.rotation.y=-angle*Math.PI/180}

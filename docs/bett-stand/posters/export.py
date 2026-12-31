@@ -3,7 +3,8 @@
 One CSS pixel is one millimetre, so the scale sets the print resolution:
 scale 4 is about 100 dots per inch at full size.
 
-    python posters/export.py                  textures for the 3D stand (artwork/posters/*.webp)
+    python posters/export.py                  textures for the 3D stand (artwork/posters/*.webp,
+                                              three quarters of a pixel per millimetre)
     python posters/export.py --proof DIR      1 px per mm PNGs for a quick look
     python posters/export.py --print DIR      print-size PNGs in DIR (scale 4, or --scale N)
     python posters/export.py --print DIR --bleed 5
@@ -14,7 +15,9 @@ font did not load, if words run off the sheet or out of their card, or if
 words or a code to scan lie in a part that the stand's furniture hides.
 """
 import argparse
+import hashlib
 import io
+import json
 import pathlib
 import sys
 
@@ -24,53 +27,26 @@ from playwright.sync_api import sync_playwright
 HERE = pathlib.Path(__file__).resolve().parent
 # Every page in this folder is a sheet, except the review board.
 SHEETS = sorted(p.stem for p in HERE.glob('*.html') if p.stem != 'index')
+# The pictures opened here are this script's own renders, up to 56 megapixels.
 Image.MAX_IMAGE_PIXELS = None
 
-# Runs in the page. Returns a list of faults, each a short sentence.
-CHECKS = r'''async () => {
-  const faults = []
-  const short = e => (e.textContent.trim() || e.getAttribute('alt') || e.tagName).slice(0, 40)
-  await document.fonts.ready
-  // A font that failed to load is replaced without any error on the page.
-  for (const face of document.fonts) if (face.status === 'error') faults.push('font did not load: ' + face.family + ' ' + face.weight)
-  if (![...document.fonts].some(face => face.status === 'loaded')) faults.push('no web font loaded')
-  for (const img of document.images) if (!img.complete || !img.naturalWidth) faults.push('picture did not load: ' + img.getAttribute('src'))
-  // Pictures set as CSS backgrounds, on elements and on their ::before.
-  const backgrounds = new Set()
-  for (const e of document.querySelectorAll('*')) for (const pseudo of [null, '::before']) {
-    for (const [, url] of getComputedStyle(e, pseudo).backgroundImage.matchAll(/url\("?([^")]+)"?\)/g)) backgrounds.add(url)
-  }
-  await Promise.all([...backgrounds].map(url => new Promise(done => {
-    const img = new Image()
-    img.onload = done
-    img.onerror = () => { faults.push('background did not load: ' + url.split('/').pop()); done() }
-    img.src = url
-  })))
-  const words = [...document.body.querySelectorAll('h1,h2,h3,p,span,li,small,b')].filter(e => !e.closest('.hidden-zone'))
-  for (const e of words) {
-    const r = e.getBoundingClientRect()
-    if (!r.width) continue
-    if (r.left < -1 || r.top < -1 || r.right > innerWidth + 1 || r.bottom > innerHeight + 1) faults.push('words run off the sheet: ' + short(e))
-    // Cut off by a card or panel that clips what does not fit.
-    for (let box = e.parentElement; box && box !== document.body; box = box.parentElement) {
-      if (getComputedStyle(box).overflow === 'visible') continue
-      const b = box.getBoundingClientRect()
-      if (r.bottom > b.bottom + 1 || r.right > b.right + 1) faults.push('words are cut off by their box: ' + short(e))
-      break
-    }
-  }
-  // Hidden zones are not drawn in an export, so read where the page puts them.
-  for (const zone of document.querySelectorAll('.hidden-zone')) {
-    const z = Object.fromEntries(['left', 'top', 'width', 'height'].map(k => [k, parseFloat(zone.style[k])]))
-    for (const e of [...words, ...document.querySelectorAll('.qr')]) {
-      const r = e.getBoundingClientRect()
-      const across = Math.min(r.right, z.left + z.width) - Math.max(r.left, z.left)
-      const down = Math.min(r.bottom, z.top + z.height) - Math.max(r.top, z.top)
-      if (r.width && across > 2 && down > 2) faults.push('hidden on the stand (' + zone.textContent.trim() + '): ' + short(e))
-    }
-  }
-  return [...new Set(faults)]
-}'''
+# Runs in the page and returns a list of faults, each a short sentence.
+CHECKS = (HERE / 'checks.js').read_text('utf8')
+MANIFEST = HERE.parent / 'artwork' / 'posters' / 'sheets.json'
+# Pixels per millimetre of the textures for the 3D stand. In the tour's closest
+# views three quarters reads the same as full size, for 30% less to download.
+TEXTURE = .75
+# What a sheet is made from, besides its own page. A change to any of these
+# makes every exported picture out of date.
+SHARED = ['poster.css', 'links.js', 'assets.mjs']
+
+
+def fingerprint(name):
+    """A hash of the sources of one sheet, the same on every machine."""
+    digest = hashlib.sha256()
+    for file in [f'{name}.html', *SHARED]:
+        digest.update((HERE / file).read_bytes().replace(b'\r\n', b'\n'))
+    return digest.hexdigest()[:16]
 
 
 def size(page):
@@ -92,7 +68,7 @@ def render(browser, name, scale):
         raise SystemExit(f'{name}: ' + '; '.join(faults))
     png = page.screenshot(type='png')
     page.close()
-    return Image.open(io.BytesIO(png)).convert('RGB'), w
+    return Image.open(io.BytesIO(png)).convert('RGB'), w, h
 
 
 def with_bleed(img, pixels):
@@ -112,19 +88,24 @@ def main():
     where.add_argument('--print', dest='print_dir', metavar='DIR', help='print-size PNGs')
     where.add_argument('--proof', dest='proof_dir', metavar='DIR', help='1 px per mm PNGs')
     ask.add_argument('--scale', type=float, help='pixels per millimetre for --print (default 4)')
-    ask.add_argument('--bleed', type=float, default=0, metavar='MM', help='bleed to add on every edge for --print')
+    ask.add_argument('--bleed', type=float, metavar='MM', help='bleed to add on every edge for --print')
     ask.add_argument('--only', nargs='+', choices=SHEETS, default=SHEETS, metavar='SHEET',
                      help='sheets to export; all of them if left out: ' + ', '.join(SHEETS))
     opts = ask.parse_args()
-    if not opts.print_dir and (opts.scale or opts.bleed):
+    if not opts.print_dir and (opts.scale is not None or opts.bleed is not None):
         ask.error('--scale and --bleed go with --print')
+    if opts.scale is not None and not 1 <= opts.scale <= 12:
+        ask.error('--scale is pixels per millimetre, from 1 to 12')
+    if opts.bleed is not None and not 1 <= opts.bleed <= 50:
+        ask.error('--bleed is millimetres on every edge, from 1 to 50')
     target = pathlib.Path(opts.print_dir or opts.proof_dir or HERE.parent / 'artwork' / 'posters')
     target.mkdir(parents=True, exist_ok=True)
     scale = (opts.scale or 4) if opts.print_dir else 1
+    exported = {}
     with sync_playwright() as p:
         browser = p.chromium.launch()
         for name in opts.only:
-            img, mm = render(browser, name, scale)
+            img, mm, tall = render(browser, name, scale)
             if opts.print_dir or opts.proof_dir:
                 file = target / f'{name}.png'
                 dpi = round(img.width / mm * 25.4)
@@ -133,9 +114,17 @@ def main():
                 img.save(file, dpi=(dpi, dpi))
             else:
                 file = target / f'{name}.webp'
+                img = img.resize((round(mm * TEXTURE), round(tall * TEXTURE)), Image.LANCZOS)
                 img.save(file, 'WEBP', quality=76, method=6)
+                exported[name] = {'w': mm, 'h': tall, 'source': fingerprint(name)}
             print(file, img.size)
         browser.close()
+    if exported:
+        # posters.test.js compares this with the pages, so a page edited without
+        # a fresh export, or a sheet of the wrong size, fails the tests.
+        known = json.loads(MANIFEST.read_text('utf8')) if MANIFEST.exists() else {}
+        known = {name: known[name] for name in SHEETS if name in known} | exported
+        MANIFEST.write_text(json.dumps(dict(sorted(known.items())), indent=2) + '\n', 'utf8', newline='\n')
 
 
 if __name__ == '__main__':

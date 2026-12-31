@@ -44,11 +44,9 @@ export function paint(w,h,bg,draw) {
   return canvas
 }
 
-// One exported sheet as a canvas, so it can be swapped like the drawn artwork.
-export function sheet(name) {
-  const img=photos[name]
-  return paint(img.width,img.height,null,c=>c.drawImage(img,0,0))
-}
+// One exported sheet. The decoded picture is used as the texture directly: a
+// canvas copy of each would double the memory the eight sheets take.
+export const sheet = name => photos[name]
 
 export function type(c,text,x,y,size,color=navy,max=5000,align='left',weight=800) {
   c.font=weight+' '+size+'px "Trebuchet MS", Arial, sans-serif'
@@ -188,15 +186,10 @@ export function mirror(photo) {
   })
 }
 
-export function centre(secondary=false) {
+export function centre() {
   return paint(700,860,'white',c=>{
-    picture(c,'logo',59,secondary?45:66,582)
-    if(secondary) {
-      type(c,'Virtual labs for',350,563,64,navy,640,'center')
-      type(c,'secondary schools',350,635,68,navy,643,'center')
-    } else {
-      type(c,'Virtual science labs',350,634,64,navy,635,'center')
-    }
+    picture(c,'logo',59,66,582)
+    type(c,'Virtual science labs',350,634,64,navy,635,'center')
     path(c,'M111 675 Q357 651 592 680',pink,10)
     type(c,'whimsylabs.ai',350,773,50,purple,600,'center')
   })
@@ -247,7 +240,7 @@ export function front() {
   })
 }
 
-export function side(work,credit,secondary=false) {
+export function side(work,credit) {
   return paint(1440,1830,null,(c,w,h)=>{
     field(c,w,h,work)
     waves(c,w,h,work?360:93)
@@ -260,7 +253,7 @@ export function side(work,credit,secondary=false) {
       c.scale(1,.845)
     }
     type(c,work?'SafeLab':'WhimsyLabs',90,194,125,'white')
-    type(c,work?'COLLEGES  /  APPRENTICESHIPS':secondary?'SECONDARY SCHOOL SCIENCE':'SCHOOL SCIENCE',97,292,secondary?78:50,aqua,1240)
+    type(c,work?'COLLEGES  /  APPRENTICESHIPS':'SCHOOL SCIENCE',97,292,50,aqua,1240)
     const lines=work?['Train tomorrow’s','lab technicians.']:['What if I add','one more drop?']
     lines.forEach((t,i)=>type(c,t,85,540+173*i,161,'white',1260))
     path(c,'M92 772 Q410 749 735 769',pink,19)

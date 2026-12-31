@@ -38,11 +38,6 @@ MODELS = {
         parts=[dict(file='Prefabs/Ginger/Forklift/Forklift2.fbx', height=2.2)],
         textures={'Forklift': 'Prefabs/Ginger/Forklift/ForkliftBaseColor4k.png'},
         yaw=-52, pitch=10, width=1800, line=16),
-    'hopper': dict(
-        parts=[dict(file=SAFELAB + 'Bag_Tipping_Station.fbx', height=4.95, skip='_LOD1$',
-                    colours={'Alpha_Grid': '#4d5670'})],
-        textures={'Color_schemes': ATLAS},
-        yaw=-38, pitch=12, width=2200, line=8),
     'spill-kit': dict(
         parts=[
             dict(file='3D models/Furnature/205L_Drum.fbx', height=.88, only='_LOD0$', position=[0, 0, 0]),

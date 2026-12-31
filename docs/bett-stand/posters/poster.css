@@ -106,6 +106,8 @@ h1, h2, h3 { font-weight: 800; line-height: 1; letter-spacing: -.01em; }
   outline-offset: -4px;
 }
 html:target .hidden-zone { display: block; }
+/* Hidden from part of the aisle only: words may sit here, a QR code may not. */
+.hidden-zone.partly { background: repeating-linear-gradient(135deg, #ff9d0022 0 22px, #ff9d0044 22px 44px); outline-color: #c96f00; color: #7a4300; }
 
 /* Hazard tape: yellow and dark stripes at 45 degrees. */
 .tape {
