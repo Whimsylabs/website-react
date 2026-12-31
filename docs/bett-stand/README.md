@@ -4,13 +4,32 @@
 
 The [visitor tour](tour/README.md) uses this stand on the website at `/bett/`. The layout editor below also includes the original design.
 
-The split layout uses `posters.js` for the school and SafeLab side walls, `zones.js` for the poster above the laptops and monitor, and `tour/graphics.js` for the central tour signs. The VR, marking and builder stills come from WhimsyFlyer_2026-compressed-1.pdf. The SafeLab wall uses the supplied viscometer screenshot and the laptop shows the spill response exercise. These web images need full-resolution originals for print.
+## Stand artwork
+
+The eight printed sheets of the split layout are HTML pages in `posters/`, drawn at one CSS pixel per millimetre. Open `posters/index.html` to see them side by side at the same scale. Each page says in a comment which parts of the sheet the tables hide.
+
+| Page | Where it goes | Size in mm |
+| --- | --- | --- |
+| `sign-screen.html` | Back wall above the main screen | 1300 × 410 |
+| `wall-school.html` | Left wall, WhimsyLabs for schools | 1440 × 1830 |
+| `wall-safelab.html` | Right wall, SafeLab | 1800 × 1930 |
+| `poster-laptops.html` | Back wall above the two laptops | 1300 × 1190 |
+| `drape-vr.html` | Front of the left table | 1270 × 1020 |
+| `drape-laptops.html` | Front of the right table | 1270 × 1020 |
+| `drape-front.html` | Front table, the face towards the aisle | 560 × 720 |
+| `drape-side.html` | Front table, the face towards the VR area | 510 × 700 |
+
+After editing a page, run `npm run posters`. It writes the QR codes, pattern and glassware into `posters/generated/`, then renders each page into `artwork/posters/`, which the 3D stand loads. It needs Python with Playwright and Pillow. For print, run `python posters/export.py --print <folder>`. The default scale of 4 gives about 100 dots per inch at full size. The type, logos and drawings are sharp at any scale. The product screenshots are web images of 530 to 1440 pixels, so replace them with full-resolution originals before the printer's deadline.
+
+The forklift, the spill kit and the powder hopper on the SafeLab sheets, and Whimsycat on the school sheets, are the Unity models themselves. `npm run posters:models` reads the FBX files and textures from the Unity project (`WHIMSY_UNITY`, or a `Whimsylabs-Main` folder next to this repository), draws each one in three.js with an ink outline and saves it in `artwork/models/`. Those pictures are committed, so `npm run posters` does not need Unity. To add a model, or to turn one, edit the list at the top of `posters/models.py`. The pictures are 1600 to 2200 pixels wide, enough for print at the sizes used.
+
+The laptop screens and the Original design's sign above the main screen are still drawn in `zones.js`, and the central tour signs in `tour/graphics.js`.
 
 From this folder, run `npm ci`, `npm test` and `npm run build`. Open `preview/index.html` in a WebGL 2 browser. The generated file embeds the assets and can be shared offline. No server, deployment or live headset is needed. Rebuild after editing the source.
 
 ## Compare the designs
 
-**Split zones** opens by default. A purple sign above the large monitor identifies secondary school science, the centre poster addresses secondary schools, and the side of the VR table faces visitors coming from the left. Facing the stand, the left laptop runs the education demo and the right laptop is for SafeLab. Their screen graphics are illustrative, using a lab still for education and a title card for SafeLab. Centre the poster and counter wrap on the gap between them. Only the SafeLab half is yellow, continuing onto the right wall.
+**Split zones** opens by default. A purple sign above the large monitor carries the schools line and names secondary school science, the centre poster addresses secondary schools, and the side of the VR table faces visitors coming from the left. Facing the stand, the left laptop runs the education demo and the right laptop is for SafeLab. Their screen graphics are illustrative, using a lab still for education and a title card for SafeLab. Centre the poster and counter wrap on the gap between them. Only the SafeLab half is yellow, continuing onto the right wall.
 
 Choose **Original** to see the blue and purple scheme from the same camera position. **Artwork** and both PNG export buttons follow the selected design.
 
@@ -42,6 +61,6 @@ The VR marking indicates a proposed stationary position only. Confirm actual hea
 
 ## SafeLab credit
 
-SafeLab is the [vocational project described by Ufi](https://ufi.co.uk/voctech-directory/safelab-virtual-process-training-for-chemical-and-manufacturing-industries/). In Split zones the credit appears above the SafeLab laptop and on the vocational wall panel. Original keeps the wall and counter credits. Use **Funded by** for this sole-funded project. The alternative **Supported by** is included only for comparison if the funding basis changes.
+SafeLab is the [vocational project described by Ufi](https://ufi.co.uk/voctech-directory/safelab-virtual-process-training-for-chemical-and-manufacturing-industries/). In Split zones the credit appears above the SafeLab laptop and on the vocational wall panel. Original keeps the wall and counter credits. Use **Funded by** for this sole-funded project. The alternative **Supported by** is included only for comparison if the funding basis changes. The option in the viewer changes the Original design only. To change the mark on the split layout, edit `posters/wall-safelab.html` and `posters/poster-laptops.html`.
 
 `Funded.png` and `Supported.png` are the unmodified PNG marks from [Ufi VocTech Trust’s official pack](https://ufi.co.uk/brand/). Retain the marks’ proportions, white space and placement when preparing print files. Check final proofs against [Ufi’s guidelines](https://ufi.co.uk/assets/uploads/Ufi_Communications_and_Brand_Guidelines_for_external_use_2024_v2.1.pdf) and the grant agreement. This study has no funder or contractor sign-off.

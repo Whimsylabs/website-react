@@ -1,0 +1,104 @@
+/* Shared styles for the SM72 stand artwork.
+   One CSS pixel is one millimetre on the printed sheet. Each page sets its
+   own size on <body> with --w and --h, and export.py renders it to an image. */
+
+@font-face { font-family: Poppins; font-weight: 500; src: url(../node_modules/@fontsource/poppins/files/poppins-latin-500-normal.woff2) format('woff2'); }
+@font-face { font-family: Poppins; font-weight: 600; src: url(../node_modules/@fontsource/poppins/files/poppins-latin-600-normal.woff2) format('woff2'); }
+@font-face { font-family: Poppins; font-weight: 700; src: url(../node_modules/@fontsource/poppins/files/poppins-latin-700-normal.woff2) format('woff2'); }
+@font-face { font-family: Poppins; font-weight: 800; src: url(../node_modules/@fontsource/poppins/files/poppins-latin-800-normal.woff2) format('woff2'); }
+@font-face { font-family: 'Barlow Condensed'; font-weight: 600; src: url(../node_modules/@fontsource/barlow-condensed/files/barlow-condensed-latin-600-normal.woff2) format('woff2'); }
+@font-face { font-family: 'Barlow Condensed'; font-weight: 700; src: url(../node_modules/@fontsource/barlow-condensed/files/barlow-condensed-latin-700-normal.woff2) format('woff2'); }
+@font-face { font-family: 'Barlow Condensed'; font-weight: 800; src: url(../node_modules/@fontsource/barlow-condensed/files/barlow-condensed-latin-800-normal.woff2) format('woff2'); }
+@font-face { font-family: Barlow; font-weight: 500; src: url(../node_modules/@fontsource/barlow/files/barlow-latin-500-normal.woff2) format('woff2'); }
+@font-face { font-family: Barlow; font-weight: 600; src: url(../node_modules/@fontsource/barlow/files/barlow-latin-600-normal.woff2) format('woff2'); }
+@font-face { font-family: Barlow; font-weight: 700; src: url(../node_modules/@fontsource/barlow/files/barlow-latin-700-normal.woff2) format('woff2'); }
+
+:root {
+  /* WhimsyLabs school palette, as used on the flyers and the site */
+  --navy: #1f1968;
+  --deep: #17124f;
+  --violet: #4c2eb6;
+  --purple: #6b46e0;
+  --lavender: #dabeff;
+  --sky: #95cef6;
+  --aqua: #74e8fb;
+  --pink: #ff64b0;
+  --ice: #eef3ff;
+  /* SafeLab palette: warning yellow with the ISO 7010 sign colours */
+  --gold: #ffd21f;
+  --amber: #ffaf18;
+  --ink: #1d2046;
+  --steel: #b8c9e4;
+  --mist: #dce7fd;
+  --ground: #c2d0f7;
+  --safe: #007a33;
+  --stop: #c8102e;
+  --must: #005eb8;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { background: #5b5b66; }
+body {
+  position: relative;
+  width: var(--w);
+  height: var(--h);
+  overflow: hidden;
+  font-family: Poppins, system-ui, sans-serif;
+  font-weight: 500;
+  color: var(--navy);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: geometricPrecision;
+}
+img, svg { display: block; }
+h1, h2, h3 { font-weight: 800; line-height: 1; letter-spacing: -.01em; }
+.abs { position: absolute; }
+
+/* Lavender lab doodles. Set --tile and --strength on the element. */
+.doodle::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url(generated/doodle.png) 0 0 / var(--tile, 720px) auto repeat;
+  opacity: var(--strength, .3);
+  pointer-events: none;
+}
+
+/* The four-colour wave that runs across the school artwork. */
+.waves { position: absolute; left: 0; width: 100%; }
+.waves svg { width: 100%; height: 100%; }
+
+.pill {
+  display: inline-block;
+  padding: .32em .8em .3em;
+  border-radius: 99px;
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.card { background: #fff; border-radius: 18px; }
+.qr { background: #fff; border-radius: 14px; padding: 14px; }
+.qr img { width: 100%; height: auto; }
+
+/* The free pilot badge: sign red, so it stands out from the yellow and navy. */
+.offer {
+  background: var(--stop);
+  color: #fff;
+  border: 5px solid #fff;
+  box-shadow: 5px 6px 0 var(--ink);
+  font-family: Barlow, system-ui, sans-serif;
+  font-weight: 700;
+}
+
+/* Hazard tape: yellow and dark stripes at 45 degrees. */
+.tape {
+  background: repeating-linear-gradient(135deg, var(--ink) 0 34px, var(--gold) 34px 68px);
+}
+
+/* SafeLab type */
+.safelab { font-family: Barlow, system-ui, sans-serif; color: var(--ink); }
+.safelab h1, .safelab h2, .safelab h3, .condensed {
+  font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  font-weight: 800;
+  letter-spacing: 0;
+}

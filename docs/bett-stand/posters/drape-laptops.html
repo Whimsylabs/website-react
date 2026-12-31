@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Right table front · Schools and SafeLab · 1270 × 1020 mm</title>
+<link rel="stylesheet" href="poster.css">
+<style>
+  /* Two halves with the same four lines, so the difference between the two
+     products reads at a glance. The front table hides the lower right
+     corner from the aisle, so the SafeLab words stay in the top half and the
+     forklift stands to the left of the spill kit. */
+  body { background: #fff; }
+  .school { left: 0; top: 0; width: 616px; height: 100%; background: linear-gradient(170deg, var(--violet), #5a36cc); --tile: 560px; --strength: .2; }
+  .split { left: 616px; top: 0; width: 38px; height: 100%; }
+  .name { font-size: 76px; font-weight: 800; letter-spacing: -.02em; white-space: nowrap; }
+  .school .name { position: absolute; left: 44px; top: 44px; color: #fff; }
+  .who { font-size: 30px; }
+  .school .who { position: absolute; left: 46px; top: 160px; background: var(--aqua); color: var(--deep); }
+  .what { font-size: 58px; line-height: 1.04; font-weight: 800; }
+  .school .what { position: absolute; left: 44px; top: 248px; color: #fff; }
+  ul { list-style: none; }
+  li { display: flex; align-items: center; gap: 18px; font-size: 35px; font-weight: 600; line-height: 1.15; margin-bottom: 20px; white-space: nowrap; }
+  .school ul { position: absolute; left: 46px; top: 408px; color: #fff; }
+  .dot { flex: none; width: 36px; height: 36px; border-radius: 50%; background: var(--pink); border: 7px solid #fff; }
+  .sea { top: 640px; width: 616px; height: 380px; }
+  .cat { left: 396px; top: 742px; width: 170px; }
+  .site { left: 46px; top: 930px; font-size: 38px; font-weight: 700; color: #fff; }
+
+  .pilot { left: 654px; top: 0; width: 616px; height: 232px; background: var(--gold); }
+  .bar { left: 654px; top: 232px; width: 616px; height: 20px; background: var(--ink); }
+  .pilot .name { position: absolute; left: 44px; top: 16px; font-size: 138px; letter-spacing: 0; }
+  .pilot .who { position: absolute; left: 46px; top: 164px; background: var(--ink); color: var(--gold); font-family: Barlow; }
+  .safelab.what { left: 698px; top: 282px; font-size: 72px; line-height: .98; }
+  ul.safelab { position: absolute; left: 700px; top: 452px; }
+  ul.safelab li { font-size: 38px; font-weight: 700; margin-bottom: 18px; }
+  .tick { flex: none; width: 44px; height: 44px; }
+  .floor { left: 654px; top: 668px; width: 616px; height: 352px; background: var(--mist); }
+  .ground { left: 654px; top: 948px; width: 616px; height: 72px; background: var(--ground); }
+</style>
+</head>
+<body style="--w:1270px;--h:1020px">
+  <div class="abs school doodle">
+    <p class="name">WhimsyLabs</p>
+    <span class="who pill">For secondary schools</span>
+    <p class="what">Science<br>practicals</p>
+    <ul>
+      <li><i class="dot"></i>Biology, chemistry, physics</li>
+      <li><i class="dot"></i>Pupils choose the method</li>
+      <li><i class="dot"></i>Teachers replay and mark</li>
+    </ul>
+  </div>
+  <div class="waves sea">
+    <svg viewBox="0 0 616 380" preserveAspectRatio="none">
+      <path d="M0 130 C200 250 380 -40 616 40 V380 H0Z" fill="#ff64b0"/>
+      <path d="M0 196 C200 316 380 26 616 106 V380 H0Z" fill="#74e8fb"/>
+      <path d="M0 262 C200 382 380 92 616 172 V380 H0Z" fill="#8666eb"/>
+      <path d="M0 328 C200 448 380 158 616 238 V380 H0Z" fill="#1f1968"/>
+    </svg>
+  </div>
+  <img class="abs" style="left:356px;top:660px;width:150px" src="generated/flask-white.svg" alt="">
+  <img class="abs" style="left:512px;top:640px;width:70px" src="generated/tube-white.svg" alt="">
+  <p class="abs site">whimsylabs.ai</p>
+
+  <div class="abs split tape"></div>
+
+  <div class="abs pilot safelab">
+    <p class="name condensed">SafeLab</p>
+    <span class="who pill">For colleges and employers</span>
+  </div>
+  <div class="abs bar"></div>
+  <p class="abs what safelab condensed">Lab and process<br>safety training</p>
+  <ul class="safelab">
+    <li><svg class="tick" viewBox="0 0 18 18"><rect width="18" height="18" fill="#007a33"/><path d="M4.6 9.3 7.6 12.3 13.2 5.9" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Spill response</li>
+    <li><svg class="tick" viewBox="0 0 18 18"><rect width="18" height="18" fill="#007a33"/><path d="M4.6 9.3 7.6 12.3 13.2 5.9" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Chemical handling</li>
+    <li><svg class="tick" viewBox="0 0 18 18"><rect width="18" height="18" fill="#007a33"/><path d="M4.6 9.3 7.6 12.3 13.2 5.9" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Quality checks</li>
+  </ul>
+  <div class="abs floor"></div>
+  <div class="abs ground"></div>
+  <img class="abs" style="left:684px;top:676px;width:372px" src="../artwork/models/forklift.webp" alt="">
+  <img class="abs" style="left:1046px;top:824px;width:212px" src="../artwork/models/spill.webp" alt="">
+</body>
+</html>

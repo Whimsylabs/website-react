@@ -1,4 +1,3 @@
-import {schoolWall,pilotWall} from './posters.js'
 import * as T from 'three'
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js'
 import {shell,benches,cast,zone,poster,defaultAngle} from './layout.js'
@@ -7,7 +6,7 @@ import * as zones from './zones.js'
 
 const rail=0xc2c7d1, white=0xfdfbff, black=0x191b2b
 const ink='#241c65'
-const {paint,type}=art
+const {paint,type,sheet}=art
 function group(parent,x=0,y=0,z=0,angle=0) {
   const g=new T.Group()
   parent.add(g)
@@ -246,10 +245,10 @@ function headset(top) {
 export function makeStand(scene,photos,tour=null) {
   const skins=[]
   const images={
-    tour,back:tour?.back || art.mural(),centre:tour?.centre || art.centre(true),school:schoolWall(photos),
-    left:art.counter(false),front:art.front(),invitation:art.invitation()
+    tour,back:tour?.back || art.mural(),centre:tour?.centre || art.centre(true),school:sheet('wallSchool'),
+    left:sheet('drapeVr'),front:sheet('drapeFront'),invitation:sheet('drapeSide'),
+    splitCounter:sheet('drapeLaptops'),splitSide:sheet('wallSafelab'),laptop:sheet('posterLaptops')
   }
-  images.splitCounter=tour?.wrap || zones.laptopCounter()
   images.header=zones.labHeader()
   let split=true
   function selectArtwork() {
@@ -259,8 +258,6 @@ export function makeStand(scene,photos,tour=null) {
   function prepare(name) {
     images.originalSide=art.side(true,name)
     images.originalCounter=art.counter(true,name)
-    images.splitSide=pilotWall(photos,name)
-    images.laptop=zones.laptopPoster(photos,name)
     selectArtwork()
   }
   prepare('funded')
@@ -275,7 +272,10 @@ export function makeStand(scene,photos,tour=null) {
     split=isSplit
     invite.visible=split
     images.centre=tour?.centre || art.centre(split)
-    images.school=split?schoolWall(photos):art.side(false,null)
+    images.school=split?sheet('wallSchool'):art.side(false,null)
+    replace(shellParts.labSign,split?sheet('signScreen'):images.header)
+    replace(left.wrap,split?images.left:art.counter(false))
+    replace(small.wrap,split?images.front:art.front())
     shellParts.selectPanels(split)
     selectArtwork()
     replace(right.wrap,images.right)

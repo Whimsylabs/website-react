@@ -10,11 +10,21 @@ import lab from '../../public/images/Sandbox.jpg'
 import bench from '../../public/images/testLab.png'
 import funded from './Funded.png'
 import supported from './Supported.png'
+// Stand artwork exported from the HTML pages in posters/ by posters/export.py
+import signScreen from './artwork/posters/sign-screen.webp'
+import wallSchool from './artwork/posters/wall-school.webp'
+import wallSafelab from './artwork/posters/wall-safelab.webp'
+import posterLaptops from './artwork/posters/poster-laptops.webp'
+import drapeVr from './artwork/posters/drape-vr.webp'
+import drapeLaptops from './artwork/posters/drape-laptops.webp'
+import drapeFront from './artwork/posters/drape-front.webp'
+import drapeSide from './artwork/posters/drape-side.webp'
 
 const navy = '#201865', purple = '#6143d8', pink = '#ff64b0', aqua = '#74e8fb'
 const photos = {}
 export async function loadArt() {
-  for (const [name,src] of Object.entries({logo,cat,vr,lab,bench,funded,supported,vrShot,marks,builder,viscometer,spill})) {
+  for (const [name,src] of Object.entries({logo,cat,vr,lab,bench,funded,supported,vrShot,marks,builder,viscometer,spill,
+    signScreen,wallSchool,wallSafelab,posterLaptops,drapeVr,drapeLaptops,drapeFront,drapeSide})) {
     const img = new Image()
     img.src = src
     await img.decode()
@@ -35,6 +45,12 @@ export function paint(w,h,bg,draw) {
   c.lineCap=c.lineJoin='round'
   draw(c,w,h)
   return canvas
+}
+
+// One exported sheet as a canvas, so it can be swapped like the drawn artwork.
+export function sheet(name) {
+  const img=photos[name]
+  return paint(img.width,img.height,null,c=>c.drawImage(img,0,0))
 }
 
 export function type(c,text,x,y,size,color=navy,max=5000,align='left',weight=800) {
