@@ -43,7 +43,7 @@ MODELS = {
                     colours={'Alpha_Grid': '#4d5670'})],
         textures={'Color_schemes': ATLAS},
         yaw=-38, pitch=12, width=2200, line=8),
-    'spill': dict(
+    'spill-kit': dict(
         parts=[
             dict(file='3D models/Furnature/205L_Drum.fbx', height=.88, only='_LOD0$', position=[0, 0, 0]),
             dict(file=SAFELAB + 'AFrame_Sign.fbx', height=.6, only='_LOD0$', position=[.62, 0, .32], rotation=[0, 20, 0]),

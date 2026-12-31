@@ -1,20 +1,17 @@
-// Generated poster assets: QR codes, the line-drawing pattern and the SafeLab gauge.
+// Generated poster assets: QR codes, the line-drawing pattern and the glassware.
 // Run with `npm run posters:assets` from docs/bett-stand.
 import {mkdir, writeFile} from 'node:fs/promises'
 import {createCanvas, loadImage} from '@napi-rs/canvas'
 import qr from 'qrcode'
+import {links} from './links.js'
 
 const out = new URL('./generated/', import.meta.url)
 await mkdir(out, {recursive: true})
 
-// Short addresses keep the codes coarse enough to scan from across the stand.
-const links = {
-  schools: 'https://whimsylabs.ai/bett/',
-  safelab: 'https://whimsylabs.ai/industrial/#pilot-enquiry',
-  freelabs: 'https://whimsylabs.ai/free-virtual-labs/'
-}
+// The codes carry the four modules of white margin the standard asks for, so
+// a page can frame one tightly.
 for (const [name, url] of Object.entries(links)) {
-  const svg = await qr.toString(url, {type: 'svg', margin: 0, errorCorrectionLevel: 'M', color: {dark: '#17124f', light: '#ffffff'}})
+  const svg = await qr.toString(url, {type: 'svg', margin: 4, errorCorrectionLevel: 'M', color: {dark: '#17124f', light: '#ffffff'}})
   await writeFile(new URL(`qr-${name}.svg`, out), svg)
 }
 
@@ -34,18 +31,6 @@ for (let i = 0; i < pixels.data.length; i += 4) {
 c.putImageData(pixels, 0, 0)
 await writeFile(new URL('doodle.png', out), canvas.toBuffer('image/png'))
 
-// Pressure gauge from the earlier canvas artwork, redrawn as a vector.
-const point = (r, turn) => [r * Math.cos(turn * Math.PI), r * Math.sin(turn * Math.PI)].map(n => n.toFixed(2)).join(' ')
-const arc = (from, to, colour) => `<path d="M${point(131, from)} A131 131 0 0 1 ${point(131, to)}" stroke="${colour}"/>`
-const ticks = Array.from({length: 11}, (_, k) => k - 5).map(i =>
-  `<rect x="-4" y="-104" width="8" height="${i % 2 === 0 ? 22 : 13}" transform="rotate(${(i * .45 * 180 / Math.PI).toFixed(2)})"/>`).join('')
-const gauge = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-200 -200 400 400">
-<circle r="200" fill="#1d2046"/><circle r="181" fill="#e5ebff"/><circle r="163" fill="#fff"/>
-<g fill="none" stroke-width="24">${arc(.77, 1.06, '#59c3ec')}${arc(1.14, 1.6, '#31ba9f')}${arc(1.68, 2.23, '#ff7068')}</g>
-<g fill="#1d2046">${ticks}</g>
-<g transform="rotate(26)"><path d="M-15 26 L0 -145 L15 26Z" fill="#1d2046"/></g>
-<circle r="26" fill="#1d2046"/><circle r="10" fill="#fff"/></svg>`
-await writeFile(new URL('gauge.svg', out), gauge)
 // Glassware from the features page (src/Components/labGlassware.js): thick
 // outlines with a coloured liquid inside. One file per vessel and outline colour.
 const neck = 'M53.14,54.49c7.44-12.89,26.04-12.89,33.48,0l25.26,43.76,25.26,43.76c7.44,12.89-1.86,28.99-16.74,28.99h-50.53s-50.53,0-50.53,0c-14.88,0-24.18-16.11-16.74-28.99l25.26-43.76,25.26-43.76Z'

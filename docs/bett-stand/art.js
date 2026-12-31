@@ -1,7 +1,3 @@
-import vrShot from './artwork/vr.webp'
-import marks from './artwork/marks.webp'
-import builder from './artwork/builder.webp'
-import viscometer from './artwork/viscometer.webp'
 import spill from './artwork/spill.webp'
 import logo from '../../public/images/logo.png'
 import cat from '../../public/images/cat_beaker.png'
@@ -23,13 +19,14 @@ import drapeSide from './artwork/posters/drape-side.webp'
 const navy = '#201865', purple = '#6143d8', pink = '#ff64b0', aqua = '#74e8fb'
 const photos = {}
 export async function loadArt() {
-  for (const [name,src] of Object.entries({logo,cat,vr,lab,bench,funded,supported,vrShot,marks,builder,viscometer,spill,
-    signScreen,wallSchool,wallSafelab,posterLaptops,drapeVr,drapeLaptops,drapeFront,drapeSide})) {
-    const img = new Image()
-    img.src = src
+  const sources={logo,cat,vr,lab,bench,funded,supported,spill,
+    signScreen,wallSchool,wallSafelab,posterLaptops,drapeVr,drapeLaptops,drapeFront,drapeSide}
+  await Promise.all(Object.entries(sources).map(async ([name,src])=>{
+    const img=new Image()
+    img.src=src
     await img.decode()
-    photos[name] = img
-  }
+    photos[name]=img
+  }))
   return photos
 }
 
@@ -236,17 +233,6 @@ export function counter(work,credit) {
       spark(c,603,535,1.6,'white')
     }
     type(c,work?'SafeLab by WhimsyLabs':'whimsylabs.ai',83,942,55,'white')
-  })
-}
-
-export function invitation() {
-  return paint(510,700,navy,(c,w,h)=>{
-    waves(c,w,h,137)
-    type(c,'Teach',36,113,109,'white')
-    type(c,'secondary',38,209,94,'white',438)
-    type(c,'science?',36,318,102,'white',438)
-    path(c,'M44 356 Q240 339 441 352',pink,12)
-    type(c,'Try VR',39,467,103,aqua)
   })
 }
 

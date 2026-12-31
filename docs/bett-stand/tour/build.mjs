@@ -1,4 +1,5 @@
-import {readFile,writeFile,mkdir} from 'node:fs/promises'
+import {readFile,writeFile,mkdir,copyFile} from 'node:fs/promises'
+import {basename} from 'node:path'
 import {gzipSync} from 'node:zlib'
 import {createCanvas,loadImage} from '@napi-rs/canvas'
 import {build} from 'esbuild'
@@ -55,6 +56,9 @@ for(const [name,type,bytes] of Object.values(resources)){
   await writeFile(site+'/'+name,bytes)
   if(publish)await writeFile(target+'/'+name,bytes)
 }
+// The picture that social networks show for /bett/ (scripts/seo-social-image.js)
+// is the same view of the stand, at full size.
+if(publish)await copyFile('tour/stand.png',target+'/sm72.png')
 // Same Cloudinary account and clip as LandingDemo. Replace the public ID
 // when the Bett recording is available. Both VR screens share one decoder.
 const cloud='https://res.cloudinary.com/dgrrhld5t/video/upload/'
@@ -64,10 +68,23 @@ const hosted={
   labFallback:cloud+'q_auto,f_auto/'+clip,
   titration:'/labs/titration/tour.mp4'
 }
-const scene=await build({...options,entryPoints:['tour/client.js'],format:'esm'})
+// The exported sheets are the heaviest textures. The website serves them as
+// files next to the page, so the browser fetches them side by side, caches
+// them apart from the code, and has far less script to read before the 3D
+// starts. The single-file copies below still carry them inline.
+const sheets=new Map()
+const sheetsAsFiles={name:'sheets-as-files',setup(builder){
+  builder.onLoad({filter:/artwork[\\/]posters[\\/][\w-]+\.webp$/},async({path})=>{
+    sheets.set(basename(path),await readFile(path))
+    return {contents:'export default '+JSON.stringify(basename(path)),loader:'js'}
+  })
+}}
+const scene=await build({...options,plugins:[...options.plugins,sheetsAsFiles],entryPoints:['tour/client.js'],format:'esm'})
 const chunk=license+scene.outputFiles[0].text
-await writeFile(site+'/tour.js',chunk)
-if(publish)await writeFile(target+'/tour.js',chunk)
+for(const [name,bytes] of [['tour.js',chunk],...sheets]){
+  await writeFile(site+'/'+name,bytes)
+  if(publish)await writeFile(target+'/'+name,bytes)
+}
 for(const offline of [true,false]){
   // The online guide must not pull in any of the 3D code, textures or model data.
   // The single-file copy keeps the same click gate but needs no module server.
@@ -92,6 +109,7 @@ for(const offline of [true,false]){
     }
     const images=resources.fallback[2].length+resources.ufi[2].length+resources.logo[2].length
     console.log('Guide with images (gzip)',images+gzipSync(html).length,'bytes')
-    console.log('3D on demand (gzip)',gzipSync(chunk).length,'bytes')
+    console.log('3D on demand (gzip)',gzipSync(chunk).length,'bytes of script and',
+      [...sheets.values()].reduce((sum,bytes)=>sum+bytes.length,0),'bytes of sheets in',sheets.size,'files')
   }
 }

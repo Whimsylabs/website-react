@@ -14,7 +14,7 @@ createServer(async(req,res)=>{
   const shared=url==='/labs/titration/tour.mp4'
   const name=shared?'tour.mp4':url.slice(path.length)||'index.html'
   const type=mime[name.split('.').pop()]
-  if((!shared&&!url.startsWith(path))||!type||!/^\w+\.\w+$/.test(name)){
+  if((!shared&&!url.startsWith(path))||!type||!/^[\w-]+\.\w+$/.test(name)){
     res.writeHead(404).end()
     return
   }

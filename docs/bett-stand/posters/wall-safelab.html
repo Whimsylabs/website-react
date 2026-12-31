@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en-GB">
+<html lang="en-GB" id="zones">
 <head>
 <meta charset="utf-8">
 <title>Right wall · SafeLab · 1800 × 1930 mm</title>
@@ -7,8 +7,11 @@
 <style>
   /* What can be seen on the stand:
      - the yellow header is 565 mm high to line up with the laptop poster
-     - the laptop table hides the back 470 mm of the wall below about 1150 mm
-     - the front table and its screen hide the aisle end below about 1200 mm
+     - the laptop table hides the back 470 mm of the wall below 1100 mm, and
+       the laptops on it a little more, so the three tiles end above that
+     - the front table hides the aisle end below 790 mm, and its screen hides
+       more, up to about 1200 mm, depending on where the visitor stands
+     The two certain ones are marked as hidden zones at the end of the page.
      So the words sit above 1250 mm, and below that only the middle column
      (500 to 1300 mm from the back) carries anything a visitor has to read.
      The code to scan sits in the header, above head height. */
@@ -20,11 +23,11 @@
   .by { left: 506px; top: 104px; font-size: 32px; font-weight: 600; white-space: nowrap; }
   .free { right: 108px; top: 58px; font-size: 33px; transform: rotate(-1.5deg); }
   h1 { left: 66px; top: 178px; font-size: 208px; line-height: .87; text-transform: uppercase; white-space: nowrap; }
-  h1 em { font-style: normal; color: #fff; -webkit-text-stroke: 0; text-shadow: 6px 6px 0 var(--ink); }
+  h1 em { font-style: normal; color: #fff; -webkit-text-stroke: 16px var(--ink); paint-order: stroke fill; }
 
-  .apply { left: 1318px; top: 184px; width: 318px; height: 350px; padding: 18px 18px 0; border: 6px solid var(--ink); border-radius: 20px; text-align: center; }
+  .apply { left: 1318px; top: 178px; width: 318px; height: 360px; padding: 2px 2px 0; border: 6px solid var(--ink); border-radius: 20px; text-align: center; overflow: hidden; }
   .apply img { width: 100%; }
-  .apply p { font-family: 'Barlow Condensed'; font-weight: 800; font-size: 29px; line-height: 1; margin-top: 14px; text-transform: uppercase; white-space: nowrap; }
+  .apply p { font-family: 'Barlow Condensed'; font-weight: 800; font-size: 31px; line-height: 1; margin-top: 2px; text-transform: uppercase; white-space: nowrap; }
   .lede { left: 70px; top: 628px; width: 1120px; font-size: 47px; line-height: 1.2; font-weight: 600; }
   .need { left: 1236px; top: 628px; width: 452px; height: 172px; border-radius: 16px; background: var(--ink); color: #fff; padding: 16px 24px; }
   .need b { display: block; font-family: 'Barlow Condensed'; font-weight: 800; font-size: 96px; line-height: .9; color: var(--gold); }
@@ -32,9 +35,9 @@
   .need small { position: absolute; right: 24px; top: 26px; width: 150px; font-size: 17px; line-height: 1.2; text-align: right; color: var(--steel); }
 
   .drills { left: 70px; top: 836px; width: 1618px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 34px; }
-  .drill { background: #fff; border-radius: 16px; overflow: hidden; border: 5px solid var(--ink); height: 404px; }
-  .drill div { height: 232px; background: var(--ink) center / cover no-repeat; }
-  .drill .model { background-color: var(--mist); background-size: auto 112%; background-position: 62% 30%; }
+  .drill { background: #fff; border-radius: 16px; overflow: hidden; border: 5px solid var(--ink); height: 356px; }
+  .drill div { height: 188px; background: var(--ink) center / cover no-repeat; }
+  .drill .model { background-color: var(--mist); background-size: auto 138%; background-position: 64% 38%; }
   .drill h3 { display: flex; align-items: center; gap: 14px; font-size: 54px; margin: 14px 22px 4px; text-transform: uppercase; }
   .drill h3 svg { width: 42px; height: 42px; flex: none; }
   .drill p { font-size: 28px; line-height: 1.18; font-weight: 500; margin: 0 22px; }
@@ -48,7 +51,7 @@
   .ufi { left: 486px; top: 1654px; width: 392px; height: 206px; display: grid; place-items: center; border: 5px solid var(--ink); }
   .ufi img { width: 330px; }
   .maker { left: 908px; top: 1654px; width: 402px; height: 206px; display: flex; align-items: center; gap: 18px; padding: 0 24px; border: 5px solid var(--ink); }
-  .maker img { width: 112px; }
+  .maker img { width: 96px; }
   .maker p { font-size: 24px; line-height: 1.15; font-weight: 600; }
   .maker b { display: block; font-size: 20px; font-weight: 500; margin-top: 6px; }
 </style>
@@ -59,12 +62,12 @@
   <p class="abs by">by WhimsyLabs</p>
   <span class="abs free pill offer">Free pilot · Funded by Ufi VocTech Trust</span>
   <h1 class="abs">Get it wrong<br><em>here first.</em></h1>
-  <div class="abs apply card"><img src="generated/qr-safelab.svg" alt="whimsylabs.ai/industrial"><p>Scan for a free pilot</p></div>
+  <div class="abs apply card"><img src="generated/qr-safelab.svg" alt="whimsylabs.ai/industrial"><p>Apply for a free pilot</p></div>
   <div class="abs line"></div>
 
   <p class="abs lede">Learners practise lab and process procedures on a computer or in a VR headset. Their trainer replays what they did, then they try again.</p>
   <div class="abs need">
-    <small>Skills England, 2026</small>
+    <small>Skills England projection, 2026</small>
     <b>4,500</b>
     <p>more lab technicians needed in life sciences by 2035</p>
   </div>
@@ -90,7 +93,7 @@
   <div class="abs floor"></div>
   <div class="abs ground"></div>
   <img class="abs" style="left:34px;top:1492px;width:432px" src="../artwork/models/forklift.webp" alt="">
-  <img class="abs" style="left:1340px;top:1596px;width:384px" src="../artwork/models/spill.webp" alt="">
+  <img class="abs" style="left:1340px;top:1596px;width:384px" src="../artwork/models/spill-kit.webp" alt="">
 
   <div class="abs join card">
     <h2>Free pilot places</h2>
@@ -100,9 +103,12 @@
   <div class="abs ufi card"><img src="../Funded.png" alt="Funded by Ufi VocTech Trust"></div>
   <div class="abs maker card">
     <img src="../../../public/images/logo.svg" alt="WhimsyLabs">
-    <p>Built on the WhimsyLabs virtual lab<b>whimsylabs.ai/industrial</b></p>
+    <p>Built on the WhimsyLabs<br>virtual lab<b>whimsylabs.ai/industrial</b></p>
   </div>
 
   <div class="abs edge tape"></div>
+
+  <i class="hidden-zone" style="left:0px;top:1190px;width:470px;height:740px">Behind the laptop table</i>
+  <i class="hidden-zone" style="left:1318px;top:1500px;width:482px;height:430px">Behind the front table</i>
 </body>
 </html>

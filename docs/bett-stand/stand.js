@@ -103,7 +103,7 @@ function vrArea() {
   })
 }
 
-function makeCase(scene,skins,images) {
+function makeCase(scene,images) {
   const {w,d,h,frame}=shell
   const roof=group(scene)
   const entries=[]
@@ -113,7 +113,6 @@ function makeCase(scene,skins,images) {
     return panel(signs,img,w,h,x,y,-.938)
   }
   const laptopSign=rear(images.laptop,benches[1].x,1.695,1.30,1.19)
-  skins.push([laptopSign,'laptop'])
   const labSign=rear(images.header,benches[0].x,2.085,1.30,.410)
   box(scene,w,.03,d,0,-.016,0,0x69697b)
   mat(scene,carpet(images.tour),w,d,0,0,0)
@@ -137,7 +136,7 @@ function makeCase(scene,skins,images) {
     centre.position.y=poster.y+poster.h/2-.85
     centre.material.alphaTest=.5
   }
-  let school
+  let school,original,yellow
   for(const s of [-1,1]){
     const wall=group(scene,s*1.73,0,0,-s*Math.PI/2)
     const display=group(wall)
@@ -158,10 +157,9 @@ function makeCase(scene,skins,images) {
     if(s===1) {
       // Local X runs from the back panel towards the aisle on the right.
       const corner=group(wall)
-      const original=panel(display,images.originalSide,1.44,1.83,-.085,1.29,.041)
+      original=panel(display,images.safe,1.44,1.83,-.085,1.29,.041)
       box(corner,1.80,1.93,.009,-.038,1.325,.033,white)
-      const yellow=panel(corner,images.splitSide,1.80,1.93,-.038,1.325,.039)
-      skins.push([original,'originalSide'],[yellow,'splitSide'])
+      yellow=panel(corner,images.safe,1.80,1.93,-.038,1.325,.039)
       entry.corner=corner
       entry.poster=yellow
     } else {
@@ -177,17 +175,17 @@ function makeCase(scene,skins,images) {
     type(c,(str?str+'    ':'')+'WhimsyLabs',132,176,110,'#171825',3100)
   })
   const name=panel(roof,sign(''),3.42,.268,0,h-.177,.999,true)
+  // The Original design has no signs on the back wall, and one sheet size for
+  // both side walls. The split design has a larger sheet on the right wall.
   function selectPanels(split) {
     signs.visible=split
-    replace(centre,images.centre)
-    replace(school,images.school)
     for (const {display,corner} of entries) {
       if(!corner)continue
       display.visible=!split
       corner.visible=split
     }
   }
-  return {entries,roof,back,centre,labSign,laptopSign,vrMat,selectPanels,number:str=>replace(name,sign(str))}
+  return {entries,roof,back,centre,school,original,yellow,labSign,laptopSign,vrMat,selectPanels,number:str=>replace(name,sign(str))}
 }
 
 function table(scene,{x,z,w,d,h},image) {
@@ -243,50 +241,43 @@ function headset(top) {
 }
 
 export function makeStand(scene,photos,tour=null) {
-  const skins=[]
-  const images={
-    tour,back:tour?.back || art.mural(),centre:tour?.centre || art.centre(true),school:sheet('wallSchool'),
-    left:sheet('drapeVr'),front:sheet('drapeFront'),invitation:sheet('drapeSide'),
-    splitCounter:sheet('drapeLaptops'),splitSide:sheet('wallSafelab'),laptop:sheet('posterLaptops')
+  let split=true, credit='funded'
+  // The artwork of every surface in each design. show() puts it on the model
+  // and into `images`, which the viewer's artwork dialog and PNG export read,
+  // so the two cannot disagree. The Original design has nothing on the back
+  // wall signs or the side of the front table.
+  const artwork=()=>split?{
+    header:sheet('signScreen'),laptop:sheet('posterLaptops'),school:sheet('wallSchool'),safe:sheet('wallSafelab'),
+    left:sheet('drapeVr'),right:sheet('drapeLaptops'),front:sheet('drapeFront'),invitation:sheet('drapeSide'),
+    centre:tour?.centre || art.centre(true)
+  }:{
+    school:art.side(false,null),safe:art.side(true,credit),left:art.counter(false),right:art.counter(true,credit),
+    front:art.front(),centre:tour?.centre || art.centre(false)
   }
-  images.header=zones.labHeader()
-  let split=true
-  function selectArtwork() {
-    images.safe=split?images.splitSide:images.originalSide
-    images.right=split?images.splitCounter:images.originalCounter
-  }
-  function prepare(name) {
-    images.originalSide=art.side(true,name)
-    images.originalCounter=art.counter(true,name)
-    selectArtwork()
-  }
-  prepare('funded')
-  const shellParts=makeCase(scene,skins,images)
+  const images={tour,back:tour?.back || art.mural(),...artwork()}
+  const shellParts=makeCase(scene,images)
   const left=table(scene,benches[0],images.left)
   const right=table(scene,benches[1],images.right)
   const small=table(scene,cast,images.front)
   const invite=panel(small.top,images.invitation,cast.d-.033,cast.h-.087,
     -cast.w/2+.012,-cast.h/2+.005,0)
   invite.rotation.y=-Math.PI/2
-  function useDesign(isSplit) {
-    split=isSplit
+  const surfaces={header:shellParts.labSign,laptop:shellParts.laptopSign,school:shellParts.school,
+    centre:shellParts.centre,left:left.wrap,right:right.wrap,front:small.wrap,invitation:invite}
+  function arrange() {
     invite.visible=split
-    images.centre=tour?.centre || art.centre(split)
-    images.school=split?sheet('wallSchool'):art.side(false,null)
-    replace(shellParts.labSign,split?sheet('signScreen'):images.header)
-    replace(left.wrap,split?images.left:art.counter(false))
-    replace(small.wrap,split?images.front:art.front())
     shellParts.selectPanels(split)
-    selectArtwork()
-    replace(right.wrap,images.right)
     right.cloth.material.color.setHex(split?0x4c2eb6:0x281e70)
   }
-  function useLogo(name) {
-    prepare(name)
-    for(const [m,key] of skins)replace(m,images[key])
-    replace(right.wrap,images.right)
+  function show() {
+    Object.assign(images,artwork())
+    for(const [key,mesh] of Object.entries(surfaces))replace(mesh,images[key])
+    replace(split?shellParts.yellow:shellParts.original,images.safe)
+    arrange()
   }
-  useDesign(true)
+  const useDesign=isSplit=>{split=isSplit;show()}
+  const useLogo=name=>{credit=name;show()}
+  arrange()
   const pivot=group(small.top)
   const turn=angle=>{pivot.rotation.y=-angle*Math.PI/180}
   turn(defaultAngle)

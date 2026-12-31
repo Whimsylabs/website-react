@@ -22,25 +22,25 @@
 </head>
 <body>
   <h1>WhimsyLabs · Bett 2027 · stand SM72 artwork</h1>
-  <p>Each sheet is an HTML page drawn at one CSS pixel per millimetre. Edit the page, then run <code>npm run posters</code> to export the images and refresh the 3D stand. The numbers match the review list.</p>
+  <p>Each sheet is an HTML page drawn at one CSS pixel per millimetre. Edit the page, then run <code>npm run posters</code> to export the images and refresh the 3D stand. The red hatching marks what the tables and laptops hide on the stand. It is not exported. If the pictures are missing, run <code>npm run posters:assets</code> first.</p>
   <label>Zoom <input type="range" min="0.15" max="0.6" step="0.05" value="0.3" oninput="document.documentElement.style.setProperty('--scale', this.value)"></label>
 
   <h2>Walls</h2>
   <div class="row">
     <figure style="--w:1300;--h:410">
-      <div class="frame"><iframe src="sign-screen.html" title="Sign above the main screen"></iframe></div>
+      <div class="frame"><iframe src="sign-screen.html#zones" title="Sign above the main screen"></iframe></div>
       <figcaption><b>Sign above the main screen · 1300 × 410 mm</b>The highest sheet, read first from along the aisle. <a href="sign-screen.html">Open full size</a></figcaption>
     </figure>
     <figure style="--w:1440;--h:1830">
-      <div class="frame"><iframe src="wall-school.html" title="Left wall"></iframe></div>
+      <div class="frame"><iframe src="wall-school.html#zones" title="Left wall"></iframe></div>
       <figcaption><b>1 · Left wall · 1440 × 1830 mm</b>WhimsyLabs for schools: features and what sets it apart. <a href="wall-school.html">Open full size</a></figcaption>
     </figure>
     <figure style="--w:1300;--h:1190">
-      <div class="frame"><iframe src="poster-laptops.html" title="Above the laptops"></iframe></div>
+      <div class="frame"><iframe src="poster-laptops.html#zones" title="Above the laptops"></iframe></div>
       <figcaption><b>3 · Above the laptops · 1300 × 1190 mm</b>Names the two laptops. The bottom 220 mm sits behind the open lids. <a href="poster-laptops.html">Open full size</a></figcaption>
     </figure>
     <figure style="--w:1800;--h:1930">
-      <div class="frame"><iframe src="wall-safelab.html" title="Right wall"></iframe></div>
+      <div class="frame"><iframe src="wall-safelab.html#zones" title="Right wall"></iframe></div>
       <figcaption><b>5 · Right wall · 1800 × 1930 mm</b>SafeLab for colleges, training providers and employers. The tables hide the lower corners. <a href="wall-safelab.html">Open full size</a></figcaption>
     </figure>
   </div>
@@ -48,19 +48,19 @@
   <h2>Table fronts</h2>
   <div class="row">
     <figure style="--w:1270;--h:1020">
-      <div class="frame"><iframe src="drape-vr.html" title="Left table front"></iframe></div>
+      <div class="frame"><iframe src="drape-vr.html#zones" title="Left table front"></iframe></div>
       <figcaption><b>2 · Left table, under the main screen · 1270 × 1020 mm</b><a href="drape-vr.html">Open full size</a></figcaption>
     </figure>
     <figure style="--w:1270;--h:1020">
-      <div class="frame"><iframe src="drape-laptops.html" title="Right table front"></iframe></div>
+      <div class="frame"><iframe src="drape-laptops.html#zones" title="Right table front"></iframe></div>
       <figcaption><b>4 · Right table, under the laptops · 1270 × 1020 mm</b><a href="drape-laptops.html">Open full size</a></figcaption>
     </figure>
     <figure style="--w:560;--h:720">
-      <div class="frame"><iframe src="drape-front.html" title="Front table, aisle face"></iframe></div>
+      <div class="frame"><iframe src="drape-front.html#zones" title="Front table, aisle face"></iframe></div>
       <figcaption><b>6a · Front table, facing the aisle · 560 × 720 mm</b><a href="drape-front.html">Open full size</a></figcaption>
     </figure>
     <figure style="--w:510;--h:700">
-      <div class="frame"><iframe src="drape-side.html" title="Front table, left face"></iframe></div>
+      <div class="frame"><iframe src="drape-side.html#zones" title="Front table, left face"></iframe></div>
       <figcaption><b>6b · Front table, facing left · 510 × 700 mm</b><a href="drape-side.html">Open full size</a></figcaption>
     </figure>
   </div>

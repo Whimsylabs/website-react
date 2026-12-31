@@ -90,6 +90,23 @@ h1, h2, h3 { font-weight: 800; line-height: 1; letter-spacing: -.01em; }
   font-weight: 700;
 }
 
+/* A part of the sheet that the stand's furniture hides from visitors. Open a
+   page with #zones on its address, as the review board does, to see them.
+   export.py reads their position and refuses to export a sheet with words or
+   a code to scan inside one. */
+.hidden-zone {
+  display: none;
+  position: absolute;
+  z-index: 9;
+  padding: 14px;
+  font: 700 22px/1.2 Barlow, system-ui, sans-serif;
+  color: #7d0a1c;
+  background: repeating-linear-gradient(45deg, rgba(200, 16, 46, .26) 0 16px, rgba(200, 16, 46, .1) 16px 32px);
+  outline: 4px dashed var(--stop);
+  outline-offset: -4px;
+}
+html:target .hidden-zone { display: block; }
+
 /* Hazard tape: yellow and dark stripes at 45 degrees. */
 .tape {
   background: repeating-linear-gradient(135deg, var(--ink) 0 34px, var(--gold) 34px 68px);

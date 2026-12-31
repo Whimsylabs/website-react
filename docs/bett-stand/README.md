@@ -6,7 +6,9 @@ The [visitor tour](tour/README.md) uses this stand on the website at `/bett/`. T
 
 ## Stand artwork
 
-The eight printed sheets of the split layout are HTML pages in `posters/`, drawn at one CSS pixel per millimetre. Open `posters/index.html` to see them side by side at the same scale. Each page says in a comment which parts of the sheet the tables hide.
+The eight printed sheets of the split layout are HTML pages in `posters/`, drawn at one CSS pixel per millimetre. Run `npm run posters:assets` once, then open `posters/index.html` to see them side by side at the same scale.
+
+The tables and laptops stand in front of three of the sheets. Each of those pages ends with a `hidden-zone` box for every part that cannot be seen on the stand. The review board hatches those parts in red, and so does a page opened with `#zones` after its address. The export leaves the hatching out and stops if any words or a QR code fall inside a zone. If the furniture moves, move the boxes.
 
 | Page | Where it goes | Size in mm |
 | --- | --- | --- |
@@ -19,11 +21,18 @@ The eight printed sheets of the split layout are HTML pages in `posters/`, drawn
 | `drape-front.html` | Front table, the face towards the aisle | 560 × 720 |
 | `drape-side.html` | Front table, the face towards the VR area | 510 × 700 |
 
-After editing a page, run `npm run posters`. It writes the QR codes, pattern and glassware into `posters/generated/`, then renders each page into `artwork/posters/`, which the 3D stand loads. It needs Python with Playwright and Pillow. For print, run `python posters/export.py --print <folder>`. The default scale of 4 gives about 100 dots per inch at full size. The type, logos and drawings are sharp at any scale. The product screenshots are web images of 530 to 1440 pixels, so replace them with full-resolution originals before the printer's deadline.
+After editing a page, run `npm run posters`. It writes the QR codes, pattern and glassware into `posters/generated/`, then renders each page into `artwork/posters/`, which the 3D stand loads. It needs Python with the packages in `posters/requirements.txt`. The export stops with a message if a font or picture fails to load, if words run off the sheet or are cut off, or if something sits in a hidden zone. A new page in `posters/` is exported without further setup, and `npm test` fails until it is also on the review board and loaded by the stand.
 
-The forklift, the spill kit and the powder hopper on the SafeLab sheets, and Whimsycat on the school sheets, are the Unity models themselves. `npm run posters:models` reads the FBX files and textures from the Unity project (`WHIMSY_UNITY`, or a `Whimsylabs-Main` folder next to this repository), draws each one in three.js with an ink outline and saves it in `artwork/models/`. Those pictures are committed, so `npm run posters` does not need Unity. To add a model, or to turn one, edit the list at the top of `posters/models.py`. The pictures are 1600 to 2200 pixels wide, enough for print at the sizes used.
+### Before printing
 
-The laptop screens and the Original design's sign above the main screen are still drawn in `zones.js`, and the central tour signs in `tour/graphics.js`.
+- Run `python posters/export.py --print <folder>`. The default scale of 4 gives about 100 dots per inch at full size. Add `--bleed 3` (or whatever the printer asks for, in millimetres) to extend every edge.
+- The type, the QR codes, the glassware and the WhimsyLabs logo are drawn as vectors and stay sharp at any scale. These pictures are not, and need full-resolution originals first: the product screenshots (530 to 1440 pixels wide), the Funded by Ufi mark on the laptop poster and the SafeLab wall (940 pixels), the Kids Judge Bett badge on the left wall and the front table (713 pixels) and the small Whimsycat on the laptop poster (274 pixels).
+- The three QR codes lead to `/bett/`, `/industrial/#pilot-enquiry` and `/free-virtual-labs/` (`posters/links.js`). `npm test` checks that this repository builds those pages, but they must also be live on whimsylabs.ai before the sheets are printed. Scan each printed proof with a phone.
+- The table-front sheets are drawn for cloths of 1270 × 1020 mm, 560 × 720 mm and 510 × 700 mm. The 3D model shows them on panels a few centimetres smaller, inside the table frames. Confirm the real sizes with whoever supplies the tables.
+
+The forklift, the spill kit and the powder hopper on the SafeLab sheets, and Whimsycat on the school sheets, are the Unity models themselves. `npm run posters:models` reads the FBX files and textures from the Unity project (`WHIMSY_UNITY`, or a `Whimsylabs-Main` folder next to this repository), draws each one in three.js with an ink outline and saves it in `artwork/models/`. Those pictures are committed, so `npm run posters` does not need Unity. To add a model, or to turn one, edit the list at the top of `posters/models.py`. The pictures are 1400 to 2200 pixels wide, enough for print at the sizes used.
+
+The laptop screens are still drawn in `zones.js`, the Original design's artwork in `art.js`, and the central tour signs in `tour/graphics.js`. The Original design has no signs on the back wall.
 
 From this folder, run `npm ci`, `npm test` and `npm run build`. Open `preview/index.html` in a WebGL 2 browser. The generated file embeds the assets and can be shared offline. No server, deployment or live headset is needed. Rebuild after editing the source.
 
